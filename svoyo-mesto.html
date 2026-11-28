@@ -397,7 +397,7 @@ if(S.rs===1)return rsHead()+`<h2 style="text-align:center">🌊 Так течё�
 <button class="btn ghost" onclick="rsGo(0)">← К расшифровке</button>`+CR;
 /* ---- экран 3: путь ---- */
 setTimeout(giftTick,60);const gOn=giftLeft()>0;
-const otz=`<div id="otz"><div class="fig" style="text-align:center;margin:14px 0 8px">Что пишут ученицы после Денежного Взлёта</div>${OTZ.map(f=>`<img src="${f}" alt="Отзыв ученицы после Денежного Взлёта" loading="lazy" decoding="async" onerror="const w=this.parentNode;this.remove();if(!w.querySelector('img'))w.hidden=true" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--bord);margin:0 0 12px">`).join("")}</div>`;
+const otz=`<div id="otz"><div class="fig" style="text-align:center;margin:14px 0 8px">💬 Что пишут после игры и Денежного Взлёта</div>${OTZ.map(f=>`<img src="${f}" alt="Отзыв ученицы" loading="lazy" decoding="async" onerror="const w=this.parentNode;this.remove();if(!w.querySelector('img'))w.hidden=true" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--bord);margin:0 0 12px">`).join("")}</div>`;
 const debt=(S.life.mon||[]).includes("debt");
 const UL=`style="margin:0 0 12px;padding-left:20px"`;
 const mainCTA=`<div class="path p1"><span class="stn" style="text-align:center">✨ ТВОЙ ПЕРВЫЙ ШАГ ✨</span>
