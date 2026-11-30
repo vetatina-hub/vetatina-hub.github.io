@@ -111,7 +111,7 @@ details summary{cursor:pointer;color:var(--gold);font-weight:700}
 <button id="snd" onclick="sndToggle()" aria-label="Звук">🔊</button>
 <div class="wrap"><div id="app"></div></div>
 <script>
-/* ===== ИГРА «СВОЁ МЕСТО» v9.1 — Диагностика жизни (методика Венеры Татиной) ===== */
+/* ===== ИГРА «СВОЁ МЕСТО» v9.2 — Диагностика жизни (методика Венеры Татиной) ===== */
 const AREAS=["Деньги","Отношения","Здоровье и тело","Предназначение","Семья и род","Внутреннее состояние"];
 const ASKPH={"Деньги":"Например: деньги приходят и сразу уходят, не получается накопить","Отношения":"Например: в отношениях повторяется одно и то же, меня не ценят","Здоровье и тело":"Например: постоянно нет сил, тело устаёт","Предназначение":"Например: не понимаю, чем хочу заниматься, всё откладываю","Семья и род":"Например: всё держится на мне, родные тянут силы","Внутреннее состояние":"Например: внутри нет покоя, тревога и обида"};
 const AREACOST={"Деньги":"деньги проходят мимо тебя или уходят на других","Отношения":"в паре повторяется то же чужое место","Здоровье и тело":"тело устаёт держать то, что не твоё","Предназначение":"твоё дело ждёт, пока ты развернёшься к нему","Семья и род":"в семье ты несёшь то, что тебе не принадлежит","Внутреннее состояние":"внутри нет покоя: ты всё время в чужой жизни"};
@@ -358,6 +358,9 @@ const PAY={dv:KASPI,kvs:KASPI,kvf:KASPI,razbor:KASPI};
 const AMT={dv:DVP,kvs:"50 000",kvf:(Date.now()<Date.UTC(2026,11,17,19)?"150 000":"180 000"),razbor:"35 000"};
 const WA="77781436982";
 const waLink=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
+/* Telegram-бот: цепочка после игры. Код игры уходит в бота (только латиница, цифры, _ и -, до 64 знаков) */
+const TGBOT="venera_tatina_bot";
+const tgLink=()=>"https://t.me/"+TGBOT+"?start="+("g_"+(window._code||"")).replace(/[^A-Za-z0-9_-]/g,"").slice(0,64);
 const PAYNAME={dv:"Денежный Взлёт — "+DVP+" тг",kvs:"Примерка Квантового Взлёта — 50 000 тг",kvf:"Квантовый Взлёт целиком",razbor:"Разбор с Венерой — 35 000 тг"};
 function payOpen(k){const e=document.getElementById("pay_"+k);if(!e)return;e.hidden=false;e.classList.add("fade");vib(20);chime(740,.06);setTimeout(()=>e.scrollIntoView({behavior:"smooth",block:"start"}),80)}
 function payBtn(k,label,cls){const code=window._code||"";if(!PAY[k])return `<a class="btn ${cls||""}" href="${waLink("Здравствуйте, Венера! Я прошла игру «Своё место» и хочу: "+PAYNAME[k]+". Мой код: "+code)}" target="_blank" rel="noopener">${label}</a>`;
@@ -422,6 +425,7 @@ ${otz}
 <div class="pricebox"><div class="pl">Всё это —</div><div class="pv">${DVP} тг</div><div class="pc">💸 Посчитай, сколько денег незаметно ушло мимо тебя только за этот месяц</div></div>
 ${payBtn("dv","Забрать Денежный Взлёт · "+DVP+" тг","glow")}
 <div class="gnote giftnote"${gOn?"":" hidden"}>⏳ Не готова сейчас? Подарок ждёт 24 часа.<br>Вернись по этой же ссылке.</div>
+<a class="btn ghost" href="${tgLink()}" target="_blank" rel="noopener">📩 Сохранить расшифровку и подарок в Telegram</a>
 <details class="cardx" style="margin:0 0 14px"><summary style="color:var(--gold);font-weight:700">🤔 Сомневаешься? Ответы на главные вопросы</summary>
 <p style="margin:12px 0 10px">💳 <b>«У меня долги, мне не до курсов».</b><br>Именно поэтому. Курс начинается со списка долгов и плана, как их закрыть. ${DVP} тг — обычно меньше одного платежа по кредиту.</p>
 <p style="margin:0 0 10px">⏰ <b>«Нет времени».</b><br>Около 3 часов на весь курс, в своём темпе. Один урок — одно действие.</p>
