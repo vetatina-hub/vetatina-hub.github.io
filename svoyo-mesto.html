@@ -24,11 +24,11 @@ p{margin:0 0 12px}.dim{color:var(--dim)}
 .opt:hover{border-color:var(--gold)}.opt.sel{border-color:var(--gold);background:var(--bg2);box-shadow:inset 4px 0 var(--gold)}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.chip{flex:1 1 auto;min-width:46%;text-align:center;margin:0}
 .chip.add{min-width:30%;font-size:15px;padding:9px 8px;border-style:dashed}
-.btn{display:block;width:100%;background:var(--gold);color:var(--bg);border:0;font:700 18px Georgia,serif;padding:15px;margin-top:16px;cursor:pointer;border-radius:6px;text-decoration:none;text-align:center}
+.btn{display:block;width:100%;background:linear-gradient(135deg,#1ff2b8,#00c3ff);color:#06213a;border:0;font:700 18px Georgia,serif;padding:15px;margin-top:16px;cursor:pointer;border-radius:30px;text-decoration:none;text-align:center;box-shadow:0 4px 18px rgba(0,214,230,.45)}
 .btn:disabled{opacity:.35;cursor:default}
-.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
-.btn.glow{animation:glow 2.2s ease-in-out infinite}
-@keyframes glow{0%,100%{box-shadow:0 0 0 rgba(201,168,76,0)}50%{box-shadow:0 0 22px rgba(201,168,76,.55)}}
+.btn.ghost{background:linear-gradient(135deg,#1ff2b8,#00c3ff);color:#06213a;border:0;font-size:16px;padding:12px;opacity:.9}
+.btn.glow{animation:glow 2.2s ease-in-out infinite;font-size:19px;padding:17px}
+@keyframes glow{0%,100%{box-shadow:0 4px 14px rgba(0,214,230,.35)}50%{box-shadow:0 0 30px rgba(31,242,184,.9)}}
 button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--tx);outline-offset:2px}
 textarea{width:100%;background:var(--box);border:1px solid var(--bord);color:var(--tx);font:inherit;padding:12px;border-radius:6px;margin:0 0 12px}
 .note{background:var(--grn);border:1px solid var(--grnl);color:var(--grnt);padding:11px 14px;margin:6px 0 12px;border-radius:6px}
@@ -115,7 +115,8 @@ details summary{cursor:pointer;color:var(--gold);font-weight:700}
 /* v9.4 (03.12.2026): в игре — 2 главных сигнала, остальные («Показать ещё» убрано) — подарком в Telegram;
    кнопка «Получить полную расшифровку и подарок в Telegram» на экранах 1 и 3;
    код для бота теперь несёт все сигналы, что помещаются в 64 знака, и к кому сигнал относится (m — мама, p — папа);
-   возвращено описание места «k» (было в версии 24.11, пропало в v9.3 — без него расшифровка не открывалась). */
+   возвращено описание места «k» (было в версии 24.11, пропало в v9.3 — без него расшифровка не открывалась).
+   v9.5 (03.12.2026): все кнопки-переходы (дальше/назад, Telegram, WhatsApp, Kaspi) — один яркий бирюзовый цвет; убран блок «Моя расшифровка текстом». */
 const AREAS=["Деньги","Отношения","Здоровье и тело","Предназначение","Семья и род","Внутреннее состояние"];
 const ASKPH={"Деньги":"Например: деньги приходят и сразу уходят, не получается накопить","Отношения":"Например: в отношениях повторяется одно и то же, меня не ценят","Здоровье и тело":"Например: постоянно нет сил, тело устаёт","Предназначение":"Например: не понимаю, чем хочу заниматься, всё откладываю","Семья и род":"Например: всё держится на мне, родные тянут силы","Внутреннее состояние":"Например: внутри нет покоя, тревога и обида"};
 const AREACOST={"Деньги":"деньги проходят мимо тебя или уходят на других","Отношения":"в паре повторяется то же чужое место","Здоровье и тело":"тело устаёт держать то, что не твоё","Предназначение":"твоё дело ждёт, пока ты развернёшься к нему","Семья и род":"в семье ты несёшь то, что тебе не принадлежит","Внутреннее состояние":"внутри нет покоя: ты всё время в чужой жизни"};
@@ -378,7 +379,7 @@ function rsGo(n){S.rs=n;render();window.scrollTo(0,0);chime(660,.05)}
 const OTZ=["otzyv1.jpg","otzyv2.jpg"];
 function result(){const{text,bad,good,P,pl,lay}=summary();window._t=text;let code="a"+AREAS.indexOf(S.area)+"_m"+P.p;for(const f of bad){const t="_"+f.c+(f.w==="mm"?"m":f.w==="pp"?"p":"")+(f.id==="sitlie"?(f.t.includes("лежит")?"l":"s"):"");if(("g_"+code+t).length>64)break;code+=t}code=code.replace(/[^A-Za-z0-9_-]/g,"");window._code=code;
 if(!S.rev)return `<span class="badge">ТВОЯ РАСШИФРОВКА</span><h2 style="text-align:center">Готово</h2><p class="dim" style="text-align:center">Ты посмотрела на маму, на папу и честно ответила, как живёшь сейчас. Из этого сложилась твоя картина. Сейчас ты увидишь, где ты стоишь и почему в жизни повторяется одно и то же.</p><button class="reveal" onclick="S.rev=true;S.rs=0;doneRun();vib([40,60,40]);chime(587,.1);setTimeout(()=>chime(740,.1),200);setTimeout(()=>chime(880,.1),400);render()"><span>✦</span>Открыть мою<br>расшифровку</button>`;
-const TGBTN=`<a class="btn ghost" href="${tgLink()}" target="_blank" rel="noopener">📩 Получить полную расшифровку и подарок в Telegram</a><p class="dim" style="text-align:center;font-size:13px;margin:6px 0 14px">Там сохранится твоя расшифровка целиком, а подарок «Разговор с деньгами» будет ждать 24 часа</p>`;
+const TGBTN=`<a class="btn glow" style="font-size:19px;padding:17px" href="${tgLink()}" target="_blank" rel="noopener">📩 Получить полную расшифровку и подарок в Telegram</a><p class="dim" style="text-align:center;font-size:13px;margin:6px 0 14px">Там сохранится твоя расшифровка целиком, а подарок «Разговор с деньгами» будет ждать 24 часа</p>`;
 const W=whyParts(P,lay),CR=`<p class="dim" style="text-align:center;font-size:13px;margin-top:18px">© Венера Татина. Методика и тексты защищены. Копирование запрещено.</p>`;
 /* ---- экран 1: расшифровка ---- */
 if(S.rs===0)return rsHead()+`<div class="flip"><span class="badge">ТВОЁ ПОЛЕ</span><div class="schw big">${roomSVG()}</div></div>
@@ -451,9 +452,8 @@ ${S.ask.trim()?`<div class="cardx"><p>📝 Ты написала в начале
 <p style="margin:0"><b>Я не даю теорию.</b> Я даю то, что прошла сама и что работает у моих учениц.</p></div>
 ${mainCTA}
 <div style="border-top:1px solid var(--bord);margin-top:22px;padding-top:12px;font-size:14px;line-height:1.7" class="dim"><b style="color:var(--tx)">А дальше — глубже</b>
-<div><a href="${waLink("Здравствуйте, Венера! Я прошла игру «Своё место». Расскажите, пожалуйста, о Квантовом Взлёте. Мой код: "+code)}" target="_blank" rel="noopener" style="color:var(--gold)">Квантовый Взлёт — 3 месяца со мной</a></div>
-<div><a href="${waLink("Здравствуйте, Венера! Я прошла игру «Своё место» и хочу на разбор. Мой код: "+code)}" target="_blank" rel="noopener" style="color:var(--gold)">Личный разбор</a></div></div>
-<details class="box" style="margin-top:16px"><summary>Моя расшифровка текстом</summary><div class="res" style="margin-top:10px">${esc(text)}</div></details>
+<div><a class="btn ghost" style="margin-top:10px" href="${waLink("Здравствуйте, Венера! Я прошла игру «Своё место». Расскажите, пожалуйста, о Квантовом Взлёте. Мой код: "+code)}" target="_blank" rel="noopener">💬 Квантовый Взлёт — 3 месяца со мной</a></div>
+<div><a class="btn ghost" style="margin-top:10px" href="${waLink("Здравствуйте, Венера! Я прошла игру «Своё место» и хочу на разбор. Мой код: "+code)}" target="_blank" rel="noopener">💬 Личный разбор</a></div></div>
 <button class="btn ghost" onclick="rsGo(1)">← Назад</button>
 ${left()>0?`<button class="btn ghost" onclick="restart()">Пройти заново (осталось попыток: ${left()})</button>`:""}
 <div class="note" style="margin-top:14px">Это не диагноз, а карта: сигнал, а не приговор.</div>`+CR}
