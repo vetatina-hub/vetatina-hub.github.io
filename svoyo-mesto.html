@@ -405,8 +405,7 @@ if(S.rs===1)return rsHead()+`<h2 style="text-align:center">🌊 Так течё�
 <p class="hint" id="schint">нажми — и смотри на схему ☝️</p>
 <div id="bridge" hidden><div class="bigplace"><span>ТВОЁ МЕСТО</span></div>
 <div class="cardx" style="text-align:center"><p>🪜 На схеме ты встала одной кнопкой.<br><b>В жизни на своё место встают шагами.</b></p><p>🎁 Твой первый шаг я уже приготовила.</p></div>
-<button class="btn glow" onclick="rsGo(2)">Показать мой первый шаг →</button></div>
-<button class="btn ghost" onclick="rsGo(0)">← К расшифровке</button>`+CR;
+<button class="btn glow" onclick="rsGo(2)">Показать мой первый шаг →</button></div>`+CR;
 /* ---- экран 3: путь ---- */
 setTimeout(giftTick,60);const gOn=giftLeft()>0;
 const otz=`<div id="otz"><div class="fig" style="text-align:center;margin:14px 0 8px">💬 Что пишут после «Своего места» и Денежного Взлёта</div>${OTZ.map(f=>`<img src="${f}" alt="Отзыв ученицы" loading="lazy" decoding="async" onerror="const w=this.parentNode;this.remove();if(!w.querySelector('img'))w.hidden=true" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--bord);margin:0 0 12px">`).join("")}</div>`;
