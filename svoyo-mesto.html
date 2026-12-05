@@ -103,6 +103,10 @@ details summary{cursor:pointer;color:var(--gold);font-weight:700}
 .pricebox{text-align:center;background:#1d3260;border:1px solid var(--gold);border-radius:14px;padding:16px;margin:16px 0 4px}.pricebox .pl{color:var(--dim);font-size:15px}.pricebox .pv{font:700 36px Georgia,serif;color:var(--gold);margin:2px 0 8px}.pricebox .pc{font-size:16px;color:#fff;line-height:1.5}
 .gnote{text-align:center;font-size:16px;color:#fff;background:#24396b;border-radius:12px;padding:11px;margin:4px 0 14px}
 .gift{font-size:16px!important;line-height:1.55}.gift p{color:#e8fff0}
+.gift.gold2{background:linear-gradient(180deg,#2c2745,#1d3260)!important;border:2px solid var(--gold)!important;border-radius:16px!important;padding:18px 16px!important;text-align:center;box-shadow:0 0 22px rgba(201,168,76,.25);margin:16px 0}
+.gift.gold2 p{color:#fff}.gift.gold2 .gres{background:rgba(201,168,76,.14);border-radius:10px;padding:10px 12px;margin:10px 0 12px;color:#fff}
+.gift.gold2 .gtm{display:inline-block;background:rgba(201,168,76,.18);border:1px solid var(--gold);color:#f3d98a;border-radius:999px;padding:6px 14px;font-size:15px}
+.pricebox .pg{display:inline-block;margin:0 0 10px;color:#f3d98a;font-size:16px;font-weight:700}
 .find{padding:16px 16px}.find p{font-size:17px;line-height:1.55}
 </style>
 </head>
@@ -427,11 +431,12 @@ const mainCTA=`<div class="path p1"><span class="stn" style="text-align:center">
 <div class="res2">🏆 На выходе ты точно знаешь,<br>как обращаться с деньгами</div>
 <div class="note" style="text-align:center;font-size:16px">⏱ Около 3 часов на весь курс — это 1–3 вечера</div>
 ${otz}
-<div class="gift"${gOn?"":" hidden"}><b style="font:700 19px Georgia,serif;color:#fff">🎁 Подарок при оплате за 24 часа</b>
-<p style="margin:8px 0 6px;font-size:17px"><b>Медитация «Разговор с деньгами»</b></p>
-<p style="margin:0 0 8px">После неё в жизни с деньгами начинают налаживаться процессы, которые годами стояли на месте. ✨</p>
+<div class="gift gold2"${gOn?"":" hidden"}><b style="font:700 21px Georgia,serif;color:var(--gold)">🎁 Подарок при оплате за 24 часа</b>
+<p style="margin:8px 0 4px;font-size:19px"><b>Медитация «Разговор с деньгами»</b></p>
+<div class="gres">💸 Ученица прошла «Денежный Взлёт» и эту медитацию, и <b>на следующий день ей начали возвращать долги — около 7&nbsp;000&nbsp;$</b>.</div>
+<p style="margin:0 0 12px">Деньги, которые годами стояли на месте, начинают двигаться. ✨</p>
 <span class="gtm">Подарок сохраняется ещё: <b>${giftTxt()}</b></span></div>
-<div class="pricebox"><div class="pl">Всё это —</div><div class="pv">${DVP} тг</div><div class="pc">💸 Посчитай, сколько денег незаметно ушло мимо тебя только за этот месяц</div></div>
+<div class="pricebox"><div class="pl">Всё это —</div><div class="pv">${DVP} тг</div>${gOn?`<div class="pg giftnote">+ 🎁 медитация «Разговор с деньгами» в подарок</div>`:""}<div class="pc">💸 Посчитай, сколько денег незаметно ушло мимо тебя только за этот месяц</div></div>
 ${payBtn("dv","Забрать Денежный Взлёт · "+DVP+" тг","glow")}
 ${TGBTN}
 <div class="gnote giftnote"${gOn?"":" hidden"}>⏳ Не готова сейчас? Подарок ждёт 24 часа.<br>Вернись по этой же ссылке.</div>
