@@ -454,8 +454,6 @@ ${S.ask.trim()?`<div class="cardx"><p>📝 Ты написала в начале
 <p style="margin:0"><b>Я не даю теорию.</b> Я даю то, что прошла сама и что работает у моих учениц.</p></div>
 ${S.more===3?HOT:""}
 ${mainCTA}
-<button class="btn ghost" onclick="rsGo(1)">← Назад</button>
-${left()>0?`<button class="btn ghost" onclick="restart()">Пройти заново (осталось попыток: ${left()})</button>`:""}
 <div class="note" style="margin-top:14px">Это не диагноз, а карта: сигнал, а не приговор.</div>`+CR}
 function flipLife(b){const A=document.getElementById("lifeA"),B=document.getElementById("lifeB"),c=document.getElementById("lifecap");const sh=B.hidden;A.hidden=sh;B.hidden=!sh;B.classList.add("fade");A.classList.add("fade");c.dataset.o=c.dataset.o||c.textContent;c.textContent=sh?"Так выглядит своё место: мама, папа и предки за спиной, а впереди твоя жизнь — деньги, дело, дети, партнёр рядом.":c.dataset.o;b.textContent=sh?"Вернуть, как сейчас":"Покажи, как может быть";vib(20);chime(sh?880:440,.08)}
 function unlock(b){b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake","open");vib([15,30,15]);chime(330,.08)}
