@@ -81,7 +81,7 @@ label{display:block;font-size:13px;color:var(--mut);margin:8px 0 4px}
 audio{width:100%;margin-top:8px}
 .vp{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;margin:14px 0;background:linear-gradient(135deg,rgba(232,197,106,.20),rgba(123,92,255,.22));border:1px solid rgba(232,197,106,.5)}
 .vp .grow{min-width:0}
-#bgm{position:fixed;right:14px;bottom:104px;z-index:60;height:48px;padding:0 16px;border-radius:24px;border:1px solid rgba(232,197,106,.6);background:rgba(28,18,40,.88);color:#f3e3c8;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+#bgm{position:fixed;right:14px;bottom:104px;z-index:60;width:50px;height:50px;padding:0;border-radius:50%;font-size:22px!important;border:1px solid rgba(232,197,106,.6);background:rgba(28,18,40,.88);color:#f3e3c8;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);backdrop-filter:blur(6px)}
 #bgm.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#221;border-color:transparent}
 .vp-b{width:56px;height:56px;border-radius:50%;border:0;flex:none;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#221;font-size:20px;font-weight:900;cursor:pointer}
 .vp.on .vp-b{animation:vpPulse 1.6s infinite}
@@ -151,6 +151,22 @@ body.soft .item{background:linear-gradient(135deg,rgba(20,170,120,.42),rgba(10,1
 body.soft .item b{color:#fff}
 body.soft .item .mut{color:#BFF5DD}
 body.soft .seg button{border-color:rgba(200,255,230,.4);color:#E8FFF4;background:rgba(4,30,30,.35)}
+</style>
+<style id="colors">
+/* кнопки по смыслу */
+.vp{background:linear-gradient(135deg,rgba(123,92,255,.30),rgba(232,197,106,.14))!important;border-color:rgba(179,155,255,.65)!important}
+.vp-b{background:linear-gradient(135deg,#c9b8ff,#7b5cff)!important;color:#fff!important;box-shadow:0 6px 22px rgba(123,92,255,.55)}
+.vp.on .vp-b{animation:vpPulseV 1.6s infinite}
+@keyframes vpPulseV{0%{box-shadow:0 0 0 0 rgba(160,130,255,.7)}100%{box-shadow:0 0 0 16px rgba(160,130,255,0)}}
+.vp-bar i{background:linear-gradient(90deg,#7b5cff,#e8c56a)!important}
+.vp-s{border-color:rgba(179,155,255,.7)!important;color:#d8ccff!important}
+.seg button.on,body.soft .seg button.on{background:linear-gradient(135deg,#8ff0ff,#2fb6dd)!important;color:#05222e!important;border-color:#8ff0ff!important;box-shadow:0 4px 16px rgba(47,182,221,.45)}
+.chip.on{background:linear-gradient(135deg,rgba(143,240,255,.45),rgba(47,182,221,.45))!important;border-color:#8ff0ff!important}
+.btn[onclick^="A.add"]{background:linear-gradient(135deg,#9af5cf,#22c98a)!important;color:#05261a!important;box-shadow:0 6px 22px rgba(34,201,138,.4)!important}
+.fixedbot .btn{background:linear-gradient(135deg,#fff1b8,#f2c14e 45%,#ff9a3c)!important;color:#2a1405!important;font-weight:800;font-size:17px;
+ box-shadow:0 0 0 0 rgba(255,190,80,.6),0 8px 28px rgba(255,170,60,.5)!important;animation:doneGlow 2.4s infinite}
+@keyframes doneGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,190,80,.55),0 8px 28px rgba(255,170,60,.45)}50%{box-shadow:0 0 0 8px rgba(255,190,80,0),0 8px 34px rgba(255,170,60,.7)}}
+.btn.ghost{border-color:rgba(179,155,255,.45)}
 </style>
 </head>
 <body>
@@ -681,9 +697,9 @@ if(S.code&&!S.admin){dvCheck(S.code,S.name).then(r=>{if(!r)return;if(!r.ok&&r.re
 setInterval(()=>{const t=$("#tm");if(t)t.textContent=leftTxt();if(S.code&&left()<=0&&view.s!="exp"){view.s="exp";render()}},30000);
 render();
 </script>
-<button id="bgm" onclick="BGM.t()" aria-label="Фоновая музыка">🎵 Музыка</button>
+<button id="bgm" onclick="BGM.t()" aria-label="Фоновая музыка" title="Фоновая музыка">🎵</button>
 <script>const BGM={a:null,on:false,
- t(){if(!this.a){this.a=new Audio("dv-audio/bg.mp3");this.a.loop=true}this.on=!this.on;if(this.on){this.duck();this.a.play().catch(()=>{})}else this.a.pause();const b=document.getElementById("bgm");b.classList.toggle("on",this.on);b.textContent=this.on?"🎵 Музыка вкл":"🎵 Музыка"},
+ t(){if(!this.a){this.a=new Audio("dv-audio/bg.mp3");this.a.loop=true}this.on=!this.on;if(this.on){this.duck();this.a.play().catch(()=>{})}else this.a.pause();const b=document.getElementById("bgm");b.classList.toggle("on",this.on);b.textContent="🎵";if(this.on)toast("Фоновая музыка включена");else toast("Музыка выключена")},
  duck(){if(this.a)this.a.volume=(typeof VP!=="undefined"&&VP.a&&!VP.a.paused)?0.08:0.5}};</script>
 </body>
 </html>
