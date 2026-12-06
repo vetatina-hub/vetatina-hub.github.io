@@ -698,8 +698,18 @@ setInterval(()=>{const t=$("#tm");if(t)t.textContent=leftTxt();if(S.code&&left()
 render();
 </script>
 <button id="bgm" onclick="BGM.t()" aria-label="Фоновая музыка" title="Фоновая музыка">🎵</button>
-<script>const BGM={a:null,on:false,
- t(){if(!this.a){this.a=new Audio("dv-audio/bg.mp3");this.a.loop=true}this.on=!this.on;if(this.on){this.duck();this.a.play().catch(()=>{})}else this.a.pause();const b=document.getElementById("bgm");b.classList.toggle("on",this.on);b.textContent="🎵";if(this.on)toast("Фоновая музыка включена");else toast("Музыка выключена")},
- duck(){if(this.a)this.a.volume=(typeof VP!=="undefined"&&VP.a&&!VP.a.paused)?0.08:0.5}};</script>
+<script>const BGM={a:null,on:false,g:null,ctx:null,pt:0,
+ init(){if(this.a)return;this.a=new Audio("dv-audio/bg.mp3");this.a.loop=true;
+  try{const C=window.AudioContext||window.webkitAudioContext;this.ctx=new C();this.g=this.ctx.createGain();this.g.gain.value=0;
+   this.ctx.createMediaElementSource(this.a).connect(this.g);this.g.connect(this.ctx.destination)}catch(e){this.g=null;this.a.volume=0}},
+ vol(x){if(this.g){if(this.ctx.state!=="running")this.ctx.resume();this.g.gain.setTargetAtTime(x,this.ctx.currentTime,0.5)}else this.a.volume=x},
+ set(on,silent){this.init();this.on=on;try{localStorage.setItem("dv_bgm",on?"1":"0")}catch(e){}
+  document.getElementById("bgm").classList.toggle("on",on);if(on)this.a.play().catch(()=>{});this.duck();
+  if(!silent)toast(on?"Фоновая музыка включена":"Музыка выключена")},
+ t(){this.set(!this.on)},
+ duck(){if(!this.a)return;const v=typeof VP!=="undefined"&&VP.a&&!VP.a.paused;   // под голосом тише, но звучит
+  this.vol(this.on?(v?0.16:0.28):0);clearTimeout(this.pt);if(!this.on)this.pt=setTimeout(()=>{if(!this.on)this.a.pause()},2500)}};
+document.addEventListener("pointerdown",function first(e){document.removeEventListener("pointerdown",first,true);
+ if(e.target.closest&&e.target.closest("#bgm"))return;let off=false;try{off=localStorage.getItem("dv_bgm")==="0"}catch(x){}if(!off)BGM.set(true,true)},true);</script>
 </body>
 </html>
