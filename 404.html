@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Венера Татина</title>
+<script>
+(function () {
+  var p = decodeURIComponent(location.pathname).toLowerCase();
+  var tail = location.search + location.hash;
+  var go = "/svoyo-mesto.html";                       // по умолчанию — игра «Своё место»
+  if (p.indexOf("kvant") > -1) go = "/kvantoviy-vzlet/kurs/";
+  else if (p.indexOf("denezh") > -1 || p.indexOf("dengi") > -1) go = "/denezhny-vzlet.html";
+  else if (p.indexOf("anket") > -1) go = "/anketa.html";
+  location.replace(go + tail);
+})();
+</script>
+<style>body{background:#0b0820;color:#fff;font-family:sans-serif;text-align:center;padding-top:40vh}a{color:#ffd86b}</style>
+</head>
+<body>
+<p>Открываю игру «Своё место»…</p>
+<p><a href="/svoyo-mesto.html">Нажмите, если не открылось</a></p>
+</body>
+</html>
