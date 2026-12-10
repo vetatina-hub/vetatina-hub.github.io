@@ -286,7 +286,11 @@ ${CONFIG.GREETING_URL?`<div class="voice" onclick="playVoice(this)"><div class="
 <li>Нажмите в поле для сообщения, вставьте текст (удерживайте палец → «Вставить») и отправьте.</li>
 <li>Когда нейросеть ответит — скопируйте её ответ и вернитесь сюда.</li>
 </ol>
-<div class="ais">
+<div class="card" style="margin:10px 0;background:rgba(95,224,168,.08);border-color:rgba(95,224,168,.4)">
+<b style="color:var(--ok)">↩ Как вернуться сюда</b>
+<p style="margin:6px 0 0;font-size:14px">Снова нажмите ссылку из директа — вы окажетесь на этом же шаге, всё, что вы написали, сохранится.<br>Или: на iPhone — «◀ Instagram» в левом верхнем углу, на Android — кнопка «Назад».</p>
+</div>
+<div class="ais" onclick="if(event.target.tagName==='A'){S.wentAI=1;save()}">
 <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
 <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>
 <a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a>
@@ -383,10 +387,11 @@ function startCourse(el){ sparks(el,18); buzz(30); startMusic(); S.q=0; setTimeo
 function chip(el,k,c,one){ let a=S.chips[k]||[]; if(one){ a = a.includes(c)?[]:[c]; document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on")); if(a.length) el.classList.add("on"); }
   else { a = a.includes(c)?a.filter(x=>x!==c):a.concat(c); el.classList.toggle("on"); }
   S.chips[k]=a; save(); if(el.classList.contains("on")){ sparks(el,6); buzz(10); } }
-function qNext(el){ const q=Q[S.q]; if(!val(q.k)){ toast("Ответьте хоть коротко — так ответ будет точнее"); const i=$("#qin"); i&&i.focus(); return; }
+function qNext(el){ if(S.q===Q.length-1) S.wentAI=0; const q=Q[S.q]; if(!val(q.k)){ toast("Ответьте хоть коротко — так ответ будет точнее"); const i=$("#qin"); i&&i.focus(); return; }
   S.back=0; if(S.q<Q.length-1){ S.q++; save(); render(); window.scrollTo({top:0}); } else { sparks(el,16); go(2); } }
 function qBack(){ S.back=1; if(S.q>0){ S.q--; save(); render(); } else go(0); }
 after[2]=function(){ const items=[["📍",val("city")],["✋",val("skills")],["💼",val("work")],["💛",val("like")],["⏰",val("hours")],["💰",val("want")]].filter(x=>x[1]);
+  if(S.wentAI){ $("#magic").style.display="none"; $("#ready").style.display="block"; return; }
   const box=$("#mlines"); items.forEach(([ic,t],k)=>{ const d=document.createElement("div"); d.className="line"; d.style.animationDelay=(k*.32)+"s"; d.textContent=ic+" "+(t.length>40?t.slice(0,40)+"…":t); box.appendChild(d); });
   setTimeout(()=>{ const m=$("#magic"); if(!m) return; m.style.display="none"; const r=$("#ready"); r.style.display="block"; r.classList.add("screen"); sparks(r.querySelector("h2"),20); }, items.length*320+900); };
 function copyPrompt(el){
@@ -409,7 +414,18 @@ after[4]=function(){ setTimeout(()=>{ const b=$("#partbar"); if(b) b.style.width
 function lessonTap(el,n){ if(n===13){ sparks(el,10); toast("Здесь вы были — но только частью урока ✨"); return; }
   el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); buzz(30); toast("🔒 Откроется в полном курсе «Денежный Взлёт»"); }
 
+/* возвращение после нейросети: большая кнопка «Вставить ответ» */
+function welcomeBack(){
+  if(ACCESS!=="ok" || S.step!==2 || !S.wentAI || $("#backbar")) return;
+  const b=document.createElement("div"); b.id="backbar";
+  b.style.cssText="position:fixed;left:12px;right:12px;bottom:14px;z-index:25;max-width:496px;margin:0 auto;animation:pop .5s";
+  b.innerHTML=`<div class="card" style="margin:0;background:rgba(18,24,58,.96);border-color:var(--gold);box-shadow:0 0 30px rgba(232,197,106,.4)"><p class="center" style="margin:0 0 4px;color:var(--gold2)">С возвращением! ✨ Получили ответ?</p><button class="btn" style="margin:6px 0 0" onclick="document.getElementById('backbar').remove();go(3)">Вставить ответ →</button></div>`;
+  document.body.appendChild(b);
+}
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") setTimeout(welcomeBack,400); });
+window.addEventListener("pageshow",()=>setTimeout(welcomeBack,400));
 render();
+setTimeout(welcomeBack,1200);
 </script>
 </body>
 </html>
