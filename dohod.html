@@ -100,6 +100,8 @@ ol.how li{margin:5px 0}
 .dstar.sel{transform:scale(1.18);box-shadow:0 0 0 3px var(--pink),0 0 22px var(--pink)}
 .dayedit{animation:pop .35s}
 .itabs{display:flex;flex-direction:column;gap:8px}
+.ideabox{margin-top:14px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(123,92,255,.18),rgba(255,111,181,.12));border:1px solid rgba(232,197,106,.45);animation:pop .5s}
+details summary{list-style:none;font-size:16px}details summary::-webkit-details-marker{display:none}
 .itab{display:flex;flex-direction:column;padding:10px 12px;border-radius:14px;border:1px solid rgba(154,163,208,.3);background:rgba(255,255,255,.04);cursor:pointer;transition:all .25s}
 .itab .in{font-size:12px;color:var(--mut);letter-spacing:.5px;text-transform:uppercase}
 .itab .it{font-size:15px;color:var(--txt);margin:2px 0}
@@ -149,7 +151,8 @@ const CONFIG = {
   MUSIC_URL: "music.mp3",    // тихая музыка фоном (mp3). Пусто — кнопки музыки нет
   KEYS: ["nd7x4q"],   // ключ в ссылке ?k=… (её присылает ChatPlace). Если ссылка «загуляла» — поменять ключ здесь и в ChatPlace
   ACCESS_HOURS: 72,   // сколько часов работает мини-курс с первого открытия на телефоне
-  INSTAGRAM: "venera.tatina"
+  INSTAGRAM: "venera.tatina",
+  API: "https://worker-production-f06e697d.up.railway.app"   // сервер бота: подбор идей нейросетью (/dohod/ideas)
 };
 /* ---------- доступ ---------- */
 const ACC = JSON.parse(localStorage.getItem("nd7_acc")||"null");
@@ -199,9 +202,52 @@ function playVoice(el){ if(!CONFIG.GREETING_URL) return; if(!voice){voice=new Au
   if(voice.paused){ if(music) music.volume=.06; voice.play(); el.classList.add("playing"); el.querySelector(".pl").textContent="❚❚"; } else { voice.pause(); el.classList.remove("playing"); el.querySelector(".pl").textContent="▶"; if(music) music.volume=.22; } }
 
 /* ---------- data ---------- */
+/* Запасные идеи: если нейросеть не ответила, берём 3 идеи по отмеченным умениям. [название, цена, 7 шагов, слова для поиска в тексте] */
+const TPL = {
+ "Готовить":["Домашняя еда на заказ","от 2 500 ₸ за обед, от 15 000 ₸ за стол на праздник",["Выберите 3 блюда, которые у вас получаются лучше всего","Приготовьте одно и сделайте 5 красивых фото при дневном свете","Посчитайте себестоимость порции и назначьте цену","Напишите 10 знакомым и соседям: «Готовлю на заказ, вот меню»","Разместите объявление на OLX и в чате вашего дома или района","Сделайте пробный заказ со скидкой первому клиенту","Попросите отзыв с фото и выложите его в статус"],"готов|повар|кухн|еда|обед"],
+ "Печь торты":["Торты и выпечка на заказ","от 8 000 ₸ за торт, от 3 000 ₸ за десяток пирожков",["Выберите 2 торта и 1 выпечку, которые вам удаются","Испеките один и сделайте 5 фото с разных сторон","Посчитайте продукты и назначьте цену за килограмм","Сделайте страницу в Instagram: фото, цены, WhatsApp","Напишите 10 знакомым: «Принимаю заказы на торты к праздникам»","Разместите объявление на OLX и в чатах района","Угостите соседей кусочком с визиткой — попросите отзыв"],"торт|выпеч|печ|кондит|пирож"],
+ "Шить и вязать":["Пошив, ремонт одежды и вязание","от 1 500 ₸ за подшив, от 8 000 ₸ за пошив",["Составьте список услуг: подшить, ушить, заменить молнию","Узнайте цены у 3 ателье рядом и поставьте свои чуть ниже","Сфотографируйте 3–5 своих работ","Разместите объявление на OLX и 2GIS","Напишите в чат дома: «Подшиваю и ремонтирую одежду рядом с вами»","Договоритесь с ближайшим магазином одежды о подгонке","Возьмите первый заказ и попросите отзыв"],"шить|шью|швея|вяз|ателье|кройк"],
+ "Маникюр и красота":["Маникюр, брови, ресницы на дому","от 4 000 ₸ за процедуру",["Выберите одну услугу, с которой начнёте","Проверьте, какие материалы у вас есть и чего не хватает","Сделайте услугу подруге и 5 фото «до и после»","Узнайте цены у 3 мастеров в районе","Сделайте страницу в Instagram: фото работ, цены, запись в WhatsApp","Предложите первым 5 клиенткам скидку за отзыв","Выложите отзывы и попросите рассказать подругам"],"маник|педик|бров|ресниц|парикмах|стриж|красот|визаж|косметолог"],
+ "Убирать":["Уборка квартир и домов","от 10 000 ₸ за квартиру",["Составьте список: обычная уборка, генеральная, после ремонта","Узнайте цены клининга в вашем городе и поставьте свои","Подготовьте средства и инвентарь, которые у вас есть","Разместите объявление на OLX, в 2GIS и в чатах ЖК","Напишите 10 знакомым: «Делаю уборку, приду в удобное время»","Сделайте первую уборку и фото «до и после»","Попросите отзыв и предложите регулярную уборку раз в неделю"],"убор|клининг|чистот|горнич"],
+ "Сидеть с детьми":["Няня на несколько часов","от 1 500 ₸ в час",["Решите, сколько детей и какого возраста можете взять","Узнайте цены нянь в вашем районе","Напишите о себе коротко: опыт, свои дети, чем занимаетесь с детьми","Разместите объявление на OLX и в мамских чатах района","Напишите 10 знакомым мамам: «Посижу с ребёнком, пока вы заняты»","Проведите первый пробный час со скидкой","Попросите маму рассказать о вас подругам"],"дет|ребён|ребен|няня|воспитат|садик"],
+ "Уход за пожилыми":["Помощь пожилым людям","от 2 000 ₸ в час, от 80 000 ₸ в месяц",["Решите, что готовы делать: прогулки, покупки, лекарства, уборка","Узнайте цены сиделок в вашем городе","Напишите о себе: опыт, спокойный характер, рекомендации","Разместите объявление на OLX и в чатах района","Расскажите 10 знакомым, что ищете подопечного","Предложите пробный день со скидкой","Попросите семью оставить отзыв"],"пожил|сиделк|медсест|бабушк|уход|медиц"],
+ "Ремонт в квартире":["Мелкий ремонт «муж на час»","от 3 000 ₸ за вызов, от 5 000 ₸ за работу",["Составьте список: повесить полку, собрать мебель, заменить замок","Проверьте свои инструменты и чего не хватает","Узнайте цены «мужа на час» в вашем городе","Разместите объявление на OLX и в 2GIS","Напишите в чат вашего дома и 10 знакомым","Сделайте первый заказ и фото работы","Попросите отзыв и номер соседа, которому тоже нужна помощь"],"ремонт|мебел|сборк|муж на час|мастер"],
+ "Электрика":["Услуги электрика","от 3 000 ₸ за розетку, от 15 000 ₸ за проводку в комнате",["Составьте список услуг и цен по прайсам вашего города","Проверьте инструменты и безопасность","Сфотографируйте 3 свои прошлые работы","Разместите объявление на OLX и 2GIS","Напишите в чаты ЖК и строительных магазинов района","Предложите первым клиентам бесплатный выезд","Попросите отзывы и сохраните номера клиентов"],"электр|проводк|розетк"],
+ "Сантехника":["Услуги сантехника","от 4 000 ₸ за вызов",["Составьте список: смеситель, унитаз, трубы, засоры","Узнайте цены сантехников в вашем городе","Сфотографируйте 3 свои работы","Разместите объявление на OLX и 2GIS","Напишите в чаты домов и управляющим компаниям района","Возьмите первый срочный вызов","Попросите отзыв и оставьте визитку"],"сантех|труб|смесит"],
+ "Сварка":["Сварочные работы на заказ","от 10 000 ₸ за небольшую работу",["Решите, что делаете: ворота, навесы, решётки, ремонт","Узнайте цены сварщиков в вашем городе","Сфотографируйте свои прошлые работы","Разместите объявление на OLX и 2GIS","Предложите услуги в частном секторе и на дачах","Договоритесь со строительной бригадой о подработке","Попросите отзыв и фото у первого клиента"],"свар"],
+ "Стройка и отделка":["Отделочные работы","от 2 500 ₸ за м²",["Выберите, что делаете лучше: плитка, покраска, обои, гипсокартон","Узнайте цены за квадратный метр в вашем городе","Сфотографируйте свои работы","Разместите объявление на OLX и 2GIS","Напишите в чаты новых ЖК — там все делают ремонт","Познакомьтесь с 2 бригадами и предложите помощь","Возьмите первый объект и попросите отзыв"],"строй|отделк|плитк|маляр|обои|штукатур|гипсокартон"],
+ "Ремонт машин":["Ремонт и обслуживание машин","от 5 000 ₸ за работу",["Составьте список: замена масла, колодок, диагностика","Узнайте цены СТО рядом","Решите, где принимать машины: гараж или выезд","Разместите объявление на OLX и 2GIS","Напишите 10 знакомым водителям и таксистам","Предложите первому клиенту скидку","Попросите отзыв и порекомендовать вас"],"авто|машин|мотор|сто |автомех|механик"],
+ "Водить машину":["Доставка и поездки","от 2 000 ₸ за доставку",["Решите: доставка, такси, трансфер в аэропорт или межгород","Узнайте условия Яндекс Go, Glovo или Wolt в вашем городе","Подготовьте документы и машину","Зарегистрируйтесь в одном сервисе","Напишите 10 знакомым: «Отвезу и привезу, звоните»","Сделайте первые 3 поездки или доставки","Посчитайте доход за день и решите, сколько часов брать"],"водит|такси|вожд|доставк|курьер"],
+ "Грузоперевозки":["Грузоперевозки и переезды","от 5 000 ₸ в час",["Решите, на чём возите: своя машина, Газель или с напарником","Узнайте цены грузоперевозок в вашем городе","Сделайте фото машины и короткое описание","Разместите объявление на OLX и 2GIS","Напишите в чаты ЖК: «Помогу с переездом и вывозом мусора»","Найдите 1–2 грузчиков-напарников","Сделайте первый переезд и попросите отзыв"],"груз|газел|переезд"],
+ "Компьютеры и телефоны":["Помощь с компьютерами и телефонами","от 3 000 ₸ за настройку",["Составьте список: настройка телефона, Windows, программы, Kaspi, госуслуги","Узнайте цены мастеров в вашем городе","Напишите коротко о себе и услугах","Разместите объявление на OLX и 2GIS","Предложите помощь пожилым соседям и их детям","Сделайте первую работу и попросите отзыв","Предложите знакомым бизнесам обслуживание раз в месяц"],"компьют|телефон|программ|ноутбук|айти|it"],
+ "Считать и бухгалтерия":["Бухгалтерия для ИП","от 15 000 ₸ в месяц за ИП",["Решите, что делаете: отчёты ИП, налоги, учёт","Узнайте цены бухгалтеров для ИП в вашем городе","Напишите коротко о своём опыте","Разместите объявление на OLX и 2GIS","Напишите 10 знакомым ИП: «Возьму вашу отчётность»","Возьмите первого клиента со скидкой","Попросите отзыв и рекомендацию"],"бухгалт|счит|эконом|финанс|налог|отчёт|отчет"],
+ "Учить детей":["Репетитор и подготовка к школе","от 3 000 ₸ за занятие",["Выберите предмет и возраст детей","Узнайте цены репетиторов в вашем городе","Напишите о себе: опыт, как занимаетесь","Разместите объявление на OLX и в мамских чатах","Напишите 10 знакомым мамам","Проведите первое пробное занятие бесплатно","Попросите отзыв у родителей"],"учит|педагог|репетит|школ|преподав"],
+ "Иностранные языки":["Уроки языка онлайн","от 3 000 ₸ за урок",["Выберите язык и уровень учеников","Узнайте цены репетиторов онлайн","Подготовьте программу первых 5 уроков","Разместите объявление на OLX и в соцсетях","Напишите 10 знакомым: «Набираю учеников»","Проведите пробный урок бесплатно","Попросите отзыв и предложите пакет из 8 уроков"],"англ|язык|казах|турец|китай|перевод"],
+ "Продавать":["Продажи на маркетплейсах","от 20 000 ₸ в месяц на старте",["Выберите 3 товара, которые хорошо знаете","Посмотрите, как их продают на Kaspi и OLX","Узнайте закупочные цены у поставщиков или на опте","Купите небольшую партию одного товара","Разместите объявления с хорошими фото","Расскажите о товаре 10 знакомым","Посчитайте, сколько заработали, и закажите ещё"],"прода|продаж|магазин|менеджер|торгов|kaspi|каспи"],
+ "Соцсети":["Ведение соцсетей для бизнеса","от 30 000 ₸ в месяц за страницу",["Решите, что делаете: фото, тексты, сторис","Сделайте 3 примера постов для знакомого бизнеса","Узнайте цены SMM в вашем городе","Сделайте страницу с примерами работ","Напишите 10 местным бизнесам: салонам, кафе, магазинам","Предложите первую неделю бесплатно","Попросите отзыв и возьмите в работу за деньги"],"соцсет|инстаграм|smm|смм|контент|блог"],
+ "Фото и видео":["Фото и видео на заказ","от 10 000 ₸ за съёмку",["Выберите, что снимаете: дети, товары, праздники","Сделайте 10 лучших фото для примеров","Узнайте цены фотографов в вашем городе","Сделайте страницу в Instagram с работами","Предложите местным бизнесам съёмку товаров","Проведите первую съёмку со скидкой","Попросите отзыв и отметку на странице"],"фото|видео|монтаж|съём|съем"],
+ "Сад и огород":["Овощи, зелень и рассада","от 500 ₸ за пучок, от 300 ₸ за рассаду",["Посмотрите, что у вас растёт или что можно вырастить быстро","Узнайте цены на рынке и в магазинах","Сделайте красивые фото урожая","Разместите объявление на OLX и в чатах района","Напишите 10 соседям: «Свежая зелень с огорода»","Предложите доставку по району","Попросите отзыв и договоритесь о постоянных покупателях"],"огород|сад|дач|рассад|цвет"],
+ "Животные":["Выгул и передержка животных","от 1 500 ₸ за прогулку",["Решите: выгул собак, передержка, груминг","Узнайте цены в вашем городе","Напишите о себе: опыт с животными","Разместите объявление на OLX и в чатах ЖК","Напишите в группы владельцев собак и кошек","Проведите первую прогулку со скидкой","Попросите отзыв с фото питомца"],"живот|собак|кош|питом|груминг"]
+};
+const TPL_ANY = [
+ ["Продажа ненужных вещей","от 30 000 ₸ за первую неделю",["Пройдитесь по дому и отложите 20 вещей, которыми не пользуетесь","Сфотографируйте каждую при дневном свете","Посмотрите цены похожих вещей на OLX","Выложите первые 10 объявлений","Выложите остальные 10","Ответьте всем, кто написал, и договоритесь о встречах","Посчитайте, сколько заработали, и найдите ещё вещи"]],
+ ["Мелкие поручения соседям","от 1 000 ₸ за поручение",["Составьте список: купить продукты, забрать посылку, отвести ребёнка","Решите, сколько часов в день готовы помогать","Напишите в чат дома: «Помогу с поручениями рядом»","Повесьте объявление у подъезда с номером WhatsApp","Выполните первое поручение","Попросите отзыв в чате дома","Предложите постоянным людям помощь раз в неделю"]],
+ ["Помощь по хозяйству","от 3 000 ₸ за выход",["Составьте список: помыть окна, погладить, приготовить, убрать балкон","Узнайте цены в вашем городе","Напишите коротко о себе","Разместите объявление на OLX и в чатах района","Напишите 10 знакомым","Сделайте первый заказ","Попросите отзыв и предложите прийти ещё"]]
+];
+const SKILLS = Object.keys(TPL).concat("Общаться");
+function pickTemplates(){
+  const text=[val("skills"),val("work"),val("like")].join(" ").toLowerCase();
+  const got=[];
+  (S.chips.skills||[]).forEach(c=>{ if(TPL[c]&&!got.includes(c)) got.push(c); });
+  Object.keys(TPL).forEach(c=>{ if(got.length<3&&!got.includes(c)&&new RegExp(TPL[c][3]).test(text)) got.push(c); });
+  const res=got.slice(0,3).map(c=>({t:TPL[c][0],price:TPL[c][1],why:"Вы написали «"+c.toLowerCase()+"» — за это уже платят.",days:TPL[c][2].slice()}));
+  for(let i=0;res.length<3;i++){ const a=TPL_ANY[i]; res.push({t:a[0],price:a[1],why:"Подходит любому: начать можно уже завтра.",days:a[2].slice()}); }
+  return res;
+}
+function devId(){ let d=localStorage.getItem("nd7_dev"); if(!d){ d=Date.now().toString(36)+Math.random().toString(36).slice(2,10); localStorage.setItem("nd7_dev",d); } return d; }
 const Q = [
   {k:"city", icon:"📍", t:"Где вы живёте?", hint:"Город или посёлок", chips:["Алматы","Астана","Шымкент","Караганда"], one:true, ph:"Или напишите свой город"},
-  {k:"skills", icon:"✋", t:"Что вы умеете?", hint:"Даже простое. Отметьте, что подходит, и напишите свой опыт", chips:["Готовить","Печь","Шить","Убирать","Сидеть с детьми","Считать","Общаться","Продавать","Красота","Водить машину","Соцсети","Учить"], ph:"Напишите свой опыт…", area:true},
+  {k:"skills", icon:"✋", t:"Что вы умеете?", hint:"Даже простое. Отметьте, что подходит, и напишите свой опыт", chips:SKILLS, ph:"Напишите свой опыт…", area:true},
   {k:"work", icon:"💼", t:"Где вы работали и кем?", hint:"Любой опыт считается: и декрет, и подработка", ph:"Например: продавец, бухгалтер, воспитатель…", area:true},
   {k:"like", icon:"💛", t:"Что вам нравится делать?", hint:"То, что делаете с удовольствием, даже бесплатно", ph:"Например: готовить для гостей, разбирать вещи…", area:true},
   {k:"hours", icon:"⏰", t:"Сколько часов в день готовы уделять?", hint:"", chips:["1 час","2 часа","3–4 часа","Весь день"], one:true, ph:"Или своё"},
@@ -216,7 +262,7 @@ function promptText(){
 Обо мне:
 Город: ${v("city")}
 Что я умею делать: ${v("skills")}
-Где работала раньше и кем: ${v("work")}
+Где работал(а) раньше и кем: ${v("work")}
 Что мне нравится делать: ${v("like")}
 Сколько времени в день могу уделять: ${v("hours")}
 Сколько хочу дополнительно зарабатывать в месяц: ${v("want")}
@@ -257,7 +303,7 @@ function LOCKED(){ return `
 function EXPIRED(){ const has=S.plans.some(p=>p.t||p.days.some(Boolean)); return `
 <h2 class="center" style="margin-top:10px">Время мини-курса закончилось</h2>
 ${has||S.first?`<div class="card"><h3>Ваш результат</h3>
-${S.plans.map((p,k)=>p.t?`<p style="margin:8px 0 2px">💡 Идея ${k+1}: <b style="color:var(--gold2)">${esc(p.t)}</b> <span style="color:var(--gold)">${"★".repeat(p.done.filter(Boolean).length)}</span></p>${p.days.some(Boolean)?`<ol style="padding-left:20px;margin:2px 0;font-size:14px">${p.days.map((d,i)=>d?`<li value="${i+1}" style="${p.done[i]?"color:var(--ok)":""}">${esc(d)}</li>`:"").join("")}</ol>`:""}`:"").join("")}
+${S.plans.map((p,k)=>p.t?`<p style="margin:8px 0 2px">💡 Идея ${k+1}: <b style="color:var(--gold2)">${esc(p.t)}</b>${p.price?` <span class="mut" style="font-size:13px">· ${esc(p.price)}</span>`:""} <span style="color:var(--gold)">${"★".repeat(p.done.filter(Boolean).length)}</span></p>${p.days.some(Boolean)?`<ol style="padding-left:20px;margin:2px 0;font-size:14px">${p.days.map((d,i)=>d?`<li value="${i+1}" style="${p.done[i]?"color:var(--ok)":""}">${esc(d)}</li>`:"").join("")}</ol>`:""}`:"").join("")}
 ${S.first?`<p>👣 Первый шаг: ${esc(S.first)}</p>`:""}
 </div>`:""}
 ${R[4]().replace(prog(4),"").replace(/<button class="btn sec"[^>]*>Вернуться к моему плану<\/button>/,"")}`; }
@@ -291,62 +337,35 @@ ${CONFIG.GREETING_URL?`<div class="voice" onclick="playVoice(this)"><div class="
   ${q.chips?`<div class="chips">${q.chips.map(c=>`<div class="chip ${ch.includes(c)?"on":""}" onclick="chip(this,'${q.k}','${c}',${!!q.one})">${c}</div>`).join("")}</div>`:`<div style="height:10px"></div>`}
   ${q.area?`<textarea id="qin" placeholder="${q.ph}" oninput="S.f['${q.k}']=this.value;save()">${esc(S.f[q.k])}</textarea>`:`<input id="qin" placeholder="${q.ph}" value="${esc(S.f[q.k])}" oninput="S.f['${q.k}']=this.value;save()">`}
 </div>
-<button class="btn" onclick="qNext(this)">${S.q<Q.length-1?"Дальше":"Собрать мой запрос ✨"}</button>
+<button class="btn" onclick="qNext(this)">${S.q<Q.length-1?"Дальше":"Найти мои источники дохода ✨"}</button>
 <button class="btn sec" onclick="qBack()">Назад</button>
 <p class="center mut" style="font-size:13px">Чем честнее и подробнее вы о себе напишете — тем точнее будет ответ.</p>`; },
 
-2(){ return `${prog(2)}<div id="magic" class="magic"><div class="orb"></div><h2>Собираю ваш запрос…</h2><div id="mlines"></div></div><div id="ready" style="display:none">
-<h2>✨ Ваш запрос готов</h2>
-<p>Он собрался из того, что вы написали. Теперь подключаем помощника: нейросеть за минуту увидит в вашем опыте то, что вы сами не замечаете.</p>
-<div class="prompt">${esc(promptText())}</div>
-<button class="btn" onclick="copyPrompt(this)">📋 Скопировать запрос</button>
-<div class="card">
-<h3>Как дальше — по шагам</h3>
-<ol class="how">
-<li>Нажмите «📋 Скопировать запрос».</li>
-<li>Откройте нейросеть, которая вам удобна (кнопки ниже). Подойдёт любая.</li>
-<li>Нажмите в поле для сообщения, вставьте текст (удерживайте палец → «Вставить») и отправьте.</li>
-<li>Когда нейросеть ответит — скопируйте её ответ и вернитесь сюда.</li>
-</ol>
-<div class="card" style="margin:10px 0;background:rgba(95,224,168,.08);border-color:rgba(95,224,168,.4)">
-<b style="color:var(--ok)">↩ Как вернуться сюда</b>
-<p style="margin:6px 0 0;font-size:14px">Снова нажмите ссылку из директа — вы окажетесь на этом же шаге, всё, что вы написали, сохранится.<br>Или: на iPhone — «◀ Instagram» в левом верхнем углу, на Android — кнопка «Назад».</p>
-</div>
-<div class="ais" onclick="if(event.target.tagName==='A'){S.wentAI=1;save()}">
-<a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
-<a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>
-<a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a>
-<a href="https://chat.deepseek.com/" target="_blank" rel="noopener">DeepSeek</a>
-<a href="https://alice.yandex.ru/" target="_blank" rel="noopener" style="grid-column:1/3">Алиса</a>
-</div>
-</div>
-<button class="btn" onclick="go(3)">Я получила ответ — дальше</button>
-<button class="btn sec" onclick="S.q=Q.length-1;go(1)">Назад</button></div>`; },
-
+2(){ return `${prog(2)}<div id="magic" class="magic"><div class="orb"></div><h2>Подбираю идеи под вас…</h2><div id="mlines"></div>
+<p id="mstat" class="center" style="color:var(--gold2);min-height:24px;margin-top:14px"></p>
+<p class="center mut" style="font-size:13px">Обычно это 20–40 секунд. Не закрывайте страницу.</p></div>`; },
 3(){ const P=[[18,88],[50,72],[82,58],[56,42],[22,30],[48,14],[80,6]];
- const n=S.done.filter(Boolean).length, i=S.sel;
+ const n=S.done.filter(Boolean).length, i=S.sel, pl=S.plans[S.cur];
  return `${prog(3)}
 <h2>Ваши 3 источника дохода</h2>
 <div class="card">
-<label for="ans">Вставьте сюда ответ нейросети</label>
-<button class="btn sec" style="margin:4px 0 8px" onclick="pasteAns(this)">📥 Вставить ответ из буфера</button>
-<textarea id="ans" style="min-height:120px" placeholder="Или удерживайте палец → «Вставить»" oninput="S.answer=this.value;save();clearTimeout(window._pa);window._pa=setTimeout(parseAns,700)">${esc(S.answer)}</textarea>
-<p class="mut" style="font-size:13px;margin:4px 0 0">3 идеи и планы на 7 дней перенесутся сами ✨</p>
-</div>
-<div class="card">
 <p class="center mut" style="font-size:14px;margin:0 0 8px">Нажмите на идею — откроется её план</p>
 <div class="itabs">${S.plans.map((p,k)=>{const d=p.done.filter(Boolean).length;return `<div class="itab ${k===S.cur?"on":""}" onclick="selIdea(${k})"><span class="in">Идея ${k+1}</span><span class="it">${esc(p.t)||"—"}</span><span class="is">${"★".repeat(d)}${"☆".repeat(7-d)}</span></div>`}).join("")}</div>
-<label for="idea">Идея ${S.cur+1}</label>
-<input id="idea" placeholder="Название идеи" value="${esc(S.idea)}" oninput="S.idea=this.value;save()">
-<h3 class="center" style="margin-top:16px">Путь идеи ${S.cur+1}: 7 звёзд</h3>
-<p class="center mut" style="font-size:14px;margin:0">Нажмите на звезду, впишите шаг дня. Сделали — зажгите её.</p>
+<div class="ideabox">
+<div class="in" style="color:var(--pink);font-size:13px;letter-spacing:.08em">ИДЕЯ ${S.cur+1}</div>
+<h3 style="margin:4px 0 8px;color:var(--gold2);font-size:21px">${esc(pl.t)}</h3>
+${pl.price?`<p style="margin:0 0 6px">💰 <b>${esc(pl.price)}</b></p>`:""}
+${pl.why?`<p class="mut" style="margin:0;font-size:15px">${esc(pl.why)}</p>`:""}
+</div>
+<h3 class="center" style="margin-top:16px">Ваш путь: 7 дней — 7 звёзд</h3>
+<p class="center mut" style="font-size:14px;margin:0">Нажмите на звезду — увидите шаг дня. Сделали — зажгите её.</p>
 <div class="path" id="path">
 <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none">${P.slice(1).map((p,k)=>`<path class="${S.done[k]&&S.done[k+1]?"lit":""}" d="M${P[k][0]} ${P[k][1]} L${p[0]} ${p[1]}" vector-effect="non-scaling-stroke"/>`).join("")}</svg>
 ${P.map((p,k)=>`<div class="dstar ${S.done[k]?"done":""} ${k===i?"sel":""}" style="left:${p[0]}%;top:${p[1]}%" onclick="selDay(${k})"><b>${k+1}</b>день</div>`).join("")}
 </div>
 <div class="dayedit" id="dayedit">
 <label for="dayin">День ${i+1}: что я делаю</label>
-<input id="dayin" value="${esc(S.days[i])}" placeholder="Шаг из ответа, своими словами" oninput="S.days[${i}]=this.value;save()">
+<textarea id="dayin" style="min-height:64px" placeholder="Шаг дня своими словами" oninput="S.days[${i}]=this.value;save()">${esc(S.days[i])}</textarea>
 <button class="btn ${S.done[i]?"sec":""}" onclick="tick(${i},this)">${S.done[i]?"Снять отметку":"⭐ Зажечь звезду — сделано"}</button>
 </div>
 <p class="center" style="color:var(--gold2);margin:0">Зажжено ${n} из 7</p>
@@ -357,8 +376,17 @@ ${P.map((p,k)=>`<div class="dstar ${S.done[k]?"done":""} ${k===i?"sel":""}" styl
 ${S.promised?`<p style="color:var(--ok);margin:14px 0 0">✓ Вы дали себе слово. Завтра — первый шаг.</p>`:`<p class="mut" style="font-size:14px;margin:12px 0 0">Удерживайте 3 секунды</p><div class="ringbtn" id="hold"><svg viewBox="0 0 196 196"><circle cx="98" cy="98" r="92"/></svg>Я начинаю завтра</div>`}
 </div>
 <button class="btn" onclick="go(4)">Готово</button>
-<button class="btn sec" onclick="go(2)">Назад</button>`; },
-
+<details class="card" style="cursor:pointer"><summary style="color:var(--gold2)">🎁 Хотите ещё идей? Готовый запрос для нейросети</summary>
+<p style="font-size:14px">Ваш план уже сохранён здесь. Если хотите больше идей — скопируйте запрос и вставьте в любую нейросеть. Вернуться можно по той же ссылке из директа.</p>
+<div class="prompt">${esc(promptText())}</div>
+<button class="btn sec" onclick="copyPrompt(this)">📋 Скопировать запрос</button>
+<div class="ais">
+<a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
+<a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>
+<a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a>
+<a href="https://chat.deepseek.com/" target="_blank" rel="noopener">DeepSeek</a>
+</div></details>
+<button class="btn sec" onclick="S.q=Q.length-1;S.back=1;go(1)">Изменить мои ответы</button>`; },
 4(){ const L = [
  [1,"Финансовая честность","Честно увидеть все свои долги — первый шаг к деньгам"],
  [2,"Договариваемся с кредиторами","Письмо кредитору: дата, сумма, срок"],
@@ -413,41 +441,35 @@ function startCourse(el){ sparks(el,18); buzz(30); startMusic(); S.q=0; setTimeo
 function chip(el,k,c,one){ let a=S.chips[k]||[]; if(one){ a = a.includes(c)?[]:[c]; document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on")); if(a.length) el.classList.add("on"); }
   else { a = a.includes(c)?a.filter(x=>x!==c):a.concat(c); el.classList.toggle("on"); }
   S.chips[k]=a; save(); if(el.classList.contains("on")){ sparks(el,6); buzz(10); } }
-function qNext(el){ if(S.q===Q.length-1) S.wentAI=0; const q=Q[S.q]; if(!val(q.k)){ toast("Ответьте хоть коротко — так ответ будет точнее"); const i=$("#qin"); i&&i.focus(); return; }
+function qNext(el){ const q=Q[S.q]; if(!val(q.k)){ toast("Ответьте хоть коротко — так ответ будет точнее"); const i=$("#qin"); i&&i.focus(); return; }
   S.back=0; if(S.q<Q.length-1){ S.q++; save(); render(); window.scrollTo({top:0}); } else { sparks(el,16); go(2); } }
 function qBack(){ S.back=1; if(S.q>0){ S.q--; save(); render(); } else go(0); }
 after[2]=function(){ const items=[["📍",val("city")],["✋",val("skills")],["💼",val("work")],["💛",val("like")],["⏰",val("hours")],["💰",val("want")]].filter(x=>x[1]);
-  if(S.wentAI){ $("#magic").style.display="none"; $("#ready").style.display="block"; return; }
   const box=$("#mlines"); items.forEach(([ic,t],k)=>{ const d=document.createElement("div"); d.className="line"; d.style.animationDelay=(k*.32)+"s"; d.textContent=ic+" "+(t.length>40?t.slice(0,40)+"…":t); box.appendChild(d); });
-  setTimeout(()=>{ const m=$("#magic"); if(!m) return; m.style.display="none"; const r=$("#ready"); r.style.display="block"; r.classList.add("screen"); sparks(r.querySelector("h2"),20); }, items.length*320+900); };
+  const M=["Смотрю на ваш опыт…","Перебираю 7 идей под вас…","Выбираю 3 лучшие для старта…","Считаю, сколько можно брать…","Расписываю план на 7 дней…","Почти готово ✨"];
+  let mi=0; const st=$("#mstat"); st.textContent=M[0]; const tm=setInterval(()=>{ mi=Math.min(mi+1,M.length-1); const e=$("#mstat"); if(e) e.textContent=M[mi]; },6000);
+  const t0=Date.now(), my=++after.run;
+  const finish=(plans,ai)=>{ if(my!==after.run) return; clearInterval(tm);
+    setTimeout(()=>{ if(my!==after.run||S.step!==2) return;
+      S.plans=plans.map(p=>({t:p.t,price:p.price||"",why:p.why||"",days:p.days.slice(0,7).concat(Array(7).fill("")).slice(0,7),done:[0,0,0,0,0,0,0]}));
+      S.cur=0; S.sel=0; S.ai=ai?1:0; S.promised=0; if(!S.first||S.firstAuto){ S.first=S.plans[0].days[0]; S.firstAuto=1; }
+      save(); go(3); setTimeout(()=>{ confetti(); toast("Ваши 3 источника дохода готовы ✨"); },300); }, Math.max(0,4500-(Date.now()-t0))); };
+  const fallback=()=>finish(pickTemplates(),false);
+  if(!CONFIG.API){ fallback(); return; }
+  const cut=(k,n)=>val(k).slice(0,n);
+  const ctl=window.AbortController?new AbortController():null; const to=setTimeout(()=>ctl&&ctl.abort(),100000);
+  fetch(CONFIG.API+"/dohod/ideas",{method:"POST",headers:{"Content-Type":"application/json"},signal:ctl?ctl.signal:undefined,
+    body:JSON.stringify({k:CONFIG.KEYS[0],dev:devId(),a:{city:cut("city",40),skills:cut("skills",300),work:cut("work",200),like:cut("like",200),hours:cut("hours",30),want:cut("want",30)}})})
+   .then(r=>r.json()).then(j=>{ clearTimeout(to);
+     if(j&&j.ok&&Array.isArray(j.ideas)&&j.ideas.length){ const p=j.ideas.map(x=>({t:x.title,price:x.price,why:x.why,days:x.days})); const tp=pickTemplates(); while(p.length<3) p.push(tp[p.length]); finish(p,true); }
+     else if(j&&j.reason==="limit"&&S.plans.some(p=>p.t)){ finish(S.plans.map(p=>({t:p.t,price:p.price,why:p.why,days:p.days})),!!S.ai); }
+     else fallback(); })
+   .catch(()=>{ clearTimeout(to); fallback(); }); };
+after.run=0;
 function copyPrompt(el){
   const t = promptText(); const ok = () => { toast("Запрос скопирован ✓ Теперь откройте нейросеть"); sparks(el,14); buzz(20); };
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, fb); else fb();
   function fb(){ const a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand("copy"); ok();}catch(e){toast("Выделите текст и скопируйте");} a.remove(); }
-}
-function pasteAns(el){
-  if(!navigator.clipboard||!navigator.clipboard.readText){ toast("Удерживайте палец в поле → «Вставить»"); $("#ans").focus(); return; }
-  navigator.clipboard.readText().then(t=>{ if(!t.trim()){ toast("Буфер пуст — скопируйте ответ нейросети"); return; } S.answer=t; save(); $("#ans").value=t; if(!parseAns()) toast("Ответ вставлен ✓"); }, ()=>{ toast("Удерживайте палец в поле → «Вставить»"); $("#ans").focus(); });
-}
-function parseAns(){
-  const L=(S.answer||"").length; if(Math.abs(L-(S.parsedLen||0))<40) return false; S.parsedLen=L;
-  const t=(S.answer||"").replace(/\*\*|__|#+ /g,"");
-  const R3=[0,1,2].map(()=>({t:"",days:["","","","","","",""]}));
-  let cur=-1;
-  for(const line of t.split(/\n/)){
-    const mi=line.match(/^\s*(?:[-•]\s*)?(?:идея\s*(?:№\s*)?([1-9])|лучшая\s+идея)\s*[:\-—.)]\s*(.+)/i);
-    if(mi){ const n=mi[1]?+mi[1]:1; cur = n<=3 ? n-1 : -1; if(cur>=0){ R3[cur]={t:mi[2].trim(),days:["","","","","","",""]}; } continue; }
-    const md=line.match(/^\s*(?:[-•]\s*)?(?:день\s*(\d)|(\d)\s*[-‑]?\s*(?:й|ый)?\s*день)\s*[:\-—.)]\s*(.+)/i);
-    if(md && cur>=0){ const d=+(md[1]||md[2]); if(d>=1&&d<=7) R3[cur].days[d-1]=md[3].trim(); }
-  }
-  const ideas=R3.filter(r=>r.t).length, steps=R3.reduce((a,r)=>a+r.days.filter(Boolean).length,0);
-  if(!ideas && !steps) return false;
-  R3.forEach((r,k)=>{ const p=S.plans[k]; if(r.t) p.t=r.t.slice(0,160); r.days.forEach((d,i)=>{ if(d) p.days[i]=d.slice(0,200); }); });
-  if(!S.first && S.plans[0].days[0]) S.first=S.plans[0].days[0];
-  S.cur=0; S.sel=0; save(); render();
-  toast(`Перенесла ${ideas} ${ideas===1?"идею":"идеи"} и их планы ✨`);
-  const p=$("#path"); if(p){ sparks(p,20); }
-  return true;
 }
 function selIdea(k){ S.cur=k; const nx=S.done.findIndex(x=>!x); S.sel=nx>=0?nx:0; save(); render(); setTimeout(()=>{const p=$("#path"); p&&p.scrollIntoView({behavior:"smooth",block:"center"})},50); }
 function selDay(i){ S.sel=i; save(); render(); setTimeout(()=>{const d=$("#dayedit"); d&&d.scrollIntoView({behavior:"smooth",block:"center"})},50); }
@@ -465,18 +487,7 @@ after[4]=function(){ setTimeout(()=>{ const b=$("#partbar"); if(b) b.style.width
 function lessonTap(el,n){ if(n===13){ sparks(el,10); toast("Здесь вы были — но только частью урока ✨"); return; }
   el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); buzz(30); toast("🔒 Откроется в полном курсе «Денежный Взлёт»"); }
 
-/* возвращение после нейросети: большая кнопка «Вставить ответ» */
-function welcomeBack(){
-  if(ACCESS!=="ok" || S.step!==2 || !S.wentAI || $("#backbar")) return;
-  const b=document.createElement("div"); b.id="backbar";
-  b.style.cssText="position:fixed;left:12px;right:12px;bottom:14px;z-index:25;max-width:496px;margin:0 auto;animation:pop .5s";
-  b.innerHTML=`<div class="card" style="margin:0;background:rgba(18,24,58,.96);border-color:var(--gold);box-shadow:0 0 30px rgba(232,197,106,.4)"><p class="center" style="margin:0 0 4px;color:var(--gold2)">С возвращением! ✨ Получили ответ?</p><button class="btn" style="margin:6px 0 0" onclick="document.getElementById('backbar').remove();go(3)">Вставить ответ →</button></div>`;
-  document.body.appendChild(b);
-}
-document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") setTimeout(welcomeBack,400); });
-window.addEventListener("pageshow",()=>setTimeout(welcomeBack,400));
 render();
-setTimeout(welcomeBack,1200);
 </script>
 </body>
 </html>
