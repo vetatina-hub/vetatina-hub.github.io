@@ -209,7 +209,16 @@ function promptText(){
 1. Предложи 7 идей дохода именно под меня: что делать, кому это нужно, сколько примерно можно брать за работу.
 2. Выбери 1 лучшую для старта: быструю, без больших вложений и с опорой на то, что я уже умею.
 3. Распиши по ней первые шаги на 7 дней: что сделать в 1-й день, во 2-й и так далее.
-4. Пиши просто, без сложных слов.`;
+4. Пиши просто, без сложных слов.
+5. В самом конце повтори коротко, строго в таком виде:
+ЛУЧШАЯ ИДЕЯ: …
+ДЕНЬ 1: …
+ДЕНЬ 2: …
+ДЕНЬ 3: …
+ДЕНЬ 4: …
+ДЕНЬ 5: …
+ДЕНЬ 6: …
+ДЕНЬ 7: …`;
 }
 
 /* ---------- navigation ---------- */
@@ -307,7 +316,9 @@ ${CONFIG.GREETING_URL?`<div class="voice" onclick="playVoice(this)"><div class="
 <h2>Ваш план на 7 дней</h2>
 <div class="card">
 <label for="ans">Вставьте сюда ответ нейросети</label>
-<textarea id="ans" style="min-height:120px" placeholder="Удерживайте палец → «Вставить»" oninput="S.answer=this.value;save()">${esc(S.answer)}</textarea>
+<button class="btn sec" style="margin:4px 0 8px" onclick="pasteAns(this)">📥 Вставить ответ из буфера</button>
+<textarea id="ans" style="min-height:120px" placeholder="Или удерживайте палец → «Вставить»" oninput="S.answer=this.value;save();clearTimeout(window._pa);window._pa=setTimeout(parseAns,700)">${esc(S.answer)}</textarea>
+<p class="mut" style="font-size:13px;margin:4px 0 0">Идея и 7 шагов перенесутся сами ✨</p>
 <label for="idea">Моя идея дохода</label>
 <input id="idea" placeholder="Какую идею выбрали" value="${esc(S.idea)}" oninput="S.idea=this.value;save()">
 </div>
@@ -398,6 +409,27 @@ function copyPrompt(el){
   const t = promptText(); const ok = () => { toast("Запрос скопирован ✓ Теперь откройте нейросеть"); sparks(el,14); buzz(20); };
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, fb); else fb();
   function fb(){ const a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand("copy"); ok();}catch(e){toast("Выделите текст и скопируйте");} a.remove(); }
+}
+function pasteAns(el){
+  if(!navigator.clipboard||!navigator.clipboard.readText){ toast("Удерживайте палец в поле → «Вставить»"); $("#ans").focus(); return; }
+  navigator.clipboard.readText().then(t=>{ if(!t.trim()){ toast("Буфер пуст — скопируйте ответ нейросети"); return; } S.answer=t; save(); $("#ans").value=t; if(!parseAns()) toast("Ответ вставлен ✓"); }, ()=>{ toast("Удерживайте палец в поле → «Вставить»"); $("#ans").focus(); });
+}
+function parseAns(){
+  const L=(S.answer||"").length; if(Math.abs(L-(S.parsedLen||0))<40) return false; S.parsedLen=L;
+  const t=(S.answer||"").replace(/\*\*|__|#+ /g,"");
+  let idea="", days=["","","","","","",""], got=0;
+  const mi=[...t.matchAll(/(?:лучшая\s+идея|лучшая\s+для\s+старта|идея\s+для\s+старта)\s*[:\-—]\s*(.+)/gi)];
+  if(mi.length) idea=mi[mi.length-1][1].trim();
+  for(const m of t.matchAll(/(?:^|\n)\s*(?:[-•]\s*)?(?:день\s*(\d)|(\d)\s*[-‑]?\s*(?:й|ый)?\s*день)\s*[:\-—.)]\s*(.+)/gi)){ const d=+(m[1]||m[2]); if(d>=1&&d<=7){ days[d-1]=m[3].trim(); } }
+  got=days.filter(Boolean).length;
+  if(!idea && !got) return false;
+  if(idea) S.idea=idea.slice(0,160);
+  days.forEach((d,i)=>{ if(d) S.days[i]=d.slice(0,200); });
+  if(!S.first && days[0]) S.first=days[0].slice(0,200);
+  S.sel=0; save(); render();
+  toast(`Перенесла: ${idea?"идею":""}${idea&&got?" и ":""}${got?got+" "+(got===1?"шаг":got<5?"шага":"шагов"):""} ✨`);
+  const p=$("#path"); if(p){ sparks(p,20); }
+  return true;
 }
 function selDay(i){ S.sel=i; save(); render(); setTimeout(()=>{const d=$("#dayedit"); d&&d.scrollIntoView({behavior:"smooth",block:"center"})},50); }
 function tick(i,el){ S.done[i]=S.done[i]?0:1; save(); const lit=S.done[i];
