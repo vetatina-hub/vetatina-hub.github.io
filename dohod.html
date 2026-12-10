@@ -99,6 +99,13 @@ ol.how li{margin:5px 0}
 .dstar.done b{color:#221}
 .dstar.sel{transform:scale(1.18);box-shadow:0 0 0 3px var(--pink),0 0 22px var(--pink)}
 .dayedit{animation:pop .35s}
+.itabs{display:flex;flex-direction:column;gap:8px}
+.itab{display:flex;flex-direction:column;padding:10px 12px;border-radius:14px;border:1px solid rgba(154,163,208,.3);background:rgba(255,255,255,.04);cursor:pointer;transition:all .25s}
+.itab .in{font-size:12px;color:var(--mut);letter-spacing:.5px;text-transform:uppercase}
+.itab .it{font-size:15px;color:var(--txt);margin:2px 0}
+.itab .is{font-size:13px;color:var(--gold);letter-spacing:2px}
+.itab.on{border-color:var(--gold);background:linear-gradient(135deg,rgba(232,197,106,.2),rgba(255,111,181,.12));box-shadow:0 0 16px rgba(232,197,106,.3)}
+.itab.on .in{color:var(--gold)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ok);color:#042;padding:10px 18px;border-radius:20px;font-size:15px;opacity:0;transition:all .3s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .spark{position:fixed;z-index:30;pointer-events:none;font-size:18px;animation:sparkFly .9s ease-out forwards}
@@ -157,6 +164,15 @@ let ACCESS = "locked";
 const KEY = "nd7_v2";
 const S = Object.assign({step:0,q:0,f:{},chips:{},answer:"",idea:"",days:["","","","","","",""],done:[0,0,0,0,0,0,0],first:"",sel:0,promised:0}, JSON.parse(localStorage.getItem(KEY)||"{}"));
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+/* 3 идеи, у каждой свой план на 7 дней. S.idea / S.days / S.done — это выбранная идея */
+(function(){
+  const blank=()=>({t:"",days:["","","","","","",""],done:[0,0,0,0,0,0,0]});
+  if(!Array.isArray(S.plans)){ S.plans=[{t:S.idea||"",days:S.days,done:S.done},blank(),blank()]; }
+  if(typeof S.cur!=="number") S.cur=0;
+  ["idea","days","done"].forEach(k=>delete S[k]);
+  const f={idea:"t",days:"days",done:"done"};
+  Object.keys(f).forEach(k=>Object.defineProperty(S,k,{get(){return S.plans[S.cur][f[k]]},set(v){S.plans[S.cur][f[k]]=v},enumerable:false}));
+})();
 const $ = s => document.querySelector(s);
 const esc = s => String(s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -207,18 +223,17 @@ function promptText(){
 
 Сделай так:
 1. Предложи 7 идей дохода именно под меня: что делать, кому это нужно, сколько примерно можно брать за работу.
-2. Выбери 1 лучшую для старта: быструю, без больших вложений и с опорой на то, что я уже умею.
-3. Распиши по ней первые шаги на 7 дней: что сделать в 1-й день, во 2-й и так далее.
+2. Выбери 3 лучшие для старта: быстрые, без больших вложений и с опорой на то, что я уже умею.
+3. По каждой из трёх распиши первые шаги на 7 дней: что сделать в 1-й день, во 2-й и так далее.
 4. Пиши просто, без сложных слов.
 5. В самом конце повтори коротко, строго в таком виде:
-ЛУЧШАЯ ИДЕЯ: …
+ИДЕЯ 1: …
 ДЕНЬ 1: …
-ДЕНЬ 2: …
-ДЕНЬ 3: …
-ДЕНЬ 4: …
-ДЕНЬ 5: …
-ДЕНЬ 6: …
-ДЕНЬ 7: …`;
+ДЕНЬ 2: … (и так до ДЕНЬ 7)
+ИДЕЯ 2: …
+ДЕНЬ 1: … (и так до ДЕНЬ 7)
+ИДЕЯ 3: …
+ДЕНЬ 1: … (и так до ДЕНЬ 7)`;
 }
 
 /* ---------- navigation ---------- */
@@ -239,13 +254,11 @@ function LOCKED(){ return `
 </div>
 <a class="btn" href="https://ig.me/m/${CONFIG.INSTAGRAM}" target="_blank" rel="noopener">Написать ДОХОД в Instagram</a>
 <p class="center mut" style="font-size:13px">@${CONFIG.INSTAGRAM}</p>`; }
-function EXPIRED(){ const n=S.done.filter(Boolean).length; return `
+function EXPIRED(){ const has=S.plans.some(p=>p.t||p.days.some(Boolean)); return `
 <h2 class="center" style="margin-top:10px">Время мини-курса закончилось</h2>
-${S.idea||S.first||n?`<div class="card"><h3>Ваш результат</h3>
-${S.idea?`<p>💡 Моя идея: <b style="color:var(--gold2)">${esc(S.idea)}</b></p>`:""}
+${has||S.first?`<div class="card"><h3>Ваш результат</h3>
+${S.plans.map((p,k)=>p.t?`<p style="margin:8px 0 2px">💡 Идея ${k+1}: <b style="color:var(--gold2)">${esc(p.t)}</b> <span style="color:var(--gold)">${"★".repeat(p.done.filter(Boolean).length)}</span></p>${p.days.some(Boolean)?`<ol style="padding-left:20px;margin:2px 0;font-size:14px">${p.days.map((d,i)=>d?`<li value="${i+1}" style="${p.done[i]?"color:var(--ok)":""}">${esc(d)}</li>`:"").join("")}</ol>`:""}`:"").join("")}
 ${S.first?`<p>👣 Первый шаг: ${esc(S.first)}</p>`:""}
-<p>⭐ Зажжено звёзд: ${n} из 7</p>
-${S.days.some(Boolean)?`<ol style="padding-left:20px;margin:4px 0">${S.days.map((d,i)=>d?`<li value="${i+1}" style="${S.done[i]?"color:var(--ok)":""}">${esc(d)}</li>`:"").join("")}</ol>`:""}
 </div>`:""}
 ${R[4]().replace(prog(4),"").replace(/<button class="btn sec"[^>]*>Вернуться к моему плану<\/button>/,"")}`; }
 const after = {};
@@ -261,7 +274,7 @@ const R = {
 ${CONFIG.GREETING_URL?`<div class="voice" onclick="playVoice(this)"><div class="pl">▶</div><div><div style="font-size:15px;color:var(--gold2)">Послушайте Венеру</div><div class="mut" style="font-size:13px">приветствие</div></div><div class="bars">${"<i></i>".repeat(14).replace(/<i><\/i>/g,(m,i)=>`<i style="animation-delay:${(Math.random()).toFixed(2)}s"></i>`)}</div></div>`:""}
 <div class="card">
   <p>У вас уже есть опыт, навыки, знания — просто вы не видите в них деньги.</p>
-  <p>За 4 шага вы найдёте свои источники дохода и получите план: что делать каждый день, 7 дней подряд.</p>
+  <p>За 4 шага вы найдёте 3 своих источника дохода и получите план на каждый: что делать каждый день, 7 дней подряд.</p>
   <p class="quote">Не «не умею, не могу», а «Я не понимаю, как сделать — что сделать, чтобы понять?»</p>
 </div>
 <div class="ringbtn" onclick="startCourse(this)">Начать</div>
@@ -313,17 +326,19 @@ ${CONFIG.GREETING_URL?`<div class="voice" onclick="playVoice(this)"><div class="
 3(){ const P=[[18,88],[50,72],[82,58],[56,42],[22,30],[48,14],[80,6]];
  const n=S.done.filter(Boolean).length, i=S.sel;
  return `${prog(3)}
-<h2>Ваш план на 7 дней</h2>
+<h2>Ваши 3 источника дохода</h2>
 <div class="card">
 <label for="ans">Вставьте сюда ответ нейросети</label>
 <button class="btn sec" style="margin:4px 0 8px" onclick="pasteAns(this)">📥 Вставить ответ из буфера</button>
 <textarea id="ans" style="min-height:120px" placeholder="Или удерживайте палец → «Вставить»" oninput="S.answer=this.value;save();clearTimeout(window._pa);window._pa=setTimeout(parseAns,700)">${esc(S.answer)}</textarea>
-<p class="mut" style="font-size:13px;margin:4px 0 0">Идея и 7 шагов перенесутся сами ✨</p>
-<label for="idea">Моя идея дохода</label>
-<input id="idea" placeholder="Какую идею выбрали" value="${esc(S.idea)}" oninput="S.idea=this.value;save()">
+<p class="mut" style="font-size:13px;margin:4px 0 0">3 идеи и планы на 7 дней перенесутся сами ✨</p>
 </div>
 <div class="card">
-<h3 class="center">Ваш путь: 7 звёзд</h3>
+<p class="center mut" style="font-size:14px;margin:0 0 8px">Нажмите на идею — откроется её план</p>
+<div class="itabs">${S.plans.map((p,k)=>{const d=p.done.filter(Boolean).length;return `<div class="itab ${k===S.cur?"on":""}" onclick="selIdea(${k})"><span class="in">Идея ${k+1}</span><span class="it">${esc(p.t)||"—"}</span><span class="is">${"★".repeat(d)}${"☆".repeat(7-d)}</span></div>`}).join("")}</div>
+<label for="idea">Идея ${S.cur+1}</label>
+<input id="idea" placeholder="Название идеи" value="${esc(S.idea)}" oninput="S.idea=this.value;save()">
+<h3 class="center" style="margin-top:16px">Путь идеи ${S.cur+1}: 7 звёзд</h3>
 <p class="center mut" style="font-size:14px;margin:0">Нажмите на звезду, впишите шаг дня. Сделали — зажгите её.</p>
 <div class="path" id="path">
 <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none">${P.slice(1).map((p,k)=>`<path class="${S.done[k]&&S.done[k+1]?"lit":""}" d="M${P[k][0]} ${P[k][1]} L${p[0]} ${p[1]}" vector-effect="non-scaling-stroke"/>`).join("")}</svg>
@@ -376,7 +391,7 @@ return `${prog(4)}
 <div class="card">
 <div class="part"><i id="partbar"></i></div>
 <p class="center mut" style="font-size:13px;margin:0">столько курса вы увидели</p>
-<p style="margin-top:12px">Вы прошли кусочек урока 13 из курса <b style="color:var(--gold2)">«Денежный Взлёт»</b>. В полном уроке — 10 идей, 3 лучшие с планом на 7 дней, где найти первых клиентов и готовый текст первого сообщения.</p>
+<p style="margin-top:12px">Вы прошли кусочек урока 13 из курса <b style="color:var(--gold2)">«Денежный Взлёт»</b>. В полном уроке — 10 идей, где найти первых клиентов и готовый текст первого сообщения.</p>
 <p>А в курсе таких уроков 23. От долгов и расходов — к доходу и движению.</p>
 </div>
 <h3 class="center">Что внутри «Денежного Взлёта»</h3>
@@ -417,20 +432,24 @@ function pasteAns(el){
 function parseAns(){
   const L=(S.answer||"").length; if(Math.abs(L-(S.parsedLen||0))<40) return false; S.parsedLen=L;
   const t=(S.answer||"").replace(/\*\*|__|#+ /g,"");
-  let idea="", days=["","","","","","",""], got=0;
-  const mi=[...t.matchAll(/(?:лучшая\s+идея|лучшая\s+для\s+старта|идея\s+для\s+старта)\s*[:\-—]\s*(.+)/gi)];
-  if(mi.length) idea=mi[mi.length-1][1].trim();
-  for(const m of t.matchAll(/(?:^|\n)\s*(?:[-•]\s*)?(?:день\s*(\d)|(\d)\s*[-‑]?\s*(?:й|ый)?\s*день)\s*[:\-—.)]\s*(.+)/gi)){ const d=+(m[1]||m[2]); if(d>=1&&d<=7){ days[d-1]=m[3].trim(); } }
-  got=days.filter(Boolean).length;
-  if(!idea && !got) return false;
-  if(idea) S.idea=idea.slice(0,160);
-  days.forEach((d,i)=>{ if(d) S.days[i]=d.slice(0,200); });
-  if(!S.first && days[0]) S.first=days[0].slice(0,200);
-  S.sel=0; save(); render();
-  toast(`Перенесла: ${idea?"идею":""}${idea&&got?" и ":""}${got?got+" "+(got===1?"шаг":got<5?"шага":"шагов"):""} ✨`);
+  const R3=[0,1,2].map(()=>({t:"",days:["","","","","","",""]}));
+  let cur=-1;
+  for(const line of t.split(/\n/)){
+    const mi=line.match(/^\s*(?:[-•]\s*)?(?:идея\s*(?:№\s*)?([1-9])|лучшая\s+идея)\s*[:\-—.)]\s*(.+)/i);
+    if(mi){ const n=mi[1]?+mi[1]:1; cur = n<=3 ? n-1 : -1; if(cur>=0){ R3[cur]={t:mi[2].trim(),days:["","","","","","",""]}; } continue; }
+    const md=line.match(/^\s*(?:[-•]\s*)?(?:день\s*(\d)|(\d)\s*[-‑]?\s*(?:й|ый)?\s*день)\s*[:\-—.)]\s*(.+)/i);
+    if(md && cur>=0){ const d=+(md[1]||md[2]); if(d>=1&&d<=7) R3[cur].days[d-1]=md[3].trim(); }
+  }
+  const ideas=R3.filter(r=>r.t).length, steps=R3.reduce((a,r)=>a+r.days.filter(Boolean).length,0);
+  if(!ideas && !steps) return false;
+  R3.forEach((r,k)=>{ const p=S.plans[k]; if(r.t) p.t=r.t.slice(0,160); r.days.forEach((d,i)=>{ if(d) p.days[i]=d.slice(0,200); }); });
+  if(!S.first && S.plans[0].days[0]) S.first=S.plans[0].days[0];
+  S.cur=0; S.sel=0; save(); render();
+  toast(`Перенесла ${ideas} ${ideas===1?"идею":"идеи"} и их планы ✨`);
   const p=$("#path"); if(p){ sparks(p,20); }
   return true;
 }
+function selIdea(k){ S.cur=k; const nx=S.done.findIndex(x=>!x); S.sel=nx>=0?nx:0; save(); render(); setTimeout(()=>{const p=$("#path"); p&&p.scrollIntoView({behavior:"smooth",block:"center"})},50); }
 function selDay(i){ S.sel=i; save(); render(); setTimeout(()=>{const d=$("#dayedit"); d&&d.scrollIntoView({behavior:"smooth",block:"center"})},50); }
 function tick(i,el){ S.done[i]=S.done[i]?0:1; save(); const lit=S.done[i];
   if(lit){ buzz(25); const all=S.done.every(x=>x); if(all){ confetti(); toast("Все 7 звёзд горят! Вы прошли 7 дней 🎉"); } else toast("День "+(i+1)+" сделан ✓");
