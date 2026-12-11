@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бизнес с Atomy</title>
+<meta name="claude:search" content="Мобильная страница о партнёрстве в Atomy Казахстан в эко-стиле. Симулятор первой корзины до 10 000 PV, интерактивное дерево двух веток с уровнями по меньшей ветке, лестница уровней и мастеров с официальными поощрениями. Всё по официальному плану вознаграждений, без обещаний дохода.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef6ec,#0f1f14);--card:light-dark(#fff,#18301f);--ink:light-dark(#163020,#e6f2e4);--mut:light-dark(#5b7462,#a6bfa9);
+--leaf:#1f5c35;--fresh:#7cc04b;--sun:#f2b632;--rose:#c2557a;--line:light-dark(#d6e8d3,#2a4a33)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+header{background:var(--leaf);color:#fff;padding:26px 18px 34px;position:relative;overflow:hidden}
+header a{color:#d8f0cf;font-weight:700;text-decoration:none;font-size:14px}
+header h1{font-size:clamp(32px,9vw,48px);line-height:1.05;margin:14px 0 10px;font-weight:800;position:relative}
+header p{margin:0;max-width:34ch;color:#d8f0cf;position:relative}
+header svg{position:absolute;right:-40px;top:20px;width:220px;opacity:.9}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:16px}
+h2{font-size:22px;line-height:1.2;margin:0 0 6px}
+.n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--fresh);color:#0d2a14;font-weight:800;align-items:center;justify-content:center;margin-right:8px;font-size:15px}
+.hint{font-size:13px;color:var(--mut)}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:12px}
+.pr{border:2px solid var(--line);background:var(--bg);border-radius:16px;padding:8px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:4px;min-height:44px}
+.pr img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#fff}
+.pr b{font-size:14px;line-height:1.2}.pr span{font-size:13px;color:var(--mut)}
+.pr[aria-pressed=true]{border-color:var(--fresh);background:light-dark(#e3f5d6,#21402a)}
+.meter{margin-top:14px;background:var(--bg);border-radius:16px;padding:14px}
+.bar{height:16px;background:var(--line);border-radius:10px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--fresh),var(--sun));border-radius:10px;transition:width .3s}
+.big{font-size:26px;font-weight:800;color:light-dark(var(--leaf),var(--fresh))}
+.win{display:none;margin-top:10px;background:var(--leaf);color:#fff;border-radius:14px;padding:12px 14px;font-weight:700}
+.win.on{display:block}
+.tree{width:100%;height:auto;display:block;margin:6px 0}
+.sl{display:grid;gap:12px;margin-top:6px}
+.sl label{display:grid;gap:4px;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--leaf);height:28px}
+.lvl{margin-top:12px;border-radius:16px;padding:14px;background:var(--bg)}
+.steps{display:grid;gap:8px;margin-top:12px}
+.st{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:12px;background:var(--bg);border-left:6px solid var(--c)}
+.st b{display:block}.st p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.st.cur{outline:3px solid var(--sun)}
+.ms{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 10px;margin-top:10px}
+.m{flex:0 0 min(72%,250px);scroll-snap-align:start;border-radius:18px;padding:16px;color:#fff;display:flex;flex-direction:column;gap:6px}
+.m small{opacity:.9;font-size:13px}.m .r{font-size:22px;font-weight:800;line-height:1.15}
+.nav{display:flex;gap:8px;justify-content:flex-end}.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.pies{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.pie{background:var(--bg);border-radius:16px;padding:14px}.pie .big{font-size:30px}
+.acts{display:grid;gap:8px;margin-top:12px}
+.act{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:12px}
+.act i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--c);display:block}
+.cta{display:block;text-align:center;text-decoration:none;border-radius:18px;padding:16px;font-weight:800;font-size:18px;margin-top:14px;min-height:48px}
+.wa{background:#25d366;color:#06351a}.back{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+footer{font-size:13px;color:var(--mut);padding:10px 16px 40px;text-align:center;max-width:760px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M95 110 C70 70 80 35 120 20 C135 60 125 95 95 110Z" fill="#7cc04b"/><path d="M130 80 C150 45 180 40 200 50 C190 85 165 95 130 80Z" fill="#a5d97f"/><path d="M70 140 C35 125 20 95 30 70 C65 80 80 110 70 140Z" fill="#5fa33a"/><path d="M40 170 C70 110 120 70 190 40" stroke="#a5d97f" stroke-width="3" fill="none"/></svg>
+ <a href="./">← Каталог Atomy</a>
+ <h1>Бизнес с Atomy</h1>
+ <p>Как устроено партнёрство: от первой покупки для себя до уровней мастера. Всё по официальному плану вознаграждений Atomy Казахстан.</p>
+</header>
+<div class="wrap">
+
+<section>
+ <h2><span class="n">1</span>Твоя первая корзина</h2>
+ <p>Партнёрство начинается с обычной покупки для себя. Нажимайте на товары: шкала покажет, сколько баллов PV вы набрали.</p>
+ <div class="meter" style="position:sticky;top:8px;z-index:2;box-shadow:0 4px 14px #0002">
+  <div>Набрано: <span class="big" id="pv">0 PV</span></div>
+  <div class="bar"><i id="pvbar" style="width:0"></i></div>
+  <div class="hint" id="pvhint">Цель: 10 000 личных PV</div>
+  <div class="hint">Сумма по цене участника: <b id="sum">0 ₸</b></div>
+  <div class="win" id="win">10 000 PV набрано! Это уровень «Торговый представитель». По плану Atomy групповые PV начинают копиться только после 10 000 личных PV.</div>
+ </div>
+ <div class="prods" id="prods"></div>
+</section>
+
+<section>
+ <h2><span class="n">2</span>Две ветки</h2>
+ <p>Ваша структура в Atomy растёт в две стороны. Главное правило: уровень повышается по <b>меньшей ветке</b>. Поэтому выгодно помогать расти обеим.</p>
+ <svg class="tree" id="tree" viewBox="0 0 340 190" role="img" aria-label="Схема двух веток"></svg>
+ <div class="sl">
+  <label>Левая ветка за месяц: <span id="lv"></span><input type="range" id="l" min="0" max="6000000" step="100000" value="900000"></label>
+  <label>Правая ветка за месяц: <span id="rv"></span><input type="range" id="r" min="0" max="6000000" step="100000" value="600000"></label>
+ </div>
+ <div class="lvl" id="lvl"></div>
+</section>
+
+<section>
+ <h2><span class="n">3</span>Уровни дистрибьюторства</h2>
+ <p class="hint">Уровень пересматривается каждый месяц по личным покупкам и покупкам структуры.</p>
+ <div class="steps" id="steps"></div>
+</section>
+
+<section>
+ <h2><span class="n">4</span>Лестница мастеров</h2>
+ <p>Уровни мастерства и единовременные поощрения Atomy за их достижение.</p>
+ <div class="ms" id="ms"></div>
+ <div class="nav"><button id="mp" aria-label="Назад">←</button><button id="mn" aria-label="Вперёд">→</button></div>
+</section>
+
+<section>
+ <h2><span class="n">5</span>Из чего складываются вознаграждения</h2>
+ <div class="pies">
+  <div class="pie"><div class="big">44%</div><b>Спонсорское</b><p class="hint">PV компании распределяется между участниками по уровням дистрибьюторства. Считается со среды по вторник, выплата на следующей неделе.</p></div>
+  <div class="pie"><div class="big">20%</div><b>Мастерское</b><p class="hint">PV компании делится между мастерами по уровням. Выплата два раза в месяц.</p></div>
+  <div class="pie"><div class="big">6%</div><b>Центру</b><p class="hint">PV участника идёт центру, где он зарегистрирован, на покрытие затрат.</p></div>
+ </div>
+ <p class="hint" style="margin-top:10px">Общая сумма выплат участникам не превышает 35% дохода от продаж, по закону о прямых продажах.</p>
+</section>
+
+<section>
+ <h2><span class="n">6</span>Что можно делать</h2>
+ <p>Вход — обычная покупка. А дальше действий много, и каждое двигает вперёд:</p>
+ <div class="acts" id="acts"></div>
+ <a class="cta wa" id="join" href="#" target="_blank" rel="noopener">Хочу в команду</a>
+ <a class="cta back" href="./">Открыть каталог</a>
+</section>
+</div>
+<footer>По официальному плану вознаграждений atomy.kz (Служба поддержки → План выплат вознаграждений) на 12.12.2026. Схема двух веток упрощена для наглядности. Доход зависит от личной работы и работы структуры; эта страница не обещает доход. Вопросы: WhatsApp +7 778 863 31 91.</footer>
+
+<script>
+{
+const WA="77788633191";
+const fmt=n=>n.toLocaleString('ru-RU').replace(/,/g,' ');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+/* цены участника и PV с atomy.kz, 11.12.2026 */
+const P=[["F00164","Пробиотик 10+",16500,15000],["F00121","Витамин С",12300,9000],["F00111","Аляска Е-Омега 3",12300,9000],["F00178","Спирулина",12300,10000],
+["F04044","Трипл Ап Протеин",22800,30000],["F00351","Ивнинг Кеар Набор",15300,12000],["F00505","Зубная паста 5 шт",9600,4000],["F02309","Капсулы для стирки",13000,9500],["F00973","Кофе Арабика 50 шт",6600,2000],["F00101","ХемоХИМ",51000,60000]];
+const sel=new Set();let IM={};
+function drawP(){$('prods').innerHTML=P.map(([c,n,p,pv])=>`<button class="pr" data-p="${c}" aria-pressed="${sel.has(c)}">${IM[c]?`<img src="${IM[c]}" alt="">`:''}<b>${esc(n)}</b><span>${fmt(p)} ₸ · ${fmt(pv)} PV</span></button>`).join('')}
+function calc(){let pv=0,s=0;for(const [c,,p,v] of P)if(sel.has(c)){pv+=v;s+=p}
+ $('pv').textContent=fmt(pv)+' PV';$('sum').textContent=fmt(s)+' ₸';$('pvbar').style.width=Math.min(100,pv/100)+'%';
+ $('pvhint').textContent=pv>=10000?'Цель 10 000 PV достигнута':'До 10 000 PV осталось '+fmt(10000-pv)+' PV';$('win').classList.toggle('on',pv>=10000)}
+$('prods').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const c=b.dataset.p;sel.has(c)?sel.delete(c):sel.add(c);drawP();calc()});
+drawP();calc();
+Promise.all([1,2,3].map(i=>fetch('imgs_'+i+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})))).then(a=>{IM=Object.assign({},...a);drawP()});
+
+/* Уровни: официальные пороги для перехода по меньшей ветке за прошлый месяц */
+const LV=[["Торговый представитель","10 000 – 299 999 PV",0,"#7cc04b"],["Агент","300 000 PV, или Торговый представитель с 600 000 PV в меньшей ветке",600000,"#4fa35a"],["Специальный агент","700 000 PV, или Агент с 1 400 000 PV в меньшей ветке",1400000,"#2e7d46"],["Дилер","1 500 000 PV, или Специальный агент с 3 000 000 PV в меньшей ветке",3000000,"#1f5c35"],["Эксклюзивный дистрибьютор","2 400 000 PV, или Дилер с 4 800 000 PV в меньшей ветке",4800000,"#0f3d22"]];
+function tree(){
+ const l=+$('l').value,r=+$('r').value,m=Math.min(l,r);
+ $('lv').textContent=fmt(l)+' PV';$('rv').textContent=fmt(r)+' PV';
+ let k=0;for(let i=1;i<LV.length;i++)if(m>=LV[i][2])k=i;
+ const rad=v=>10+Math.sqrt(v/6000000)*38, lc=l<=r?'#f2b632':'#7cc04b', rc=r<l?'#f2b632':'#7cc04b';
+ $('tree').innerHTML=`<line x1="170" y1="44" x2="85" y2="120" stroke="#7a9a80" stroke-width="3"/><line x1="170" y1="44" x2="255" y2="120" stroke="#7a9a80" stroke-width="3"/>
+ <circle cx="170" cy="36" r="24" fill="#1f5c35"/><text x="170" y="41" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">Вы</text>
+ <circle cx="85" cy="128" r="${rad(l)}" fill="${lc}"/><circle cx="255" cy="128" r="${rad(r)}" fill="${rc}"/>
+ <text x="85" y="186" font-size="12" text-anchor="middle" fill="currentColor">Левая</text><text x="255" y="186" font-size="12" text-anchor="middle" fill="currentColor">Правая</text>`;
+ const next=LV[k+1];
+ $('lvl').innerHTML=`Меньшая ветка: <b>${fmt(m)} PV</b> (жёлтая)<br>Уровень по меньшей ветке: <span class="big" style="font-size:20px">${esc(LV[k][0])}</span><br>${next?`<span class="hint">До уровня «${esc(next[0])}» в меньшей ветке не хватает ${fmt(next[2]-m)} PV</span>`:'<span class="hint">Это высший уровень дистрибьюторства</span>'}`;
+ document.querySelectorAll('.st').forEach((e,i)=>e.classList.toggle('cur',i===k));
+}
+$('steps').innerHTML=LV.map(([n,t,,c])=>`<div class="st" style="--c:${c}"><div><b>${esc(n)}</b><p>${esc(t)}</p></div></div>`).join('');
+$('l').addEventListener('input',tree);$('r').addEventListener('input',tree);tree();
+
+const MS=[["Мастер продаж","Специальный агент с 2 500 000 PV в каждой ветке за полмесяца","180 тыс. ₸","#7cc04b"],["Бриллиантовый мастер","Дилер с двумя Мастерами продаж в каждой ветке","530 тыс. ₸","#3d8fa8"],["Мастер Шаронской розы","Эксклюзивный дистрибьютор с двумя Бриллиантовыми мастерами в каждой ветке","700 тыс. ₸ + поездка на двоих","#c2557a"],["Стар мастер","С двумя Мастерами Шаронской розы в каждой ветке","3,5 млн ₸ + поездка на четверых","#8a6d3b"],["Роял мастер","С двумя Стар мастерами в каждой ветке","17 млн ₸ + поездка; аренда седана бизнес-класса","#5b6bb0"],["Краун мастер","С двумя Роял мастерами в каждой ветке","100 млн ₸ + машина класса люкс","#b0305a"],["Империал мастер","С двумя Краун мастерами в каждой ветке","350 млн ₸ + машина, офис 170 м², ассистент и водитель","#0f3d22"]];
+$('ms').innerHTML=MS.map(([n,t,r,c])=>`<div class="m" style="background:${c}"><b>${esc(n)}</b><span class="r">${esc(r)}</span><small>${esc(t)}</small></div>`).join('');
+const sc=d=>{const el=$('ms');el.scrollBy({left:d*(el.firstElementChild.offsetWidth+10),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('mp').addEventListener('click',()=>sc(-1));$('mn').addEventListener('click',()=>sc(1));
+
+const A=[["Покупать для себя","Личные PV: с 10 000 PV начинают копиться групповые","#7cc04b"],["Рекомендовать","Отправлять каталог знакомым: их заказы идут через вас","#3d8fa8"],["Регистрировать","Клиент покупает по цене участника, а его PV — в вашей структуре","#c2557a"],["Помогать обеим веткам","Уровень растёт по меньшей ветке","#d08a1f"],["Расти в мастера","Уровни мастерства и поощрения Atomy","#1f5c35"]];
+$('acts').innerHTML=A.map(([n,t,c])=>`<div class="act" style="--c:${c}"><i></i><div><b>${esc(n)}</b><div class="hint">${esc(t)}</div></div></div>`).join('');
+$('join').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Здравствуйте! Хочу узнать про партнёрство в Atomy и вступить в команду.');
+}
+</script>
+</body>
+</html>
