@@ -56,6 +56,13 @@ h2{font-size:20px;margin:26px 0 12px}
 .sh h3{font-size:22px;line-height:1.2;margin:0 0 8px}
 .sh h4{font-size:15px;margin:14px 0 2px;color:light-dark(var(--leaf),var(--fresh))}.sh p{margin:0 0 6px}
 .has{position:absolute;left:8px;bottom:8px;background:#ffffffe0;color:var(--leaf);font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px}
+.sets{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -16px;padding-inline:16px}
+.set{flex:0 0 min(78%,300px);scroll-snap-align:start;border:0;border-radius:20px;padding:14px;text-align:left;color:#fff;display:flex;flex-direction:column;gap:8px;min-height:44px}
+.set .ph{display:flex;gap:6px}.set .ph img{width:33%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#fff}
+.set b{font-size:18px;line-height:1.2}.set .pp{font-weight:800;font-size:17px}.set small{opacity:.9;font-size:13px}
+.off{display:inline-block;background:var(--sun);color:#3a2a00;font-size:12px;font-weight:800;padding:2px 8px;border-radius:10px;align-self:flex-start}
+.it{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.it img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;background:#fff}
+.it p{margin:2px 0 0;font-size:14px;color:var(--mut)}
 .save{background:var(--bg);border-radius:14px;padding:12px 14px;margin:12px 0}
 .save b{color:var(--leaf)}
 .prog{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0 4px}
@@ -77,6 +84,9 @@ footer{font-size:13px;color:var(--mut);padding:28px 16px;text-align:center}
 </header>
 <div class="wrap">
  <label class="search"><span>⌕</span><input id="q" type="search" placeholder="Найти: омега, витамин, протеин…" aria-label="Поиск по каталогу"></label>
+ <h2>Готовые наборы</h2>
+ <p class="hint" style="margin:-6px 0 10px">Не нужно разбираться во всём каталоге: выберите задачу и закажите набор целиком.</p>
+ <div class="sets" id="sets"></div>
  <h2>Группы</h2>
  <div class="cats" id="cats"></div>
  <h2 id="ttl">Здоровье</h2>
@@ -95,6 +105,13 @@ const CATS=[
  ["Здоровье","#2e7d46"],["ХемоХИМ","#1f5c35"],["Красота","#c2557a"],
  ["Личная гигиена","#3d8fa8"],["Товары для жизни","#8a6d3b"],["Продукты питания","#d08a1f"],
  ["AZA MALL","#5b6bb0"],["Другое","#6f7d72"],["Все товары","#0f3d22"],["Избранное","#b0305a"]];
+const SETS=[
+ {id:"first",n:"Сет Первый заказ",s:"Официальный набор Atomy для первого заказа",c:"#1f5c35",codes:["F60102"],official:1},
+ {id:"vit",n:"Витамины на каждый день",s:"Витамин С, Омега-3 и Спирулина",c:"#2e7d46",codes:["F00121","F00111","F00178"]},
+ {id:"skin",n:"Уход за кожей: база",s:"Умывание, защита от солнца, губы",c:"#c2557a",codes:["F00351","F00281","F00460"]},
+ {id:"smile",n:"Улыбка всей семьи",s:"Зубная паста и щётки на всех",c:"#3d8fa8",codes:["F00505","F00510"]},
+ {id:"home",n:"Чистый дом",s:"Посуда, стирка, отбеливание",c:"#8a6d3b",codes:["F00829","F00832","F02309","F02312"]},
+ {id:"coffee",n:"Кофе-брейк",s:"Кофе Арабика и сладкое к нему",c:"#d08a1f",codes:["F00973","F60057"]}];
 const WA_PHONE="77788633191";
 const REG_URL="";  /* партнёрская ссылка: пока регистрация через WhatsApp */
 const FREE=65000;  /* бесплатная доставка от 65 000 ₸ — условие с atomy.kz */
@@ -109,6 +126,27 @@ const $=id=>document.getElementById(id);
 function renderCats(){
  const nf=Object.keys(fav).length;
  $('cats').innerHTML=CATS.map(([n,c])=>`<button class="cat" style="background:${c}" aria-pressed="${n===cat}" data-c="${esc(n)}">${n==='Избранное'?'♥ ':''}${esc(n)}<small>${n==='Избранное'?nf+' шт':(n==='Все товары'?DATA:(GROUPS[n]||[])).length+' товаров'}</small>${leaf}</button>`).join('');
+}
+const byC=c=>DATA.find(x=>x.c===c);
+function setItems(s){return s.codes.map(byC).filter(Boolean)}
+function setSum(s){const it=setItems(s);return{a:it.reduce((t,p)=>t+p.p1,0),b:it.reduce((t,p)=>t+p.p2,0)}}
+function renderSets(){
+ $('sets').innerHTML=SETS.map(s=>{const it=setItems(s),t=setSum(s);
+  return `<button class="set" style="background:${s.c}" data-s="${s.id}">${s.official?'<span class="off">Официальный набор</span>':''}
+  <span class="ph">${it.slice(0,3).map(p=>p.img?`<img src="${esc(p.img)}" alt="">`:'').join('')}</span>
+  <b>${esc(s.n)}</b><small>${esc(s.s)} · ${it.length} шт</small>
+  <span class="pp">${fmt(t.b)} <small>с регистрацией</small></span></button>`}).join('');
+}
+function first(t){const m=String(t||'').match(/^.*?[.!?](\s|$)/);return m?m[0]:String(t||'')}
+function openSet(id){
+ const s=SETS.find(x=>x.id===id);if(!s)return;const it=setItems(s),t=setSum(s);
+ const msg='Здравствуйте! Хочу заказать набор «'+s.n+'»:\n'+it.map(p=>p.n).join('\n')+'\nИтого: '+fmt(t.a);
+ open(`<h3>${esc(s.n)}</h3><p class="hint">${s.official?'Официальный набор Atomy.':'Набор собран для удобства из отдельных товаров Atomy. Цена — сумма цен товаров.'}</p>
+ ${it.map(p=>`<div class="it" data-o="${p.c}"><img src="${esc(p.img)}" alt=""><div><b>${esc(p.n)}</b><p>${esc(first(p.d&&p.d.text))}</p><p>${fmt(p.p2)} с регистрацией</p></div></div>`).join('')}
+ <div class="save">Без регистрации: <b>${fmt(t.a)}</b><br>С регистрацией: <b>${fmt(t.b)}</b><br>Экономия: <b>${fmt(t.a-t.b)}</b></div>
+ <button class="btn add" data-sa="${s.id}">Весь набор в корзину</button>
+ <a class="btn wa" href="${waLink(msg)}" target="_blank" rel="noopener">Заказать набор в WhatsApp</a>
+ ${regBtn()}<p class="hint">Нажмите на товар, чтобы открыть его описание.</p>`);
 }
 function card(p){
  const inC=cart[p.c];
@@ -165,7 +203,9 @@ function openCart(){
  ${regBtn()}<p class="hint" id="todo"></p>`);
 }
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-c],[data-a],[data-m],[data-f],[data-o],[data-x],[data-todo],#openCart');if(!t)return;
+ const t=e.target.closest('[data-c],[data-a],[data-m],[data-f],[data-o],[data-x],[data-todo],[data-s],[data-sa],#openCart');if(!t)return;
+ if(t.dataset.s){openSet(t.dataset.s);return}
+ if(t.dataset.sa){const s=SETS.find(x=>x.id===t.dataset.sa);if(s){for(const c of s.codes){if(byC(c))cart[c]=(cart[c]||0)+1}save();renderList();renderBar();openCart()}return}
  if(t.dataset.c!==undefined){cat=t.dataset.c;$('q').value='';renderCats();renderList();$('ttl').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
  if(t.id==='openCart'){openCart();return}
  if(t.dataset.x!==undefined){$('sheet').classList.remove('open');return}
@@ -178,11 +218,11 @@ document.addEventListener('click',e=>{
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('sheet').classList.remove('open')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sheet').classList.remove('open')});
 $('q').addEventListener('input',renderList);
-renderCats();renderList();renderBar();
+renderSets();renderCats();renderList();renderBar();
 const IM={};
 Promise.all([1,2,3].map(i=>fetch('imgs_'+i+'.json').then(r=>r.ok?r.json():{}).then(o=>Object.assign(IM,o)).catch(()=>{}))).then(()=>{
  for(const p of Object.values(GROUPS).flat()){if(IM[p.c])p.img=IM[p.c]}
- renderList();
+ renderSets();renderList();
 });
 }
 </script>
