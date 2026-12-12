@@ -70,6 +70,7 @@ header.wp h1,header.wp p{margin-right:clamp(126px,37vw,184px)}header.wp{min-heig
 .has{position:absolute;left:8px;bottom:8px;background:#ffffffe0;color:var(--leaf);font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px}
 .biz{display:flex;flex-direction:column;gap:4px;margin-top:14px;padding:16px 18px;border-radius:20px;background:var(--sun);color:#3a2a00;text-decoration:none}
 .biz b{font-size:20px}.biz span{font-size:14px}
+.gm{display:flex;align-items:center;gap:12px;margin-top:12px;padding:14px 16px;border-radius:20px;background:linear-gradient(90deg,#2e9e6a,#00b6f0);color:#fff;text-decoration:none;font-weight:800;font-size:17px;line-height:1.25}.gm i{font-style:normal;font-size:30px}.gm span{display:block;font-weight:600;font-size:13px;opacity:.95}
 .sets{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -16px;padding-inline:16px}
 .set{flex:0 0 min(78%,300px);scroll-snap-align:start;border:0;border-radius:20px;padding:14px;text-align:left;color:#fff;display:flex;flex-direction:column;gap:8px;min-height:44px}
 .set .ph{display:flex;gap:6px}.set .ph img{width:33%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#fff}
@@ -103,6 +104,7 @@ footer{font-size:13px;color:var(--mut);padding:28px 16px;text-align:center}
  <h2>Готовые наборы</h2>
  <p class="hint" style="margin:-6px 0 10px">Не нужно разбираться во всём каталоге: выберите задачу и закажите набор целиком.</p>
  <div class="sets" id="sets"></div>
+ <a class="gm" href="sad.html"><i>🎮</i><div>Кто вы? Пройди игру за 1 минуту<span>Вырасти свой сад и сравни: покупатель, новичок, мастер</span></div></a>
  <a class="biz" href="biznes.html"><b>Бизнес с Atomy</b><span>Как устроено партнёрство: первая корзина, две ветки, уровни и поощрения →</span></a>
  <h2>Группы</h2>
  <div class="cats" id="cats"></div>
@@ -266,7 +268,7 @@ Promise.all([1,2,3].map(i=>fetch('imgs_'+i+'.json').then(r=>r.ok?r.json():{}).th
   if(m.photo){const h=document.querySelector('header');h.classList.add('wp');const im=document.createElement('img');im.className='hph';im.src=m.photo;im.alt=m.name;h.appendChild(im)}
   me.innerHTML=`<div><small>Ваш консультант Atomy</small><b>${esc(m.name)}</b>${m.about?`<span class="ab">${esc(m.about)}</span>`:''}<a href="${waLink('Здравствуйте, '+m.name.split(' ')[0]+'! Пишу из каталога Atomy.')}" target="_blank" rel="noopener">Написать в WhatsApp</a>${m.bio?`<button class="ob" id="obme">Обо мне</button>`:''}</div>`;
   if(m.bio)$('obme').onclick=()=>open(`${m.photo?`<img src="${esc(m.photo)}" alt="" style="border-radius:50%;width:min(200px,60%)">`:''}<h3>${esc(m.name)}</h3>${m.about?`<p class="hint"><b>${esc(m.about)}</b></p>`:''}${m.bio.map(x=>`<p>${esc(x)}</p>`).join('')}<a class="btn wa" href="${waLink('Здравствуйте, '+m.name.split(' ')[0]+'! Пишу из каталога Atomy.')}" target="_blank" rel="noopener">Написать в WhatsApp</a>`);
-  document.querySelector('.biz').href='biznes.html?p='+encodeURIComponent(pid);
+  document.querySelector('.biz').href='biznes.html?p='+encodeURIComponent(pid);document.querySelector('.gm').href='sad.html?p='+encodeURIComponent(pid);
   $('foot').textContent='Названия, цены и баллы PV с официальных сайтов atomy.kz и kr.atomy.com. Цены корейских товаров в тенге — примерные, по курсу на сегодня, без доставки. Ваш консультант: '+m.name+', WhatsApp +'+m.phone;
  }).catch(()=>{});}
 fetch('korea.json').then(r=>r.ok?r.json():[]).then(a=>{for(const p of a){p.kr=1;GROUPS["Из Кореи"].push(p);if(!byC(p.c))DATA.push(p)}renderCats();renderList();renderBar()}).catch(()=>{});
