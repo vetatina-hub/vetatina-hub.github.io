@@ -9,19 +9,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#eef5fc,#0c1828);--card:light-dark(#fff,#14253b);--ink:light-dark(#0f2440,#e4eefa);--mut:light-dark(#566a85,#a3b6cf);
---leaf:#0b4f9c;--fresh:#4aa8e8;--sun:#f5b82e;--line:light-dark(#d4e3f4,#25405f)}
+--bg:light-dark(#f8f9fb,#0c1828);--card:light-dark(#fff,#14253b);--ink:light-dark(#222,#e4eefa);--mut:light-dark(#777,#a3b6cf);
+--leaf:#0087b8;--fresh:#00b6f0;--sun:#f5b82e;--line:light-dark(#e6eaf0,#25405f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
 button{font:inherit;cursor:pointer}
-header{position:relative;background:var(--leaf);color:#fff;padding:28px 18px 70px;overflow:hidden}
+header{position:relative;background:var(--fresh);color:#fff;padding:28px 18px 70px;overflow:hidden}
 header h1{font-size:clamp(32px,9vw,48px);line-height:1.05;margin:0 0 8px;font-weight:800;position:relative}
-header p{margin:0;max-width:30ch;color:#d6e9fb;position:relative}
+header p{margin:0;max-width:30ch;color:#fff;position:relative}
 header svg{position:absolute;right:-30px;top:-10px;width:230px;opacity:.95}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
 .search{margin-top:-30px;position:relative}
-.search input{width:100%;font-size:16px;padding:15px 18px 15px 46px;border-radius:30px;border:2px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 6px 18px #0b4f9c26}
+.search input{width:100%;font-size:16px;padding:15px 18px 15px 46px;border-radius:30px;border:2px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 6px 18px #00b6f026}
 .search input:focus{outline:3px solid var(--fresh)}
 .search span{position:absolute;left:17px;top:50%;transform:translateY(-50%);line-height:1;font-size:18px;color:var(--mut)}
 h2{font-size:20px;margin:26px 0 12px}
@@ -40,9 +40,18 @@ h2{font-size:20px;margin:26px 0 12px}
 :root:not([data-theme=light]) .pm{color:light-dark(var(--leaf),var(--fresh))}
 .note{position:absolute;left:8px;top:8px;background:var(--sun);color:#3a2a00;font-size:12px;font-weight:700;padding:3px 8px;border-radius:10px}
 .note.kr{background:#cd2e3a;color:#fff}
+.me{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px 14px;margin:-34px 0 14px;position:relative;box-shadow:0 6px 18px #00b6f026}
+.me img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--sun)}
+.me b{display:block;font-size:18px;line-height:1.2}.me small{color:var(--mut);font-size:13px}
+.me a{display:inline-block;margin-top:6px;background:#25d366;color:#06351a;font-weight:800;text-decoration:none;border-radius:12px;padding:8px 12px;font-size:14px}
+.me+.search{margin-top:0}
+.me .ab{display:block;font-size:14px;color:var(--mut);line-height:1.35;margin-top:2px}
+.hph{display:none;position:absolute;right:14px;top:18px;width:clamp(116px,34vw,170px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 8px 22px #0003}
+header.wp .hph{display:block}header.wp svg{display:none}
+header.wp h1,header.wp p{margin-right:clamp(126px,37vw,184px)}header.wp{min-height:220px}
 .krbox{background:light-dark(#fdecee,#3a1d24);border-radius:14px;padding:12px 14px;margin:12px 0}
 .fav{position:absolute;right:6px;top:6px;width:40px;height:40px;border-radius:50%;border:0;background:#ffffffd9;font-size:20px;color:#c2185b}
-.add{margin-top:6px;border:0;border-radius:12px;background:var(--fresh);color:#062a4a;font-weight:800;padding:10px;min-height:44px}
+.add{margin-top:6px;border:0;border-radius:12px;background:var(--fresh);color:#fff;font-weight:800;padding:10px;min-height:44px}
 .add.on{background:var(--leaf);color:#fff}
 .soon{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:22px;text-align:center;color:var(--mut)}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--leaf);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #0003;transform:translateY(110%);transition:transform .25s}
@@ -76,18 +85,19 @@ h2{font-size:20px;margin:26px 0 12px}
 .line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .q{display:flex;align-items:center;gap:6px}.q button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .hint{font-size:13px;color:var(--mut)}
-.pv{display:inline-block;align-self:flex-start;background:light-dark(#e3f0fd,#1d3a5c);color:light-dark(#0b4f9c,#8fd0ff);font-size:12px;font-weight:800;padding:2px 8px;border-radius:10px}
+.pv{display:inline-block;align-self:flex-start;background:light-dark(#e5f7fd,#1d3a5c);color:light-dark(#0087b8,#8fd0ff);font-size:12px;font-weight:800;padding:2px 8px;border-radius:10px}
 footer{font-size:13px;color:var(--mut);padding:28px 16px;text-align:center}
 @media (prefers-reduced-motion:reduce){.bar{transition:none}}
 </style>
 </head>
 <body>
 <header>
- <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="140" cy="60" r="70" fill="#1a73c8"/><circle cx="170" cy="150" r="45" fill="#4aa8e8" opacity=".8"/><circle cx="80" cy="40" r="26" fill="#8fd0ff" opacity=".7"/><circle cx="105" cy="130" r="14" fill="#fff" opacity=".35"/><circle cx="60" cy="100" r="8" fill="#fff" opacity=".5"/></svg>
+ <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="140" cy="60" r="70" fill="#fff" opacity=".18"/><circle cx="170" cy="150" r="45" fill="#fff" opacity=".22"/><circle cx="80" cy="40" r="26" fill="#fff" opacity=".3"/><circle cx="105" cy="130" r="14" fill="#fff" opacity=".35"/><circle cx="60" cy="100" r="8" fill="#fff" opacity=".5"/></svg>
  <h1>Каталог Atomy</h1>
  <p>Корейская продукция для здоровья, красоты и дома. Выберите, сложите в корзину и закажите в WhatsApp.</p>
 </header>
 <div class="wrap">
+ <div id="me"></div>
  <label class="search"><span>⌕</span><input id="q" type="search" placeholder="Найти: омега, витамин, протеин…" aria-label="Поиск по каталогу"></label>
  <h2>Готовые наборы</h2>
  <p class="hint" style="margin:-6px 0 10px">Не нужно разбираться во всём каталоге: выберите задачу и закажите набор целиком.</p>
@@ -98,7 +108,7 @@ footer{font-size:13px;color:var(--mut);padding:28px 16px;text-align:center}
  <h2 id="ttl">Здоровье</h2>
  <div id="list"></div>
 </div>
-<footer>Названия, цены и баллы PV с официальных сайтов atomy.kz и kr.atomy.com. Цены корейских товаров в тенге — примерные, по курсу на сегодня, без доставки на 11.12.2026. Заказ и консультация: WhatsApp +7 778 863 31 91.</footer>
+<footer id="foot">Названия, цены и баллы PV с официальных сайтов atomy.kz и kr.atomy.com. Цены корейских товаров в тенге — примерные, по курсу на сегодня, без доставки на 11.12.2026. Заказ и консультация: WhatsApp +7 778 863 31 91.</footer>
 
 <div class="bar" id="bar"><div class="in"><div class="t" id="bt"></div><button id="openCart">Корзина</button></div></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="sh" id="sh"></div></div>
@@ -113,18 +123,18 @@ const krT=w=>Math.round(w*RATE/100)*100;
 const won=w=>w.toLocaleString('ru-RU').replace(/,/g,' ')+' ₩';
 GROUPS["Из Кореи"]=[];
 const CATS=[
- ["Из Кореи","#cd2e3a"],["Здоровье","#1a73c8"],["ХемоХИМ","#0b4f9c"],["Красота","#c2557a"],
+ ["Из Кореи","#cd2e3a"],["Здоровье","#00a0d8"],["ХемоХИМ","#0087b8"],["Красота","#c2557a"],
  ["Личная гигиена","#3d8fa8"],["Товары для жизни","#8a6d3b"],["Продукты питания","#d08a1f"],
- ["AZA MALL","#5b6bb0"],["Другое","#6f7d72"],["Все товары","#0a3566"],["Избранное","#b0305a"]];
+ ["AZA MALL","#5b6bb0"],["Другое","#6f7d72"],["Все товары","#005f8a"],["Избранное","#b0305a"]];
 const SETS=[
- {id:"first",n:"Сет Первый заказ",s:"Официальный набор Atomy для первого заказа",c:"#0b4f9c",codes:["F60102"],official:1},
- {id:"vit",n:"Витамины на каждый день",s:"Витамин С, Омега-3 и Спирулина",c:"#1a73c8",codes:["F00121","F00111","F00178"]},
+ {id:"first",n:"Сет Первый заказ",s:"Официальный набор Atomy для первого заказа",c:"#0087b8",codes:["F60102"],official:1},
+ {id:"vit",n:"Витамины на каждый день",s:"Витамин С, Омега-3 и Спирулина",c:"#00a0d8",codes:["F00121","F00111","F00178"]},
  {id:"skin",n:"Уход за кожей: база",s:"Умывание, защита от солнца, губы",c:"#c2557a",codes:["F00351","F00281","F00460"]},
  {id:"smile",n:"Улыбка всей семьи",s:"Зубная паста и щётки на всех",c:"#3d8fa8",codes:["F00505","F00510"]},
  {id:"home",n:"Чистый дом",s:"Посуда, стирка, отбеливание",c:"#8a6d3b",codes:["F00829","F00832","F02309","F02312"]},
  {id:"coffee",n:"Кофе-брейк",s:"Кофе Арабика и сладкое к нему",c:"#d08a1f",codes:["F00973","F60057"]}];
-const WA_PHONE="77788633191";
-const REG_URL="";  /* партнёрская ссылка: пока регистрация через WhatsApp */
+let WA_PHONE="77788633191";
+let REG_URL="";  /* партнёрская ссылка: пока регистрация через WhatsApp */
 const FREE=65000;  /* бесплатная доставка от 65 000 ₸ — условие с atomy.kz */
 const fmt=n=>n.toLocaleString('ru-RU').replace(/,/g,' ')+' ₸';
 const pvf=n=>n.toLocaleString('ru-RU').replace(/,/g,' ')+' PV';
@@ -246,6 +256,17 @@ Promise.all([1,2,3].map(i=>fetch('imgs_'+i+'.json').then(r=>r.ok?r.json():{}).th
  for(const p of Object.values(GROUPS).flat()){if(IM[p.c])p.img=IM[p.c]}
  renderSets();renderList();
 });
+/* личная ссылка партнёра: ?p=id (запоминается на этом телефоне) */
+{let pid=new URLSearchParams(location.search).get('p');
+ try{if(pid)localStorage.setItem('at_p',pid);else pid=localStorage.getItem('at_p')}catch(e){}
+ if(pid&&/^[a-z0-9_-]{1,40}$/i.test(pid))fetch('partners.json').then(r=>r.ok?r.json():{}).then(all=>{const m=all[pid];if(!m)return;
+  WA_PHONE=m.phone;if(m.reg)REG_URL=m.reg;
+  const me=$('me');me.className='me';
+  if(m.photo){const h=document.querySelector('header');h.classList.add('wp');const im=document.createElement('img');im.className='hph';im.src=m.photo;im.alt=m.name;h.appendChild(im)}
+  me.innerHTML=`<div><small>Ваш консультант Atomy</small><b>${esc(m.name)}</b>${m.about?`<span class="ab">${esc(m.about)}</span>`:''}<a href="${waLink('Здравствуйте, '+m.name.split(' ')[0]+'! Пишу из каталога Atomy.')}" target="_blank" rel="noopener">Написать в WhatsApp</a></div>`;
+  document.querySelector('.biz').href='biznes.html?p='+encodeURIComponent(pid);
+  $('foot').textContent='Названия, цены и баллы PV с официальных сайтов atomy.kz и kr.atomy.com. Цены корейских товаров в тенге — примерные, по курсу на сегодня, без доставки. Ваш консультант: '+m.name+', WhatsApp +'+m.phone;
+ }).catch(()=>{});}
 fetch('korea.json').then(r=>r.ok?r.json():[]).then(a=>{for(const p of a){p.kr=1;GROUPS["Из Кореи"].push(p);if(!byC(p.c))DATA.push(p)}renderCats();renderList();renderBar()}).catch(()=>{});
 fetch('https://open.er-api.com/v6/latest/KRW').then(r=>r.json()).then(d=>{if(d&&d.rates&&d.rates.KZT){RATE=d.rates.KZT;const u=new Date(d.time_last_update_unix*1000);RATE_DATE=u.toLocaleDateString('ru-RU');renderList();renderBar()}}).catch(()=>{});
 }
