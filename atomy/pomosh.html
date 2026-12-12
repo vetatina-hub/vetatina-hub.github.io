@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Помощь партнёрам · каталог Atomy</title>
+<meta name="claude:search" content="Страница помощи для партнёров с личными каталогами Atomy: частые вопросы раскрываются по нажатию (ссылка не открывается, как поделиться, как поменять фото и текст, заказ не пришёл, цены, добавить человека) и кнопка «Написать в поддержку» в WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f8f9fb;--card:#fff;--ink:#222;--mut:#6b7280;--fresh:#00b6f0;--line:#e6eaf0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--fresh);color:#fff;padding:22px 18px 26px}
+header a{color:#fff;font-weight:700;text-decoration:none;font-size:14px}
+h1{font-size:clamp(30px,8vw,42px);line-height:1.05;margin:12px 0 8px;font-weight:800}
+header p{margin:0;max-width:38ch}
+main{max-width:640px;margin:0 auto;padding:8px 14px 40px}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:10px;padding:0 16px}
+summary{cursor:pointer;font-weight:800;font-size:17px;padding:16px 0;min-height:48px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--fresh);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p,details li{color:#333;margin:0 0 10px}
+details ol{padding-left:20px;margin:0 0 12px}
+.cta{display:block;text-align:center;text-decoration:none;border-radius:18px;padding:16px;font-weight:800;font-size:18px;margin-top:18px;min-height:48px;background:#25d366;color:#06351a}
+.hint{color:var(--mut);font-size:14px;text-align:center;margin-top:8px}
+code{background:#eef7fc;border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+summary:focus-visible,.cta:focus-visible{outline:3px solid var(--fresh);outline-offset:3px}
+</style>
+</head>
+<body>
+<header>
+ <a href="./" id="bk">← Каталог Atomy</a>
+ <h1>Помощь партнёрам</h1>
+ <p>Ответы на частые вопросы о вашей личной ссылке. Не нашли ответ — напишите в поддержку.</p>
+</header>
+<main>
+<details><summary>Ссылка не открывается или видна старая версия</summary>
+ <ol><li>Обновите страницу: потяните экран вниз или нажмите ⟳.</li>
+ <li>Откройте ссылку в браузере (Chrome или Safari), а не внутри Instagram или TikTok.</li>
+ <li>Проверьте, что ссылка целиком: <code>vetatina-hub.github.io/atomy/?p=ваш-код</code>.</li></ol>
+ <p>Если не помогло, пришлите в поддержку скриншот и ваш код ссылки.</p></details>
+
+<details><summary>Как поделиться своей ссылкой</summary>
+ <p>Ваша ссылка: <code>vetatina-hub.github.io/atomy/?p=ваш-код</code>. Её можно отправить в WhatsApp, поставить в шапку Instagram, в сторис или в описание профиля.</p>
+ <p>Ссылка на игру: <code>vetatina-hub.github.io/atomy/sad.html?p=ваш-код</code>. Её удобно отправлять новичкам.</p></details>
+
+<details><summary>Как поменять фото, текст о себе или номер</summary>
+ <p>Напишите в поддержку: ваш код ссылки и что поменять. Приложите новое фото (лицо крупно, светлый фон) или новый текст. Обычно меняем в течение дня.</p></details>
+
+<details><summary>Клиент говорит, что заказ не пришёл</summary>
+ <p>Заказ из корзины открывается в WhatsApp уже готовым сообщением. Клиент должен нажать «Отправить» в самом WhatsApp. Попросите клиента проверить, отправилось ли сообщение.</p></details>
+
+<details><summary>Почему цена отличается от atomy.kz</summary>
+ <p>Цены и баллы PV берём с atomy.kz и регулярно обновляем. Цены корейских товаров в тенге примерные: пересчитываются по курсу каждый день, без доставки. Если видите расхождение, пришлите название товара в поддержку.</p></details>
+
+<details><summary>Как подключить человека из моей команды</summary>
+ <p>Отправьте человеку ссылку на анкету: <a href="anketa.html" id="ank">заполнить анкету партнёра</a>. Он заполнит её на телефоне за 5 минут, и анкета придёт в поддержку. Мы сделаем его личную ссылку.</p></details>
+
+<details><summary>Условия и оплата</summary>
+ <p>Напишите в поддержку, расскажем об условиях подключения для вас и вашей команды.</p></details>
+
+<a class="cta" id="sup" target="_blank" rel="noopener">Написать в поддержку</a>
+<p class="hint">WhatsApp поддержки: <span id="supn"></span>. Укажите ваш код ссылки, так мы ответим быстрее.</p>
+</main>
+<script>
+{
+const SUP="77781436982";
+let pid=new URLSearchParams(location.search).get('p');
+try{if(!pid)pid=localStorage.getItem('at_p')}catch(e){}
+if(pid&&!/^[a-z0-9_-]{1,40}$/i.test(pid))pid='';
+document.getElementById('sup').href='https://wa.me/'+SUP+'?text='+encodeURIComponent('Здравствуйте! Мой код ссылки: '+(pid||'___')+'. Вопрос: ');
+document.getElementById('supn').textContent='+7 '+SUP.slice(1,4)+' '+SUP.slice(4,7)+' '+SUP.slice(7,9)+' '+SUP.slice(9);
+if(pid){document.getElementById('ank').href='anketa.html?p='+encodeURIComponent(pid);document.getElementById('bk').href='./?p='+encodeURIComponent(pid);document.querySelectorAll('code').forEach(c=>c.textContent=c.textContent.replace('ваш-код',pid))}
+}
+</script>
+</body>
+</html>
