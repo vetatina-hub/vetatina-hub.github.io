@@ -55,6 +55,20 @@ input[type=range]{width:100%;accent-color:var(--leaf);height:28px}
 .wa{background:#25d366;color:#06351a}.back{background:var(--card);color:var(--ink);border:2px solid var(--line)}
 footer{font-size:13px;color:var(--mut);padding:10px 16px 40px;text-align:center;max-width:760px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.wb{border:0;border-radius:18px;padding:14px;text-align:left;color:#fff;min-height:96px;display:flex;flex-direction:column;gap:4px}
+.wb b{font-size:16px;line-height:1.2}.wb span{font-size:13px;opacity:.92}.wb i{font-style:normal;font-size:26px}
+.wb[aria-pressed=true]{outline:3px solid var(--sun);outline-offset:2px}
+.path{margin-top:14px}
+.pbar{height:14px;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0 4px}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--fresh),var(--sun));transition:width .3s}
+.stp{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--bg);margin-top:8px;border:2px solid transparent}
+.stp.lock{opacity:.45}.stp.done{border-color:var(--fresh)}
+.stp button.ck{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--fresh);background:var(--card);font-size:20px;color:#fff}
+.stp.done button.ck{background:var(--fresh)}
+.stp b{display:block}.stp p{margin:2px 0 0;font-size:14px;color:var(--mut)}.stp a{font-size:14px;font-weight:700;color:var(--leaf)}
+.badge{display:none;margin-top:12px;background:var(--sun);color:#3a2a00;border-radius:16px;padding:14px;font-weight:800;text-align:center}
+.badge.on{display:block}
+@media (prefers-reduced-motion:reduce){.pbar i{transition:none}}
 </style>
 </head>
 <body>
@@ -66,6 +80,12 @@ footer{font-size:13px;color:var(--mut);padding:10px 16px 40px;text-align:center;
 </header>
 <div class="wrap">
 
+<section id="put">
+ <h2>Кто вы? Выберите свой путь</h2>
+ <p>Нажмите на то, что про вас: откроются ваши шаги. Отмечайте галочкой то, что уже сделали.</p>
+ <div class="who" id="who"></div>
+ <div class="path" id="path"></div>
+</section>
 <section>
  <h2><span class="n">1</span>Твоя первая корзина</h2>
  <p>Партнёрство начинается с обычной покупки для себя. Нажимайте на товары: шкала покажет, сколько баллов PV вы набрали.</p>
@@ -166,12 +186,51 @@ $('mp').addEventListener('click',()=>sc(-1));$('mn').addEventListener('click',()
 
 const A=[["Покупать для себя","Личные PV: с 10 000 PV начинают копиться групповые","#00b6f0"],["Рекомендовать","Отправлять каталог знакомым: их заказы идут через вас","#3d8fa8"],["Регистрировать","Клиент покупает по цене участника, а его PV — в вашей структуре","#c2557a"],["Помогать обеим веткам","Уровень растёт по меньшей ветке","#d08a1f"],["Расти в мастера","Уровни мастерства и поощрения Atomy","#0087b8"]];
 $('acts').innerHTML=A.map(([n,t,c])=>`<div class="act" style="--c:${c}"><i></i><div><b>${esc(n)}</b><div class="hint">${esc(t)}</div></div></div>`).join('');
+/* Мой путь: 4 пути, шаги с галочками, прогресс хранится на телефоне */
+let PHONE=WA;
+const SEC=[...document.querySelectorAll('section')];SEC.forEach((s,i)=>{if(!s.id)s.id='s'+i});
+const PATHS=[
+ {id:"buy",i:"🛍️",n:"Покупаю для себя",s:"Хочу хорошие товары дешевле",c:"#00b6f0",badge:"Первый заказ ✨",steps:[
+  ["Выберите готовый набор","Не нужно разбираться во всём каталоге.","./","Открыть каталог"],
+  ["Сохраните любимые товары в ♡","Они будут в «Избранном», когда вернётесь.","./","В каталог"],
+  ["Посмотрите экономию в корзине","Корзина покажет, сколько вы сэкономите с регистрацией.","./","В каталог"],
+  ["Отправьте первый заказ в WhatsApp","Заказ одной кнопкой приходит вашему консультанту.","./","Собрать заказ"]]},
+ {id:"gold",i:"🌟",n:"Золотой покупатель",s:"Покупаю регулярно",c:"#d08a1f",badge:"Золотой покупатель 🌟",steps:[
+  ["Составьте свою корзину на месяц","То, что заканчивается каждый месяц: витамины, паста, кофе.","./","Открыть каталог"],
+  ["Наберите 10 000 PV","С 10 000 личных PV вы Торговый представитель.","#s1","Шкала PV"],
+  ["Попросите напоминать о повторном заказе","Консультант подскажет, когда товар заканчивается.",null,null],
+  ["Поделитесь каталогом с близким человеком","Пусть тоже покупает по цене участника.",null,null]]},
+ {id:"new",i:"🌱",n:"Новичок в бизнесе",s:"Хочу попробовать",c:"#2e9e6a",badge:"Старт сделан 🚀",steps:[
+  ["Соберите первую корзину на 10 000 PV","С этого начинается партнёрство.","#s1","Шкала PV"],
+  ["Разберитесь, как работают две ветки","Уровень считается по меньшей ветке.","#s2","Две ветки"],
+  ["Отправьте каталог 3 знакомым","Ваша личная ссылка, заказы приходят вам.",null,null],
+  ["Помогите первому человеку зарегистрироваться","Он покупает дешевле, его PV в вашей структуре.",null,null],
+  ["Встретьтесь с наставником","Обсудите свой план на первый месяц.",null,null]]},
+ {id:"master",i:"👑",n:"Хочу стать мастером",s:"Строю свою команду",c:"#c2557a",badge:"Курс на мастера 👑",steps:[
+  ["Посмотрите лестницу мастеров","Уровни и поощрения Atomy.","#s4","Лестница"],
+  ["Поставьте цель: уровень и срок","Например, Мастер продаж за 6 месяцев.",null,null],
+  ["Растите обе ветки","Смотрите на меньшую ветку: по ней растёт уровень.","#s2","Две ветки"],
+  ["Каждую неделю: каталог получают 5 новых людей","Отмечайте, кому отправили.",null,null],
+  ["Составьте план с наставником","Наставник поможет с первыми партнёрами.",null,null]]}];
+let pk=null,dn={};try{dn=JSON.parse(localStorage.getItem('at_path')||'{}')}catch(e){}
+const saveP=()=>{try{localStorage.setItem('at_path',JSON.stringify(dn))}catch(e){}};
+function drawWho(){$('who').innerHTML=PATHS.map(p=>`<button class="wb" style="background:${p.c}" data-w="${p.id}" aria-pressed="${p.id===pk}"><i>${p.i}</i><b>${esc(p.n)}</b><span>${esc(p.s)}</span></button>`).join('')}
+function drawPath(){const p=PATHS.find(x=>x.id===pk);if(!p){$('path').innerHTML='';return}
+ const d=dn[pk]||[],k=d.filter(Boolean).length,all=k===p.steps.length,nx=p.steps.findIndex((_,i)=>!d[i]);
+ $('path').innerHTML=`<b>${esc(p.n)}: ${k} из ${p.steps.length}</b><div class="pbar"><i style="width:${k/p.steps.length*100}%"></i></div>
+ ${p.steps.map((s,i)=>`<div class="stp ${d[i]?'done':''} ${!d[i]&&i>nx&&nx>=0?'lock':''}"><button class="ck" data-k="${i}" aria-pressed="${!!d[i]}" aria-label="Отметить шаг ${i+1}">${d[i]?'✓':''}</button><div><b>${i+1}. ${esc(s[0])}</b><p>${esc(s[1])}</p>${s[2]?`<a href="${s[2]==='./'?catLink():s[2]}">${esc(s[3])} →</a>`:''}</div></div>`).join('')}
+ <div class="badge ${all?'on':''}">Значок получен: ${esc(p.badge)}<br><span style="font-weight:600">Готовы к следующему шагу?</span></div>
+ <a class="cta wa" href="https://wa.me/${PHONE}?text=${encodeURIComponent('Здравствуйте! Я на пути «'+p.n+'», выполнено '+k+' из '+p.steps.length+'. Хочу обсудить следующий шаг.')}" target="_blank" rel="noopener">Обсудить с наставником</a>`}
+function catLink(){const a=document.querySelector('a.back');return a?a.getAttribute('href'):'./'}
+$('who').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;pk=b.dataset.w;drawWho();drawPath()});
+$('path').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const d=dn[pk]||(dn[pk]=[]);d[+b.dataset.k]=!d[+b.dataset.k];saveP();drawPath()});
+drawWho();
 const joinTxt='Здравствуйте! Хочу узнать про партнёрство в Atomy и вступить в команду.';
 $('join').href='https://wa.me/'+WA+'?text='+encodeURIComponent(joinTxt);
 {let pid=new URLSearchParams(location.search).get('p');
  try{if(pid)localStorage.setItem('at_p',pid);else pid=localStorage.getItem('at_p')}catch(e){}
  if(pid&&/^[a-z0-9_-]{1,40}$/i.test(pid))fetch('partners.json').then(r=>r.ok?r.json():{}).then(all=>{const m=all[pid];if(!m)return;
-  $('join').href='https://wa.me/'+m.phone+'?text='+encodeURIComponent(joinTxt);
+  PHONE=m.phone;drawPath();$('join').href='https://wa.me/'+m.phone+'?text='+encodeURIComponent(joinTxt);
   {const f=m.name.split(' ')[0];$('join').textContent='Хочу в команду к '+(/[ая]$/.test(f)?f.slice(0,-1)+'е':f);}
   document.querySelectorAll('a[href="./"]').forEach(a=>a.href='./?p='+encodeURIComponent(pid));
   document.querySelector('footer').lastChild.textContent=' Вопросы: '+m.name+', WhatsApp +'+m.phone+'.';
