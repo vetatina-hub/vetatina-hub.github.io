@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вырасти свой сад · Atomy</title>
+<meta name="claude:search" content="Игра «Вырасти свой сад»: выберите путь (покупаю для себя, новичок в бизнесе, хочу стать мастером), проживите 12 месяцев и сравните результат: экономия, команда, уровень по меньшей ветке. Цены и уровни по официальным данным Atomy Казахстан, без обещаний дохода.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f8f9fb;--card:#fff;--ink:#222;--mut:#6b7280;--leaf:#0087b8;--fresh:#00b6f0;--sun:#f5b82e;--rose:#c2557a;--green:#2e9e6a;--line:#e6eaf0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+header{background:var(--fresh);color:#fff;padding:22px 18px 28px}
+header a{color:#fff;font-weight:700;text-decoration:none;font-size:14px}
+header h1{font-size:clamp(30px,9vw,46px);line-height:1.05;margin:12px 0 8px;font-weight:800}
+header p{margin:0;max-width:36ch}
+.wrap{max-width:640px;margin:0 auto;padding:0 14px 30px}
+section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:14px}
+h2{font-size:22px;line-height:1.2;margin:0 0 6px}
+.hint{color:var(--mut);font-size:14px;margin:4px 0 0}
+.who{display:grid;gap:10px;margin-top:12px}
+.wb{border:0;border-radius:18px;padding:14px 16px;text-align:left;color:#fff;display:flex;gap:12px;align-items:center;min-height:72px}
+.wb i{font-style:normal;font-size:30px}.wb b{display:block;font-size:17px;line-height:1.2}.wb span{font-size:13px;opacity:.95}
+.wb .ok{margin-left:auto;font-size:13px;background:rgba(255,255,255,.25);border-radius:10px;padding:2px 8px;white-space:nowrap}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hud div{background:var(--bg);border-radius:14px;padding:8px 10px}
+.hud small{display:block;color:var(--mut);font-size:12px}.hud b{font-size:15px;line-height:1.2;display:block;hyphens:auto;overflow-wrap:anywhere}
+#lv{font-size:13px}
+#garden{width:100%;height:auto;display:block;margin:10px 0 4px;border-radius:18px;background:linear-gradient(#e9f8fe,#fdfbf2)}
+.msg{background:#fff7e0;border-radius:14px;padding:10px 12px;font-weight:600;min-height:48px;font-size:15px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.acts button{border:2px solid var(--green);background:#fff;color:#1d6b47;border-radius:14px;padding:10px;font-weight:700;min-height:48px}
+.acts button:disabled{opacity:.4}
+.cta{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:18px;padding:15px;font-weight:800;font-size:18px;margin-top:12px;min-height:48px;background:var(--fresh);color:#fff}
+.wa{background:#25d366;color:#06351a}.sec{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.pop{animation:pop .5s ease-out both;transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:700}
+td b{font-size:15px}
+.rc{border:2px solid;border-radius:18px;overflow:hidden;margin-top:12px;padding:0 12px 12px}.rh{color:#fff;font-weight:800;margin:0 -12px;padding:10px 12px}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.rg div{background:var(--bg);border-radius:12px;padding:8px 10px}.rg small{display:block;color:var(--mut);font-size:12px}.rg b{font-size:15px;line-height:1.25;display:block}
+.goal{background:#fdeef3;border-radius:14px;padding:12px;margin-top:10px;font-size:14px}
+footer{font-size:13px;color:var(--mut);padding:8px 16px 40px;text-align:center;max-width:640px;margin:0 auto}
+</style>
+</head>
+<body>
+<header>
+ <a href="biznes.html" class="bk">← Бизнес с Atomy</a>
+ <h1>🌳 Вырасти свой сад</h1>
+ <p>Игра на 1 минуту. Выберите путь, проживите 12 месяцев и посмотрите, что вырастет. Потом сыграйте другим путём и сравните.</p>
+</header>
+<div class="wrap">
+
+<section id="pick">
+ <h2>Кто вы?</h2>
+ <p class="hint">Каждый месяц вы покупаете одну и ту же корзину: Витамин С и зубную пасту. Дальше всё зависит от пути.</p>
+ <div class="who" id="who"></div>
+</section>
+
+<section id="game" hidden>
+ <div class="hud">
+  <div><small>Месяц</small><b id="mo">0 из 12</b></div>
+  <div><small>Сэкономлено</small><b id="sv">0 ₸</b></div>
+  <div><small>Уровень</small><b id="lv">Покупатель</b></div>
+ </div>
+ <svg id="garden" viewBox="0 0 360 270" role="img" aria-label="Ваш сад"></svg>
+ <div class="msg" id="msg" aria-live="polite"></div>
+ <div class="acts" id="acts"></div>
+ <button class="cta" id="next">Следующий месяц →</button>
+</section>
+
+<section id="res" hidden>
+ <h2>Сравните пути</h2>
+ <p class="hint">Итог за 12 месяцев игры. Сыграйте все три пути, чтобы увидеть разницу.</p>
+ <div id="tbl"></div>
+ <div class="goal" id="goal"></div>
+ <button class="cta sec" id="again">Сыграть другим путём</button>
+ <a class="cta wa" id="wa" target="_blank" rel="noopener">Обсудить с консультантом</a>
+</section>
+
+<section>
+ <h2>Откуда цифры</h2>
+ <p class="hint">Корзина: Витамин С 12 300 ₸ (без регистрации 16 000 ₸, 9 000 PV) и зубная паста, 5 шт. 9 600 ₸ (без регистрации 12 500 ₸, 4 000 PV). Цены и PV с atomy.kz на 11.12.2026. В игре каждый партнёр тоже берёт такую корзину раз в месяц.</p>
+ <p class="hint">Уровни по официальному плану Atomy: Торговый представитель с 10 000 личных PV; Агент, Специальный агент, Дилер и Эксклюзивный дистрибьютор по PV в меньшей ветке (600 000, 1 400 000, 3 000 000, 4 800 000).</p>
+ <p class="hint"><b>Это игра-пример, а не обещание дохода.</b> В жизни результат зависит от вас и вашей команды.</p>
+</section>
+</div>
+<footer>Независимый партнёр Atomy. <span id="ft"></span></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('ru-RU');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let WA="77788633191";
+const MEM=21900,RET=28500,SAVE=RET-MEM,BPV=13000,MONTHS=12;
+const PATHS={
+ buy:{i:"🛍️",n:"Покупаю для себя",s:"Хочу хорошие товары дешевле",c:"#00b6f0",need:"Только покупать для себя"},
+ new:{i:"🌱",n:"Новичок в бизнесе",s:"Приглашаю знакомых",c:"#2e9e6a",need:"Покупать для себя и приглашать по 1 человеку в месяц"},
+ master:{i:"👑",n:"Хочу стать мастером",s:"Приглашаю и учу команду",c:"#c2557a",need:"Приглашать, помогать обеим веткам и учить команду приглашать"}};
+const LV=[[600000,"Агент"],[1400000,"Специальный агент"],[3000000,"Дилер"],[4800000,"Эксклюзивный дистрибьютор"]];
+let R={};try{R=JSON.parse(localStorage.getItem('at_sad')||'{}')}catch(e){}
+let S=null;
+
+function drawWho(){$('who').innerHTML=Object.entries(PATHS).map(([k,p])=>`<button class="wb" style="background:${p.c}" data-w="${k}"><i>${p.i}</i><div><b>${esc(p.n)}</b><span>${esc(p.s)}</span></div>${R[k]?'<span class="ok">сыграно ✓</span>':''}</button>`).join('')}
+
+function level(){
+ if(S.my<10000)return"Покупатель";
+ if(S.path==='buy')return"Покупатель";
+ const m=Math.min(S.Lc,S.Rc);let n="Торговый представитель";
+ for(const [t,name] of LV)if(m>=t)n=name;return n}
+
+function start(k){
+ S={path:k,m:0,sv:0,my:0,Lc:0,Rc:0,team:[],inv:false,last:[]};
+ $('pick').hidden=true;$('res').hidden=true;$('game').hidden=false;
+ $('msg').textContent=k==='buy'?'Нажимайте «Следующий месяц»: каждую корзину вы покупаете по цене участника.':'Каждый месяц можно пригласить одного человека: в левую или правую ветку. Уровень растёт по меньшей ветке!';
+ hud();draw();acts();$('game').scrollIntoView({behavior:'smooth'})}
+
+function acts(){
+ if(S.path==='buy'){$('acts').innerHTML='';return}
+ $('acts').innerHTML=`<button data-a="L" ${S.inv||S.m>=MONTHS?'disabled':''}>👋 Пригласить в левую ветку</button><button data-a="R" ${S.inv||S.m>=MONTHS?'disabled':''}>👋 Пригласить в правую ветку</button>`}
+
+function invite(side){
+ if(S.inv)return;S.inv=true;S.team.push({side,j:S.m+1,by:'me'});S.last=[S.team.length-1];
+ const l=S.team.filter(t=>t.side==='L').length,r=S.team.length-l;
+ $('msg').textContent=`Новый партнёр в ${side==='L'?'левой':'правой'} ветке! Слева ${l}, справа ${r}.`+(Math.abs(l-r)>=2?' Одна ветка отстаёт: помогите ей.':'');
+ acts();draw()}
+
+function nextMonth(){
+ if(S.m>=MONTHS){finish();return}
+ S.m++;S.sv+=SAVE;S.my+=BPV;
+ const before=S.team.length;
+ if(S.path==='master'){const n=S.team.length;for(let i=0;i<n;i++){const t=S.team[i];const age=S.m-t.j;if(age>0&&age%3===0&&S.team.length<400)S.team.push({side:t.side,j:S.m,by:'team'})}}
+ for(const t of S.team)if(t.j<=S.m){if(t.side==='L')S.Lc+=BPV;else S.Rc+=BPV}
+ const grown=S.team.length-before;S.last=grown?Array.from({length:grown},(_,i)=>before+i):[];
+ const lv0=$('lv').textContent,lv1=level();
+ let t=`Месяц ${S.m}: корзина по цене участника, экономия ${fmt(SAVE)} ₸.`;
+ if(S.path!=='buy'&&S.m===1)t+=' 10 000 личных PV: вы Торговый представитель!';
+ if(grown)t+=` Ваша команда пригласила ещё ${grown} чел.`;
+ if(lv1!==lv0&&S.m>1)t=`🎉 Новый уровень: ${lv1}! `+t;
+ if(S.path!=='buy'&&!S.inv&&S.m>1)t+=' В этом месяце вы никого не пригласили.';
+ $('msg').textContent=t;S.inv=false;
+ hud();acts();draw();
+ if(S.m>=MONTHS){$('next').textContent='Посмотреть итог →'}}
+
+function hud(){$('mo').textContent=S.m+' из '+MONTHS;$('sv').textContent=fmt(S.sv)+' ₸';$('lv').textContent=level();$('next').textContent=S.m>=MONTHS?'Посмотреть итог →':'Следующий месяц →'}
+
+function draw(){
+ const g=[];const ground='<rect x="0" y="236" width="360" height="34" fill="#cfe9b8"/>';
+ g.push(ground);
+ // мои корзины: цветы у корней
+ for(let i=0;i<S.m;i++){const x=40+i*25,y=246+(i%2)*10;g.push(`<g class="${i===S.m-1?'pop':''}"><circle cx="${x}" cy="${y}" r="7" fill="${['#f5b82e','#f48fb1','#ffffff'][i%3]}" stroke="#e0a400" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2.5" fill="#c2557a"/></g>`)}
+ if(S.path==='buy'){
+  const r=26+S.m*4;g.push(`<path d="M180 240 L180 ${200-S.m*2}" stroke="#8a6d3b" stroke-width="8" stroke-linecap="round"/><circle cx="180" cy="${190-S.m*3}" r="${r}" fill="#2e9e6a" class="${S.m?'':'pop'}"/>`);
+  for(let i=0;i<S.m;i++){const a=i*2.4,rr=r*0.6;g.push(`<circle cx="${180+rr*Math.cos(a)}" cy="${190-S.m*3+rr*Math.sin(a)}" r="6" fill="#f48fb1"/>`)}
+  g.push(`<text x="180" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#555">Ваш куст: ${S.m} корзин</text>`)
+ }else{
+  const lN=S.team.filter(t=>t.side==='L'),rN=S.team.filter(t=>t.side==='R');
+  const sm=S.Lc===S.Rc?null:(S.Lc<S.Rc?'L':'R');
+  g.push(`<path d="M180 240 L180 150" stroke="#8a6d3b" stroke-width="12" stroke-linecap="round"/>`);
+  for(const s of['L','R']){const x2=s==='L'?80:280;const hl=sm===s&&S.team.length;g.push(`<path d="M180 160 Q${s==='L'?130:230} 140 ${x2} 100" stroke="${hl?'#f5b82e':'#8a6d3b'}" stroke-width="${hl?10:8}" fill="none" stroke-linecap="round"/>`)}
+  g.push(`<circle cx="180" cy="140" r="16" fill="#00b6f0"/><text x="180" y="145" text-anchor="middle" font-size="14" fill="#fff" font-weight="800">Вы</text>`);
+  const big=["Агент","Специальный агент","Дилер","Эксклюзивный дистрибьютор"].indexOf(level());
+  for(const [s,arr] of [['L',lN],['R',rN]]){const x0=s==='L'?80:280,y0=96;const sh=Math.min(arr.length,90);
+   for(let i=0;i<sh;i++){const t=arr[i];const idx=S.team.indexOf(t);const a=i*2.39996,r=9*Math.sqrt(i+1);const cx=x0+r*Math.cos(a),cy=y0+r*Math.sin(a)*0.75;
+    g.push(`<circle class="${S.last.includes(idx)?'pop':''}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="7" fill="${t.by==='me'?'#2e9e6a':'#7cc79a'}" stroke="#fff" stroke-width="1.5"/>`);
+    if(big>=0&&i%Math.max(2,6-big)===0)g.push(`<circle cx="${cx.toFixed(1)}" cy="${(cy-5).toFixed(1)}" r="3.5" fill="#fff" stroke="#f48fb1"/>`)}
+   if(arr.length>sh)g.push(`<text x="${x0}" y="20" text-anchor="middle" font-size="12" fill="#555">+${arr.length-sh}</text>`);
+   const pv=s==='L'?S.Lc:S.Rc;g.push(`<text x="${s==='L'?70:290}" y="${S.team.length>40?232:180}" text-anchor="middle" font-size="12" font-weight="700" fill="${sm===s?'#b07800':'#333'}">${s==='L'?'Слева':'Справа'}: ${arr.length} чел.</text><text x="${s==='L'?70:290}" y="${S.team.length>40?218:196}" text-anchor="middle" font-size="11" fill="#555">${fmt(pv)} PV</text>`)}
+  if(sm)g.push(`<text x="180" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#b07800">Жёлтая ветка меньше: уровень растёт по ней</text>`)}
+ $('garden').innerHTML=g.join('')}
+
+function finish(){
+ const mn=Math.min(S.Lc,S.Rc);
+ R[S.path]={sv:S.sv,team:S.team.length,lv:level(),mn:S.path==='buy'?0:mn};
+ try{localStorage.setItem('at_sad',JSON.stringify(R))}catch(e){}
+ $('game').hidden=true;$('res').hidden=false;showRes();$('res').scrollIntoView({behavior:'smooth'})}
+
+function showRes(){
+ const ks=Object.keys(PATHS);
+ $('tbl').innerHTML=ks.map(k=>{const r=R[k],p=PATHS[k];return `<div class="rc" style="border-color:${p.c}"><div class="rh" style="background:${p.c}">${p.i} ${esc(p.n)}</div>`+(r?`<div class="rg"><div><small>Сэкономлено за год</small><b>${fmt(r.sv)} ₸</b></div><div><small>Уровень</small><b>${esc(r.lv)}</b></div><div><small>Команда</small><b>${r.team?fmt(r.team)+' чел.':'—'}</b></div><div><small>Меньшая ветка</small><b>${r.mn?fmt(r.mn)+' PV':'—'}</b></div></div><p class="hint">Что нужно от вас: ${esc(p.need)}</p>`:`<button class="cta sec" data-w="${k}" style="margin:10px 0 0">Сыграть этот путь</button>`)+`</div>`}).join(''); const m=R.master;
+ $('goal').innerHTML=`<b>Дальше — лестница мастеров.</b> Первая ступень «Мастер продаж»: Специальный агент с 2 500 000 PV в каждой ветке за полмесяца. Единовременное поощрение Atomy: 180 тыс. ₸. Дальше Бриллиантовый мастер и Мастер Шаронской розы.`+(m?'':'<br>Сыграйте путь «Хочу стать мастером», чтобы увидеть, как растёт команда, когда её учат.');
+ const done=ks.filter(k=>R[k]);
+ $('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Здравствуйте! Я сыграл(а) в «Вырасти свой сад» ('+done.map(k=>PATHS[k].n).join(', ')+'). Хочу узнать больше про '+(R.master||R.new?'партнёрство в Atomy':'покупки по цене участника')+'.');
+ drawWho()}
+
+$('who').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)start(b.dataset.w)});$('tbl').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)start(b.dataset.w)});
+$('acts').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)invite(b.dataset.a)});
+$('next').addEventListener('click',nextMonth);
+$('again').addEventListener('click',()=>{$('res').hidden=true;$('pick').hidden=false;drawWho();$('pick').scrollIntoView({behavior:'smooth'})});
+drawWho();
+if(Object.keys(R).length){$('res').hidden=false;showRes()}
+
+{let pid=new URLSearchParams(location.search).get('p');
+ try{if(pid)localStorage.setItem('at_p',pid);else pid=localStorage.getItem('at_p')}catch(e){}
+ if(pid&&/^[a-z0-9_-]{1,40}$/i.test(pid))fetch('partners.json').then(r=>r.ok?r.json():{}).then(all=>{const m=all[pid];if(!m)return;
+  WA=m.phone;if(Object.keys(R).length)showRes();
+  const f=m.name.split(' ')[0];$('wa').textContent='Обсудить с '+(/[а]$/.test(f)?f.slice(0,-1)+'ой':f);
+  document.querySelector('a.bk').href='biznes.html?p='+encodeURIComponent(pid);
+  $('ft').textContent='Вопросы: '+m.name+', WhatsApp +'+m.phone+'.';
+ }).catch(()=>{});}
+</script>
+</body>
+</html>
