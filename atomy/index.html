@@ -112,6 +112,7 @@ footer{font-size:13px;color:var(--mut);padding:28px 16px;text-align:center}
  <div id="list"></div>
 </div>
 <footer id="foot">Названия, цены и баллы PV с официальных сайтов atomy.kz и kr.atomy.com. Цены корейских товаров в тенге — примерные, по курсу на сегодня, без доставки на 11.12.2026. Заказ и консультация: WhatsApp +7 778 863 31 91.</footer>
+<p style="text-align:center;font-size:13px;margin:-14px 0 30px"><a id="help" href="pomosh.html" style="color:#0087b8">Для партнёров: помощь и анкета</a></p>
 
 <div class="bar" id="bar"><div class="in"><div class="t" id="bt"></div><button id="openCart">Корзина</button></div></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="sh" id="sh"></div></div>
@@ -268,7 +269,7 @@ Promise.all([1,2,3].map(i=>fetch('imgs_'+i+'.json').then(r=>r.ok?r.json():{}).th
   if(m.photo){const h=document.querySelector('header');h.classList.add('wp');const im=document.createElement('img');im.className='hph';im.src=m.photo;im.alt=m.name;h.appendChild(im)}
   me.innerHTML=`<div><small>Ваш консультант Atomy</small><b>${esc(m.name)}</b>${m.about?`<span class="ab">${esc(m.about)}</span>`:''}<a href="${waLink('Здравствуйте, '+m.name.split(' ')[0]+'! Пишу из каталога Atomy.')}" target="_blank" rel="noopener">Написать в WhatsApp</a>${m.bio?`<button class="ob" id="obme">Обо мне</button>`:''}</div>`;
   if(m.bio)$('obme').onclick=()=>open(`${m.photo?`<img src="${esc(m.photo)}" alt="" style="border-radius:50%;width:min(200px,60%)">`:''}<h3>${esc(m.name)}</h3>${m.about?`<p class="hint"><b>${esc(m.about)}</b></p>`:''}${m.bio.map(x=>`<p>${esc(x)}</p>`).join('')}<a class="btn wa" href="${waLink('Здравствуйте, '+m.name.split(' ')[0]+'! Пишу из каталога Atomy.')}" target="_blank" rel="noopener">Написать в WhatsApp</a>`);
-  document.querySelector('.biz').href='biznes.html?p='+encodeURIComponent(pid);document.querySelector('.gm').href='sad.html?p='+encodeURIComponent(pid);
+  document.querySelector('.biz').href='biznes.html?p='+encodeURIComponent(pid);document.querySelector('.gm').href='sad.html?p='+encodeURIComponent(pid);document.getElementById('help').href='pomosh.html?p='+encodeURIComponent(pid);
   $('foot').textContent='Названия, цены и баллы PV с официальных сайтов atomy.kz и kr.atomy.com. Цены корейских товаров в тенге — примерные, по курсу на сегодня, без доставки. Ваш консультант: '+m.name+', WhatsApp +'+m.phone;
  }).catch(()=>{});}
 fetch('korea.json').then(r=>r.ok?r.json():[]).then(a=>{for(const p of a){p.kr=1;GROUPS["Из Кореи"].push(p);if(!byC(p.c))DATA.push(p)}renderCats();renderList();renderBar()}).catch(()=>{});
