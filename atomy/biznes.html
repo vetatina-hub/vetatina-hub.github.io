@@ -79,7 +79,7 @@ footer{font-size:13px;color:var(--mut);padding:10px 16px 40px;text-align:center;
  <p>Как устроено партнёрство: от первой покупки для себя до уровней мастера. Всё по официальному плану вознаграждений Atomy Казахстан.</p>
 </header>
 <div class="wrap">
-
+<div id="mnt" style="display:none;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:14px;margin-top:14px;box-shadow:0 2px 12px rgba(0,0,0,.06)"><img id="mph" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none"><div><div style="font-size:13px;color:#6b7280">Ваш наставник в Atomy</div><b id="mnm" style="font-size:19px;display:block"></b><div id="mab" style="font-size:14px;color:#444"></div></div></div>
 <a class="cta" id="gmb" href="sad.html" style="background:linear-gradient(90deg,#2e9e6a,#00b6f0);color:#fff">🎮 Игра «Вырасти свой сад»: сравни пути за 1 минуту</a>
 <section id="put">
  <h2>Кто вы? Выберите свой путь</h2>
@@ -231,7 +231,7 @@ $('join').href='https://wa.me/'+WA+'?text='+encodeURIComponent(joinTxt);
 {let pid=new URLSearchParams(location.search).get('p');
  try{if(pid)localStorage.setItem('at_p',pid);else pid=localStorage.getItem('at_p')}catch(e){}
  if(pid&&/^[a-z0-9_-]{1,40}$/i.test(pid))fetch('partners.json').then(r=>r.ok?r.json():{}).then(all=>{const m=all[pid];if(!m)return;
-  PHONE=m.phone;drawPath();$('join').href='https://wa.me/'+m.phone+'?text='+encodeURIComponent(joinTxt);
+  PHONE=m.phone;drawPath();$('mnm').textContent=m.name;$('mab').textContent=m.about||'';if(m.photo){$('mph').src=m.photo;$('mph').alt=m.name}else $('mph').remove();$('mnt').style.display='flex';$('join').href='https://wa.me/'+m.phone+'?text='+encodeURIComponent(joinTxt);
   {const f=m.name.split(' ')[0];$('join').textContent='Хочу в команду к '+(/[ая]$/.test(f)?f.slice(0,-1)+'е':f);}
   $('gmb').href='sad.html?p='+encodeURIComponent(pid);document.querySelectorAll('a[href="./"]').forEach(a=>a.href='./?p='+encodeURIComponent(pid));
   document.querySelector('footer').lastChild.textContent=' Вопросы: '+m.name+', WhatsApp +'+m.phone+'.';
