@@ -10,25 +10,37 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="partners.js"></script>
 <script>
-/* Партнёры из анкеты/бота: если кода нет в partners.js — берём из API (только co==='coral') */
+/* Партнёры из анкеты/бота (GET /ap/p/код, только co==='coral').
+   Нет в partners.js — берём всё из API. Есть в partners.js (вписан вручную) — поверх кладём непустые about, bio, ach, vid, ev
+   (партнёр правит их сам на «Моей странице»). Кэш в localStorage, при изменении — одна перезагрузка за сессию. */
 (function(){
   var API='https://worker-production-f06e697d.up.railway.app/ap/p/';
   window.PARTNERS=window.PARTNERS||{};
   var code=new URLSearchParams(location.search).get('p')||localStorage.getItem('cc_p');
-  if(!code||!/^[\w-]{1,40}$/.test(code)||window.PARTNERS[code])return;
-  var key='cc_api_'+code,cached=localStorage.getItem(key);
-  if(cached){try{window.PARTNERS[code]=JSON.parse(cached)}catch(e){}}
+  if(!code||!/^[\w-]{1,40}$/.test(code))return;
+  var manual=window.PARTNERS[code]||null,key='cc_api_'+code,cached=localStorage.getItem(key);
+  function apply(o){if(!o)return;if(manual){for(var k in o)if(o[k]&&(!Array.isArray(o[k])||o[k].length))manual[k]=o[k]}else window.PARTNERS[code]=o}
+  if(cached){try{apply(JSON.parse(cached))}catch(e){}}
   function net(u){u=String(u||'');return /instagram/i.test(u)?'Instagram':/tiktok/i.test(u)?'TikTok':/t\.me|telegram/i.test(u)?'Telegram':/youtu/i.test(u)?'YouTube':/wa\.me|whatsapp/i.test(u)?'WhatsApp':'Соцсеть'}
+  function lines(v){return (Array.isArray(v)?v:String(v||'').split('\n')).map(function(x){return typeof x==='string'?x.trim():x}).filter(Boolean)}
   fetch(API+encodeURIComponent(code)).then(function(r){return r.json()}).then(function(d){
-    if(!d||!d.ok||d.co!=='coral'){if(cached){localStorage.removeItem(key);location.reload()}return}
-    var nm=String(d.name||'').trim().split(/\s+/);
-    var p={name:nm[0]||'',surname:nm.slice(1).join(' '),phone:d.phone?('+'+String(d.phone).replace(/^\+/,'')):'',
-      email:d.email||'',city:d.city||'',photo:d.photo||'',about:d.about||'',bio:Array.isArray(d.bio)?d.bio:[],
-      ref:d.reg||'',events:(Array.isArray(d.ev)?d.ev:String(d.ev||'').split('\n')).map(function(x){return typeof x==='string'?{t:x.trim()}:x}).filter(function(x){return x&&x.t}),
-      socials:(Array.isArray(d.soc)?d.soc:[]).filter(Boolean).map(function(u){return {t:net(u),url:u}}),
-      achievements:[],reviews:[],videos:[],joinMode:'both',langs:'русском языке',productLink:''};
-    var s=JSON.stringify(p);
-    if(s!==cached){localStorage.setItem(key,s);if(!sessionStorage.getItem('cc_rl_'+code)){sessionStorage.setItem('cc_rl_'+code,'1');location.reload()}}
+    var p=null;
+    if(d&&d.ok&&d.co==='coral'){
+      var own={about:d.about||'',bio:lines(d.bio),
+        events:lines(d.ev).map(function(x){return typeof x==='string'?{t:x}:x}),
+        achievements:lines(d.ach).map(function(x){return typeof x==='string'?{t:x}:x}),
+        videos:lines(d.vid).filter(function(u){return /^https?:/.test(u)}).map(function(u){return {t:/youtu/i.test(u)?'':'Видео',url:u}})};
+      if(manual)p=own;else{
+        var nm=String(d.name||'').trim().split(/\s+/);
+        p=Object.assign(own,{name:nm[0]||'',surname:nm.slice(1).join(' '),phone:d.phone?('+'+String(d.phone).replace(/^\+/,'')):'',
+          email:d.email||'',city:d.city||'',photo:d.photo||'',ref:d.reg||'',
+          socials:lines(d.soc).filter(function(u){return /^https?:/.test(u)}).map(function(u){return {t:net(u),url:u}}),
+          reviews:[],joinMode:d.rshow==='no'?'contact':'both',langs:'русском языке',productLink:''});
+      }
+    }
+    var s=p?JSON.stringify(p):null;
+    if(s!==cached){if(s)localStorage.setItem(key,s);else localStorage.removeItem(key);
+      if(!sessionStorage.getItem('cc_rl_'+code)){sessionStorage.setItem('cc_rl_'+code,'1');location.reload()}}
   }).catch(function(){});
 })();
 </script>
