@@ -136,6 +136,7 @@ function head(){
   <div class="contacts">
     ${waNum()?`<a class="chip wa" href="${wa('Здравствуйте, '+firstName+'! Хочу задать вопрос.')}" target="_blank" rel="noopener">💬 WhatsApp</a><a class="chip" href="tel:+${waNum()}">📞 ${esc(P.phone)}</a>`:''}
     ${P.email?`<a class="chip" href="mailto:${esc(P.email)}">✉️ ${esc(P.email)}</a>`:''}
+    <button class="chip" onclick="saveHelp()">⭐ Сохранить страницу</button>
     ${(P.socials||[]).map(s=>`<a class="chip" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join('')}
   </div>
   ${miss.length?`<div class="missing">Образец: ещё нужно добавить ${miss.map(k=>lbl[k]).join(', ')} — по правилам Coral они обязательны в шапке.</div>`:''}`;
@@ -172,7 +173,8 @@ function openP(idx){
   ${i.use.length?`<h4>Способ применения</h4>${i.use.map(p=>`<p>${esc(p)}</p>`).join('')}`:''}
   ${i.contra.length?`<h4>Противопоказания</h4>${i.contra.map(p=>`<p>${esc(p)}</p>`).join('')}`:''}
   ${i.bad?'<div class="bad">БАД. НЕ ЯВЛЯЕТСЯ ЛЕКАРСТВЕННЫМ СРЕДСТВОМ</div>':''}
-  <div class="btns"><a class="btn main" href="${esc(P.productLink?P.productLink.replace('{url}',encodeURIComponent(i.url)):i.url)}" target="_blank" rel="noopener">Подробнее на официальном сайте</a>
+  <div class="btns"><a class="btn main" href="${esc(P.productLink?P.productLink.replace('{url}',encodeURIComponent(i.url)):i.url)}" onclick="remember(${idx})">Подробнее на официальном сайте</a>
+  <div class="src" style="text-align:center">Чтобы вернуться сюда, нажмите «Назад» ←</div>
   ${ask?`<a class="btn wa" href="${ask}" target="_blank" rel="noopener">Задать вопрос консультанту</a>`:''}</div>
   <p class="src" style="margin-top:12px">Материалы с официального сайта <a href="${OFFICIAL}" target="_blank" rel="noopener">Coral Club</a></p>`;
   openSheet();
@@ -267,11 +269,36 @@ function vJoin(){
   <p class="src" style="margin-top:12px">Полные условия: <a href="${OFFICIAL}/faq/conditionofregistration/" target="_blank" rel="noopener">coral-club.kz</a></p></div>`;
   const a=$('#agree'),b=$('#joinBtn');
   if(b){b.style.opacity=.4;b.onclick=e=>{if(!a.checked){e.preventDefault();a.parentElement.style.color='#c0392b'}};
-    a.onchange=()=>{b.style.opacity=a.checked?1:.4;b.href=a.checked?P.ref:'#';b.target=a.checked?'_blank':'';b.rel='noopener';a.parentElement.style.color=''}}
+    a.onchange=()=>{b.style.opacity=a.checked?1:.4;b.href=a.checked?P.ref:'#';b.onmousedown=b.ontouchstart=()=>{if(a.checked)remember(-1)};a.parentElement.style.color=''}}
 }
 
 $('#foot').innerHTML=`На сайте использованы материалы с <a href="${OFFICIAL}" target="_blank" rel="noopener">официального сайта Coral Club</a>.<br>Это личная страница независимого дистрибьютора, не официальный сайт компании.<br>Продукция Coral Club — биологически активные добавки к пище, а не лекарственные средства.`;
-head();tabs();vProd();
+/* ===== Возврат с официального сайта: «Назад» открывает то же место ===== */
+function remember(idx){sessionStorage.setItem('cc_back',JSON.stringify({tab:TAB,idx,G,Q,GOAL,y:window.scrollY}))}
+function restore(){
+  let s=null;try{s=JSON.parse(sessionStorage.getItem('cc_back'))}catch(e){}
+  if(!s)return false;sessionStorage.removeItem('cc_back');
+  G=s.G||'';Q=s.Q||'';GOAL=s.GOAL||'';go(s.tab||'prod');
+  setTimeout(()=>{window.scrollTo(0,s.y||0);if(s.idx>=0)openP(s.idx)},50);return true;
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)restore()});
+
+/* ===== Сохранить страницу на телефон ===== */
+let installEvt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
+function saveHelp(){
+  const link=location.origin+location.pathname+'?p='+pid;
+  const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+  $('#sheetIn').innerHTML=`<button class="x" onclick="closeSheet()">✕</button><h3>Сохранить страницу</h3>
+  <p class="lead" style="margin-top:8px">Чтобы всегда быстро возвращаться к ${esc(firstName)}:</p>
+  ${installEvt?`<div class="btns"><button class="btn main" onclick="installEvt.prompt()">Добавить на главный экран</button></div>`:''}
+  <div class="card" style="margin-top:12px">${ios?`<b>iPhone:</b> нажмите внизу «Поделиться» <span style="font-size:18px">⎋</span> → «На экран Домой».`:`<b>Android:</b> нажмите ⋮ вверху справа → «Добавить на главный экран».`}<br><br>На экране телефона появится значок, как у приложения.</div>
+  <div class="btns"><button class="btn" id="copyBtn">Скопировать ссылку</button></div>
+  <p class="src" style="margin-top:8px;word-break:break-all">${esc(link)}</p>`;
+  openSheet();
+  $('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(link);$('#copyBtn').textContent='Скопировано ✓'}catch(e){prompt('Скопируйте ссылку:',link)}};
+}
+
+head();tabs();if(!restore())vProd();
 </script>
 </body>
 </html>
