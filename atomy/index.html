@@ -407,7 +407,7 @@ renderEv();
 /* личная ссылка партнёра: ?p=id (запоминается на этом телефоне) */
 {let pid=new URLSearchParams(location.search).get('p');
  try{if(pid)localStorage.setItem('at_p',pid);else pid=localStorage.getItem('at_p')}catch(e){}
- if(pid&&/^[a-z0-9_-]{1,40}$/i.test(pid))fetch('partners.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(all=>all[pid]||fetch('https://worker-production-f06e697d.up.railway.app/ap/p/'+pid.toLowerCase()).then(r=>r.ok?r.json():null).catch(()=>null)).then(m=>{if(!m)return;
+ if(pid&&/^[a-z0-9_-]{1,40}$/i.test(pid))fetch('partners.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(all=>{const api=fetch('https://worker-production-f06e697d.up.railway.app/ap/p/'+pid.toLowerCase()).then(r=>r.ok?r.json():null).catch(()=>null);if(!all[pid])return api;/* партнёр из partners.json: то, что он сам добавил в «Моя страница», показываем поверх */return api.then(a=>{const m=Object.assign({},all[pid]);if(a&&a.ok)for(const k of ['about','bio','ach','vid','ev']){const v=a[k];if(Array.isArray(v)?v.length:v)m[k]=v}return m})}).then(m=>{if(!m)return;
   WA_PHONE=m.phone;if(m.reg)REG_URL=m.reg;PM=m;PID=pid.toLowerCase();EVS=arr(m.ev);renderEv();loadGoing();
   const me=$('me');me.className='me';
   if(m.photo){const h=document.querySelector('header');h.classList.add('wp');const im=document.createElement('img');im.className='hph';im.src=m.photo;im.alt=m.name;h.appendChild(im)}
