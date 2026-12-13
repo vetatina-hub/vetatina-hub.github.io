@@ -119,7 +119,7 @@ $('eAdd').onclick=()=>addTo('ev','eNew');$('eNew').addEventListener('keydown',e=
 function load(d){
  D=d;MAX=d.max||MAX;document.body.className=d.co;
  S.vid=d.vid||[];S.ach=d.ach||[];S.ev=d.ev||[];$('about').value=d.about||'';$('bio').value=d.bio||'';
- $('hp').innerHTML=`${esc(d.name)}, здесь вы сами меняете свою страницу. Нажмите «Сохранить» — и изменения сразу появятся. <a href="${esc(d.page)}" target="_blank" rel="noopener">Открыть мою страницу ↗</a>`+(d.co==='coral'?`<br><a href="../biblioteka/?p=${encodeURIComponent(P)}&k=${encodeURIComponent(K)}">🎬 Библиотека команды</a>`:'')+(d.active?'':'<br><b>Страница сейчас выключена (не оплачен месяц). Изменения сохранятся и появятся после оплаты.</b>');
+ $('hp').innerHTML=`${esc(d.name)}, здесь вы сами меняете свою страницу. Нажмите «Сохранить» — и изменения сразу появятся. <a href="${esc(d.page)}" target="_blank" rel="noopener">Открыть мою страницу ↗</a>`+(d.co==='coral'?`<br><a href="../biblioteka/?p=${encodeURIComponent(P)}&k=${encodeURIComponent(K)}">🎬 Библиотека команды</a> · <a href="../klienty/?p=${encodeURIComponent(P)}">📲 Мои клиенты</a>`:'')+(d.active?'':'<br><b>Страница сейчас выключена (не оплачен месяц). Изменения сохранятся и появятся после оплаты.</b>');
  $('app').classList.remove('hide');$('save').classList.remove('hide');dirty=false;$('save').textContent='Сохранено ✓';$('save').className='save ok';draw();
 }
 $('save').onclick=()=>{
