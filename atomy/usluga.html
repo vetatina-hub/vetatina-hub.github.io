@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#00a3d9">
+<title>Личный каталог Atomy для партнёра</title>
+<meta name="claude:search" content="Страница-описание услуги для партнёров Atomy: путь клиента по каталогу, что меняется для партнёра, все функции (включая пункты брата 13.12), цена 4 990 до 31.12 → 9 990 + 2 990/мес и что входит в абонплату. Формулы Мадины 8 (глаза клиента) и 12 (польза и выгода).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1d2733;--mut:#5f6b7a;--line:#e1e8ef;--bg:#f4f8fb;--sky:#00a3d9;--sky2:#0b7fb5;--soft:#e4f5fc;--sun:#f5b82e;--sunsoft:#fff5dc;--ok:#13895f;--wa:#25d366}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+.hero{background:radial-gradient(110% 80% at 100% 0%,#5fd3f7 0%,transparent 60%),linear-gradient(165deg,var(--sky),var(--sky2));color:#fff;padding:30px 0 38px;border-radius:0 0 34px 34px}
+.tag{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.16);padding:6px 13px;border-radius:20px;font-weight:700;font-size:14px}
+h1{font-size:clamp(29px,8vw,38px);line-height:1.12;margin:20px 0 12px;font-weight:800;text-wrap:balance}
+h1 em{font-style:normal;color:#fff3c4}
+.hero p{margin:0;font-size:17px;opacity:.95}
+.cta{display:block;width:100%;border:0;border-radius:16px;padding:15px 18px;font:800 16px Manrope,sans-serif;text-align:center;text-decoration:none;margin-top:12px;cursor:pointer}
+.cta.sun{background:var(--sun);color:#2b1e00}
+.cta.ghost{background:rgba(255,255,255,.16);color:#fff}
+.cta.sky{background:var(--sky);color:#fff}
+.cta.wa{background:var(--wa);color:#fff}
+section{padding:30px 0 4px}
+h2{font-size:24px;line-height:1.2;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 18px}
+/* путь клиента */
+.route{position:relative;padding-left:4px}
+.rt{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:18px}
+.rt:not(:last-child):before{content:'';position:absolute;left:19px;top:40px;bottom:0;border-left:2px dashed #b9dcea}
+.rt .n{width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid var(--sky);color:var(--sky2);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;font-size:18px}
+.rt b{display:block;font-size:16px;line-height:1.3}
+.rt span{display:block;color:var(--mut);font-size:14.5px;margin-top:3px}
+/* что меняется */
+.gain{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.gain .t{display:flex;gap:10px;align-items:flex-start;font-weight:800;font-size:16.5px;line-height:1.3}
+.gain .t i{font-style:normal;font-size:22px;line-height:1.1}
+.gain p{margin:8px 0 0 32px;font-size:15px;color:#3a4654}
+.gain p b{color:var(--sky2)}
+/* функции */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.f .ic{font-size:26px}
+.f b{display:block;font-size:15px;margin-top:6px;line-height:1.25}
+.f span{font-size:13px;color:var(--mut);display:block;margin-top:4px}
+/* цена */
+.price{background:#fff;border:2px solid var(--sky);border-radius:24px;padding:20px;position:relative}
+.price .first{position:absolute;top:-13px;left:18px;background:var(--sun);color:#2b1e00;font-weight:800;font-size:13px;padding:4px 12px;border-radius:12px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.row:last-of-type{border-bottom:0}
+.row b{font-size:16px}
+.row small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.row .sum{font-size:24px;font-weight:800;white-space:nowrap}
+.row .old{display:block;text-align:right;color:var(--mut);font-size:13px;font-weight:600;white-space:nowrap}
+.inc{background:var(--soft);border-radius:20px;padding:16px 18px;margin-top:14px}
+.inc h3{margin:0 0 8px;font-size:17px}
+.inc ul{margin:0;padding:0;list-style:none}
+.inc li{padding-left:28px;position:relative;margin:7px 0;font-size:15px}
+.inc li:before{content:'✓';position:absolute;left:4px;color:var(--ok);font-weight:800}
+.day{text-align:center;color:var(--mut);font-size:14px;margin-top:12px}
+.soon{background:var(--sunsoft);border:1px dashed var(--sun);border-radius:20px;padding:16px 18px;margin-top:14px;font-size:15px}
+.soon b{display:block;margin-bottom:4px}
+/* шаги */
+.st{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.st .n{width:36px;height:36px;border-radius:50%;background:var(--sun);color:#2b1e00;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.st b{display:block}.st span{color:var(--mut);font-size:14px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:8px}
+.faq summary{font-weight:800;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:'＋';float:right;color:var(--mut)}
+.faq details[open] summary:after{content:'－'}
+.faq p{margin:10px 0 0;font-size:15px;color:#3a4654}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 18px 110px}
+.float{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;max-width:616px;margin:0 auto}
+.float a{box-shadow:0 8px 22px rgba(0,120,170,.35);margin:0}
+</style>
+</head>
+<body>
+
+<div class="hero"><div class="wrap">
+  <div class="tag">🌿 Личный каталог Atomy</div>
+  <h1>Человек открывает вашу ссылку и&nbsp;видит <em>вас</em></h1>
+  <p>Ваше фото, ваше имя и ваш WhatsApp, а под ними весь каталог Atomy Казахстан с ценами и PV. Клиент выбирает сам, а готовый заказ приходит вам.</p>
+  <a class="cta sun" id="go1" href="../anketa/?co=atomy">Хочу свой каталог</a>
+  <a class="cta ghost" href="./?p=marina" target="_blank" rel="noopener">Посмотреть пример →</a>
+</div></div>
+
+<main class="wrap">
+
+<section>
+  <h2>Как это выглядит глазами вашего клиента</h2>
+  <p class="sub">Пройдём вместе с ним, шаг за шагом.</p>
+  <div class="route">
+    <div class="rt"><div class="n">1</div><div><b>Открывает вашу ссылку</b><span>Сверху ваше фото и «С вами в Atomy». Нажимает «Обо мне · достижения» — видит ваш рассказ, достижения, отзывы и ваши видео прямо на странице.</span></div></div>
+    <div class="rt"><div class="n">2</div><div><b>Не теряется и всегда может вас найти</b><span>Кнопка «🧭 Гид по сайту» всегда на экране: показывает, где что лежит, и переводит в нужный раздел одним нажатием.</span></div></div>
+    <div class="rt"><div class="n">3</div><div><b>Выбирает сам</b><span>253 товара по группам, поиск, фото, цены до регистрации и для участников, PV. У популярных товаров описание: для чего и как применять. Готовые наборы и товары из Кореи.</span></div></div>
+    <div class="rt"><div class="n">4</div><div><b>Видит свою выгоду</b><span>Корзина сама считает сумму и показывает, сколько он сэкономит, если зарегистрируется.</span></div></div>
+    <div class="rt"><div class="n">5</div><div><b>Отправляет заказ вам</b><span>Одна кнопка — и у вас в WhatsApp готовый список: товары, количество, сумма.</span></div></div>
+    <div class="rt"><div class="n">6</div><div><b>Приходит на ваши встречи</b><span>В разделе «Акции и встречи» видит ваши мастер-классы и встречи, нажимает «➕ Иду» — и все видят, кто идёт. Там же акции Atomy и кнопка «🔔 Сообщать мне об акциях и встречах».</span></div></div>
+    <div class="rt"><div class="n">7</div><div><b>Задумывается о большем</b><span>Игра «Каким будет ваш сад через год?» и страница «Бизнес с Atomy» спокойно показывают, что это может дать ему и его будущему.</span></div></div>
+    <div class="rt"><div class="n">8</div><div><b>Регистрируется у вас</b><span>Нажимает «Зарегистрироваться и покупать дешевле» и видит: «Прежде чем зарегистрироваться, вы можете проконсультироваться». Пишет вам — и вы помогаете ему с первым заказом.</span></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Что меняется для вас</h2>
+  <p class="sub">То, что раньше отнимало время, каталог берёт на себя.</p>
+
+  <div class="gain"><div class="t"><i>📲</i>Вам всегда есть что отправить</div>
+  <p>Одна красивая ссылка вместо фото прайсов и длинных сообщений. Её удобно поставить в шапку профиля и в статус WhatsApp.</p></div>
+
+  <div class="gain"><div class="t"><i>🧾</i>Заказ приходит уже собранным</div>
+  <p>Список, количество, сумма. <b>Не нужно переспрашивать</b> и пересчитывать.</p></div>
+
+  <div class="gain"><div class="t"><i>🤝</i>Клиент возвращается именно к вам</div>
+  <p>Телефон запоминает вашу ссылку. Когда человек открывает каталог снова, <b>он снова видит вас</b>: заказы, вопросы и регистрация идут к вам.</p></div>
+
+  <div class="gain"><div class="t"><i>💬</i>Объяснять приходится меньше</div>
+  <p>Описания «для чего и как применять», наборы и поиск отвечают на первые вопросы. <b>К вам человек приходит уже с выбором.</b></p></div>
+
+  <div class="gain"><div class="t"><i>🌱</i>Новичку понятно с первого дня</div>
+  <p>Игра и страница «Бизнес с Atomy» объясняют, как всё устроено. <b>Вы показываете путь, а не рассказываете его каждый раз заново.</b></p></div>
+
+  <div class="gain"><div class="t"><i>🏆</i>Вас видно</div>
+  <p>Ваши достижения, отзывы клиентов и видео собраны в одном месте. Видео с YouTube показываются прямо на странице, из Instagram и TikTok открываются по ссылке. <b>Человек понимает, с кем он идёт.</b></p></div>
+
+  <div class="gain"><div class="t"><i>👥</i>Ваши встречи наполняются</div>
+  <p>Человек нажимает «➕ Иду» и пишет имя, все видят, кто уже идёт. <b>Хочется прийти туда, куда идут другие.</b></p></div>
+
+  <div class="gain"><div class="t"><i>🔗</i>Регистрация — так, как удобно вам</div>
+  <p>Хотите, чтобы люди регистрировались сами по вашей ссылке — она будет на странице. Любите регистрировать сами — выберите в анкете «пусть сначала пишут мне», и <b>человек сначала придёт к вам в WhatsApp</b>.</p></div>
+</section>
+
+<section>
+  <h2>Что внутри</h2>
+  <p class="sub">Всё это работает с телефона, без программ и программиста.</p>
+  <div class="grid">
+    <div class="f"><div class="ic">🙋</div><b>Ваша шапка</b><span>Фото, имя, «С вами в Atomy», WhatsApp</span></div>
+    <div class="f"><div class="ic">🏆</div><b>Обо мне</b><span>Рассказ, достижения, отзывы, видео</span></div>
+    <div class="f"><div class="ic">🛍️</div><b>Весь каталог</b><span>253 товара, цены и PV с atomy.kz</span></div>
+    <div class="f"><div class="ic">📖</div><b>Описания</b><span>Для чего и как применять</span></div>
+    <div class="f"><div class="ic">🎁</div><b>Готовые наборы</b><span>Витамины, уход, улыбка, дом</span></div>
+    <div class="f"><div class="ic">🇰🇷</div><b>Из Кореи</b><span>Цена в вонах и в тенге по курсу дня</span></div>
+    <div class="f"><div class="ic">🧺</div><b>Корзина</b><span>Сумма, PV и экономия с регистрацией</span></div>
+    <div class="f"><div class="ic">💚</div><b>Заказ в WhatsApp</b><span>Готовым списком прямо вам</span></div>
+    <div class="f"><div class="ic">📣</div><b>Акции и встречи</b><span>«➕ Иду» — видно, кто идёт</span></div>
+    <div class="f"><div class="ic">🌳</div><b>Игра «Ваш сад»</b><span>Каким будет путь через год</span></div>
+    <div class="f"><div class="ic">📈</div><b>Бизнес с Atomy</b><span>Уровни и мастера с официального сайта</span></div>
+    <div class="f"><div class="ic">✍️</div><b>Регистрация</b><span>Ваша ссылка и сначала разговор с вами</span></div>
+    <div class="f"><div class="ic">🧭</div><b>Гид по сайту</b><span>Человек не заблудится</span></div>
+    <div class="f"><div class="ic">💬</div><b>Связаться</b><span>WhatsApp, звонок и заявка с темой</span></div>
+    <div class="f"><div class="ic">⭐</div><b>Сохранить страницу</b><span>Значок на экране телефона</span></div>
+    <div class="f"><div class="ic">🎬</div><b>Мои видео</b><span>YouTube, Instagram, TikTok</span></div>
+  </div>
+</section>
+
+<section id="cena">
+  <h2>Сколько стоит</h2>
+  <p class="sub">Одна цена для всех. Без скрытых доплат.</p>
+  <div class="price">
+    <div class="first" id="firstTag">Цена первых — до 31 декабря</div>
+    <div class="row"><div><b>Подключение</b><small>один раз: оформляем ваш каталог за день</small></div><div><span class="sum" id="setup">4 990 ₸</span><span class="old" id="setupNote">с 1 января 9 990 ₸</span></div></div>
+    <div class="row"><div><b>Абонентская плата</b><small>каждый месяц, со второго месяца</small></div><div><span class="sum">2 990 ₸</span></div></div>
+  </div>
+  <div class="day">Это около 100 ₸ в день — меньше чашки кофе.</div>
+
+  <div class="inc">
+    <h3>Что входит в абонентскую плату</h3>
+    <ul>
+      <li>Ваш каталог работает каждый день, по вашей ссылке</li>
+      <li>Цены, новинки и акции обновляются с официального сайта, вам ничего делать не нужно</li>
+      <li>Курс воны к тенге для товаров из Кореи обновляется сам каждый день</li>
+      <li>Меняем по вашей просьбе: фото, текст о себе, достижения, отзывы, видео, ваши встречи</li>
+      <li>Все новые функции каталога появляются у вас без доплаты</li>
+      <li>Поддержка в WhatsApp, если что-то непонятно</li>
+    </ul>
+  </div>
+
+  <div class="soon"><b>🆕 Скоро, без доплаты</b>Помощник «Мои клиенты»: кто что заказал, у кого заканчивается продукт, кого поздравить. Каждое утро — короткий список «Кому написать сегодня» и готовое сообщение в одну кнопку.</div>
+</section>
+
+<section>
+  <h2>Как подключиться</h2>
+  <div class="st"><div class="n">1</div><div><b>Заполните анкету</b><span>Фото, имя, WhatsApp, пара строк о себе. С телефона за 5 минут.</span></div></div>
+  <div class="st"><div class="n">2</div><div><b>Оплатите подключение</b><span>Через Kaspi.</span></div></div>
+  <div class="st"><div class="n">3</div><div><b>Получите ссылку в WhatsApp</b><span>В течение дня. Отправляете клиентам и ставите в профиль.</span></div></div>
+  <a class="cta sky" id="go2" href="../anketa/?co=atomy">Заполнить анкету</a>
+</section>
+
+<section class="faq">
+  <h2>Вопросы</h2>
+  <details><summary>Мне нужно что-то уметь?</summary><p>Нет. Вы заполняете анкету с телефона, каталог оформляем мы. Если захотите что-то поменять — фото, текст, встречи, видео — просто напишите нам.</p></details>
+  <details><summary>Откуда цены и описания?</summary><p>Только с официального сайта atomy.kz. Мы ничего не придумываем и не меняем.</p></details>
+  <details><summary>Можно не показывать ссылку на регистрацию?</summary><p>Да. В анкете есть вопрос «Ссылку на регистрацию показывать клиентам?». Ответите «нет, пусть сначала пишут мне» — вместо ссылки у человека будет кнопка «Хочу зарегистрироваться», и он придёт к вам в WhatsApp.</p></details>
+  <details><summary>Видео не займут много места?</summary><p>Нет. Видео хранятся на YouTube, в Instagram или TikTok, а на странице только ссылка на них.</p></details>
+  <details><summary>Кто видит заказы моих клиентов?</summary><p>Только вы. Заказ уходит из каталога прямо в ваш WhatsApp, мы его не видим.</p></details>
+  <details><summary>А если я перестану платить?</summary><p>Каталог по вашей ссылке выключится. Захотите вернуться — включим снова, ссылка останется прежней.</p></details>
+  <details><summary>Есть ли условия для лидеров с командой?</summary><p>Да, напишите нам — расскажем, как подключить каталоги для всей команды.</p></details>
+</section>
+
+</main>
+
+<footer>Независимый сервис личных каталогов. Не является официальным сайтом Atomy.<br>Вопросы: <a id="sup" href="#" target="_blank" rel="noopener">написать в WhatsApp</a></footer>
+<div class="float"><a class="cta wa" id="go3" href="../anketa/?co=atomy">🌿 Хочу свой каталог</a></div>
+
+<script>
+{
+const SUP='77781436982';
+const $=id=>document.getElementById(id);
+if(new Date()>=new Date('2027-01-01T00:00:00+05:00')){$('setup').textContent='9 990 ₸';$('setupNote').remove();$('firstTag').remove()}
+const p=new URLSearchParams(location.search).get('p');
+if(p&&/^[a-z0-9_-]{1,40}$/i.test(p))['go1','go2','go3'].forEach(id=>$(id).href='../anketa/?co=atomy&p='+encodeURIComponent(p));
+$('sup').href='https://wa.me/'+SUP+'?text='+encodeURIComponent('Здравствуйте! Вопрос про личный каталог Atomy.');
+}
+</script>
+</body>
+</html>
