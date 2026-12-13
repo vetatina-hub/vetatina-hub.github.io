@@ -23,7 +23,9 @@ header svg{position:absolute;right:-30px;top:-10px;width:230px;opacity:.95}
 .search{margin-top:-30px;position:relative}
 .search input{width:100%;font-size:16px;padding:15px 18px 15px 46px;border-radius:30px;border:2px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 6px 18px #00b6f026}
 .search input:focus{outline:3px solid var(--fresh)}
-.search span{position:absolute;left:17px;top:50%;transform:translateY(-50%);line-height:1;font-size:18px;color:var(--mut)}
+.search span{position:absolute;left:17px;top:50%;transform:translateY(-50%);line-height:1;font-size:18px;color:var(--mut);pointer-events:none}
+.search input{padding-right:96px}
+.search button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;border-radius:24px;background:var(--fresh);color:#fff;font:800 15px inherit;font-family:inherit;padding:10px 14px;min-height:40px;cursor:pointer}
 h2{font-size:20px;margin:26px 0 12px}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .cat{border:0;border-radius:18px;padding:16px 14px;text-align:left;min-height:84px;color:#fff;font-weight:700;position:relative;overflow:hidden}
@@ -119,7 +121,7 @@ body.hb .fab{bottom:calc(84px + env(safe-area-inset-bottom))}
 </header>
 <div class="wrap">
  <div id="me"></div>
- <label class="search"><span>⌕</span><input id="q" type="search" placeholder="Найти: омега, витамин, протеин…" aria-label="Поиск по каталогу"></label>
+ <form class="search" id="qf" role="search" onsubmit="return false"><span>⌕</span><input id="q" type="search" enterkeyhint="search" placeholder="Найти: омега, витамин, протеин…" aria-label="Поиск по каталогу"><button type="submit" id="qgo">Найти</button></form>
  <h2>Готовые наборы</h2>
  <p class="hint" style="margin:-6px 0 10px">Не нужно разбираться во всём каталоге: выберите задачу и закажите набор целиком.</p>
  <div class="sets" id="sets"></div>
@@ -285,6 +287,7 @@ document.addEventListener('click',e=>{
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSh()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSh()});
 $('q').addEventListener('input',renderList);
+$('qf').addEventListener('submit',e=>{e.preventDefault();renderList();$('q').blur();const go=()=>scrollTo(0,$('ttl').getBoundingClientRect().top+scrollY-12);go();setTimeout(go,350)});
 try{const st=JSON.parse(sessionStorage.getItem('at_view')||'null');if(st){if(st.cat&&(GROUPS[st.cat]||st.cat==='Все товары'||st.cat==='Избранное'||st.cat==='Из Кореи'))cat=st.cat;if(st.q)$('q').value=st.q;window.__atY=st.y||0}}catch(e){}
 addEventListener('pagehide',()=>{try{sessionStorage.setItem('at_view',JSON.stringify({cat,q:$('q').value,y:scrollY}))}catch(e){}});
 if('scrollRestoration' in history)history.scrollRestoration='manual';
