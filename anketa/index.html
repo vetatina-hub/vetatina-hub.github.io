@@ -125,7 +125,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fresh)}
  <div class="hint" style="color:var(--mut)">По правилам Coral Club (п. 4.1.2) личную страницу в интернете может иметь только Дистрибьютор.</div>
 </section>
 <div class="err" id="err" role="alert"></div>
-<button class="cta" type="submit" id="go">Отправить анкету</button>
+<label class="chk"><input type="checkbox" id="agree"> Я согласен(на) на обработку моих персональных данных (имя, телефон, фото, город и то, что я указал(а) в анкете), чтобы создать и вести мою страницу. Данные не передаются третьим лицам, по просьбе удаляются.</label>
+ <button class="cta" type="submit" id="go">Отправить анкету</button>
 </div>
 </form>
 
@@ -204,6 +205,7 @@ $('f').addEventListener('submit',e=>{
  if(miss.length){$('err').textContent='Заполните: '+miss.map(m=>m[1]).join(', ');return}
  if(v('phone').replace(/\D/g,'').length<10){$('err').textContent='Проверьте номер WhatsApp';$('phone').focus();return}
  if(co==='coral'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){$('err').textContent='Проверьте e-mail';$('email').focus();return}
+ if(!$('agree').checked){$('err').textContent='Отметьте согласие на обработку персональных данных';return}
  if(co==='coral'&&!$('dist').checked){$('err').textContent='Отметьте, что вы в статусе Дистрибьютор Coral Club';return}
  if(!codeOk){$('err').textContent='Выберите свободный адрес страницы';$('code').focus();return}
  $('err').textContent='';$('go').disabled=true;$('go').textContent='Отправляю…';
