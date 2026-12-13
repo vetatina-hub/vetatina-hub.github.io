@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Анкета партнёра · личная страница</title>
+<meta name="claude:search" content="Общая анкета для партнёров Atomy и Coral Club: выбор компании, анкета с фото, оплата Kaspi (цена по компании), ссылка в WhatsApp; ответы уходят в бот Венеры.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f7f9;--card:#fff;--ink:#1f2933;--mut:#6b7280;--fresh:#2f6f8f;--line:#dfe6ee;--ok:#16a34a}
+body.atomy{--fresh:#00b6f0}
+body.coral{--fresh:#1b6f86}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--fresh);color:#fff;padding:22px 18px 26px;transition:background .3s}
+h1{font-size:clamp(28px,7.5vw,40px);line-height:1.08;margin:0 0 8px;font-weight:800;text-wrap:balance}
+header p{margin:0;max-width:42ch}
+main{max-width:600px;margin:0 auto;padding:6px 14px 40px}
+section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px}
+h2{font-size:19px;margin:0 0 4px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.st{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;font-size:13px;line-height:1.3;color:var(--mut)}
+.st b{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink);margin-bottom:6px;font-size:15px}
+.st.on{border-color:var(--fresh);color:var(--ink)}.st.on b{background:var(--fresh);color:#fff}
+.st.ok b{background:var(--ok);color:#fff}
+.cos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.co{border:2px solid var(--line);border-radius:16px;padding:14px 12px;background:#fff;text-align:left;font:700 17px Manrope,sans-serif;color:var(--ink);cursor:pointer;min-height:64px}
+.co small{display:block;font-weight:400;font-size:13px;color:var(--mut);margin-top:2px}
+.co[aria-pressed="true"]{border-color:var(--fresh);box-shadow:0 0 0 3px color-mix(in srgb,var(--fresh) 22%,transparent)}
+label{display:block;font-weight:700;margin-top:14px}
+label small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+input,textarea,select{width:100%;font:16px Manrope,sans-serif;border:2px solid var(--line);border-radius:12px;padding:12px;margin-top:6px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fresh)}
+.code{display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;margin-top:6px;background:#fff;overflow:hidden}
+.code span{padding:12px 0 12px 12px;color:var(--mut);white-space:nowrap;font-size:14px}
+.code input{border:0;margin:0;padding-left:2px}
+.hint{font-size:13px;margin-top:4px;min-height:1em}
+.ph{display:flex;align-items:center;gap:14px;margin-top:8px}
+.ph img{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--line);flex:none}
+.ph .pick{flex:1;border:2px dashed var(--line);border-radius:14px;padding:14px;text-align:center;font-weight:700;color:var(--fresh);cursor:pointer}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin-top:14px}
+.chk input{width:22px;height:22px;margin:2px 0 0;flex:none}
+.cta{display:block;width:100%;border:0;text-align:center;border-radius:18px;padding:16px;font:800 18px Manrope,sans-serif;margin-top:16px;min-height:52px;background:var(--fresh);color:#fff;cursor:pointer;text-decoration:none}
+.cta.kaspi{background:#f14635}.cta.line{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.cta:disabled{opacity:.6}
+.err{color:#b42318;font-weight:700;margin-top:10px;min-height:1em}
+.price{font-size:22px;font-weight:800;margin:6px 0}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header>
+ <h1 id="h1">Ваша личная страница партнёра</h1>
+ <p id="hp">Ваше фото, ваш номер и ваша ссылка. Клиент видит вас, а вопросы и заявки приходят вам в WhatsApp.</p>
+</header>
+<main>
+<div class="steps">
+ <div class="st on" id="s1"><b>1</b>Заполните анкету</div>
+ <div class="st" id="s2"><b>2</b>Оплатите подключение</div>
+ <div class="st" id="s3"><b>3</b>Ссылка придёт в WhatsApp</div>
+</div>
+
+<form id="f" novalidate>
+<section>
+ <h2>Ваша компания</h2>
+ <div class="cos">
+  <button type="button" class="co" data-co="atomy" aria-pressed="false">Atomy<small>каталог с ценами и заказом</small></button>
+  <button type="button" class="co" data-co="coral" aria-pressed="false">Coral Club<small>страница по правилам Coral</small></button>
+ </div>
+</section>
+
+<div id="rest" class="hide">
+<section>
+ <h2>Ваше фото</h2>
+ <div class="ph"><img id="pv" alt=""><label class="pick" for="photo" style="margin:0">📷 Выбрать фото<input id="photo" type="file" accept="image/*" class="hide"></label></div>
+ <div class="hint" style="color:var(--mut)">Лицо крупно, светлый фон, хороший свет.</div>
+</section>
+<section>
+ <h2>О вас</h2>
+ <label for="name">Имя и фамилия<small>Так вас увидят клиенты</small></label>
+ <input id="name" autocomplete="name">
+ <label for="phone">Номер WhatsApp<small id="phoneh"></small></label>
+ <input id="phone" type="tel" inputmode="tel" autocomplete="tel">
+ <div class="c-coral">
+  <label for="email">E-mail<small>По правилам Coral Club e-mail обязательно стоит на странице</small></label>
+  <input id="email" type="email" inputmode="email" autocomplete="email">
+ </div>
+ <label for="city" id="cityl"></label>
+ <input id="city">
+ <label for="about">Одна строка о себе<small id="abouth"></small></label>
+ <input id="about" maxlength="100">
+ <label for="bio">Обо мне<small id="bioh"></small></label>
+ <textarea id="bio"></textarea>
+ <label for="code">Адрес вашей страницы<small>Латинские буквы и цифры, например aigul или aigul-almaty</small></label>
+ <div class="code"><span id="pre">…/?p=</span><input id="code" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="30"></div>
+ <div class="hint" id="codeh"></div>
+</section>
+<section>
+ <h2>Если есть</h2>
+ <div class="c-atomy">
+  <label for="lvl">Ваш уровень в Atomy<small>Ваше фото встанет на эту ступень в игре</small></label>
+  <select id="lvl"><option value="">Не указывать</option><option>Торговый представитель</option><option>Агент</option><option>Специальный агент</option><option>Дилер</option><option>Эксклюзивный дистрибьютор</option><option>Мастер продаж</option><option>Бриллиантовый мастер</option><option>Мастер Шаронской розы</option><option>Стар мастер</option><option>Роял мастер и выше</option></select>
+ </div>
+ <label for="reg" id="regl"></label>
+ <input id="reg">
+ <div class="c-coral">
+  <label for="soc">Соцсети<small>Instagram, TikTok, Telegram: каждая ссылка с новой строки</small></label>
+  <textarea id="soc" style="min-height:80px"></textarea>
+ </div>
+ <label for="ev">Ваши встречи<small>Например: Суббота 11:00 — встреча для новичков</small></label>
+ <textarea id="ev" style="min-height:80px"></textarea>
+ <label for="sp">Кто вас пригласил</label>
+ <input id="sp">
+</section>
+<section class="c-coral">
+ <label class="chk"><input type="checkbox" id="dist"> Я в статусе Дистрибьютор Coral Club</label>
+ <div class="hint" style="color:var(--mut)">По правилам Coral Club (п. 4.1.2) личную страницу в интернете может иметь только Дистрибьютор.</div>
+</section>
+<div class="err" id="err" role="alert"></div>
+<button class="cta" type="submit" id="go">Отправить анкету</button>
+</div>
+</form>
+
+<section id="pay" class="hide">
+ <h2>✅ Анкета получена</h2>
+ <p>Осталось оплатить подключение:</p>
+ <div class="price" id="price"></div>
+ <p class="hint" style="color:var(--mut)" id="priceh"></p>
+ <a class="cta kaspi" href="https://pay.kaspi.kz/pay/pyquwzeb" target="_blank" rel="noopener">Оплатить в Kaspi</a>
+ <button class="cta line" id="paid">Я оплатил(а)</button>
+</section>
+
+<section id="done" class="hide">
+ <h2>🌿 Спасибо!</h2>
+ <p>Мы проверим оплату и пришлём ссылку на вашу страницу в WhatsApp в течение дня.</p>
+ <p class="hint" style="color:var(--mut)">Вопросы — <a id="help" target="_blank" rel="noopener">написать в поддержку</a>.</p>
+</section>
+</main>
+<script>
+{
+const API="https://worker-production-f06e697d.up.railway.app", SUP="77781436982";
+const $=id=>document.getElementById(id), v=id=>$(id).value.trim();
+const NEWYEAR=new Date()>=new Date('2027-01-01T00:00:00+05:00');
+/* Тексты по компаниям. Цены: Atomy 4 990 до 31.12, с 1 января 9 990; Coral сразу 9 990; дальше 2 990 в месяц у всех. */
+const CO={
+ atomy:{name:'Atomy',h1:'Личный каталог Atomy',hp:'Ваше фото, ваш номер, все товары с ценами и PV. Клиент выбирает сам, а готовый заказ приходит вам в WhatsApp.',
+  phone:'Сюда будут приходить заказы, например 8 777 123 45 67',city:['Город и центр',''],about:'Например: 5 лет в Atomy · Мастер «Шаронская роза»',
+  bio:'3–6 предложений своими словами: кто вы, почему Atomy, чем можете помочь',pre:'…?p=',reg:'Ссылка или ID для регистрации новых участников',
+  price:NEWYEAR?'9 990 ₸':'4 990 ₸',priceh:NEWYEAR?'Дальше 2 990 ₸ в месяц.':'<b style="color:var(--ink)">Цена первых — до 31 декабря.</b> С 1 января подключение 9 990 ₸. Дальше 2 990 ₸ в месяц.'},
+ coral:{name:'Coral Club',h1:'Личная страница партнёра Coral Club',hp:'Ваше фото и контакты, продукты с официальными описаниями, подбор по цели. Вопросы клиентов приходят вам в WhatsApp. Всё по правилам Coral Club.',
+  phone:'Сюда будут приходить вопросы клиентов, например 8 777 123 45 67',city:['Город','Один город, где вы живёте (так требуют правила Coral Club)'],about:'Например: 5 лет в Coral Club · Директор',
+  bio:'3–6 предложений своими словами: как пришли в Coral Club, чем продукт помог вам и семье, чем можете помочь',pre:'…?p=',reg:'Реферальная ссылка из личного кабинета',
+  price:'9 990 ₸',priceh:'Дальше 2 990 ₸ в месяц.'}
+};
+let co="", photo="", codeOk=false, tmr=0, sent="";
+function pick(c){
+ co=c;document.body.className=c;
+ document.querySelectorAll('.co').forEach(b=>b.setAttribute('aria-pressed',b.dataset.co===c));
+ const t=CO[c];
+ $('h1').textContent=t.h1;$('hp').textContent=t.hp;$('phoneh').textContent=t.phone;
+ $('cityl').innerHTML=t.city[0]+(t.city[1]?'<small>'+t.city[1]+'</small>':'');
+ $('abouth').textContent=t.about;$('bioh').textContent=t.bio;$('pre').textContent=t.pre;$('regl').textContent=t.reg;
+ document.querySelectorAll('.c-atomy').forEach(e=>e.classList.toggle('hide',c!=='atomy'));
+ document.querySelectorAll('.c-coral').forEach(e=>e.classList.toggle('hide',c!=='coral'));
+ $('rest').classList.remove('hide');$('err').textContent='';
+ $('help').href='https://wa.me/'+SUP+'?text='+encodeURIComponent('Здравствуйте! Вопрос по личной странице '+t.name+'.');
+}
+document.querySelectorAll('.co').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.co)));
+const qs=new URLSearchParams(location.search);
+if(CO[qs.get('co')])pick(qs.get('co'));
+const sp=qs.get('p');
+if(sp&&/^[a-z0-9_-]{1,40}$/i.test(sp))$('sp').value=sp;
+const TR={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'c',ч:'ch',ш:'sh',щ:'sh',ы:'y',э:'e',ю:'yu',я:'ya',ә:'a',ғ:'g',қ:'k',ң:'n',ө:'o',ұ:'u',ү:'u',һ:'h',і:'i'};
+const slug=s=>s.toLowerCase().split('').map(c=>TR[c]!==undefined?TR[c]:c).join('').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30);
+$('name').addEventListener('input',()=>{if(!$('code').dataset.own){$('code').value=slug(v('name').split(' ')[0]||'');checkCode()}});
+$('code').addEventListener('input',()=>{$('code').dataset.own=1;$('code').value=$('code').value.toLowerCase().replace(/[^a-z0-9-]/g,'');checkCode()});
+function checkCode(){
+ const c=v('code'),h=$('codeh');codeOk=false;clearTimeout(tmr);
+ if(c.length<3){h.textContent=c?'Минимум 3 знака':'';h.style.color='var(--mut)';return}
+ h.textContent='Проверяю…';h.style.color='var(--mut)';
+ tmr=setTimeout(()=>fetch(API+'/ap/code?c='+encodeURIComponent(c)).then(r=>r.json()).then(d=>{if(c!==v('code'))return;codeOk=!!d.free;h.textContent=d.free?'✓ Адрес свободен':d.bad?'Этот адрес нельзя, придумайте другой':'Этот адрес уже занят, добавьте город или цифру';h.style.color=d.free?'var(--ok)':'#b42318'}).catch(()=>{codeOk=true;h.textContent=''}),400);
+}
+$('photo').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;
+ const img=new Image(),u=URL.createObjectURL(f);
+ img.onload=()=>{const s=Math.min(1,800/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.82);$('pv').src=photo;URL.revokeObjectURL(u)};
+ img.onerror=()=>{$('err').textContent='Не получилось открыть фото, выберите другое'};img.src=u;
+});
+$('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!co){$('err').textContent='Выберите компанию';return}
+ const need=[['photo','фото'],['name','имя'],['phone','номер WhatsApp']];
+ if(co==='coral')need.push(['email','e-mail'],['city','город']);
+ need.push(['about','строку о себе'],['bio','текст «Обо мне»'],['code','адрес страницы']);
+ const miss=need.filter(([id])=>id==='photo'?!photo:!v(id));
+ if(miss.length){$('err').textContent='Заполните: '+miss.map(m=>m[1]).join(', ');return}
+ if(v('phone').replace(/\D/g,'').length<10){$('err').textContent='Проверьте номер WhatsApp';$('phone').focus();return}
+ if(co==='coral'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){$('err').textContent='Проверьте e-mail';$('email').focus();return}
+ if(co==='coral'&&!$('dist').checked){$('err').textContent='Отметьте, что вы в статусе Дистрибьютор Coral Club';return}
+ if(!codeOk){$('err').textContent='Выберите свободный адрес страницы';$('code').focus();return}
+ $('err').textContent='';$('go').disabled=true;$('go').textContent='Отправляю…';
+ const body={co,photo};['code','name','phone','about','bio','reg','city','ev','sp'].forEach(k=>body[k]=v(k));
+ if(co==='atomy')body.lvl=v('lvl');else{body.email=v('email');body.soc=v('soc')}
+ fetch(API+'/ap/anketa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.json()).then(d=>{
+  if(!d.ok){const why={code_taken:'Этот адрес уже занят, выберите другой',code_bad:'Адрес страницы: только латинские буквы и цифры',fields:'Проверьте имя, номер, e-mail и тексты о себе',photo:'Добавьте фото',photo_big:'Фото слишком большое, выберите другое',often:'Слишком много попыток, попробуйте через час'};throw new Error(why[d.reason]||'')}
+  sent=body.code;$('price').textContent=CO[co].price;$('priceh').innerHTML=CO[co].priceh;
+  $('f').classList.add('hide');$('pay').classList.remove('hide');$('s1').className='st ok';$('s2').className='st on';scrollTo({top:0,behavior:'smooth'});
+ }).catch(err=>{
+  $('go').disabled=false;$('go').textContent='Отправить анкету';
+  $('err').innerHTML=(err.message||'Не получилось отправить.')+(err.message?'':` <a href="https://wa.me/${SUP}?text=${encodeURIComponent('Здравствуйте! Не получается отправить анкету на личную страницу '+CO[co].name+'.')}" target="_blank" rel="noopener">Написать в поддержку</a>`);
+ });
+});
+$('paid').addEventListener('click',()=>{
+ $('paid').disabled=true;
+ fetch(API+'/ap/paid',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:sent})}).catch(()=>{}).finally(()=>{
+  $('pay').classList.add('hide');$('done').classList.remove('hide');$('s2').className='st ok';$('s3').className='st on';scrollTo({top:0,behavior:'smooth'});
+ });
+});
+}
+</script>
+</body>
+</html>
