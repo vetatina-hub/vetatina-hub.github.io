@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3554">
+<meta name="robots" content="noindex, nofollow">
+<title>Библиотека команды — видеоотзывы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="lib_data.js"></script>
+<style>
+:root{--ink:#132b3d;--muted:#5f7586;--line:#e2e8ee;--bg:#f5f3ef;--navy:#0f3554;--sea:#1b8a8f;--seasoft:#e2f3f2;--gold:#e0a43a;--goldsoft:#fdf3e1;--wa:#25d366;--green:#2e9e5b;--greensoft:#e4f5ea;--red:#c0392b;--redsoft:#fbe9e7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.45}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:620px;margin:0 auto;padding:0 14px}
+header{background:linear-gradient(150deg,var(--navy),#16506f 60%,var(--sea));color:#fff;padding:22px 0 18px;border-radius:0 0 26px 26px}
+header h1{margin:0;font-size:22px}
+header p{margin:6px 0 0;font-size:14px;opacity:.9}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px}
+nav .in{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav .in::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;font-weight:800;font-size:14px;cursor:pointer}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab .cnt{background:var(--gold);color:#2a1d00;border-radius:10px;padding:0 6px;margin-left:4px;font-size:12px}
+h2{font-size:19px;margin:14px 2px 8px}
+.lead{color:var(--muted);font-size:14px;margin:0 2px 12px}
+.inp{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff}
+.row{display:flex;gap:8px;margin-bottom:10px}
+.row>*{flex:1;min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.thumb{position:relative;border-radius:12px;overflow:hidden;background:#000 center/cover no-repeat;padding-top:56.25%;cursor:pointer;margin-bottom:10px}
+.thumb:after{content:'▶';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center}
+.thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.thumb.play:after{display:none}
+.kit{font-weight:800;font-size:16px;line-height:1.25}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:12px;font-weight:700;border-radius:10px;padding:3px 9px;background:var(--seasoft);color:var(--sea)}
+.chip.g{background:var(--greensoft);color:var(--green)}
+.chip.y{background:var(--goldsoft);color:#8a5a00}
+.chip.r{background:var(--redsoft);color:var(--red)}
+.chip.p{background:#eef0f4;color:var(--muted)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center;background:var(--seasoft);color:var(--sea);display:inline-block}
+.btn.wa{background:var(--wa);color:#fff;flex:1}
+.btn.main{background:var(--navy);color:#fff}
+.btn.ok{background:var(--green);color:#fff;flex:1}
+.btn.no{background:var(--redsoft);color:var(--red);flex:1}
+.btn.full{display:block;width:100%}
+.btn[disabled]{opacity:.5}
+.small{font-size:12px;color:var(--muted)}
+.rules{border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.rules b{display:block;margin-bottom:4px}
+.rules ul{margin:4px 0 0;padding-left:18px}
+.rg{background:var(--greensoft)}.ry{background:var(--goldsoft)}.rr{background:var(--redsoft)}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-weight:700;margin:12px 0;cursor:pointer}
+label.chk input{width:22px;height:22px;flex:none;margin-top:1px}
+.msg{border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.msg.ok{background:var(--greensoft);color:var(--green)}
+.msg.err{background:var(--redsoft);color:var(--red)}
+.empty{text-align:center;color:var(--muted);padding:26px 10px}
+.legend{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);margin:0 2px 12px}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 14px 40px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>🎬 Библиотека команды</h1><p id="sub">Видеоотзывы вашей команды — найти и отправить клиенту в одну кнопку</p></div></header>
+<nav><div class="wrap in" id="tabs"></div></nav>
+<main class="wrap" id="view"></main>
+<footer>Хранятся только ссылки на видео. Продукция Coral Club — биологически активные добавки к пище, а не лекарственные средства.<br>Вопросы: <a href="https://wa.me/77781436982" target="_blank" rel="noopener">поддержка в WhatsApp</a></footer>
+
+<script>
+const API='https://worker-production-f06e697d.up.railway.app';
+const SUPPORT='77781436982';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const Q=new URLSearchParams(location.search);
+const P=(Q.get('p')||'').toLowerCase(),K=Q.get('k')||'',DEMO=Q.get('demo')==='1';
+const KITS=window.LIB_KITS||[],GOALS=window.LIB_GOALS||[];
+let L={items:[],pending:[],mine:[],leader:false,team:''},TAB='lib',FK='',FG='',FS='';
+
+/* ===== Сервер ===== */
+async function api(path,body){
+  if(DEMO)return demo(path,body);
+  const r=await fetch(API+path+(body?'':(path.includes('?')?'&':'?')+'p='+encodeURIComponent(P)+'&k='+encodeURIComponent(K)),
+    body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({p:P,k:K},body))}:{});
+  let d={};try{d=await r.json()}catch(e){}
+  if(!r.ok&&!d.reason)d={ok:false,reason:'net'};
+  return d;
+}
+async function load(){
+  const d=await api('/ap/lib').catch(()=>({ok:false,reason:'net'}));
+  if(!d.ok){$('#view').innerHTML=`<div class="card empty">${d.reason==='key'?'🔒 Ссылка устарела или неверная.<br>Напишите в поддержку — пришлём новую.':'Не получилось загрузить библиотеку. Проверьте интернет и обновите страницу.'}<div class="btns" style="justify-content:center"><a class="btn wa" style="flex:none" href="https://wa.me/${SUPPORT}" target="_blank" rel="noopener">Написать в поддержку</a></div></div>`;return}
+  L={items:d.items||[],pending:d.pending||[],mine:d.mine||[],leader:!!d.leader,team:d.team||''};
+  $('#sub').textContent=L.team?'Видеоотзывы вашей команды — найти и отправить клиенту в одну кнопку':'Видеоотзывы — найти и отправить клиенту в одну кнопку';
+  tabs();show();
+}
+
+/* ===== Вкладки ===== */
+function tabs(){
+  const T=[['lib','🎬 Видео команды'],['add','➕ Добавить'],['mine','📋 Мои']];
+  if(L.leader)T.push(['mod','✅ На одобрение']);
+  $('#tabs').innerHTML=T.map(([k,t])=>`<button class="tab ${k===TAB?'on':''}" onclick="go('${k}')">${t}${k==='mod'&&L.pending.length?`<span class="cnt">${L.pending.length}</span>`:''}</button>`).join('');
+}
+function go(k){TAB=k;tabs();show();window.scrollTo({top:0})}
+function show(){({lib:vLib,add:vAdd,mine:vMine,mod:vMod})[TAB]()}
+
+/* ===== Видео ===== */
+function ytId(u){const m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:''}
+function light(i){return i.light==='green'?'<span class="chip g">🟢 можно на страницу</span>':'<span class="chip y">🟡 только лично</span>'}
+function clientText(i){return 'Здравствуйте! Посмотрите видеоотзыв о «'+i.kit+'»:\n'+i.url+'\n\nЭто личный опыт человека. Продукция Coral Club — БАД, не лекарство.'}
+function card(i,extra){
+  const id=ytId(i.url);
+  return `<div class="card">${id?`<div class="thumb" style="background-image:url('https://i.ytimg.com/vi/${id}/hqdefault.jpg')" onclick="play(this,'${id}')"></div>`:''}
+  <div class="kit">${esc(i.kit)}</div>
+  <div class="meta">${i.goal?`<span class="chip">${esc(i.goal)}</span>`:''}${extra||light(i)}</div>
+  ${id?'':`<div class="small" style="margin-top:6px;word-break:break-all">${esc(i.url)}</div>`}
+  ${extra?'':`<div class="btns"><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(clientText(i))}" target="_blank" rel="noopener">📤 Отправить клиенту</a>
+  <button class="btn" onclick="copy(this,${JSON.stringify(i.url).replace(/"/g,'&quot;')})">🔗 Ссылка</button>${id?'':`<a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener">▶ Открыть</a>`}</div>`}</div>`;
+}
+function play(el,id){if(el.classList.contains('play'))return;el.classList.add('play');el.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`}
+async function copy(b,t){try{await navigator.clipboard.writeText(t);b.textContent='✓ Скопировано'}catch(e){prompt('Скопируйте ссылку:',t)}}
+
+function vLib(){
+  const list=L.items.filter(i=>(!FK||i.kit===FK)&&(!FG||i.goal===FG)&&(!FS||(i.kit+' '+i.goal).toLowerCase().includes(FS.toLowerCase())));
+  const kits=[...new Set(L.items.map(i=>i.kit))].sort(),goals=[...new Set(L.items.map(i=>i.goal).filter(Boolean))].sort();
+  $('#view').innerHTML=`<h2>Видео команды</h2>
+  <div class="legend"><span>🟢 можно отправлять и ставить на свою открытую страницу</span><span>🟡 только лично клиенту — на открытую страницу не ставить</span></div>
+  ${L.items.length?`<input class="inp" id="fs" placeholder="Поиск: комплект или цель" value="${esc(FS)}" style="margin-bottom:10px">
+  <div class="row"><select class="inp" id="fk"><option value="">Все комплекты и продукты</option>${kits.map(k=>`<option ${k===FK?'selected':''}>${esc(k)}</option>`).join('')}</select>
+  <select class="inp" id="fg"><option value="">Все цели</option>${goals.map(g=>`<option ${g===FG?'selected':''}>${esc(g)}</option>`).join('')}</select></div>
+  <p class="small" style="margin:0 2px 10px">Найдено: ${list.length}</p>
+  ${list.map(i=>card(i)).join('')||'<div class="card empty">По этому выбору видео пока нет</div>'}`
+  :`<div class="card empty">В библиотеке команды пока нет видео.<br>Добавьте первое — оно появится у всей команды после одобрения.<div class="btns" style="justify-content:center"><button class="btn main" onclick="go('add')">➕ Добавить видео</button></div></div>`}`;
+  const fs=$('#fs');if(fs){fs.oninput=()=>{FS=fs.value;const p=fs.selectionStart;vLib();const n=$('#fs');n.focus();n.setSelectionRange(p,p)};
+    $('#fk').onchange=e=>{FK=e.target.value;vLib()};$('#fg').onchange=e=>{FG=e.target.value;vLib()}}
+}
+
+/* ===== Добавить ===== */
+function vAdd(){
+  $('#view').innerHTML=`<h2>Добавить видеоотзыв</h2>
+  <p class="lead">Видео появится у всей команды после одобрения лидера. Нужна только ссылка — YouTube, Instagram, TikTok, Telegram или Google Диск.</p>
+  <div class="card">
+    <input class="inp" id="aUrl" placeholder="Ссылка на видео (https://…)" inputmode="url" style="margin-bottom:10px">
+    <input class="inp" id="aKit" list="kits" placeholder="Комплект или продукт — начните вводить" style="margin-bottom:10px">
+    <datalist id="kits">${KITS.map(k=>`<option value="${esc(k)}">`).join('')}</datalist>
+    <select class="inp" id="aGoal"><option value="">Цель (можно не выбирать)</option>${GOALS.map(g=>`<option>${esc(g)}</option>`).join('')}</select>
+    <label class="chk"><input type="checkbox" id="aOk"> Человек на видео согласен, чтобы его видео показывали</label>
+    <button class="btn main full" id="aSend">Добавить в библиотеку</button>
+    <div id="aMsg"></div>
+  </div>
+  <h2>Какие видео подходят</h2>
+  <div class="rules rg"><b>🟢 Подходят</b>Личные ощущения: больше энергии, лучше сон, кожа чище, лёгкость, «почувствовала очищение».</div>
+  <div class="rules ry"><b>🟡 Подходят только для отправки лично</b>Рассказ про органы: «печень почистилась», «желудок стал лучше».</div>
+  <div class="rules rr"><b>🔴 Не подходят — не добавляйте</b><ul><li>названия болезней: «вылечила псориаз», «прошёл диабет»;</li><li>«отменила лекарства», «вместо таблеток»;</li><li>анализы «до и после».</li></ul>Продукция Coral Club — БАД, а не лекарство. Такие видео могут навредить человеку и нарушают правила компании.</div>
+  <div class="card"><b>У вас видео файлом, а не ссылкой?</b><p class="small" style="margin:6px 0 0">Пришлите его в поддержку — мы сами загрузим и добавим в библиотеку команды.</p>
+  <div class="btns"><a class="btn wa" href="https://wa.me/${SUPPORT}?text=${encodeURIComponent('Здравствуйте! Присылаю видеоотзыв для библиотеки команды. Комплект: ')}" target="_blank" rel="noopener">Отправить видео в WhatsApp</a></div></div>`;
+  $('#aSend').onclick=async()=>{
+    const url=$('#aUrl').value.trim(),kit=$('#aKit').value.trim(),goal=$('#aGoal').value,consent=$('#aOk').checked;
+    const err=t=>$('#aMsg').innerHTML=`<div class="msg err">${t}</div>`;
+    if(!/^https?:\/\//i.test(url))return err('Вставьте ссылку на видео — она начинается с https://');
+    if(!kit)return err('Выберите комплект или продукт');
+    if(!consent)return err('Без согласия человека на видео добавлять нельзя');
+    const b=$('#aSend');b.disabled=true;b.textContent='Отправляю…';
+    const d=await api('/ap/lib',{url,kit,goal,consent:true}).catch(()=>({ok:false,reason:'net'}));
+    b.disabled=false;b.textContent='Добавить в библиотеку';
+    if(!d.ok)return err(({url:'Ссылка не подходит — она должна начинаться с https://',consent:'Нужно согласие человека на видео',kit:'Выберите комплект или продукт',dup:'Такое видео уже есть в библиотеке команды',often:'Слишком много видео за день — попробуйте завтра',key:'Ссылка на библиотеку устарела — напишите в поддержку'})[d.reason]||'Не получилось отправить. Проверьте интернет и попробуйте ещё раз.');
+    $('#aUrl').value='';$('#aKit').value='';$('#aGoal').value='';$('#aOk').checked=false;
+    if(d.item){L.mine.unshift(d.item);if(d.item.status==='ok')L.items.unshift(d.item)}
+    $('#aMsg').innerHTML=`<div class="msg ok">${d.item&&d.item.status==='ok'?'✅ Видео добавлено в библиотеку команды.':'✅ Отправлено! Видео появится у команды после одобрения лидера. Статус — во вкладке «Мои».'}</div>`;
+  };
+}
+
+/* ===== Мои ===== */
+function vMine(){
+  const st=s=>s==='ok'?'<span class="chip g">✅ в библиотеке</span>':s==='no'?'<span class="chip r">❌ не принято</span>':'<span class="chip p">⏳ на проверке</span>';
+  $('#view').innerHTML=`<h2>Мои видео</h2><p class="lead">Что вы добавили и на каком оно этапе.</p>
+  ${L.mine.length?L.mine.map(i=>card(i,st(i.status))).join(''):'<div class="card empty">Вы ещё не добавляли видео</div>'}`;
+}
+
+/* ===== Лидер: одобрение ===== */
+function vMod(){
+  $('#view').innerHTML=`<h2>На одобрение</h2><p class="lead">Видео от вашей команды. Посмотрите и решите, брать ли в библиотеку. Сверьтесь с правилами во вкладке «Добавить».</p>
+  ${L.pending.length?L.pending.map(i=>`<div id="m${i.id}">${card(i,`<span class="chip p">от: ${esc(i.added_by)}</span>`).replace(/<\/div>$/,`<div class="btns"><button class="btn ok" onclick="mod(${i.id},true)">✅ Берём</button><button class="btn no" onclick="mod(${i.id},false)">❌ Нет</button>${ytId(i.url)?'':`<a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener">▶ Открыть</a>`}</div></div>`)}</div>`).join(''):'<div class="card empty">Новых видео на одобрение нет 🎉</div>'}`;
+}
+async function mod(id,ok){
+  const d=await api('/ap/lib/mod',{id,ok}).catch(()=>({ok:false}));
+  if(!d.ok){alert(d.reason==='not_leader'?'Одобрять может только лидер команды':'Не получилось. Проверьте интернет и попробуйте ещё раз.');return}
+  const i=L.pending.find(x=>x.id===id);L.pending=L.pending.filter(x=>x.id!==id);
+  if(ok&&i){i.status='ok';L.items.unshift(i)}
+  tabs();vMod();
+}
+
+/* ===== Демо без сервера: ?demo=1 ===== */
+let DM=null;
+function demo(path,body){
+  if(!DM)DM={items:[{id:1,url:'https://youtu.be/dQw4w9WgXcQ',kit:KITS[0]||'Комплект',goal:'Очищение',light:'green',status:'ok',added_by:'algazy',created:'2026-12-14'},{id:2,url:'https://www.instagram.com/reel/xxxx/',kit:KITS[3]||'Продукт',goal:'Антистресс и сон',light:'yellow',status:'ok',added_by:'aigul',created:'2026-12-14'}],
+    pending:[{id:3,url:'https://youtu.be/dQw4w9WgXcQ',kit:KITS[5]||'Продукт',goal:'',light:'yellow',status:'pending',added_by:'aigul',created:'2026-12-14'}],mine:[]};
+  if(path==='/ap/lib'&&!body)return Promise.resolve({ok:true,team:'algazy',leader:true,items:DM.items,pending:DM.pending,mine:DM.mine});
+  if(path==='/ap/lib')return Promise.resolve({ok:true,item:{id:Date.now(),url:body.url,kit:body.kit,goal:body.goal,light:'yellow',status:'pending',added_by:'demo',created:'2026-12-14'}});
+  return Promise.resolve({ok:true});
+}
+
+if(!DEMO&&(!P||!K)){$('#view').innerHTML=`<div class="card empty">🔒 Библиотека открывается по вашей личной ссылке.<br>Её присылают после подключения. Потеряли — напишите в поддержку.<div class="btns" style="justify-content:center"><a class="btn wa" style="flex:none" href="https://wa.me/${SUPPORT}" target="_blank" rel="noopener">Написать в поддержку</a></div></div>`}
+else load();
+</script>
+</body>
+</html>
