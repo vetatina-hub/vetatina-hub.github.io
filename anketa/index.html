@@ -105,11 +105,17 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fresh)}
  </div>
  <label for="reg" id="regl"></label>
  <input id="reg">
+ <label for="rshow">Ссылку на регистрацию показывать клиентам?<small>Многие лидеры любят регистрировать людей сами. Если выберете «нет», клиент сначала напишет вам.</small></label>
+ <select id="rshow"><option value="yes">Да, показывать (с надписью «Прежде чем зарегистрироваться, вы можете проконсультироваться»)</option><option value="no">Нет, пусть сначала пишут мне</option></select>
+ <label for="ach">Мои достижения<small>Каждое с новой строки. Например: 2023 — Мастер продаж · Поездка в Корею с компанией</small></label>
+ <textarea id="ach" style="min-height:80px"></textarea>
+ <label for="vid">Мои видео<small>Ссылки на YouTube, Instagram или TikTok, каждая с новой строки. Видео остаётся там, на странице оно откроется по ссылке</small></label>
+ <textarea id="vid" style="min-height:80px"></textarea>
  <div class="c-coral">
   <label for="soc">Соцсети<small>Instagram, TikTok, Telegram: каждая ссылка с новой строки</small></label>
   <textarea id="soc" style="min-height:80px"></textarea>
  </div>
- <label for="ev">Ваши встречи<small>Например: Суббота 11:00 — встреча для новичков</small></label>
+ <label for="ev">Ваши встречи<small>Каждая встреча с новой строки. Например: Суббота 11:00 — встреча для новичков. Клиенты смогут нажать «Иду»</small></label>
  <textarea id="ev" style="min-height:80px"></textarea>
  <label for="sp">Кто вас пригласил</label>
  <input id="sp">
@@ -201,7 +207,7 @@ $('f').addEventListener('submit',e=>{
  if(co==='coral'&&!$('dist').checked){$('err').textContent='Отметьте, что вы в статусе Дистрибьютор Coral Club';return}
  if(!codeOk){$('err').textContent='Выберите свободный адрес страницы';$('code').focus();return}
  $('err').textContent='';$('go').disabled=true;$('go').textContent='Отправляю…';
- const body={co,photo};['code','name','phone','about','bio','reg','city','ev','sp'].forEach(k=>body[k]=v(k));
+ const body={co,photo};['code','name','phone','about','bio','reg','city','ev','sp','ach','vid','rshow'].forEach(k=>body[k]=v(k));
  if(co==='atomy')body.lvl=v('lvl');else{body.email=v('email');body.soc=v('soc')}
  fetch(API+'/ap/anketa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.json()).then(d=>{
   if(!d.ok){const why={code_taken:'Этот адрес уже занят, выберите другой',code_bad:'Адрес страницы: только латинские буквы и цифры',fields:'Проверьте имя, номер, e-mail и тексты о себе',photo:'Добавьте фото',photo_big:'Фото слишком большое, выберите другое',often:'Слишком много попыток, попробуйте через час'};throw new Error(why[d.reason]||'')}
