@@ -18,7 +18,16 @@ button,input{font:inherit;color:inherit}
 .wrap{max-width:620px;margin:0 auto;padding:0 14px}
 header{background:linear-gradient(150deg,var(--navy),#16506f 60%,var(--sea));color:#fff;padding:20px 0 18px;border-radius:0 0 28px 28px}
 .who{display:flex;gap:14px;align-items:center}
-.ph{width:84px;height:84px;border-radius:50%;flex:none;background:rgba(255,255,255,.18) center/cover no-repeat;border:3px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800}
+.vid{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;margin-bottom:8px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ach{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.ach:last-child{border:0}
+.ach .ic{font-size:24px}
+.ach img{width:100%;border-radius:12px;margin-top:8px}
+.rev{font-size:14px}
+.rev .nm{font-weight:800;margin-top:8px}
+.sample{background:var(--goldsoft);border:1px dashed var(--gold);border-radius:14px;padding:12px;font-size:14px;color:#6b4a0e}
+.ph{width:96px;height:96px;border-radius:50%;flex:none;background:rgba(255,255,255,.18) center 18%/cover no-repeat;border:3px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800}
 .who h1{margin:0;font-size:22px;font-weight:800;line-height:1.2}
 .role{font-size:13px;opacity:.9;margin-top:3px}
 .city{font-size:13px;opacity:.8;margin-top:2px}
@@ -133,10 +142,10 @@ function head(){
 }
 
 /* ===== Вкладки ===== */
-const TABS=[['prod','Продукты'],['goal','Подбор по цели'],['how','Как это работает'],['who','Кто вы?'],['join','Вступить в клуб']];
+const TABS=[['prod','Продукты'],['goal','Подбор по цели'],['me','Обо мне'],['how','Возможности'],['rev','Отзывы'],['vid','Видео'],['who','Кто вы?'],['join','Вступить в клуб']];
 let TAB='prod';
 function tabs(){$('#tabs').innerHTML=TABS.map(([k,t])=>`<button class="tab ${k===TAB?'on':''}" onclick="go('${k}')">${t}</button>`).join('')}
-function go(k,opt){TAB=k;tabs();({prod:vProd,goal:vGoal,how:vHow,who:vWho,join:vJoin})[k](opt);const t=$('nav.tabs');if(window.scrollY>t.offsetTop)window.scrollTo({top:t.offsetTop})}
+function go(k,opt){TAB=k;tabs();({prod:vProd,goal:vGoal,me:vMe,how:vHow,rev:vRev,vid:vVid,who:vWho,join:vJoin})[k](opt);const t=$('nav.tabs');if(window.scrollY>t.offsetTop)window.scrollTo({top:t.offsetTop})}
 
 /* ===== Продукты ===== */
 let G='',Q='',GOAL='';
@@ -187,8 +196,41 @@ const HOW=[
  ['Премиум-потребитель','Чем больше вы покупаете и рекомендуете, тем больше кешбэк: при накоплении 500 баллов за личные покупки (личный объем) и покупке по вашей рекомендации (групповой объем) получите повышенный кешбэк — 10% от балловой стоимости заказов и новый статус премиум-потребителя.'],
  ['Директор','Следующая ступень — директор — позволяет получить дополнительные бонусы в виде 25% кешбэка с всех покупок и дополнительно от 10 до 25% от покупок тех, кто вступил в клуб по вашей рекомендации и указал вас как рекомендателя.']
 ];
+const OPP=[
+ ['🤝','Партнёрство','Партнерство с Coral Club — это собственный бизнес без классических предпринимательских рисков: финансовых вложений, неокупаемости, трудностей производства и логистики. С поддержкой опытных партнеров, следуя проверенным инструкциям, вы будете зарабатывать, рекомендуя продукт, которому доверяете.'],
+ ['🌿','Востребованный продукт','Основа бизнеса с Coral Club — качественные продукты для поддержания здоровья. Они эффективны и нравятся людям, поэтому покупатели приходят за ними снова и снова. Постоянные покупатели видят результаты, вдохновляются ими и рекомендуют продукт другим.'],
+ ['🌍','Готовая инфраструктура','Мы подготовили широкую продуктовую линейку, открыли офисы продаж в более чем 22 странах, решили операционные задачи и запустили интернет-магазин с доставкой по всему миру, чтобы ничего не отвлекало наших партнеров от продвижения продукта.'],
+ ['🧭','Опыт и поддержка наставника','Система партнерства Coral Club работает по правилу «Помоги стать успешным другому, чтобы самому добиться успеха». Партнеры и наставники передают новичкам накопленный опыт ведения бизнеса, это помогает совершать меньше ошибок и быстрее достигать результата.'],
+ ['✈️','События и путешествия','Несколько раз в году мы собираемся всей международной командой: знакомимся, делимся опытом, вдохновляем друг друга и просто радуемся жизни вместе. Эти встречи мотивируют нас продолжать учиться новому и расти профессионально']
+];
+function sample(t){return `<div class="sample">✍️ ${t}</div>`}
+function ytId(u){const m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:''}
+function video(v){const id=ytId(v.url);return `<div class="card">${id?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${id}" loading="lazy" allowfullscreen title="${esc(v.t)}"></iframe></div>`:''}<b>${esc(v.t)}</b>${v.src?`<div class="src">${esc(v.src)}</div>`:''}${id?'':`<div class="btns"><a class="btn" href="${esc(v.url)}" target="_blank" rel="noopener">Смотреть видео</a></div>`}</div>`}
+function vMe(){
+  const A=P.achievements||[],V=(P.videos||[]).filter(v=>v.kind==='achieve');
+  $('#view').innerHTML=`<h2>Обо мне</h2>
+  <div class="card"><div class="who" style="color:var(--ink)"><div class="ph" style="${P.photo?`background-image:url('${esc(P.photo)}')`:''};border-color:var(--seasoft)"></div><div><b style="font-size:18px">${esc(fullName)}</b><div class="src">Независимый Дистрибьютор Coral Club${P.city?' · '+esc(P.city):''}</div></div></div>
+  ${(P.bio||[]).length?(P.bio).map(p=>`<p style="font-size:14px;margin:12px 0 0">${esc(p)}</p>`).join(''):`<div style="margin-top:12px">${sample('Здесь будет рассказ о себе: как пришли в Coral Club, чем продукт помог вам и семье, почему этим занимаетесь.')}</div>`}</div>
+  <h2>Мои достижения</h2>
+  <div class="card">${A.length?A.map(a=>`<div class="ach"><div class="ic">${esc(a.ic||'🏆')}</div><div style="flex:1"><b>${esc(a.t)}</b>${a.d?`<div class="src">${esc(a.d)}</div>`:''}${a.img?`<img src="${esc(a.img)}" alt="">`:''}</div></div>`).join(''):sample('Здесь будут ваши достижения: статус в клубе, поездки, награды, события — с фото. Без цифр дохода: правила Coral запрещают обещания заработка.')}</div>
+  ${V.length?`<h2>Видео о достижениях</h2>${V.map(video).join('')}`:''}
+  ${waNum()?`<div class="btns"><a class="btn wa" href="${wa('Здравствуйте, '+firstName+'! Хочу узнать подробнее.')}" target="_blank" rel="noopener">Написать мне</a></div>`:''}`;
+}
+function vRev(){
+  const R=P.reviews||[];
+  $('#view').innerHTML=`<h2>Отзывы</h2><p class="lead">Опыт людей, которые пользуются продуктами. Продукция Coral Club — биологически активные добавки к пище, а не лекарственные средства.</p>
+  ${R.length?R.map(r=>`<div class="card rev">${r.img?`<img src="${esc(r.img)}" alt="" style="width:100%;border-radius:12px;margin-bottom:8px">`:''}«${esc(r.text)}»<div class="nm">${esc(r.name)}</div>${r.p?`<div class="src">${esc(r.p)}</div>`:''}</div>`).join(''):sample('Здесь будут отзывы ваших клиентов — текстом или скриншотом переписки, только с их согласия. Без слов «вылечил», «лекарство»: так требуют правила.')}`;
+}
+function vVid(){
+  const V=P.videos||[],pv=V.filter(v=>v.kind!=='achieve'),av=V.filter(v=>v.kind==='achieve');
+  $('#view').innerHTML=`<h2>Видео о продуктах</h2>${pv.length?pv.map(video).join(''):sample('Здесь будут видео о продуктах: официальные ролики Coral Club (со ссылкой на источник) или ваши собственные.')}
+  <h2>Видео о достижениях</h2>${av.length?av.map(video).join(''):sample('Здесь будут ваши видео: события, поездки, награждения.')}`;
+}
 function vHow(){
-  $('#view').innerHTML=`<h2>Как устроен клуб</h2><p class="lead">Тексты — с открытых страниц официального сайта Coral Club.</p>
+  $('#view').innerHTML=`<h2>Возможности Coral Club</h2><p class="lead">Тексты — с открытых страниц официального сайта Coral Club.</p>
+  <div class="card">${OPP.map(o=>`<div class="ach"><div class="ic">${o[0]}</div><div><b>${o[1]}</b><p style="margin:4px 0 0;font-size:14px;color:#2f4657">${o[2]}</p></div></div>`).join('')}
+  <div class="src" style="margin-top:8px">Источник: <a href="${OFFICIAL}/possibilities/" target="_blank" rel="noopener">«Возможности», coral-club.kz</a></div></div>
+  <h2>Как устроен клуб</h2>
   <div class="card">${HOW.map((h,n)=>`<div class="step"><div class="num">${n+1}</div><div><b>${h[0]}</b><p>${h[1]}</p></div></div>`).join('')}
   <div class="src">Источник: <a href="${OFFICIAL}/faq/conditionofregistration/" target="_blank" rel="noopener">«Условия регистрации», coral-club.kz</a></div></div>
   <div class="card"><b>Важно</b><p class="lead" style="margin:6px 0 0">Регистрируясь в Coral Club, вы становитесь участником дисконтной программы (как в любом магазине при регистрации дисконтной карты) и не становитесь сотрудником, служащим или юридическим представителем Coral Club.</p></div>
