@@ -225,7 +225,10 @@ function freeBlock(sum){
 }
 function waLink(text){return WA_PHONE?`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(text)}`:''}
 function regBtn(){return `<button class="btn reg" data-reg>Зарегистрироваться и покупать дешевле</button>`}
-function open(html){$('sh').innerHTML='<button class="x" data-x aria-label="Закрыть">✕</button>'+html;$('sheet').classList.add('open')}
+function open(html){$('sh').innerHTML='<button class="x" data-x aria-label="Закрыть">✕</button>'+html;$('sh').scrollTop=0;if(!$('sheet').classList.contains('open')){try{history.pushState({sh:1},'')}catch(e){}}$('sheet').classList.add('open')}
+function closeSh(){if(!$('sheet').classList.contains('open'))return;if(history.state&&history.state.sh){history.back()}else{$('sheet').classList.remove('open')}}
+function hideSh(){$('sheet').classList.remove('open');if(history.state&&history.state.sh){try{history.replaceState(null,'')}catch(e){}}}
+addEventListener('popstate',()=>{$('sheet').classList.remove('open')});
 function openProduct(c){
  const p=DATA.find(x=>x.c===c);if(!p)return;
  const d=p.d;
@@ -272,21 +275,25 @@ document.addEventListener('click',e=>{
  if(t.dataset.sa){const s=SETS.find(x=>x.id===t.dataset.sa);if(s){for(const c of s.codes){if(byC(c))cart[c]=(cart[c]||0)+1}save();renderList();renderBar();openCart()}return}
  if(t.dataset.c!==undefined){cat=t.dataset.c;$('q').value='';renderCats();renderList();$('ttl').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
  if(t.id==='openCart'){openCart();return}
- if(t.dataset.x!==undefined){$('sheet').classList.remove('open');return}
+ if(t.dataset.x!==undefined){closeSh();return}
  if(t.dataset.todo){const h=$('todo');if(h)h.textContent=t.dataset.todo==='wa'?'Номер WhatsApp для заказов добавим на следующем шаге.':'Партнёрскую ссылку добавим на следующем шаге.';return}
  if(t.dataset.a){cart[t.dataset.a]=(cart[t.dataset.a]||0)+1;save();renderList();renderBar();if($('sheet').classList.contains('open')&&$('sh').querySelector('.line'))openCart();return}
  if(t.dataset.m){const c=t.dataset.m;cart[c]--;if(cart[c]<=0)delete cart[c];save();renderList();renderBar();openCart();return}
  if(t.dataset.f){fav[t.dataset.f]=!fav[t.dataset.f];if(!fav[t.dataset.f])delete fav[t.dataset.f];save();renderCats();renderList();return}
  if(t.dataset.o){openProduct(t.dataset.o)}
 });
-$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('sheet').classList.remove('open')});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sheet').classList.remove('open')});
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSh()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSh()});
 $('q').addEventListener('input',renderList);
+try{const st=JSON.parse(sessionStorage.getItem('at_view')||'null');if(st){if(st.cat&&(GROUPS[st.cat]||st.cat==='Все товары'||st.cat==='Избранное'||st.cat==='Из Кореи'))cat=st.cat;if(st.q)$('q').value=st.q;window.__atY=st.y||0}}catch(e){}
+addEventListener('pagehide',()=>{try{sessionStorage.setItem('at_view',JSON.stringify({cat,q:$('q').value,y:scrollY}))}catch(e){}});
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 renderSets();renderCats();renderList();renderBar();
 const IM={};
 Promise.all([1,2,3].map(i=>fetch('imgs_'+i+'.json').then(r=>r.ok?r.json():{}).then(o=>Object.assign(IM,o)).catch(()=>{}))).then(()=>{
  for(const p of Object.values(GROUPS).flat()){if(IM[p.c])p.img=IM[p.c]}
  renderSets();renderList();
+ if(window.__atY){const y=window.__atY;window.__atY=0;requestAnimationFrame(()=>scrollTo(0,y))}
 });
 /* ===== пункты брата (14.12): гид, связаться, регистрация с консультацией, акции и встречи с «Иду», достижения, видео ===== */
 const API='https://worker-production-f06e697d.up.railway.app', SUP='77781436982';
@@ -317,7 +324,7 @@ function guide(){
  open(`<h3>🧭 Гид по сайту</h3><p class="hint">Нажмите на раздел — сразу перейдёте туда.</p>`+GUIDE.filter(g=>g[0]!=='me'||PM).map(g=>g[0]==='own'?`<a class="gd" href="usluga.html${PID?'?p='+encodeURIComponent(PID):''}" target="_blank" rel="noopener"><i>${g[1]}</i><div><b>${g[2]}</b><span>${g[3]}</span></div></a>`:`<button class="gd" data-gk="${g[0]}"><i>${g[1]}</i><div><b>${g[2]}</b><span>${g[3]}</span></div></button>`).join(''));
 }
 function guideGo(k){
- $('sheet').classList.remove('open');
+ hideSh();
  const sc=el=>el&&el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
  if(k==='sets')sc($('sets').previousElementSibling.previousElementSibling);
  else if(k==='game')location.href=document.querySelector('.gm').href;
