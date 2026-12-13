@@ -312,7 +312,7 @@ if(Object.keys(R).length)showRes();
 
 {let pid=new URLSearchParams(location.search).get('p');
  try{if(pid)localStorage.setItem('at_p',pid);else pid=localStorage.getItem('at_p')}catch(e){}
- if(pid&&/^[a-z0-9_-]{1,40}$/i.test(pid))fetch('partners.json').then(r=>r.ok?r.json():{}).then(all=>{const m=all[pid];if(!m)return;
+ if(pid&&/^[a-z0-9_-]{1,40}$/i.test(pid))fetch('partners.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(all=>all[pid]||fetch('https://worker-production-f06e697d.up.railway.app/ap/p/'+pid.toLowerCase()).then(r=>r.ok?r.json():null).catch(()=>null)).then(m=>{if(!m)return;
   WA=m.phone;PART=m;if(Object.keys(R).length)showRes();
   document.querySelector('a.bk').href='biznes.html?p='+encodeURIComponent(pid);
   $('ft').textContent='Вопросы: '+m.name+', WhatsApp +'+m.phone+'.';
