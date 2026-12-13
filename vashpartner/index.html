@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#23255e">
+<title>Ваш партнёр — личная страница для партнёров сетевых компаний</title>
+<meta name="description" content="Личная страница консультанта и помощник «Мои клиенты» для партнёров сетевых компаний. По правилам компании, с телефона, без программиста.">
+<meta property="og:title" content="Ваш партнёр — личная страница консультанта">
+<meta property="og:description" content="Клиенты приходят к вам, а не теряются на общем сайте компании.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1d3a;--muted:#646887;--line:#e5e4ee;--bg:#f7f5f1;--ind:#23255e;--ind2:#3b3f9a;--gold:#e0a43a;--goldsoft:#fdf3e1;--mint:#e3f4ef;--teal:#1b8a7a;--wa:#25d366;--pink:#fbe9ee;--red:#b8324f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+.hero{background:radial-gradient(120% 90% at 100% 0%,#4b4fb8 0%,transparent 55%),linear-gradient(160deg,var(--ind),#2c2f78);color:#fff;padding:34px 0 40px;border-radius:0 0 34px 34px}
+.logo{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.2px;background:rgba(255,255,255,.12);padding:7px 13px;border-radius:20px;font-size:14px}
+.hero h1{font-size:31px;line-height:1.15;margin:22px 0 12px;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{font-size:17px;opacity:.92;margin:0}
+.cta{display:block;width:100%;border:0;border-radius:16px;padding:15px 18px;font-weight:800;font-size:16px;cursor:pointer;text-align:center;text-decoration:none;margin-top:12px}
+.cta.gold{background:var(--gold);color:#2a1d00}
+.cta.ghost{background:rgba(255,255,255,.13);color:#fff}
+.cta.wa{background:var(--wa);color:#fff}
+.cta.ind{background:var(--ind);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{font-size:13px;background:rgba(255,255,255,.12);padding:6px 11px;border-radius:14px}
+section{padding:30px 0 4px}
+h2{font-size:24px;line-height:1.2;margin:0 0 6px;font-weight:800}
+.sub{color:var(--muted);margin:0 0 18px}
+.pain{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.pain .q{display:flex;gap:10px;align-items:flex-start;color:var(--red);font-weight:700;font-size:15px}
+.pain .q i{font-style:normal;font-size:20px;line-height:1.1}
+.pain .a{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:15px}
+.pain .a i{font-style:normal;font-size:20px;line-height:1.1}
+.pain .a b{color:var(--teal)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.f .ic{font-size:26px}
+.f b{display:block;font-size:15px;margin-top:6px;line-height:1.25}
+.f span{font-size:13px;color:var(--muted);display:block;margin-top:4px}
+.who{display:flex;flex-direction:column;gap:10px}
+.who .c{border-radius:20px;padding:18px;color:#fff}
+.who .c h3{margin:0 0 8px;font-size:18px}
+.who .c ul{margin:0;padding-left:18px;font-size:15px}
+.who .c li{margin-bottom:4px}
+.c1{background:linear-gradient(150deg,var(--teal),#14675c)}
+.c2{background:linear-gradient(150deg,var(--ind2),var(--ind))}
+.c3{background:linear-gradient(150deg,#c8862a,#9c5f12)}
+.steps{counter-reset:s}
+.st{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.st .n{width:36px;height:36px;border-radius:50%;background:var(--gold);color:#2a1d00;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.st b{display:block}
+.st span{color:var(--muted);font-size:14px}
+.rule{background:var(--mint);border-radius:20px;padding:18px;font-size:15px}
+.rule b{color:var(--teal)}
+.co{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.co span{background:#fff;border:1px solid var(--line);border-radius:14px;padding:7px 12px;font-weight:700;font-size:14px}
+.form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px}
+.inp{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;margin-top:10px}
+.lbl{font-size:13px;font-weight:700;color:var(--muted);margin-top:14px}
+.opt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.opt button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 12px;font-size:14px;font-weight:700;cursor:pointer}
+.opt button.on{background:var(--ind);color:#fff;border-color:var(--ind)}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:8px}
+.faq summary{font-weight:800;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:'＋';float:right;color:var(--muted)}
+.faq details[open] summary:after{content:'－'}
+.faq p{margin:10px 0 0;font-size:15px;color:#3a3d5c}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 18px 110px}
+.float{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;max-width:616px;margin:0 auto}
+.float a{box-shadow:0 8px 22px rgba(35,37,94,.35);margin:0}
+.miss{background:var(--goldsoft);border:1px dashed var(--gold);border-radius:12px;padding:10px;font-size:13px;margin-top:10px;color:#6b4a0e}
+</style>
+</head>
+<body>
+
+<div class="hero"><div class="wrap">
+  <div class="logo">🤝 Ваш партнёр</div>
+  <h1>Клиенты приходят <em>к вам</em>,<br>а не теряются на общем сайте компании</h1>
+  <p>Личная страница консультанта и помощник «Мои клиенты» для партнёров сетевых компаний. По правилам вашей компании. С телефона. Без программиста.</p>
+  <div class="chips"><span>📱 открывается с телефона</span><span>✅ по правилам компании</span><span>⚡ готово за 1–2 дня</span></div>
+  <a class="cta gold" href="#zayavka">Хочу такую страницу</a>
+  <a class="cta ghost" id="exampleBtn" href="https://vetatina-hub.github.io/zdorovie/?p=algazy" target="_blank" rel="noopener">Посмотреть пример →</a>
+</div></div>
+
+<main class="wrap">
+
+<section>
+  <h2>Знакомо?</h2>
+  <p class="sub">Это то, о чём партнёры говорят чаще всего. И как страница решает каждую боль.</p>
+
+  <div class="pain"><div class="q"><i>😔</i>«Отправляю ссылку на общий сайт компании — человек уходит, теряется или заказывает через другого консультанта»</div>
+  <div class="a"><i>✅</i><div><b>Ваша личная страница.</b> Ваше фото и имя сверху, а каждая кнопка «Задать вопрос» ведёт в ваш WhatsApp. Человек знает, кто его консультант, и возвращается к вам.</div></div></div>
+
+  <div class="pain"><div class="q"><i>😰</i>«Боюсь что-то выложить в интернет — вдруг нарушу правила компании, а там штрафы»</div>
+  <div class="a"><i>✅</i><div><b>Сделано по официальным правилам вашей компании.</b> Мы читаем правила до создания страницы: где запрещены цены и корзина — их нет, обязательная шапка и подписи — на месте. Вы спокойно отправляете ссылку.</div></div></div>
+
+  <div class="pain"><div class="q"><i>🤯</i>«Каждому объяснять с нуля, что взять, для чего, как принимать — не хватает времени»</div>
+  <div class="a"><i>✅</i><div><b>Подбор по цели и каталог с описаниями.</b> Человек сам выбирает, что его беспокоит — сон, суставы, иммунитет, кожа — и видит подходящие продукты с официальным описанием и способом применения. К вам он приходит уже с конкретным вопросом.</div></div></div>
+
+  <div class="pain"><div class="q"><i>🤷</i>«Новичок не понимает, как всё устроено и что ему это даёт, — и пропадает»</div>
+  <div class="a"><i>✅</i><div><b>«Мои возможности» и пошаговый путь.</b> Здоровье, скидка, кешбэк, своё дело — человек видит, что ему ближе, и идёт по шагам с галочками. Регистрация — с обязательными условиями компании и сначала консультация с вами.</div></div></div>
+
+  <div class="pain"><div class="q"><i>📩</i>«Заявки и вопросы теряются в переписке, не помню, кто что спрашивал»</div>
+  <div class="a"><i>✅</i><div><b>Заявка приходит готовым сообщением.</b> Имя, город, что интересует и даже название продукта — сразу в ваш WhatsApp. Кнопки «Гид по сайту» и «Связаться со мной» всегда под рукой.</div></div></div>
+
+  <div class="pain"><div class="q"><i>⏰</i>«Забываю напомнить о повторном заказе, поздравить с днём рождения — клиенты уходят»</div>
+  <div class="a"><i>✅</i><div><b>Помощник «Мои клиенты».</b> Каждое утро список: у кого заканчивается продукт, у кого день рождения, кому давно не писали. Готовое сообщение отправляется в одну кнопку.</div></div></div>
+
+  <div class="pain"><div class="q"><i>🙈</i>«Мне нечем себя показать: достижения, отзывы, видео разбросаны по телефону»</div>
+  <div class="a"><i>✅</i><div><b>Всё о вас — в одном месте.</b> «Обо мне», достижения с фото, отзывы клиентов, видео о продуктах и событиях, ваши встречи с кнопкой «✋ Я пойду».</div></div></div>
+
+  <div class="pain"><div class="q"><i>💸</i>«Свой сайт — дорого, долго и непонятно, нужен программист»</div>
+  <div class="a"><i>✅</i><div><b>Готово за 1–2 дня.</b> Вы присылаете фото, контакты и ссылку — мы делаем всё остальное и обновляем страницу, когда нужно. Сохраняется на экран телефона как приложение.</div></div></div>
+</section>
+
+<section>
+  <h2>Что внутри</h2>
+  <p class="sub">Всё, что получает ваш клиент, когда открывает вашу страницу.</p>
+  <div class="grid">
+    <div class="f"><div class="ic">🙋</div><b>Ваша шапка</b><span>Фото, имя, WhatsApp, телефон</span></div>
+    <div class="f"><div class="ic">🛍️</div><b>Каталог</b><span>Фото и описания с официального сайта</span></div>
+    <div class="f"><div class="ic">🎯</div><b>Подбор по цели</b><span>Сон, суставы, иммунитет и другие</span></div>
+    <div class="f"><div class="ic">🌱</div><b>Мои возможности</b><span>Что это даёт человеку и его будущему</span></div>
+    <div class="f"><div class="ic">🧩</div><b>Пошаговый путь</b><span>Для себя, скидка, кешбэк, команда</span></div>
+    <div class="f"><div class="ic">📣</div><b>Акции и события</b><span>Ваши встречи с «✋ Я пойду»</span></div>
+    <div class="f"><div class="ic">🏆</div><b>Обо мне</b><span>Достижения, отзывы, видео</span></div>
+    <div class="f"><div class="ic">🤝</div><b>Вступить</b><span>Ваша ссылка с условиями компании</span></div>
+    <div class="f"><div class="ic">🧭</div><b>Гид по сайту</b><span>Человек не заблудится</span></div>
+    <div class="f"><div class="ic">📲</div><b>Мои клиенты</b><span>Напоминания и готовые сообщения — только для вас</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Кому подходит</h2>
+  <div class="who">
+    <div class="c c1"><h3>🌿 Консультанту</h3><ul><li>Есть что отправить клиенту — красиво и по правилам</li><li>Клиенты пишут вам, а не теряются</li><li>Повторные заказы не забываются</li></ul></div>
+    <div class="c c2"><h3>👑 Лидеру</h3><ul><li>Страницы для всей команды в едином стиле</li><li>Новички сразу работают с готовым инструментом</li><li>Можно оставить только заявку — регистрируете людей сами</li></ul></div>
+    <div class="c c3"><h3>✨ Новичку</h3><ul><li>Не надо разбираться в продуктах наизусть</li><li>Страница объясняет за вас</li><li>Выглядите уверенно с первого дня</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>Для каких компаний</h2>
+  <div class="rule">Перед созданием страницы мы <b>читаем официальные правила вашей компании</b> для работы в интернете и делаем строго по ним. Если компания что-то запрещает — честно скажем и предложим то, что разрешено.
+    <div class="co"><span>Coral Club</span><span>Atomy</span><span>другая — напишите, проверим правила</span></div>
+  </div>
+  <p class="note">Сервис независимый и не является представителем этих компаний. Названия компаний принадлежат их владельцам.</p>
+</section>
+
+<section>
+  <h2>Как подключиться</h2>
+  <div class="steps">
+    <div class="st"><div class="n">1</div><div><b>Оставьте заявку</b><span>Расскажем о тарифах и ответим на вопросы</span></div></div>
+    <div class="st"><div class="n">2</div><div><b>Пришлите данные</b><span>Фото, контакты, город, реферальная ссылка, пара строк о себе</span></div></div>
+    <div class="st"><div class="n">3</div><div><b>Получите свою страницу</b><span>За 1–2 дня. Отправляете клиентам, ставите в Instagram и WhatsApp</span></div></div>
+  </div>
+</section>
+
+<section id="zayavka">
+  <h2>Оставить заявку</h2>
+  <p class="sub">Заявка откроется в WhatsApp — останется нажать «Отправить».</p>
+  <div class="form">
+    <input class="inp" id="n" placeholder="Ваше имя" autocomplete="name" style="margin-top:0">
+    <input class="inp" id="c" placeholder="Ваш город">
+    <div class="lbl">Компания</div>
+    <div class="opt" data-k="co"><button>Coral Club</button><button>Atomy</button><button>Другая</button></div>
+    <div class="lbl">Вы</div>
+    <div class="opt" data-k="st"><button>Консультант</button><button>Лидер с командой</button><button>Только начинаю</button></div>
+    <textarea class="inp" id="m" rows="2" placeholder="Вопрос или комментарий (необязательно)"></textarea>
+    <a class="cta wa" id="send" href="#">Отправить заявку в WhatsApp</a>
+    <div class="miss" id="noNum">Номер WhatsApp Business ещё не вписан.</div>
+  </div>
+</section>
+
+<section class="faq">
+  <h2>Вопросы</h2>
+  <details><summary>Это не нарушит правила моей компании?</summary><p>Мы делаем страницу только после проверки официальных правил компании. Например, где запрещены цены, корзина и маркетинг-план — их на странице нет, а обязательные данные в шапке и подписи есть. Ответственность за свою страницу по правилам несёт сам партнёр, поэтому каждую страницу вы смотрите и одобряете до отправки клиентам.</p></details>
+  <details><summary>Мне нужно что-то уметь?</summary><p>Нет. Вы присылаете фото, контакты и ссылку — страницу делаем мы. Обновления (новые видео, отзывы, события) тоже присылаете нам.</p></details>
+  <details><summary>Где будут храниться данные клиентов?</summary><p>В помощнике «Мои клиенты» — только на вашем телефоне. Мы их не видим и никуда не передаём.</p></details>
+  <details><summary>Можно ли для всей команды?</summary><p>Да. Для лидеров — страницы для команды в едином стиле. Условия обсуждаем в заявке.</p></details>
+  <details><summary>Сколько стоит?</summary><p>Оставьте заявку — пришлём тарифы для консультанта и лидера.</p></details>
+</section>
+
+</main>
+
+<footer>🤝 Ваш партнёр · личные страницы для партнёров сетевых компаний</footer>
+<div class="float"><a class="cta wa" href="#zayavka">💬 Оставить заявку</a></div>
+
+<script>
+const SUPPORT='77781436982'; // номер WhatsApp Business сервиса, только цифры: 7778...
+const $=s=>document.querySelector(s);
+const sel={};
+document.querySelectorAll('.opt').forEach(o=>o.onclick=e=>{if(e.target.tagName!=='BUTTON')return;sel[o.dataset.k]=e.target.textContent;[...o.children].forEach(b=>b.classList.toggle('on',b===e.target))});
+if(SUPPORT)$('#noNum').remove();
+$('#send').onclick=e=>{e.preventDefault();if(!SUPPORT){alert('Номер WhatsApp ещё не вписан');return}
+  const n=$('#n').value.trim(),c=$('#c').value.trim(),m=$('#m').value.trim();
+  const t=['Здравствуйте! Хочу личную страницу партнёра.',n&&'Имя: '+n,c&&'Город: '+c,sel.co&&'Компания: '+sel.co,sel.st&&'Я: '+sel.st,m&&'Комментарий: '+m].filter(Boolean).join('\n');
+  window.open('https://wa.me/'+SUPPORT+'?text='+encodeURIComponent(t),'_blank')};
+</script>
+</body>
+</html>
