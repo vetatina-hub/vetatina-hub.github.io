@@ -18,7 +18,7 @@ window.PARTNERS = {
     videos: [],         // {t:'Название', url:'https://youtu.be/...', kind:'product'|'achieve', src:'Источник: Coral Club'}
     events: [],         // {d:'20.12', t:'Форум ...', place:'Алматы', text:'...'} — кнопка «✋ Я пойду»
     joinMode: 'both',   // 'both' — консультация + реф. ссылка; 'contact' — только заявка, регистрирует сам консультант
-    support: '',        // ссылка на поддержку сервиса (WhatsApp), пусто — не показывать
+    support: 'https://wa.me/77781436982',        // ссылка на поддержку сервиса (WhatsApp), пусто — не показывать
     socials: [],
     ref: '',
     productLink: '',
