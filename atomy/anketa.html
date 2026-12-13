@@ -93,8 +93,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fresh)}
 <section id="pay" class="hide">
  <h2>✅ Анкета получена</h2>
  <p>Осталось оплатить подключение:</p>
- <div class="price">4 990 ₸</div>
- <p class="hint" style="color:var(--mut)">Дальше 2 990 ₸ в месяц.</p>
+ <div class="price" id="price">4 990 ₸</div>
+ <p class="hint" style="color:var(--mut)" id="priceh"><b style="color:var(--ink)">Цена первых — до 31 декабря.</b> С 1 января подключение 9 990 ₸. Дальше 2 990 ₸ в месяц.</p>
  <a class="cta kaspi" href="https://pay.kaspi.kz/pay/pyquwzeb" target="_blank" rel="noopener">Оплатить в Kaspi</a>
  <button class="cta line" id="paid">Я оплатил(а)</button>
  <div class="err" id="err2" role="alert"></div>
@@ -111,6 +111,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fresh)}
 const API="https://worker-production-f06e697d.up.railway.app", SUP="77781436982";
 const $=id=>document.getElementById(id), v=id=>$(id).value.trim();
 let photo="", codeOk=false, tmr=0, sent="";
+if(new Date()>=new Date('2027-01-01T00:00:00+05:00')){$('price').textContent='9 990 ₸';$('priceh').textContent='Дальше 2 990 ₸ в месяц.'}
 const sp=new URLSearchParams(location.search).get('p');
 if(sp&&/^[a-z0-9_-]{1,40}$/i.test(sp))$('sp').value=sp;
 const TR={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'c',ч:'ch',ш:'sh',щ:'sh',ы:'y',э:'e',ю:'yu',я:'ya',ә:'a',ғ:'g',қ:'k',ң:'n',ө:'o',ұ:'u',ү:'u',һ:'h',і:'i'};
