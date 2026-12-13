@@ -10,8 +10,12 @@ window.PARTNERS = {
     phone: '+7 778 292 55 18',
     email: '',
     city: '',
-    photo: '',
+    photo: 'p/algazy.webp',
     about: '',
+    bio: [],            // абзацы «Обо мне»
+    achievements: [],   // {ic:'🏆', t:'Статус Директор', d:'2024', img:'p/....jpg'}
+    reviews: [],        // {name:'Айгуль, Астана', text:'...', p:'продукт', img:'p/....jpg'} — только с согласия
+    videos: [],         // {t:'Название', url:'https://youtu.be/...', kind:'product'|'achieve', src:'Источник: Coral Club'}
     socials: [],
     ref: '',
     productLink: '',
