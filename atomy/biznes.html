@@ -79,7 +79,7 @@ footer{font-size:13px;color:var(--mut);padding:10px 16px 40px;text-align:center;
  <p>Как устроено партнёрство: от первой покупки для себя до уровней мастера. Всё по официальному плану вознаграждений Atomy Казахстан.</p>
 </header>
 <div class="wrap">
-<div id="mnt" style="display:none;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:14px;margin-top:14px;box-shadow:0 2px 12px rgba(0,0,0,.06)"><img id="mph" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none"><div><div style="font-size:13px;color:#6b7280">Ваш наставник в Atomy</div><b id="mnm" style="font-size:19px;display:block"></b><div id="mab" style="font-size:14px;color:#444"></div></div></div>
+<div id="mnt" style="display:none;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:14px;margin-top:14px;box-shadow:0 2px 12px rgba(0,0,0,.06)"><img id="mph" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none"><div><div style="font-size:13px;color:#6b7280">С вами в Atomy</div><b id="mnm" style="font-size:19px;display:block"></b><div id="mab" style="font-size:14px;color:#444"></div></div></div>
 <a class="cta" id="gmb" href="sad.html" style="background:linear-gradient(90deg,#2e9e6a,#00b6f0);color:#fff">🎮 Игра «Вырасти свой сад»: сравни пути за 1 минуту</a>
 <section id="put">
  <h2>Кто вы? Выберите свой путь</h2>
@@ -195,24 +195,24 @@ const PATHS=[
   ["Выберите готовый набор","Не нужно разбираться во всём каталоге.","./","Открыть каталог"],
   ["Сохраните любимые товары в ♡","Они будут в «Избранном», когда вернётесь.","./","В каталог"],
   ["Посмотрите экономию в корзине","Корзина покажет, сколько вы сэкономите с регистрацией.","./","В каталог"],
-  ["Отправьте первый заказ в WhatsApp","Заказ одной кнопкой приходит вашему консультанту.","./","Собрать заказ"]]},
+  ["Отправьте первый заказ в WhatsApp","Заказ одной кнопкой приходит вашему партнёру Atomy.","./","Собрать заказ"]]},
  {id:"gold",i:"🌟",n:"Постоянный покупатель",s:"Покупаю регулярно",c:"#d08a1f",badge:"Постоянный покупатель 🌟",steps:[
   ["Составьте свою корзину на месяц","То, что заканчивается каждый месяц: витамины, паста, кофе.","./","Открыть каталог"],
-  ["Закажите, как вам удобно","Можно и без регистрации: напишите консультанту, он всё оформит сам.",null,null],
-  ["Попросите напоминать о повторном заказе","Консультант подскажет, когда товар заканчивается.",null,null],
+  ["Закажите, как вам удобно","Можно и без регистрации: напишите вашему партнёру Atomy, он всё оформит сам.",null,null],
+  ["Попросите напоминать о повторном заказе","Ваш партнёр Atomy подскажет, когда товар заканчивается.",null,null],
   ["Поделитесь каталогом с близким человеком","Пусть тоже покупает по цене участника.",null,null]]},
  {id:"new",i:"🌱",n:"Новичок в бизнесе",s:"Хочу попробовать",c:"#2e9e6a",badge:"Старт сделан 🚀",steps:[
   ["Соберите первую корзину на 10 000 PV","С этого начинается партнёрство.","#s1","Шкала PV"],
   ["Разберитесь, как работают две ветки","Уровень считается по меньшей ветке.","#s2","Две ветки"],
   ["Отправьте каталог 3 знакомым","Ваша личная ссылка, заказы приходят вам.",null,null],
   ["Помогите первому человеку зарегистрироваться","Он покупает дешевле, его PV в вашей структуре.",null,null],
-  ["Встретьтесь с наставником","Обсудите свой план на первый месяц.",null,null]]},
+  ["Встретьтесь с тем, кто вас пригласил","Обсудите свой план на первый месяц.",null,null]]},
  {id:"master",i:"👑",n:"Хочу стать мастером",s:"Строю свою команду",c:"#c2557a",badge:"Курс на мастера 👑",steps:[
   ["Посмотрите лестницу мастеров","Уровни и поощрения Atomy.","#s4","Лестница"],
   ["Поставьте цель: уровень и срок","Например, Мастер продаж за 6 месяцев.",null,null],
   ["Растите обе ветки","Смотрите на меньшую ветку: по ней растёт уровень.","#s2","Две ветки"],
   ["Каждую неделю: каталог получают 5 новых людей","Отмечайте, кому отправили.",null,null],
-  ["Составьте план с наставником","Наставник поможет с первыми партнёрами.",null,null]]}];
+  ["Составьте план вместе с тем, кто вас пригласил","Он поможет с первыми партнёрами.",null,null]]}];
 let pk=null,dn={};try{dn=JSON.parse(localStorage.getItem('at_path')||'{}')}catch(e){}
 const saveP=()=>{try{localStorage.setItem('at_path',JSON.stringify(dn))}catch(e){}};
 function drawWho(){$('who').innerHTML=PATHS.map(p=>`<button class="wb" style="background:${p.c}" data-w="${p.id}" aria-pressed="${p.id===pk}"><i>${p.i}</i><b>${esc(p.n)}</b><span>${esc(p.s)}</span></button>`).join('')}
@@ -221,7 +221,7 @@ function drawPath(){const p=PATHS.find(x=>x.id===pk);if(!p){$('path').innerHTML=
  $('path').innerHTML=`<b>${esc(p.n)}: ${k} из ${p.steps.length}</b><div class="pbar"><i style="width:${k/p.steps.length*100}%"></i></div>
  ${p.steps.map((s,i)=>`<div class="stp ${d[i]?'done':''} ${!d[i]&&i>nx&&nx>=0?'lock':''}"><button class="ck" data-k="${i}" aria-pressed="${!!d[i]}" aria-label="Отметить шаг ${i+1}">${d[i]?'✓':''}</button><div><b>${i+1}. ${esc(s[0])}</b><p>${esc(s[1])}</p>${s[2]?`<a href="${s[2]==='./'?catLink():s[2]}">${esc(s[3])} →</a>`:''}</div></div>`).join('')}
  <div class="badge ${all?'on':''}">Значок получен: ${esc(p.badge)}<br><span style="font-weight:600">Готовы к следующему шагу?</span></div>
- <a class="cta wa" href="https://wa.me/${PHONE}?text=${encodeURIComponent('Здравствуйте! Я на пути «'+p.n+'», выполнено '+k+' из '+p.steps.length+'. Хочу обсудить следующий шаг.')}" target="_blank" rel="noopener">Обсудить с наставником</a>`}
+ <a class="cta wa" href="https://wa.me/${PHONE}?text=${encodeURIComponent('Здравствуйте! Я на пути «'+p.n+'», выполнено '+k+' из '+p.steps.length+'. Хочу обсудить следующий шаг.')}" target="_blank" rel="noopener">Обсудить в WhatsApp</a>`}
 function catLink(){const a=document.querySelector('a.back');return a?a.getAttribute('href'):'./'}
 $('who').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;pk=b.dataset.w;drawWho();drawPath()});
 $('path').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const d=dn[pk]||(dn[pk]=[]);d[+b.dataset.k]=!d[+b.dataset.k];saveP();drawPath()});
