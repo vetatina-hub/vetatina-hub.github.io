@@ -93,7 +93,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fresh)}
  <input id="about" maxlength="100">
  <label for="bio">Обо мне<small id="bioh"></small></label>
  <textarea id="bio"></textarea>
- <label for="code">Адрес вашей страницы<small>Латинские буквы и цифры, например aigul или aigul-almaty</small></label>
+ <label for="code">Адрес вашей страницы<small>Подставится сам из имени и фамилии. Если такой уже есть, подберём свободный. Можно изменить: только латинские буквы и цифры</small></label>
  <div class="code"><span id="pre">…/?p=</span><input id="code" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="30"></div>
  <div class="hint" id="codeh"></div>
 </section>
@@ -181,13 +181,38 @@ const sp=qs.get('p');
 if(sp&&/^[a-z0-9_-]{1,40}$/i.test(sp))$('sp').value=sp;
 const TR={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'c',ч:'ch',ш:'sh',щ:'sh',ы:'y',э:'e',ю:'yu',я:'ya',ә:'a',ғ:'g',қ:'k',ң:'n',ө:'o',ұ:'u',ү:'u',һ:'h',і:'i'};
 const slug=s=>s.toLowerCase().split('').map(c=>TR[c]!==undefined?TR[c]:c).join('').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30);
-$('name').addEventListener('input',()=>{if(!$('code').dataset.own){$('code').value=slug(v('name').split(' ')[0]||'');checkCode()}});
-$('code').addEventListener('input',()=>{$('code').dataset.own=1;$('code').value=$('code').value.toLowerCase().replace(/[^a-z0-9-]/g,'');checkCode()});
+function cands(){
+ const w=v('name').trim().split(/\s+/).map(slug).filter(Boolean),c=slug(v('city')).split('-')[0];
+ if(!w.length)return[];
+ const f=w[0],l=w[1]||'',fl=l?f+'-'+l:f,o=[fl];
+ if(c)o.push(fl+'-'+c);
+ if(l)o.push(f+'-'+l[0]);
+ for(let i=2;i<10;i++)o.push(fl+i);
+ return[...new Set(o.map(x=>x.slice(0,30)))].filter(x=>x.length>=3);
+}
+let atok=0;
+function autoCode(){
+ if($('code').dataset.own)return;
+ const list=cands(),h=$('codeh'),t=++atok;clearTimeout(tmr);codeOk=false;
+ if(!list.length){$('code').value='';h.textContent='';return}
+ $('code').value=list[0];h.textContent='Подбираю адрес…';h.style.color='var(--mut)';
+ tmr=setTimeout(async()=>{
+  for(const c of list){
+   let d;try{d=await fetch(API+'/ap/code?c='+encodeURIComponent(c)).then(r=>r.json())}catch(e){if(t===atok){codeOk=true;h.textContent=''}return}
+   if(t!==atok)return;
+   if(d.free){$('code').value=c;codeOk=true;h.textContent=c===list[0]?'✓ Адрес свободен':'✓ Адрес '+list[0]+' уже занят, подобрали свободный';h.style.color='var(--ok)';return}
+  }
+  h.textContent='Не удалось подобрать, впишите адрес сами';h.style.color='#b42318';
+ },500);
+}
+$('name').addEventListener('input',autoCode);
+$('city').addEventListener('input',autoCode);
+$('code').addEventListener('input',()=>{$('code').dataset.own=1;atok++;$('code').value=$('code').value.toLowerCase().replace(/[^a-z0-9-]/g,'');checkCode()});
 function checkCode(){
  const c=v('code'),h=$('codeh');codeOk=false;clearTimeout(tmr);
  if(c.length<3){h.textContent=c?'Минимум 3 знака':'';h.style.color='var(--mut)';return}
  h.textContent='Проверяю…';h.style.color='var(--mut)';
- tmr=setTimeout(()=>fetch(API+'/ap/code?c='+encodeURIComponent(c)).then(r=>r.json()).then(d=>{if(c!==v('code'))return;codeOk=!!d.free;h.textContent=d.free?'✓ Адрес свободен':d.bad?'Этот адрес нельзя, придумайте другой':'Этот адрес уже занят, добавьте город или цифру';h.style.color=d.free?'var(--ok)':'#b42318'}).catch(()=>{codeOk=true;h.textContent=''}),400);
+ tmr=setTimeout(()=>fetch(API+'/ap/code?c='+encodeURIComponent(c)).then(r=>r.json()).then(d=>{if(c!==v('code'))return;codeOk=!!d.free;h.textContent=d.free?'✓ Адрес свободен':d.bad?'Этот адрес нельзя, придумайте другой':'Этот адрес уже занят, добавьте фамилию, город или цифру';h.style.color=d.free?'var(--ok)':'#b42318'}).catch(()=>{codeOk=true;h.textContent=''}),400);
 }
 $('photo').addEventListener('change',e=>{
  const f=e.target.files[0];if(!f)return;
