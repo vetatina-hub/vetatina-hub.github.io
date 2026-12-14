@@ -72,6 +72,25 @@ footer{font-size:13px;color:var(--mut);padding:10px 16px 40px;text-align:center;
 .sw{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--bg);padding:10px 0;margin-top:4px}
 .sw a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:16px;font-weight:800;text-decoration:none;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
 .sw a.on{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.co{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:14px}
+.co h2{margin:0 0 4px;font-size:20px}.co>p{margin:0;color:var(--mut);font-size:15px}
+.cof{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.cof div{position:relative;overflow:hidden;border-radius:18px;padding:14px 12px 12px;color:#fff;background:linear-gradient(135deg,#00b6f0,#0087b8);box-shadow:0 6px 16px #0087b833;min-height:104px}
+.cof div:nth-child(2){background:linear-gradient(135deg,#0a9fd6,#0b5f97)}
+.cof div:nth-child(3){background:linear-gradient(135deg,#ffcf4a,#f0a10f);color:#3a2a00;box-shadow:0 6px 16px #f0a10f40}
+.cof div:nth-child(4){background:linear-gradient(135deg,#1fc1c9,#0a87a8)}
+.cof div::after{content:"";position:absolute;right:-26px;bottom:-26px;width:84px;height:84px;border-radius:50%;background:#ffffff26}
+.cof i{position:absolute;right:10px;top:10px;font-style:normal;font-size:24px;line-height:1}
+.cof b{display:block;font-size:30px;font-weight:800;line-height:1.05;margin-top:16px;position:relative}
+.cof span{display:block;font-size:13px;line-height:1.3;opacity:.95;position:relative;font-weight:600}
+.mbt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mbt a{display:inline-flex;align-items:center;min-height:36px;border-radius:12px;padding:6px 12px;font-weight:800;font-size:14px;text-decoration:none}.mw{background:#25d366;color:#06351a}.mo{border:2px solid var(--line);color:var(--ink);background:var(--bg)}
+.cob{width:100%;min-height:48px;border:2px solid #00b6f0;background:transparent;color:light-dark(#0087b8,#00b6f0);border-radius:16px;font-weight:800;font-size:16px;font-family:inherit;cursor:pointer}
+.codlg{border:0;padding:0;width:min(760px,100%);max-width:100%;max-height:92vh;margin:auto auto 0;border-radius:24px 24px 0 0;background:var(--card);color:var(--ink)}
+.codlg::backdrop{background:#0008}
+.codlg .in{padding:18px 18px 28px;position:relative}
+.codlg h2{margin:0 40px 8px 0;font-size:22px}.codlg h3{margin:16px 0 6px;font-size:18px}
+.cox{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:24px;cursor:pointer}
+.cocmp{display:grid;gap:10px;margin:10px 0}.cocmp div{background:var(--bg);border-radius:16px;padding:12px}.cocmp p{margin:4px 0 0;font-size:14px}.cocmp .hl{background:#00b6f0;color:#fff}
 h3{font-size:18px;margin:16px 0 4px}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .facts div{background:var(--bg);border-radius:16px;padding:12px}.facts b{display:block;font-size:26px;font-weight:800;color:light-dark(var(--leaf),var(--fresh));line-height:1.1}.facts span{font-size:14px;color:var(--mut)}
@@ -99,29 +118,30 @@ h3{font-size:18px;margin:16px 0 4px}
  <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="140" cy="60" r="70" fill="#fff" opacity=".18"/><circle cx="170" cy="150" r="45" fill="#fff" opacity=".22"/><circle cx="80" cy="40" r="26" fill="#fff" opacity=".3"/><circle cx="105" cy="130" r="14" fill="#fff" opacity=".35"/></svg>
  <a href="./">← Каталог Atomy</a>
  <h1>Бизнес с Atomy</h1>
- <p>Что такое Atomy, чем выгоден её маркетинг и как шаг за шагом прийти к доходу. По официальному плану вознаграждений Atomy.</p>
+ <p>Чем выгоден маркетинг Atomy и как шаг за шагом прийти к доходу. По официальному плану вознаграждений Atomy.</p>
 </header>
 <div class="wrap">
-<nav class="sw" aria-label="Раздел"><a href="./">🛍 Товары</a><a class="on" aria-current="page" href="#">💼 Бизнес</a></nav>
-<div id="mnt" style="display:none;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:14px;margin-top:14px;box-shadow:0 2px 12px rgba(0,0,0,.06)"><img id="mph" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none"><div><div style="font-size:13px;color:#6b7280">С вами в Atomy</div><b id="mnm" style="font-size:19px;display:block"></b><div id="mab" style="font-size:14px;color:#444"></div></div></div>
-<section id="chto">
- <h2>Что такое Atomy</h2>
+<div id="mnt" style="display:none;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-top:14px;box-shadow:0 2px 12px rgba(0,0,0,.06)"><img id="mph" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none"><div><div style="font-size:13px;color:var(--mut)">С вами в Atomy</div><b id="mnm" style="font-size:19px;display:block"></b><div id="mab" style="font-size:14px;color:var(--mut)"></div><div class="mbt"><a id="mwa" class="mw" target="_blank" rel="noopener">Написать в WhatsApp</a><a id="mob" class="mo" hidden>Обо мне · достижения</a></div></div></div>
+<section class="co" aria-labelledby="coh">
+ <h2 id="coh">Что такое Atomy</h2>
+ <p>Корейская компания с 2009 года. Абсолютное качество по абсолютной цене.</p>
+ <div class="cof"><div><i aria-hidden="true">🌍</i><b>59</b><span>стран мира</span></div><div><i aria-hidden="true">👥</i><b>16+ млн</b><span>участников</span></div><div><i aria-hidden="true">🏆</i><b>№1</b><span>в Корее и в Азии</span></div><div><i aria-hidden="true">📈</i><b>7-е</b><span>место в мире по товарообороту</span></div></div>
+ <button class="cob" type="button" onclick="document.getElementById('codlg').showModal()">Подробнее о компании →</button>
+</section>
+<dialog id="codlg" class="codlg" aria-labelledby="codh" onclick="if(event.target===this)this.close()"><div class="in">
+ <button class="cox" type="button" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button>
+ <h2 id="codh">О компании Atomy</h2>
  <p><b>Atomy — глобальный интернет-магазин</b> корейской компании. Основана в 2009 году, основатель — доктор Пак Хан Гиль.</p>
- <div class="facts">
-  <div><b>59</b><span>стран мира</span></div>
-  <div><b>16+ млн</b><span>участников</span></div>
-  <div><b>№1</b><span>в Корее и в Азии</span></div>
-  <div><b>7-е</b><span>место в мире по товарообороту</span></div>
- </div>
+ <p>Работает в 59 странах мира, более 16 миллионов участников. №1 в Корее и в Азии, 7-е место в мире по товарообороту.</p>
  <h3>Абсолютное качество по абсолютной цене</h3>
  <p>Это философия компании, на ней строится весь товарооборот. Берётся лучшее в своём сегменте — <b>премиальный класс по низкой цене</b>.</p>
- <div class="cmp">
+ <div class="cocmp">
   <div><b>Обычные маркетплейсы</b><p>Много похожих товаров, качество выбираешь по отзывам и надеешься, что повезёт.</p></div>
   <div class="hl"><b>Atomy</b><p>Товар может быть один, но лучший. Например, одна зубная щётка: с ионами золота, антибактериальная, по самой низкой цене. Поэтому покупают не глядя.</p></div>
  </div>
  <p>Продукция повседневного спроса: пасты, щётки, шампуни, порошки, витамины. Закончилась паста, понравилась — человек покупает снова. Поэтому повторные покупки идут сами.</p>
-</section>
-
+</div></dialog>
+<nav class="sw" aria-label="Раздел"><a href="./">🛍 Товары</a><a class="on" aria-current="page" href="#">💼 Бизнес</a></nav>
 <section id="plus">
  <h2>Преимущества маркетинга Atomy</h2>
  <ol class="adv">
@@ -296,7 +316,7 @@ $('join').href='https://wa.me/'+WA+'?text='+encodeURIComponent(joinTxt);
 {let pid=new URLSearchParams(location.search).get('p');
  try{if(pid)localStorage.setItem('at_p',pid);else pid=localStorage.getItem('at_p')}catch(e){}
  if(pid&&/^[a-z0-9_-]{1,40}$/i.test(pid))fetch('partners.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(all=>all[pid]||fetch('https://worker-production-f06e697d.up.railway.app/ap/p/'+pid.toLowerCase()).then(r=>r.ok?r.json():null).catch(()=>null)).then(m=>{if(!m)return;
-  PHONE=m.phone;drawPath();$('mnm').textContent=m.name;$('mab').textContent=m.about||'';if(m.photo){$('mph').src=m.photo;$('mph').alt=m.name}else $('mph').remove();$('mnt').style.display='flex';$('join').href='https://wa.me/'+m.phone+'?text='+encodeURIComponent(joinTxt);
+  PHONE=m.phone;drawPath();$('mnm').textContent=m.name;$('mab').textContent=m.about||'';if(m.photo){$('mph').src=m.photo;$('mph').alt=m.name}else $('mph').remove();$('mnt').style.display='flex';$('mwa').href='https://wa.me/'+m.phone+'?text='+encodeURIComponent('Здравствуйте, '+m.name.split(' ')[0]+'! Пишу со страницы «Бизнес с Atomy».');{const o=$('mob');o.hidden=false;o.textContent='Обо мне · достижения';o.href='./?p='+encodeURIComponent(pid)+'#obo'}$('join').href='https://wa.me/'+m.phone+'?text='+encodeURIComponent(joinTxt);
   {const f=m.name.split(' ')[0];$('join').textContent='Хочу в команду к '+(/[ая]$/.test(f)?f.slice(0,-1)+'е':f);}
   document.querySelectorAll('a[href="./"]').forEach(a=>a.href='./?p='+encodeURIComponent(pid));
   document.querySelector('footer').lastChild.textContent=' Вопросы: '+m.name+', WhatsApp +'+m.phone+'.';
