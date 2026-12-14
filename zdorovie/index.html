@@ -153,6 +153,26 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:26px 14px 40p
 .ev{display:flex;gap:12px}
 .ev .dt{background:var(--goldsoft);color:#8a5a00;border-radius:12px;padding:8px;text-align:center;font-weight:800;min-width:58px;font-size:13px;line-height:1.2}
 footer{padding-bottom:120px}
+/* черновик 15.12: два раздела */
+nav.tabs .in{display:block;overflow:visible}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px}
+.seg button{border:0;border-radius:12px;padding:10px 6px;font-weight:800;font-size:15px;background:transparent;color:var(--navy);cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips .tab{padding:7px 11px;font-size:13px}
+.bigpick .row{display:flex;gap:14px;align-items:center}
+.bigpick .pick{margin-top:10px;font-size:17px;padding:12px}
+.bigpick .ic{font-size:30px!important}
+.bigpick b{font-size:17px!important;margin-bottom:2px!important}
+.bigpick{padding:14px!important;margin-bottom:10px!important}
+body.home .fab.g{display:none}
+.bigpick .pick.bz{background:var(--gold);color:#fff}
+.bigpick{display:block;background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px 16px;margin-bottom:12px;cursor:pointer}
+.bigpick .ic{font-size:38px}
+.bigpick b{display:block;font-size:18px;margin-bottom:4px}
+.bigpick span{font-size:13px;color:var(--muted)}
+.bigpick .arr{margin-left:auto;font-size:22px;font-weight:800;color:var(--sea)}
+.bigpick.biz{border-color:var(--gold);background:var(--goldsoft)}
 </style>
 </head>
 <body>
@@ -193,6 +213,7 @@ function head(){
   <div class="contacts">
     ${waNum()?`<a class="chip wa" href="${wa('Здравствуйте, '+firstName+'! Хочу задать вопрос.')}" target="_blank" rel="noopener">💬 WhatsApp</a><a class="chip" href="tel:+${waNum()}">📞 ${esc(P.phone)}</a>`:''}
     ${P.email?`<a class="chip" href="mailto:${esc(P.email)}">✉️ ${esc(P.email)}</a>`:''}
+    <button class="chip" onclick="go('me')">🙋 Обо мне</button>
     <button class="chip" onclick="saveHelp()">⭐ Сохранить страницу</button>
     ${(P.socials||[]).map(s=>`<a class="chip" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join('')}
   </div>
@@ -200,27 +221,55 @@ function head(){
 }
 
 /* ===== Вкладки ===== */
-const TABS=[['prod','Продукты'],['goal','Подбор по цели'],['how','Мои возможности'],['news','Акции и события'],['me','Обо мне'],['rev','Отзывы'],['vid','Видео'],['who','Кто вы?'],['join','Вступить в клуб']];
-const GUIDE={prod:['🛍️','Все продукты с описаниями и способом применения'],goal:['🎯','Выберите, что вас беспокоит, — покажем подходящие продукты'],how:['🌱','Что клуб может дать вам и вашему будущему'],news:['📣','Акции, новые события и встречи'],me:['🙋','Кто я, мои достижения'],rev:['💬','Что говорят люди'],vid:['🎬','Видео о продуктах и о достижениях'],who:['🧩','Пошаговый путь: для себя, дисконт, кешбэк, команда'],join:['🤝','Как вступить в клуб и получить −20%']};
+/* ЧЕРНОВИК 15.12: меню из двух разделов (предложение Алгазы). ?r=biznes / ?r=produkt открывает раздел сразу. */
+const TABS=[['home','Выбор раздела'],['goal','Подбор по цели'],['prod','Каталог'],['rev','Отзывы и видео'],['news','Акции и события'],['join','Купить со скидкой −20%'],['how','Мои возможности'],['who','Кто вы?'],['steps','Первые шаги'],['ach','Достижения'],['me','Обо мне'],['vid','Видео']];
+const SECS={p:{t:'🌿 Продукция',tabs:['goal','prod','rev','news','join']},b:{t:'💼 Бизнес',tabs:['how','who','steps','ach']}};
+let SEC=localStorage.getItem('cc_sec')||'';
+const GUIDE={home:['🏠','Продукция или бизнес — выберите, что вам интересно'],steps:['🚀','С чего начать: шаги на первую неделю'],ach:['🏆','Достижения, события и поездки команды'],prod:['🛍️','Все продукты с описаниями и способом применения'],goal:['🎯','Выберите, что вас беспокоит, — покажем подходящие продукты'],how:['🌱','Что клуб может дать вам и вашему будущему'],news:['📣','Акции, новые события и встречи'],me:['🙋','Кто я, мои достижения'],rev:['💬','Что говорят люди'],vid:['🎬','Видео о продуктах и о достижениях'],who:['🧩','Пошаговый путь: для себя, дисконт, кешбэк, команда'],join:['🤝','Как вступить в клуб и получить −20%']};
 let TAB='prod';
 function tabs(){
-  $('#backRow').innerHTML=(TAB==='prod'&&!GOAL)?'':`<button class="back" onclick="navBack()">← Назад</button><span class="here">${GUIDE[TAB][0]} ${TABS.find(t=>t[0]===TAB)[1]}</span>`;
-  $('#tabs').innerHTML=TABS.map(([k,t])=>`<button class="tab ${k===TAB?'on':''}" onclick="go('${k}')">${t}</button>`).join('');
-  const on=$('#tabs .tab.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
+  $('nav.tabs').classList.toggle('hide',TAB==='home');document.body.classList.toggle('home',TAB==='home');
+  if(TAB==='home'){$('#backRow').innerHTML='';$('#tabs').innerHTML='';return}
+  $('#backRow').innerHTML=`<button class="back" onclick="navBack()">← Назад</button><span class="here">${GUIDE[TAB][0]} ${TABS.find(t=>t[0]===TAB)[1]}</span>`;
+  const S=SECS[SEC]||SECS.p;
+  $('#tabs').innerHTML=`<div class="seg">${Object.entries(SECS).map(([s,o])=>`<button class="${s===SEC?'on':''}" onclick="go(SECS.${s}.tabs[0])">${o.t}</button>`).join('')}</div>
+  <div class="chips">${S.tabs.map(k=>`<button class="tab ${k===TAB?'on':''}" onclick="go('${k}')">${GUIDE[k][0]} ${TABS.find(t=>t[0]===k)[1]}</button>`).join('')}</div>`;
+}
+function vHome(){
+  $('#view').innerHTML=`<h2>Что вас интересует? 👇</h2><p class="lead">Нажмите на кнопку — покажу только нужное. Переключиться можно в любой момент.</p>
+  <div class="bigpick" onclick="go('goal')"><div class="row"><div class="ic">🌿</div><div><b>Продукция</b><span>Для себя и семьи: подбор по цели, каталог, отзывы, скидка −20%</span></div></div><button class="btn main full pick">🌿 Продукция →</button></div>
+  <div class="bigpick biz" onclick="go('how')"><div class="row"><div class="ic">💼</div><div><b>Бизнес с Coral Club</b><span>Как это устроено, первые шаги, достижения команды</span></div></div><button class="btn main full pick">💼 Бизнес →</button></div>`;
+}
+function vSteps(){
+  $('#view').innerHTML=`<h2>Первые шаги</h2><p class="lead">Что сделать в первую неделю, чтобы начать.</p>
+  ${sample('Сюда встанет «Старт за 7 дней»: шаги по дням с галочками, готовые сообщения для знакомых и сценарии видео. Собираю отдельно, покажу.')}
+  <div class="btns"><button class="btn main" onclick="go('who')">Какой путь мне подходит?</button>${waNum()?`<a class="btn wa" href="${wa('Здравствуйте, '+firstName+'! Хочу узнать, с чего начать в Coral Club.')}" target="_blank" rel="noopener">Спросить ${esc(firstName)}, с чего начать</a>`:''}</div>`;
+}
+function vAch(){
+  const A=P.achievements||[],V=(P.videos||[]).filter(v=>v.kind==='achieve');
+  $('#view').innerHTML=`<h2>Достижения</h2>
+  <div class="card">${A.length?A.map(a=>`<div class="ach"><div class="ic">${esc(a.ic||'🏆')}</div><div style="flex:1"><b>${esc(a.t)}</b>${a.d?`<div class="src">${esc(a.d)}</div>`:''}${a.img?`<img src="${esc(a.img)}" alt="">`:''}</div></div>`).join(''):sample('Здесь будут достижения: статус в клубе, поездки, награды, события — с фото. Без цифр дохода: правила Coral запрещают обещания заработка.')}</div>
+  <h2>Видео о достижениях</h2>${V.length?V.map(video).join(''):sample('Здесь будут видео: события, поездки, награждения.')}
+  <div class="btns"><button class="btn" onclick="go('me')">🙋 Обо мне</button></div>`;
+}
+function vRev2(){
+  vRev();const pv=(P.videos||[]).filter(v=>v.kind!=='achieve');
+  $('#view').insertAdjacentHTML('beforeend',`<h2>Видео о продуктах</h2>${pv.length?pv.map(video).join(''):sample('Здесь будут видео о продуктах: официальные ролики Coral Club (со ссылкой на источник) или ваши собственные.')}`);
 }
 /* ===== «Назад»: и кнопка на экране, и кнопка телефона ===== */
 let skipPop=false,pendingGo=null;
-function navBack(){if(history.state&&history.state.n>0)history.back();else go('prod')}
+function navBack(){if(history.state&&history.state.n>0)history.back();else go('home')}
 window.addEventListener('popstate',e=>{
   if(skipPop){skipPop=false;if(pendingGo){const g=pendingGo;pendingGo=null;go(g[0],g[1])}return}
   if($('#sheet').style.display==='block'){closeSheet(true);return}
-  const s=e.state||{};GOAL=s.goal||'';go(s.tab||'prod',s.opt,'pop');
+  const s=e.state||{};GOAL=s.goal||'';go(s.tab||'home',s.opt,'pop');
 });
 function go(k,opt,mode){
   if(skipPop){pendingGo=[k,opt];return}
   if(mode!=='pop'){const n=(history.state&&history.state.n)||0;const st={tab:k,goal:GOAL,opt:opt??null,n:mode==='replace'?n:n+1};
     if(mode==='replace'||(history.state&&history.state.tab===k&&!history.state.sheet))history.replaceState(st,'');else history.pushState(st,'')}
-  TAB=k;tabs();({prod:vProd,goal:vGoal,me:vMe,how:vHow,news:vNews,rev:vRev,vid:vVid,who:vWho,join:vJoin})[k](opt);const t=$('nav.tabs');if(window.scrollY>t.offsetTop)window.scrollTo({top:t.offsetTop})}
+  for(const s in SECS)if(SECS[s].tabs.includes(k)){SEC=s;localStorage.setItem('cc_sec',s)}
+  TAB=k;tabs();({home:vHome,steps:vSteps,ach:vAch,prod:vProd,goal:vGoal,me:vMe,how:vHow,news:vNews,rev:vRev2,vid:vVid,who:vWho,join:vJoin})[k](opt);const t=$('nav.tabs');if(window.scrollY>t.offsetTop)window.scrollTo({top:t.offsetTop})}
 
 /* ===== Продукты ===== */
 let G='',Q='',GOAL='';
@@ -375,7 +424,8 @@ function vNews(){
 /* ===== Гид по сайту ===== */
 function guide(){
   $('#sheetIn').innerHTML=`<button class="x" onclick="closeSheet()">← Назад</button><h3>🧭 Гид по сайту</h3><p class="lead" style="margin-top:8px">Нажмите на раздел — сразу перейдёте туда.</p>
-  ${TABS.map(([k,t])=>`<div class="gd" onclick="closeSheet();go('${k}')"><div class="ic">${GUIDE[k][0]}</div><div><b>${t}</b><span>${GUIDE[k][1]}</span></div></div>`).join('')}
+  ${Object.values(SECS).map(o=>`<h4 style="margin:14px 0 2px">${o.t}</h4>`+o.tabs.map(k=>`<div class="gd" onclick="closeSheet();go('${k}')"><div class="ic">${GUIDE[k][0]}</div><div><b>${TABS.find(t=>t[0]===k)[1]}</b><span>${GUIDE[k][1]}</span></div></div>`).join('')).join('')}
+  <div class="gd" onclick="closeSheet();go('me')"><div class="ic">🙋</div><div><b>Обо мне</b><span>${GUIDE.me[1]}</span></div></div>
   <div class="gd" onclick="closeSheet();contact()"><div class="ic">💬</div><div><b>Связаться со мной</b><span>Задать вопрос или оставить заявку</span></div></div>
   <div class="gd" onclick="closeSheet();saveHelp()"><div class="ic">⭐</div><div><b>Сохранить страницу</b><span>Значок на экране телефона, чтобы не терять</span></div></div>
   ${SERVICE?``:`<!--`}<a class="gd" href="${SERVICE}" target="_blank" rel="noopener" style="text-decoration:none"><div class="ic">✨</div><div><b>Хочу такую же страницу</b><span>Для партнёров: как сделать свою</span></div></a>${SERVICE?``:`-->`}`;
@@ -429,7 +479,9 @@ function saveHelp(){
   $('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(link);$('#copyBtn').textContent='Скопировано ✓'}catch(e){prompt('Скопируйте ссылку:',link)}};
 }
 
-head();if(!restore()){const s=history.state;if(s&&s.tab){GOAL=s.goal||'';go(s.tab,s.opt,'replace')}else go('prod',null,'replace')}
+head();if(!restore()){const s=history.state,r=new URLSearchParams(location.search).get('r');
+  if(r==='biznes')go('how',null,'replace');else if(r==='produkt')go('goal',null,'replace');
+  else if(s&&s.tab){GOAL=s.goal||'';go(s.tab,s.opt,'replace')}else go(SECS[SEC]?SECS[SEC].tabs[0]:'home',null,'replace')}
 </script>
 </body>
 </html>
