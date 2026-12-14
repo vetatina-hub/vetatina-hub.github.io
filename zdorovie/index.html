@@ -29,13 +29,14 @@
       var own={about:d.about||'',bio:lines(d.bio),
         events:lines(d.ev).map(function(x){return typeof x==='string'?{t:x}:x}),
         achievements:lines(d.ach).map(function(x){return typeof x==='string'?{t:x}:x}),
-        videos:lines(d.vid).filter(function(u){return /^https?:/.test(u)}).map(function(u){return {t:/youtu/i.test(u)?'':'Видео',url:u}})};
+        videos:lines(d.vid).filter(function(u){return /^https?:/.test(u)}).map(function(u){return {t:/youtu/i.test(u)?'':'Видео',url:u}}),
+        reviews:(Array.isArray(d.rev)?d.rev:[]).filter(function(x){return x&&x.name&&(x.text||/^https:/.test(x.img||''))}).map(function(x){return {name:x.name,text:x.text||'',p:x.p||'',img:/^https:/.test(x.img||'')?x.img:''}})};
       if(manual)p=own;else{
         var nm=String(d.name||'').trim().split(/\s+/);
         p=Object.assign(own,{name:nm[0]||'',surname:nm.slice(1).join(' '),phone:d.phone?('+'+String(d.phone).replace(/^\+/,'')):'',
           email:d.email||'',city:d.city||'',photo:d.photo||'',ref:d.reg||'',
           socials:lines(d.soc).filter(function(u){return /^https?:/.test(u)}).map(function(u){return {t:net(u),url:u}}),
-          reviews:[],joinMode:d.rshow==='no'?'contact':'both',langs:'русском языке',productLink:''});
+          joinMode:d.rshow==='no'?'contact':'both',langs:'русском языке',productLink:''});
       }
     }
     var s=p?JSON.stringify(p):null;
@@ -392,7 +393,7 @@ function vMe(){
 function vRev(){
   const R=P.reviews||[];
   $('#view').innerHTML=`<h2>Отзывы</h2><p class="lead">Опыт людей, которые пользуются продуктами. Продукция Coral Club — биологически активные добавки к пище, а не лекарственные средства.</p>
-  ${R.length?R.map(r=>`<div class="card rev">${r.img?`<img src="${esc(r.img)}" alt="" style="width:100%;border-radius:12px;margin-bottom:8px">`:''}«${esc(r.text)}»<div class="nm">${esc(r.name)}</div>${r.p?`<div class="src">${esc(r.p)}</div>`:''}</div>`).join(''):sample('Здесь будут отзывы ваших клиентов — текстом или скриншотом переписки, только с их согласия. Без слов «вылечил», «лекарство»: так требуют правила.')}`;
+  ${R.length?R.map(r=>`<div class="card rev">${r.img?`<img src="${esc(r.img)}" alt="" loading="lazy" style="width:100%;border-radius:12px;margin-bottom:8px">`:''}${r.text?`«${esc(r.text)}»`:''}<div class="nm">${esc(r.name)}</div>${r.p?`<div class="src">${esc(r.p)}</div>`:''}</div>`).join(''):sample('Здесь будут отзывы ваших клиентов — текстом или скриншотом переписки, только с их согласия. Без слов «вылечил», «лекарство»: так требуют правила.')}`;
 }
 function vVid(){
   const V=P.videos||[],pv=V.filter(v=>v.kind!=='achieve'),av=V.filter(v=>v.kind==='achieve');
