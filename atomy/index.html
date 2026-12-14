@@ -52,6 +52,24 @@ h2{font-size:20px;margin:26px 0 12px}
 .sw{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--bg);padding:10px 0;margin-top:4px}
 .sw a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:16px;font-weight:800;text-decoration:none;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
 .sw a.on{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.co{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:14px}
+.co h2{margin:0 0 4px;font-size:20px}.co>p{margin:0;color:var(--mut);font-size:15px}
+.cof{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.cof div{position:relative;overflow:hidden;border-radius:18px;padding:14px 12px 12px;color:#fff;background:linear-gradient(135deg,#00b6f0,#0087b8);box-shadow:0 6px 16px #0087b833;min-height:104px}
+.cof div:nth-child(2){background:linear-gradient(135deg,#0a9fd6,#0b5f97)}
+.cof div:nth-child(3){background:linear-gradient(135deg,#ffcf4a,#f0a10f);color:#3a2a00;box-shadow:0 6px 16px #f0a10f40}
+.cof div:nth-child(4){background:linear-gradient(135deg,#1fc1c9,#0a87a8)}
+.cof div::after{content:"";position:absolute;right:-26px;bottom:-26px;width:84px;height:84px;border-radius:50%;background:#ffffff26}
+.cof i{position:absolute;right:10px;top:10px;font-style:normal;font-size:24px;line-height:1}
+.cof b{display:block;font-size:30px;font-weight:800;line-height:1.05;margin-top:16px;position:relative}
+.cof span{display:block;font-size:13px;line-height:1.3;opacity:.95;position:relative;font-weight:600}
+.cob{width:100%;min-height:48px;border:2px solid #00b6f0;background:transparent;color:light-dark(#0087b8,#00b6f0);border-radius:16px;font-weight:800;font-size:16px;font-family:inherit;cursor:pointer}
+.codlg{border:0;padding:0;width:min(760px,100%);max-width:100%;max-height:92vh;margin:auto auto 0;border-radius:24px 24px 0 0;background:var(--card);color:var(--ink)}
+.codlg::backdrop{background:#0008}
+.codlg .in{padding:18px 18px 28px;position:relative}
+.codlg h2{margin:0 40px 8px 0;font-size:22px}.codlg h3{margin:16px 0 6px;font-size:18px}
+.cox{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:24px;cursor:pointer}
+.cocmp{display:grid;gap:10px;margin:10px 0}.cocmp div{background:var(--bg);border-radius:16px;padding:12px}.cocmp p{margin:4px 0 0;font-size:14px}.cocmp .hl{background:#00b6f0;color:#fff}
 .hph{display:none;position:absolute;right:14px;top:18px;width:clamp(116px,34vw,170px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 8px 22px #0003}
 header.wp .hph{display:block}header.wp svg{display:none}
 header.wp h1,header.wp p{margin-right:clamp(126px,37vw,184px)}header.wp{min-height:220px}
@@ -125,6 +143,25 @@ body.hb .fab{bottom:calc(84px + env(safe-area-inset-bottom))}
 <div class="wrap">
  <div id="me"></div>
  <form class="search" id="qf" role="search" onsubmit="return false"><span>⌕</span><input id="q" type="search" enterkeyhint="search" placeholder="Найти: омега, витамин, протеин…" aria-label="Поиск по каталогу"><button type="submit" id="qgo">Найти</button></form>
+<section class="co" aria-labelledby="coh">
+ <h2 id="coh">Что такое Atomy</h2>
+ <p>Корейская компания с 2009 года. Абсолютное качество по абсолютной цене.</p>
+ <div class="cof"><div><i aria-hidden="true">🌍</i><b>59</b><span>стран мира</span></div><div><i aria-hidden="true">👥</i><b>16+ млн</b><span>участников</span></div><div><i aria-hidden="true">🏆</i><b>№1</b><span>в Корее и в Азии</span></div><div><i aria-hidden="true">📈</i><b>7-е</b><span>место в мире по товарообороту</span></div></div>
+ <button class="cob" type="button" onclick="document.getElementById('codlg').showModal()">Подробнее о компании →</button>
+</section>
+<dialog id="codlg" class="codlg" aria-labelledby="codh" onclick="if(event.target===this)this.close()"><div class="in">
+ <button class="cox" type="button" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button>
+ <h2 id="codh">О компании Atomy</h2>
+ <p><b>Atomy — глобальный интернет-магазин</b> корейской компании. Основана в 2009 году, основатель — доктор Пак Хан Гиль.</p>
+ <p>Работает в 59 странах мира, более 16 миллионов участников. №1 в Корее и в Азии, 7-е место в мире по товарообороту.</p>
+ <h3>Абсолютное качество по абсолютной цене</h3>
+ <p>Это философия компании, на ней строится весь товарооборот. Берётся лучшее в своём сегменте — <b>премиальный класс по низкой цене</b>.</p>
+ <div class="cocmp">
+  <div><b>Обычные маркетплейсы</b><p>Много похожих товаров, качество выбираешь по отзывам и надеешься, что повезёт.</p></div>
+  <div class="hl"><b>Atomy</b><p>Товар может быть один, но лучший. Например, одна зубная щётка: с ионами золота, антибактериальная, по самой низкой цене. Поэтому покупают не глядя.</p></div>
+ </div>
+ <p>Продукция повседневного спроса: пасты, щётки, шампуни, порошки, витамины. Закончилась паста, понравилась — человек покупает снова. Поэтому повторные покупки идут сами.</p>
+</div></dialog>
  <nav class="sw" aria-label="Раздел"><a class="on" aria-current="page" href="#">🛍 Товары</a><a id="swb" href="biznes.html">💼 Бизнес</a></nav>
  <h2>Готовые наборы</h2>
  <p class="hint" style="margin:-6px 0 10px">Не нужно разбираться во всём каталоге: выберите задачу и закажите набор целиком.</p>
@@ -420,6 +457,7 @@ renderEv();
   if(m.photo){const h=document.querySelector('header');h.classList.add('wp');const im=document.createElement('img');im.className='hph';im.src=m.photo;im.alt=m.name;h.appendChild(im)}
   me.innerHTML=`<div><small>С вами в Atomy</small><b>${esc(m.name)}</b>${m.about?`<span class="ab">${esc(m.about)}</span>`:''}<a href="${waLink('Здравствуйте, '+m.name.split(' ')[0]+'! Пишу из каталога Atomy.')}" target="_blank" rel="noopener">Написать в WhatsApp</a>${(arr(m.bio).length||arr(m.ach||m.achievements).length||arr(m.vid||m.videos).length)?`<button class="ob" id="obme">Обо мне${arr(m.ach||m.achievements).length?' · достижения':''}</button>`:''}</div>`;
   if($('obme'))$('obme').onclick=aboutMe;
+  if(location.hash==='#obo')aboutMe();
   document.querySelector('.biz').href='biznes.html?p='+encodeURIComponent(pid);$('swb').href='biznes.html?p='+encodeURIComponent(pid);document.getElementById('help').href='pomosh.html?p='+encodeURIComponent(pid);
   $('foot').textContent='Названия, цены и баллы PV с официальных сайтов atomy.kz и kr.atomy.com. Цены корейских товаров в тенге — с доставкой до Алматы. С вами: '+m.name+', WhatsApp +'+m.phone;
  }).catch(()=>{});}
