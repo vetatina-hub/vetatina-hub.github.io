@@ -106,6 +106,10 @@ details summary{list-style:none;font-size:16px}details summary::-webkit-details-
 .itab .in{font-size:12px;color:var(--mut);letter-spacing:.5px;text-transform:uppercase}
 .itab .it{font-size:15px;color:var(--txt);margin:2px 0}
 .itab .is{font-size:13px;color:var(--gold);letter-spacing:2px}
+.itab .nw{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:10px;font-size:11px;letter-spacing:.3px;text-transform:none;color:#2a1640;background:linear-gradient(90deg,#ffd978,#ff9ad0)}
+.itab .ip{font-size:13px;color:var(--gold2)}
+.planwait{text-align:center;padding:18px 6px;color:var(--gold2)}
+.planwait .orb{width:46px;height:46px;margin:0 auto 10px}
 .itab.on{border-color:var(--gold);background:linear-gradient(135deg,rgba(232,197,106,.2),rgba(255,111,181,.12));box-shadow:0 0 16px rgba(232,197,106,.3)}
 .itab.on .in{color:var(--gold)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ok);color:#042;padding:10px 18px;border-radius:20px;font-size:15px;opacity:0;transition:all .3s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
@@ -239,9 +243,9 @@ function pickTemplates(){
   const text=[val("skills"),val("work"),val("like")].join(" ").toLowerCase();
   const got=[];
   (S.chips.skills||[]).forEach(c=>{ if(TPL[c]&&!got.includes(c)) got.push(c); });
-  Object.keys(TPL).forEach(c=>{ if(got.length<3&&!got.includes(c)&&new RegExp(TPL[c][3]).test(text)) got.push(c); });
-  const res=got.slice(0,3).map(c=>({t:TPL[c][0],price:TPL[c][1],why:"Вы написали «"+c.toLowerCase()+"» — за это уже платят.",days:TPL[c][2].slice()}));
-  for(let i=0;res.length<3;i++){ const a=TPL_ANY[i]; res.push({t:a[0],price:a[1],why:"Подходит любому: начать можно уже завтра.",days:a[2].slice()}); }
+  Object.keys(TPL).forEach(c=>{ if(got.length<7&&!got.includes(c)&&new RegExp(TPL[c][3]).test(text)) got.push(c); });
+  const res=got.slice(0,7).map(c=>({t:TPL[c][0],price:TPL[c][1],why:"Вы написали «"+c.toLowerCase()+"» — за это уже платят.",days:TPL[c][2].slice()}));
+  for(let i=0;res.length<10&&i<TPL_ANY.length;i++){ const a=TPL_ANY[i]; res.push({t:a[0],price:a[1],why:"Подходит любому: начать можно уже завтра.",days:a[2].slice()}); }
   return res;
 }
 function ev(e){ try{ if(!CONFIG.API) return; const k="nd7_ev_"+e; if(localStorage.getItem(k)) return; localStorage.setItem(k,1); fetch(CONFIG.API+"/dohod/ev",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dev:devId(),e}),keepalive:true}).catch(()=>{}); }catch(x){} }
@@ -254,6 +258,8 @@ const Q = [
   {k:"hours", icon:"⏰", t:"Сколько часов в день готовы уделять?", hint:"", chips:["1 час","2 часа","3–4 часа","Весь день"], one:true, ph:"Или своё"},
   {k:"want", icon:"💰", t:"Сколько хотите дополнительно в месяц?", hint:"", chips:["50 000 ₸","100 000 ₸","200 000 ₸","300 000 ₸ и больше"], one:true, ph:"Или своя сумма"}
 ];
+function word(n){ const a=n%10,b=n%100; return (a===1&&b!==11)?"источник":(a>=2&&a<=4&&(b<12||b>14))?"источника":"источников"; }
+function answers(){ const cut=(k,n)=>val(k).slice(0,n); return {city:cut("city",40),skills:cut("skills",300),work:cut("work",200),like:cut("like",200),hours:cut("hours",30),want:cut("want",30)}; }
 function val(k){ const c=(S.chips[k]||[]).join(", "), t=(S.f[k]||"").trim(); return [c,t].filter(Boolean).join(", "); }
 
 function promptText(){
@@ -321,7 +327,7 @@ const R = {
 ${CONFIG.GREETING_URL?`<div class="voice" onclick="playVoice(this)"><div class="pl">▶</div><div><div style="font-size:15px;color:var(--gold2)">Послушайте Венеру</div><div class="mut" style="font-size:13px">приветствие</div></div><div class="bars">${"<i></i>".repeat(14).replace(/<i><\/i>/g,(m,i)=>`<i style="animation-delay:${(Math.random()).toFixed(2)}s"></i>`)}</div></div>`:""}
 <div class="card">
   <p>У вас уже есть опыт, навыки, знания — просто вы не видите в них деньги.</p>
-  <p>За 4 шага вы найдёте 3 своих источника дохода и получите план на каждый: что делать каждый день, 7 дней подряд.</p>
+  <p>За 4 шага вы найдёте 10 своих источников дохода: 7 проверенных способов заработка в Казахстане и 3 новые идеи именно под вас. По каждой — план: что делать каждый день, 7 дней подряд.</p>
   <p class="quote">Не «не умею, не могу», а «Я не понимаю, как сделать — что сделать, чтобы понять?»</p>
 </div>
 <div class="ringbtn" onclick="startCourse(this)">Начать</div>
@@ -348,16 +354,18 @@ ${CONFIG.GREETING_URL?`<div class="voice" onclick="playVoice(this)"><div class="
 3(){ const P=[[18,88],[50,72],[82,58],[56,42],[22,30],[48,14],[80,6]];
  const n=S.done.filter(Boolean).length, i=S.sel, pl=S.plans[S.cur];
  return `${prog(3)}
-<h2>Ваши 3 источника дохода</h2>
+<h2>Ваши ${S.plans.length} ${word(S.plans.length)} дохода</h2>
 <div class="card">
-<p class="center mut" style="font-size:14px;margin:0 0 8px">Нажмите на идею — откроется её план</p>
-<div class="itabs">${S.plans.map((p,k)=>{const d=p.done.filter(Boolean).length;return `<div class="itab ${k===S.cur?"on":""}" onclick="selIdea(${k})"><span class="in">Идея ${k+1}</span><span class="it">${esc(p.t)||"—"}</span><span class="is">${"★".repeat(d)}${"☆".repeat(7-d)}</span></div>`}).join("")}</div>
+<p class="center mut" style="font-size:14px;margin:0 0 8px">Нажмите на идею — откроется её план на 7 дней</p>
+<div class="itabs">${S.plans.map((p,k)=>{const d=p.done.filter(Boolean).length;return `<div class="itab ${k===S.cur?"on":""}" onclick="selIdea(${k})"><span class="in">Идея ${k+1}${p.nw?`<span class="nw">✨ новая идея</span>`:""}</span><span class="it">${esc(p.t)||"—"}</span>${p.price&&k!==S.cur?`<span class="ip">💰 ${esc(p.price)}</span>`:""}${p.days.some(Boolean)?`<span class="is">${"★".repeat(d)}${"☆".repeat(7-d)}</span>`:""}</div>`}).join("")}</div>
 <div class="ideabox">
 <div class="in" style="color:var(--pink);font-size:13px;letter-spacing:.08em">ИДЕЯ ${S.cur+1}</div>
 <h3 style="margin:4px 0 8px;color:var(--gold2);font-size:21px">${esc(pl.t)}</h3>
+${pl.what?`<p style="margin:0 0 8px">${esc(pl.what)}</p>`:""}
 ${pl.price?`<p style="margin:0 0 6px">💰 <b>${esc(pl.price)}</b></p>`:""}
 ${pl.why?`<p class="mut" style="margin:0;font-size:15px">${esc(pl.why)}</p>`:""}
 </div>
+${!pl.days.some(Boolean)?`<div class="planwait" id="path"><div class="orb"></div>Составляю план на 7 дней по этой идее…<p class="mut" style="font-size:13px;margin:6px 0 0">Обычно 10–20 секунд</p></div></div>`:`
 <h3 class="center" style="margin-top:16px">Ваш путь: 7 дней — 7 звёзд</h3>
 <p class="center mut" style="font-size:14px;margin:0">Нажмите на звезду — увидите шаг дня. Сделали — зажгите её.</p>
 <div class="path" id="path">
@@ -370,7 +378,7 @@ ${P.map((p,k)=>`<div class="dstar ${S.done[k]?"done":""} ${k===i?"sel":""}" styl
 <button class="btn ${S.done[i]?"sec":""}" onclick="tick(${i},this)">${S.done[i]?"Снять отметку":"⭐ Зажечь звезду — сделано"}</button>
 </div>
 <p class="center" style="color:var(--gold2);margin:0">Зажжено ${n} из 7</p>
-</div>
+</div>`}
 <div class="card center">
 <label for="first" style="text-align:center">Мой первый шаг завтра</label>
 <input id="first" value="${esc(S.first)}" placeholder="Одно конкретное действие" oninput="S.first=this.value;save()">
@@ -401,7 +409,7 @@ ${S.promised?`<p style="color:var(--ok);margin:14px 0 0">✓ Вы дали се�
  [10,"Пишем общий расход","Где утечки и куда сливаются деньги"],
  [11,"Баланс доходов и расходов","Я в плюсе или в минусе?"],
  [12,"7 идей дохода без вложений","От «экономлю» к «зарабатываю»"],
- [13,"ИИ найдёт ваши источники дохода","Полный урок: 10 идей, 3 лучшие с планом на 7 дней, где найти первых клиентов и готовый текст первого сообщения"],
+ [13,"ИИ найдёт ваши источники дохода","Полный урок: 20 идей с планами на 7 дней, где найти первых клиентов и готовый текст первого сообщения"],
  [14,"Фокус на доходе, а не на долгах",""],
  [15,"Закрываем сценарий «беру в долг»",""],
  [16,"Ежедневные действия = рост дохода","Неделя действий"],
@@ -420,7 +428,7 @@ return `${prog(4)}
 <div class="card">
 <div class="part"><i id="partbar"></i></div>
 <p class="center mut" style="font-size:13px;margin:0">столько курса вы увидели</p>
-<p style="margin-top:12px">Вы прошли кусочек урока 13 из курса <b style="color:var(--gold2)">«Денежный Взлёт»</b>. В полном уроке — 10 идей, где найти первых клиентов и готовый текст первого сообщения.</p>
+<p style="margin-top:12px">Вы прошли кусочек урока 13 из курса <b style="color:var(--gold2)">«Денежный Взлёт»</b>. В полном уроке — 20 идей, где найти первых клиентов и готовый текст первого сообщения.</p>
 <p>А в курсе таких уроков 23. От долгов и расходов — к доходу и движению.</p>
 </div>
 <h3 class="center">Что внутри «Денежного Взлёта»</h3>
@@ -447,23 +455,23 @@ function qNext(el){ const q=Q[S.q]; if(!val(q.k)){ toast("Ответьте хо�
 function qBack(){ S.back=1; if(S.q>0){ S.q--; save(); render(); } else go(0); }
 after[2]=function(){ const items=[["📍",val("city")],["✋",val("skills")],["💼",val("work")],["💛",val("like")],["⏰",val("hours")],["💰",val("want")]].filter(x=>x[1]);
   const box=$("#mlines"); items.forEach(([ic,t],k)=>{ const d=document.createElement("div"); d.className="line"; d.style.animationDelay=(k*.32)+"s"; d.textContent=ic+" "+(t.length>40?t.slice(0,40)+"…":t); box.appendChild(d); });
-  const M=["Смотрю на ваш опыт…","Перебираю 7 идей под вас…","Выбираю 3 лучшие для старта…","Считаю, сколько можно брать…","Расписываю план на 7 дней…","Почти готово ✨"];
+  const M=["Смотрю на ваш опыт…","Перебираю 135 реальных способов заработка…","Выбираю 7 подходящих вам…","Придумываю 3 новые идеи под вас…","Считаю, сколько можно брать…","Расписываю план на 7 дней…","Почти готово ✨"];
   let mi=0; const st=$("#mstat"); st.textContent=M[0]; const tm=setInterval(()=>{ mi=Math.min(mi+1,M.length-1); const e=$("#mstat"); if(e) e.textContent=M[mi]; },6000);
   const t0=Date.now(), my=++after.run;
   const finish=(plans,ai)=>{ if(my!==after.run) return; clearInterval(tm);
     setTimeout(()=>{ if(my!==after.run||S.step!==2) return;
-      S.plans=plans.map(p=>({t:p.t,price:p.price||"",why:p.why||"",days:p.days.slice(0,7).concat(Array(7).fill("")).slice(0,7),done:[0,0,0,0,0,0,0]}));
+      S.plans=plans.map(p=>({t:p.t,what:p.what||"",price:p.price||"",why:p.why||"",nw:p.nw?1:0,days:(p.days||[]).slice(0,7).concat(Array(7).fill("")).slice(0,7),done:[0,0,0,0,0,0,0]}));
       ev(ai?"ai":"tpl"); S.cur=0; S.sel=0; S.ai=ai?1:0; S.promised=0; if(!S.first||S.firstAuto){ S.first=S.plans[0].days[0]; S.firstAuto=1; }
-      save(); go(3); setTimeout(()=>{ confetti(); toast("Ваши 3 источника дохода готовы ✨"); },300); }, Math.max(0,4500-(Date.now()-t0))); };
+      save(); go(3); setTimeout(()=>{ confetti(); toast("Ваши "+S.plans.length+" "+word(S.plans.length)+" дохода готовы ✨"); },300); }, Math.max(0,4500-(Date.now()-t0))); };
   const fallback=()=>finish(pickTemplates(),false);
   if(!CONFIG.API){ fallback(); return; }
   const cut=(k,n)=>val(k).slice(0,n);
   const ctl=window.AbortController?new AbortController():null; const to=setTimeout(()=>ctl&&ctl.abort(),100000);
   fetch(CONFIG.API+"/dohod/ideas",{method:"POST",headers:{"Content-Type":"application/json"},signal:ctl?ctl.signal:undefined,
-    body:JSON.stringify({k:CONFIG.KEYS[0],dev:devId(),a:{city:cut("city",40),skills:cut("skills",300),work:cut("work",200),like:cut("like",200),hours:cut("hours",30),want:cut("want",30)}})})
+    body:JSON.stringify({k:CONFIG.KEYS[0],v:2,dev:devId(),a:answers()})})
    .then(r=>r.json()).then(j=>{ clearTimeout(to);
-     if(j&&j.ok&&Array.isArray(j.ideas)&&j.ideas.length){ const p=j.ideas.map(x=>({t:x.title,price:x.price,why:x.why,days:x.days})); const tp=pickTemplates(); while(p.length<3) p.push(tp[p.length]); finish(p,true); }
-     else if(j&&j.reason==="limit"&&S.plans.some(p=>p.t)){ finish(S.plans.map(p=>({t:p.t,price:p.price,why:p.why,days:p.days})),!!S.ai); }
+     if(j&&j.ok&&Array.isArray(j.ideas)&&j.ideas.length>=3){ finish(j.ideas.map(x=>({t:x.title,what:x.what,price:x.price,why:x.why,nw:x.new,days:x.days})),true); }
+     else if(j&&j.reason==="limit"&&S.plans.some(p=>p.t)){ finish(S.plans.map(p=>({t:p.t,what:p.what,price:p.price,why:p.why,nw:p.nw,days:p.days})),!!S.ai); }
      else fallback(); })
    .catch(()=>{ clearTimeout(to); fallback(); }); };
 after.run=0;
@@ -472,13 +480,25 @@ function copyPrompt(el){
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, fb); else fb();
   function fb(){ const a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand("copy"); ok();}catch(e){toast("Выделите текст и скопируйте");} a.remove(); }
 }
-function selIdea(k){ S.cur=k; const nx=S.done.findIndex(x=>!x); S.sel=nx>=0?nx:0; save(); render(); setTimeout(()=>{const p=$("#path"); p&&p.scrollIntoView({behavior:"smooth",block:"center"})},50); }
+function selIdea(k){ S.cur=k; const nx=S.done.findIndex(x=>!x); S.sel=nx>=0?nx:0; save(); render(); setTimeout(()=>{const p=$("#path"); p&&p.scrollIntoView({behavior:"smooth",block:"center"})},50); loadPlan(k); }
+/* план на 7 дней для идеи без плана: спрашиваем нейросеть, если не ответила — общий план */
+function loadPlan(k){ const p=S.plans[k]; if(!p||p.days.some(Boolean)||loadPlan.busy[k]) return; loadPlan.busy[k]=1;
+  const put=(days,ai)=>{ loadPlan.busy[k]=0; p.days=days.slice(0,7).concat(Array(7).fill("")).slice(0,7); save(); if(S.step===3&&S.cur===k) render(); };
+  const gen=()=>put(GENERIC(p.t),false);
+  if(!CONFIG.API){ gen(); return; }
+  const ctl=window.AbortController?new AbortController():null; const to=setTimeout(()=>ctl&&ctl.abort(),60000);
+  fetch(CONFIG.API+"/dohod/plan",{method:"POST",headers:{"Content-Type":"application/json"},signal:ctl?ctl.signal:undefined,
+    body:JSON.stringify({k:CONFIG.KEYS[0],dev:devId(),a:answers(),idea:{title:p.t,why:p.why,price:p.price}})})
+   .then(r=>r.json()).then(j=>{ clearTimeout(to); if(j&&j.ok&&Array.isArray(j.days)) put(j.days,true); else gen(); })
+   .catch(()=>{ clearTimeout(to); gen(); }); }
+loadPlan.busy={};
+const GENERIC=t=>["Узнайте, сколько берут за «"+t+"» в вашем городе: посмотрите 5 объявлений","Решите, с какой услуги начнёте и какая будет цена","Сделайте 3–5 фото или примеров своей работы","Разместите объявление на OLX, в 2GIS или в Instagram","Напишите 10 знакомым и в чат своего дома, что вы теперь делаете","Предложите первому клиенту скидку за отзыв","Попросите отзыв и порекомендовать вас знакомым"];
 function selDay(i){ S.sel=i; save(); render(); setTimeout(()=>{const d=$("#dayedit"); d&&d.scrollIntoView({behavior:"smooth",block:"center"})},50); }
 function tick(i,el){ S.done[i]=S.done[i]?0:1; save(); const lit=S.done[i];
   if(lit){ buzz(25); const all=S.done.every(x=>x); if(all){ confetti(); toast("Все 7 звёзд горят! Вы прошли 7 дней 🎉"); } else toast("День "+(i+1)+" сделан ✓");
     const nx=S.done.findIndex(x=>!x); if(nx>=0) S.sel=nx; save(); }
   render(); if(lit){ const st=document.querySelectorAll(".dstar")[i]; st&&sparks(st,12); } }
-after[3]=function(){ const h=$("#hold"); if(!h) return; const c=h.querySelector("circle"); let t0=0,raf=0;
+after[3]=function(){ loadPlan(S.cur); const h=$("#hold"); if(!h) return; const c=h.querySelector("circle"); let t0=0,raf=0;
   const step=()=>{ const p=Math.min(1,(Date.now()-t0)/3000); c.style.strokeDashoffset=578*(1-p); if(p>=1){ done(); return;} raf=requestAnimationFrame(step); };
   const start=e=>{ e.preventDefault(); t0=Date.now(); buzz(15); raf=requestAnimationFrame(step); };
   const stop=()=>{ cancelAnimationFrame(raf); if(!S.promised) c.style.strokeDashoffset=578; };
