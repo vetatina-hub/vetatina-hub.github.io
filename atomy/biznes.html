@@ -69,6 +69,9 @@ footer{font-size:13px;color:var(--mut);padding:10px 16px 40px;text-align:center;
 .badge{display:none;margin-top:12px;background:var(--sun);color:#3a2a00;border-radius:16px;padding:14px;font-weight:800;text-align:center}
 .badge.on{display:block}
 @media (prefers-reduced-motion:reduce){.pbar i{transition:none}}
+.sw{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--bg);padding:10px 0;margin-top:4px}
+.sw a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:16px;font-weight:800;text-decoration:none;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+.sw a.on{background:var(--leaf);border-color:var(--leaf);color:#fff}
 h3{font-size:18px;margin:16px 0 4px}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .facts div{background:var(--bg);border-radius:16px;padding:12px}.facts b{display:block;font-size:26px;font-weight:800;color:light-dark(var(--leaf),var(--fresh));line-height:1.1}.facts span{font-size:14px;color:var(--mut)}
@@ -99,6 +102,7 @@ h3{font-size:18px;margin:16px 0 4px}
  <p>Что такое Atomy, чем выгоден её маркетинг и как шаг за шагом прийти к доходу. По официальному плану вознаграждений Atomy.</p>
 </header>
 <div class="wrap">
+<nav class="sw" aria-label="Раздел"><a href="./">🛍 Товары</a><a class="on" aria-current="page" href="#">💼 Бизнес</a></nav>
 <div id="mnt" style="display:none;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:14px;margin-top:14px;box-shadow:0 2px 12px rgba(0,0,0,.06)"><img id="mph" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none"><div><div style="font-size:13px;color:#6b7280">С вами в Atomy</div><b id="mnm" style="font-size:19px;display:block"></b><div id="mab" style="font-size:14px;color:#444"></div></div></div>
 <section id="chto">
  <h2>Что такое Atomy</h2>
