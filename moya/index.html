@@ -65,6 +65,24 @@ input:focus,textarea:focus{outline:none;border-color:var(--fresh)}
  <div class="how"><b>Где взять ссылку:</b> откройте своё видео → «Поделиться» → «Копировать ссылку». Потом нажмите в поле выше и выберите «Вставить».</div>
  <div class="msg err" id="vErr"></div>
 </section>
+<section id="revBox" class="hide">
+ <h2>💬 Отзывы клиентов <span class="hint" id="rcnt"></span></h2>
+ <p class="hint" style="margin:0">Текст отзыва или скриншот переписки. Появится на вашей странице сразу, в разделе «Отзывы и видео».</p>
+ <div id="revs"></div>
+ <div class="how"><b>Правила Coral Club:</b> только с согласия клиента. Без слов «вылечил», «лечит», «лекарство» — такой отзыв не добавится. На скриншоте закройте номер телефона и фото клиента, если он не хочет их показывать.</div>
+ <label for="rName">Имя клиента и город<span class="hint" style="display:block;font-weight:400">Например: Айгуль, Караганда</span></label>
+ <input id="rName" maxlength="60">
+ <label for="rProd">Продукт <span class="hint" style="font-weight:400">(если есть)</span></label>
+ <input id="rProd" maxlength="100" placeholder="Например: Корал-Майн">
+ <label for="rText">Текст отзыва<span class="hint" style="display:block;font-weight:400">Можно не писать, если добавите скриншот</span></label>
+ <textarea id="rText" maxlength="1200" style="min-height:90px"></textarea>
+ <label for="rImg">Скриншот переписки <span class="hint" style="font-weight:400">(если есть)</span></label>
+ <input id="rImg" type="file" accept="image/*">
+ <img id="rPrev" class="hide" alt="" style="width:100%;border-radius:12px;margin-top:8px;border:1px solid var(--line)">
+ <label class="chk" style="display:flex;gap:10px;align-items:flex-start;font-weight:700"><input id="rOk" type="checkbox" style="width:24px;height:24px;margin:2px 0 0;flex:none"> Клиент согласен, чтобы его отзыв был на моей странице</label>
+ <button id="rAdd" type="button" class="save" style="position:static;margin-top:12px;width:100%">➕ Добавить отзыв</button>
+ <div class="msg" id="rMsg"></div>
+</section>
 <section>
  <h2>🏆 Мои достижения</h2>
  <p class="hint" style="margin:0">Например: 2023 — Мастер продаж · Поездка в Корею с компанией</p>
@@ -116,8 +134,47 @@ $('vAdd').onclick=addVid;$('vNew').addEventListener('keydown',e=>{if(e.key==='En
 $('aAdd').onclick=()=>addTo('ach','aNew');$('aNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTo('ach','aNew')}});
 $('eAdd').onclick=()=>addTo('ev','eNew');$('eNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTo('ev','eNew')}});
 ['about','bio'].forEach(id=>$(id).addEventListener('input',mark));
+/* ---- отзывы клиентов: сохраняются сразу, отдельно от кнопки «Сохранить» ---- */
+let R=[],rImg='';
+function drawRev(){
+ const mx=MAX.rev||12;$('rcnt').textContent=`${R.length} из ${mx}`;
+ $('revs').innerHTML=R.map(r=>`<div class="item"><div class="t">${r.img?`<img src="${esc(r.img)}" alt="" style="width:100%;border-radius:10px;margin-bottom:6px">`:''}${r.text?'«'+esc(r.text)+'»':''}<small>${esc(r.name)}${r.p?' · '+esc(r.p):''}</small></div><button data-rdel="${r.id}" aria-label="Удалить отзыв">✕</button></div>`).join('');
+ $('rAdd').disabled=R.length>=mx;if(R.length>=mx)$('rMsg').textContent=`Уже ${mx} отзывов — удалите один, чтобы добавить новый.`;
+}
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
+ im.onload=()=>{let w=im.naturalWidth,h=im.naturalHeight,s=Math.min(1,1280/Math.max(w,h)),q=.82,out='';
+  const c=document.createElement('canvas');
+  for(let i=0;i<6;i++){c.width=Math.round(w*s);c.height=Math.round(h*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+   out=c.toDataURL('image/jpeg',q);if(out.length<340000)break;s*=.8;q=Math.max(.6,q-.06)}
+  URL.revokeObjectURL(u);ok(out)};
+ im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
+$('rImg').onchange=()=>{const f=$('rImg').files[0];rImg='';$('rPrev').classList.add('hide');if(!f)return;
+ shrink(f).then(d=>{rImg=d;$('rPrev').src=d;$('rPrev').classList.remove('hide')}).catch(()=>{$('rMsg').className='msg err';$('rMsg').textContent='Не получилось открыть картинку. Попробуйте другой скриншот.'})};
+function revSend(body,done){
+ return fetch(API+'/ap/rev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({p:P,k:K},body))})
+  .then(r=>r.json()).then(d=>{if(!d.ok)throw new Error(
+   d.reason==='words'?`Уберите слово «${d.word||''}…» — по правилам Coral так писать нельзя. Можно написать, как изменилось самочувствие.`:
+   d.reason==='consent'?'Отметьте галочку: клиент согласен.':d.reason==='empty'?'Напишите имя клиента и текст отзыва или добавьте скриншот.':
+   d.reason==='img_big'?'Скриншот слишком большой, попробуйте другой.':d.reason==='rev_max'?'Уже максимум отзывов — удалите один.':
+   d.reason==='key'?'Ссылка не подходит, попросите новую в поддержке.':d.reason==='often'?'Слишком часто, попробуйте через несколько минут.':'');
+   R=d.rev||[];drawRev();done&&done(d)})
+  .catch(e=>{$('rMsg').className='msg err';$('rMsg').textContent=e.message||'Не получилось. Проверьте интернет и попробуйте ещё раз.'});
+}
+$('rAdd').onclick=()=>{
+ $('rMsg').textContent='';
+ const b={act:'add',name:$('rName').value.trim(),prod:$('rProd').value.trim(),text:$('rText').value.trim(),img:rImg,consent:$('rOk').checked};
+ if(!b.consent){$('rMsg').className='msg err';$('rMsg').textContent='Отметьте галочку: клиент согласен.';return}
+ if(!b.name||!(b.text||b.img)){$('rMsg').className='msg err';$('rMsg').textContent='Напишите имя клиента и текст отзыва или добавьте скриншот.';return}
+ $('rAdd').disabled=true;$('rAdd').textContent='Добавляю…';
+ revSend(b,d=>{['rName','rProd','rText','rImg'].forEach(i=>$(i).value='');$('rOk').checked=false;rImg='';$('rPrev').classList.add('hide');
+   $('rMsg').className='msg';$('rMsg').innerHTML='✅ Отзыв добавлен. <a href="'+esc(d.page)+'" target="_blank" rel="noopener">Посмотреть на странице ↗</a>'})
+  .finally(()=>{$('rAdd').textContent='➕ Добавить отзыв';drawRev()});
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rdel]');if(!b)return;
+ if(!confirm('Удалить этот отзыв со страницы?'))return;$('rMsg').textContent='';revSend({act:'del',id:+b.dataset.rdel})});
 function load(d){
  D=d;MAX=d.max||MAX;document.body.className=d.co;
+ R=d.rev||[];$('revBox').classList.toggle('hide',d.co!=='coral');drawRev();
  S.vid=d.vid||[];S.ach=d.ach||[];S.ev=d.ev||[];$('about').value=d.about||'';$('bio').value=d.bio||'';
  $('hp').innerHTML=`${esc(d.name)}, здесь вы сами меняете свою страницу. Нажмите «Сохранить» — и изменения сразу появятся. <a href="${esc(d.page)}" target="_blank" rel="noopener">Открыть мою страницу ↗</a>`+(d.co==='coral'?`<br><a href="../biblioteka/?p=${encodeURIComponent(P)}&k=${encodeURIComponent(K)}">🎬 Библиотека команды</a> · <a href="../klienty/?p=${encodeURIComponent(P)}">📲 Мои клиенты</a>`:'')+(d.active?'':'<br><b>Страница сейчас выключена (не оплачен месяц). Изменения сохранятся и появятся после оплаты.</b>');
  $('app').classList.remove('hide');$('save').classList.remove('hide');dirty=false;$('save').textContent='Сохранено ✓';$('save').className='save ok';draw();
