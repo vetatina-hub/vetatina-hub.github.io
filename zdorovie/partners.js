@@ -23,5 +23,25 @@ window.PARTNERS = {
     ref: '',
     productLink: '',
     langs: 'русском языке'
+  },
+  rizagul: {
+    name: 'Ризагуль',
+    surname: 'Субекова',
+    phone: '+7 707 836 17 70',
+    email: '',
+    city: '',
+    photo: 'p/rizagul.webp',
+    about: '',
+    bio: [],
+    achievements: [],
+    reviews: [],
+    videos: [],
+    events: [],
+    joinMode: 'both',
+    support: 'https://wa.me/77781436982',
+    socials: [],
+    ref: '',
+    productLink: '',
+    langs: 'русском языке'
   }
 };
