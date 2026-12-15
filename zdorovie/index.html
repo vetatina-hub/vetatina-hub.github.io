@@ -291,16 +291,20 @@ body .btn.reg{background:linear-gradient(135deg,#ff6f61,#ff9466)!important;color
 .fact .n{font-size:22px;font-weight:800;line-height:1.1;padding-right:22px;white-space:nowrap}
 .fact .t{font-size:13px;opacity:.95;margin-top:4px}
 .fact .e{position:absolute;right:10px;top:8px;font-size:20px}
-.fact.f1{background:linear-gradient(135deg,#1b8a8f,#3cc0b4)}
-.fact.f2{background:linear-gradient(135deg,#2f6fb5,#56a3e0)}
-.fact.f3{background:linear-gradient(135deg,#ff6f61,#ffa36b)}
-.fact.f4{background:linear-gradient(135deg,#b07a1e,#e9c46a)}
+/* как на coral-club.kz/company/: белое, тёмные крупные цифры, один коралловый акцент — спокойно, не пёстро */
+.fact{background:#fff!important;color:var(--ink);border:1px solid var(--line);border-top:4px solid #ef4b4b;min-height:84px;box-shadow:0 2px 8px rgba(15,53,84,.05)}
+.fact:after{display:none}
+.fact .n{color:#1f2a33;text-transform:uppercase;letter-spacing:.3px}
+.fact .t{color:var(--muted)}
+.fact .e{display:none}
 /* полоска продуктов на главном экране */
 .strip{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;margin:0 -2px}
 .strip::-webkit-scrollbar{display:none}
 .strip .sp{flex:none;width:132px;background:#fff;border:1px solid #d6e6ee;border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 2px 8px rgba(15,53,84,.06)}
 .strip .sp .im{height:110px;background:#fff center/contain no-repeat;margin:6px}
 .strip .sp b{display:block;font-size:12.5px;padding:0 8px 10px;color:var(--navy);line-height:1.25}
+.game{display:flex;align-items:center;gap:12px;text-decoration:none;background:linear-gradient(135deg,#a8741a,#e9c46a 45%,#c9952f 60%,#a06c16);color:#fff;border-radius:14px;padding:14px;margin:6px 0 12px;box-shadow:0 6px 16px rgba(184,134,43,.3);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.game span{font-size:30px}.game b{display:block;font-size:16px}.game small{font-size:13px;opacity:.95}.game i{margin-left:auto;font-style:normal;font-size:22px;font-weight:800}
 /* «Старт за 7 дней» в «Первых шагах» */
 .st7{background:linear-gradient(160deg,#fff8e6,#fdf0cc);border:1px solid #ecd28f;border-radius:16px;padding:14px}
 .st7 .d{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed #e7cf95;font-size:14px}
@@ -382,7 +386,7 @@ function vHome(){
   ${stripHtml()}
   <h2>Coral Club в цифрах</h2>
   <div class="facts">
-   <div class="fact f1"><span class="e">🍁</span><div class="n">1998</div><div class="t">первый офис компании — Торонто, Канада</div></div>
+   <div class="fact f1"><span class="e">🍁</span><div class="n">С 1998</div><div class="t">первый офис компании — Торонто, Канада</div></div>
    <div class="fact f2"><span class="e">🌍</span><div class="n">24 страны</div><div class="t">представительства компании</div></div>
    <div class="fact f3"><span class="e">🏭</span><div class="n">14 стран</div><div class="t">производство</div></div>
    <div class="fact f4"><span class="e">🏷️</span><div class="n">−20%</div><div class="t">клубная скидка на продукцию</div></div>
@@ -576,6 +580,7 @@ const OPP=[
  ['🧭','Опыт и поддержка наставника','Система партнерства Coral Club работает по правилу «Помоги стать успешным другому, чтобы самому добиться успеха». Партнеры и наставники передают новичкам накопленный опыт ведения бизнеса, это помогает совершать меньше ошибок и быстрее достигать результата.'],
  ['✈️','События и путешествия','Несколько раз в году мы собираемся всей международной командой: знакомимся, делимся опытом, вдохновляем друг друга и просто радуемся жизни вместе. Эти встречи мотивируют нас продолжать учиться новому и расти профессионально']
 ];
+function gameBtn(){return `<a class="game" href="put.html?p=${encodeURIComponent(pid)}"><span>🎮</span><div><b>Игра «Путь в клубе»</b><small>Пройдите за 1 минуту — что открывается на каждом шаге</small></div><i>→</i></a>`}
 function sample(t){return DEMO?`<div class="sample">✍️ ${t}</div>`:''}
 function ytId(u){const m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:''}
 function video(v){const id=ytId(v.url);return `<div class="card">${id?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${id}" loading="lazy" allowfullscreen title="${esc(v.t)}"></iframe></div>`:''}<b>${esc(v.t)}</b>${v.src?`<div class="src">${esc(v.src)}</div>`:''}${id?'':`<div class="btns"><a class="btn" href="${esc(v.url)}" target="_blank" rel="noopener">Смотреть видео</a></div>`}</div>`}
@@ -605,6 +610,7 @@ function vHow(){
    ['🔗','Завтра — кешбэк','Делитесь тем, чем пользуетесь сами: друзья по вашей ссылке получают скидку, вы — кешбэк с их покупок.','who','Пошаговый путь'],
    ['🚀','Будущее — своё дело','Собственный бизнес без классических предпринимательских рисков, с наставником, обучением и событиями команды.','me','Познакомиться со мной']];
   $('#view').innerHTML=`<h2>Мои возможности</h2><p class="lead">Что клуб может дать вам — сегодня и в будущем. Подумайте, что ближе именно вам.</p>
+  ${gameBtn()}
   <div class="card">${MY.map(m=>`<div class="ach"><div class="ic">${m[0]}</div><div style="flex:1"><b>${m[1]}</b><p style="margin:4px 0 6px;font-size:14px;color:#2f4657">${m[2]}</p><a href="#" onclick="go('${m[3]}');return false" style="font-size:13px;font-weight:800;color:var(--sea)">${m[4]} →</a></div></div>`).join('')}</div>
   ${waNum()?`<div class="btns" style="margin-top:0;margin-bottom:6px"><a class="btn wa" href="${wa('Здравствуйте, '+firstName+'! Хочу узнать, какие возможности подойдут именно мне.')}" target="_blank" rel="noopener">Обсудить мои возможности с ${esc(firstName)}</a></div>`:''}
   <h2>Возможности Coral Club</h2><p class="lead">Тексты — с открытых страниц официального сайта Coral Club.</p>
@@ -626,7 +632,7 @@ const PATHS=[
 ];
 let ST=JSON.parse(localStorage.getItem('cc_steps')||'{}');
 function vWho(open){
-  $('#view').innerHTML=`<h2>Кто вы? Выберите свой путь</h2><p class="lead">Отмечайте шаги — прогресс сохранится на телефоне.</p>`+PATHS.map((p,k)=>{
+  $('#view').innerHTML=`<h2>Кто вы? Выберите свой путь</h2>${gameBtn()}<p class="lead">Или отмечайте шаги — прогресс сохранится на телефоне.</p>`+PATHS.map((p,k)=>{
     const done=p.steps.filter((_,j)=>ST[k+'_'+j]).length;const isOpen=open===k;
     return `<div class="card"><div class="path" onclick="vWho(${isOpen?-1:k})"><div class="ic">${p.ic}</div><div style="flex:1"><b>${p.t}</b><span>${p.s}</span><div class="bar"><i style="width:${done/p.steps.length*100}%"></i></div><span>${done} из ${p.steps.length}</span></div><div>${isOpen?'▴':'▾'}</div></div>
     ${isOpen?`<div style="margin-top:10px">${p.steps.map((s,j)=>`<div class="chk ${ST[k+'_'+j]?'done':''}" onclick="tick(${k},${j})"><div class="box">${ST[k+'_'+j]?'✓':''}</div><div class="tx">${esc(s)}</div></div>`).join('')}
@@ -730,6 +736,8 @@ function saveHelp(){
 head();if(!restore()){const s=history.state,r=new URLSearchParams(location.search).get('r');
   if(r==='biznes')go('how',null,'replace');else if(r==='produkt')go('goal',null,'replace');
   else if(s&&s.tab){GOAL=s.goal||'';go(s.tab,s.opt,'replace')}else go(SECS[SEC]?SECS[SEC].tabs[0]:'home',null,'replace')}
+/* из игры «Путь в клубе»: ...#reg сразу открывает анкету */
+if(location.hash==='#reg'){history.replaceState(history.state,'',location.pathname+location.search);setTimeout(regForm,300)}
 </script>
 </body>
 </html>
