@@ -56,6 +56,12 @@ input:focus,textarea:focus{outline:none;border-color:var(--fresh)}
 .rg .wa{background:#25d366;color:#fff}.rg .call{background:#e8eef4;color:var(--ink)}
 .rg .done{background:var(--ok);color:#fff;grid-column:1/-1;font-size:16px!important;padding:13px!important}.rg .del{background:#fff;color:var(--bad);border:1.5px solid #f3c3bd!important;grid-column:1/-1;padding:8px!important}
 body.ringing header{padding-top:68px}
+#regdBox{border:2px solid #e0a43a;background:#fffaf0}
+#regdBox h2{color:#8a5a00}
+.rg.y{border-color:#f0d9a8}
+.left{display:inline-block;border-radius:20px;padding:3px 10px;font-weight:800;font-size:13px;margin-top:6px;background:#fdf3e1;color:#8a5a00}
+.left.hot{background:#d92d20;color:#fff}
+.rg .order{background:var(--fresh);color:#fff;grid-column:1/-1;font-size:16px!important;padding:13px!important}
 </style>
 </head>
 <body>
@@ -68,9 +74,14 @@ body.ringing header{padding-top:68px}
 <div id="app" class="hide">
 <section id="regBox" class="hide">
  <h2>🔔 Ждут регистрации <span id="regN"></span></h2>
- <p class="hint" style="margin:0">Эти люди оставили анкету на вашей витрине. Позвоните и зарегистрируйте их на официальном сайте <b>вместе</b> — под вашим номером, код из СМС придёт человеку. После регистрации нажмите «✅ Зарегистрировал(а)» — анкета удалится. Анкеты видите только вы; через 30 дней они удаляются сами.</p>
+ <p class="hint" style="margin:0">Эти люди оставили анкету на вашей витрине. Позвоните и зарегистрируйте их на официальном сайте <b>вместе</b> — <span id="regHow">по вашей реферальной ссылке</span>, код из СМС придёт человеку. После регистрации нажмите «✅ Зарегистрировал(а)». Анкеты видите только вы; без регистрации они удаляются сами через 90 дней.</p>
  <div id="regs"></div>
  <div class="msg" id="gMsg"></div>
+</section>
+<section id="regdBox" class="hide">
+ <h2>⏳ Зарегистрированы — ждём первый заказ <span id="regdN"></span></h2>
+ <p class="hint" style="margin:0">По условиям Coral клубный номер отключается, если за 30 дней после регистрации не было покупки. Помогите человеку выбрать стартовый заказ. Когда заказ сделан — нажмите «🛒 Первый заказ»: человек перейдёт в «Мои клиенты» на вашем телефоне и удалится отсюда.</p>
+ <div id="regds"></div>
 </section>
 <section>
  <h2>🙋 Обо мне</h2>
@@ -199,10 +210,22 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rdel]');if
 let G=[];
 function plural(n){return n%10===1&&n%100!==11?'человек':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'человека':'человек'}
 function drawReg(){
- const n=G.length;$('regBox').classList.toggle('hide',!n);$('bell').classList.toggle('hide',!n);document.body.classList.toggle('ringing',!!n);
- $('bellN').textContent=n?`Ждут регистрации: ${n}`:'';$('regN').textContent=n?`· ${n} ${plural(n)}`:'';
- document.title=(n?`(${n}) 🔔 `:'')+'Моя страница';
- $('regs').innerHTML=G.map(g=>{const ph=String(g.phone||'').replace(/\D/g,''),first=g.name||'';
+ const W=G.filter(g=>g.status!=='reg'),Y=G.filter(g=>g.status==='reg'),hot=Y.filter(g=>g.left<=7).length;
+ const n=W.length,bell=n||hot;$('regHow').textContent=D&&D.co==='atomy'?'под вашим номером':'по вашей реферальной ссылке';
+ $('regBox').classList.toggle('hide',!n);$('regdBox').classList.toggle('hide',!Y.length);
+ $('bell').classList.toggle('hide',!bell);document.body.classList.toggle('ringing',!!bell);
+ $('bellN').textContent=[n?`Ждут регистрации: ${n}`:'',hot?`⏳ Первый заказ: ${hot}`:''].filter(Boolean).join(' · ');
+ $('regN').textContent=n?`· ${n} ${plural(n)}`:'';$('regdN').textContent=Y.length?`· ${Y.length}`:'';
+ document.title=(bell?`(${n+hot}) 🔔 `:'')+'Моя страница';
+ $('bell').onclick=()=>(n?$('regBox'):$('regdBox')).scrollIntoView({behavior:'smooth',block:'start'});
+ $('regds').innerHTML=Y.sort((a,b)=>a.left-b.left).map(g=>{const ph=String(g.phone||'').replace(/\D/g,''),first=g.name||'';
+  const wt=`Здравствуйте, ${first}! Как вам клуб? Давайте вместе подберём стартовый заказ — чтобы скидка −20% осталась у вас навсегда.`;
+  return `<div class="rg y"><b>${esc(g.name+' '+(g.surname||''))}</b>
+  <div class="ln">📞 +${esc(ph)} · 📍 ${esc(g.city||'')}</div><div class="ln hint">Зарегистрирован(а) ${esc(g.reg_at||'')}</div>
+  <span class="left ${g.left<=7?'hot':''}">${g.left>0?`До отключения номера: ${g.left} дн.`:'Срок вышел сегодня'}</span>
+  <div class="bt"><a class="wa" href="https://wa.me/${ph}?text=${encodeURIComponent(wt)}" target="_blank" rel="noopener">WhatsApp</a><a class="call" href="tel:+${ph}">Позвонить</a>
+  <button class="order" data-gorder="${g.id}">🛒 Первый заказ → в «Мои клиенты»</button><button class="del" data-gdel="${g.id}">🗑 Удалить</button></div></div>`}).join('');
+ $('regs').innerHTML=W.map(g=>{const ph=String(g.phone||'').replace(/\D/g,''),first=g.name||'';
   const wt=`Здравствуйте, ${first}! Вы оставили анкету на регистрацию в ${D.co==='atomy'?'Atomy':'Coral Club'} на моей странице. Когда вам удобно созвониться? Зарегистрируемся вместе — это 5 минут.`;
   return `<div class="rg"><b>${esc(g.name+' '+(g.surname||''))}</b>
   <div class="ln">📞 +${esc(ph)} · 📍 ${esc(g.city||'')}</div>${g.email?`<div class="ln">✉️ ${esc(g.email)}</div>`:''}${g.tm?`<div class="ln">🕒 Удобно: ${esc(g.tm)}</div>`:''}
@@ -211,16 +234,19 @@ function drawReg(){
   <div class="bt"><a class="wa" href="https://wa.me/${ph}?text=${encodeURIComponent(wt)}" target="_blank" rel="noopener">WhatsApp</a><a class="call" href="tel:+${ph}">Позвонить</a>
   <button class="done" data-gdone="${g.id}">✅ Зарегистрировал(а)</button><button class="del" data-gdel="${g.id}">🗑 Удалить</button></div></div>`}).join('');
 }
-function regDone(id){
+function regDone(id,act){
  $('gMsg').textContent='';
- fetch(API+'/ap/reg/done',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p:P,k:K,id})})
-  .then(r=>r.json()).then(d=>{if(!d.ok)throw 0;G=d.reg||[];drawReg()})
-  .catch(()=>{$('gMsg').className='msg err';$('gMsg').textContent='Не получилось. Проверьте интернет и нажмите ещё раз.'});
+ return fetch(API+'/ap/reg/done',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p:P,k:K,id,act})})
+  .then(r=>r.json()).then(d=>{if(!d.ok)throw 0;G=d.reg||[];drawReg();return true})
+  .catch(()=>{$('gMsg').className='msg err';$('gMsg').textContent='Не получилось. Проверьте интернет и нажмите ещё раз.';return false});
 }
-document.addEventListener('click',e=>{const a=e.target.closest('[data-gdone]'),b=e.target.closest('[data-gdel]');
- if(a)regDone(+a.dataset.gdone);
- if(b&&confirm('Удалить анкету без регистрации?'))regDone(+b.dataset.gdel)});
-$('bell').onclick=()=>$('regBox').scrollIntoView({behavior:'smooth',block:'start'});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-gdone]'),b=e.target.closest('[data-gdel]'),o=e.target.closest('[data-gorder]');
+ if(a)regDone(+a.dataset.gdone,'reg');
+ if(b&&confirm('Удалить человека из списка?'))regDone(+b.dataset.gdel,'del');
+ if(o){const g=G.find(x=>x.id===+o.dataset.gorder);if(!g)return;
+  /* сначала открываем «Мои клиенты» с готовой карточкой (данные только в ссылке → на телефон партнёра), потом стираем с сервера */
+  const u='../klienty/?p='+encodeURIComponent(P)+'#add='+encodeURIComponent(JSON.stringify({n:(g.name+' '+(g.surname||'')).trim(),ph:'+'+String(g.phone||'').replace(/\D/g,''),note:'Из анкеты на витрине'+(g.city?', '+g.city:'')+(g.reg_at?'. Зарегистрирован(а) '+g.reg_at:'')}));
+  const w=window.open(u,'_blank');if(!w)location.href=u;regDone(g.id,'order')}});
 function load(d){
  D=d;MAX=d.max||MAX;document.body.className=d.co;
  G=d.reg||[];drawReg();
