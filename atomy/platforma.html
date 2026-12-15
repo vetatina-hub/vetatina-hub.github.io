@@ -285,7 +285,7 @@ function draw1(){
  N1.forEach((n,i)=>{const mid=i>0&&i<5;if(mid&&S1.gone[i]&&!S1.anim[i])return;
   const cls=S1.anim[i]?'class="poof"':'';
   if(mid&&S1.phase==='remove'&&!S1.gone[i])g.push(`<circle class="ring" cx="${n.x}" cy="${n.y}" r="30" fill="none" stroke="#f3cd6a" stroke-width="3"/>`);
-  g.push(`<g ${cls} ${mid&&S1.phase==='remove'?`class="clk" data-m="${i}"`:''}>`+orb(n.x,n.y,n.i,mid?'r':'b','n'+i)+`<text x="${n.x}" y="${n.y+44}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">${esc(n.n)}</text>`+((i===0||S1.passed>i)&&n.p&&!(S1.phase==='atomy'&&i>0)?pill(n.x+(n.x<180?40:-40),n.y-24,(S1.phase==='remove'&&mid?'+'+tg(n.r):(i?'+':'')+tg(n.p)),S1.phase==='remove'&&mid?'#ef4444':n.c):'')+`</g>`)});
+  g.push(`<g ${cls} ${mid&&S1.phase==='remove'?`class="clk" data-m="${i}"`:''}>`+orb(n.x,n.y,n.i,mid?'r':'b','n'+i)+`<text x="${n.x}" y="${n.y+44}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">${esc(n.n)}</text>`+((i===0||S1.passed>i)&&n.p&&!(S1.phase==='atomy'&&i>0)?pill(n.x+(n.x<180?40:-40),n.y-24,(S1.phase==='remove'&&mid?'+'+tg(n.r):(i?'+':'')+tg(n.p)),S1.phase==='remove'&&mid?'#ef4444':n.c):'')+(i===5&&S1.passed>=5&&S1.phase!=='atomy'?pill(n.x-46,n.y-30,'= 10 000 ₸','#f59e0b'):'')+`</g>`)});
  if(S1.phase==='atomy')g.push(`<g class="appear">`+orb(ATOMY.x,ATOMY.y,'⚛','c','na')+`<text x="${ATOMY.x}" y="${ATOMY.y+46}" text-anchor="middle" font-size="14" font-weight="800" fill="#a5f3fc">Atomy</text></g>`);
  g.push(`<text id="box" x="${N1[0].x}" y="${N1[0].y}" font-size="26" text-anchor="middle" dominant-baseline="middle" opacity="${S1.phase==='run'||S1.phase==='atomy'?1:0}" style="filter:drop-shadow(0 3px 4px #000)">📦</text>`);
  $('s1').innerHTML=g.join('')}
@@ -331,17 +331,17 @@ function start2(){S2={phase:'shop'};show('sc2');
  $('b2').hidden=false;$('b2').disabled=false;$('b2').textContent='🏪 Открыть свой магазин';$('w2').hidden=true}
 async function drop(side,c,bounce){const host=$(side==='L'?'sideL':'sideR'),d=document.createElement('div');d.className='fallc';d.style.left='28%';d.innerHTML=`<i>${c[0]}</i>${esc(c[1])}`;host.appendChild(d);
  const H=host.clientHeight;
- if(bounce){await d.animate([{transform:'translateY(-60px)'},{transform:`translateY(${H*.32}px)`},{transform:`translate(${Math.random()>.5?60:-60}px,${H*.05}px) rotate(40deg) scale(.4)`,opacity:0}],{duration:RM?1:1000,easing:'ease-in'}).finished;d.remove()}
- else{await d.animate([{transform:'translateY(-60px)'},{transform:`translateY(${H*.6}px)`}],{duration:RM?1:800,easing:'cubic-bezier(.5,0,1,1)',fill:'forwards'}).finished;
+ if(bounce){await d.animate([{transform:'translateY(30px)',opacity:0},{transform:'translateY(60px)',opacity:1,offset:.45},{transform:`translateY(${H*.32}px)`,offset:.75},{transform:`translate(${Math.random()>.5?60:-60}px,${H*.05}px) rotate(40deg) scale(.4)`,opacity:0}],{duration:RM?1:2400,easing:'ease-in'}).finished;d.remove()}
+ else{await d.animate([{transform:'translateY(30px)',opacity:0},{transform:'translateY(60px)',opacity:1,offset:.5},{transform:`translateY(${H*.6}px)`}],{duration:RM?1:2200,easing:'cubic-bezier(.5,0,1,1)',fill:'forwards'}).finished;
   $('shop').classList.remove('shake');void $('shop').offsetWidth;$('shop').classList.add('shake');vib(30);d.animate([{opacity:1},{opacity:0,transform:`translateY(${H*.62}px) scale(.3)`}],{duration:RM?1:300,fill:'forwards'}).finished.then(()=>d.remove())}}
 async function run2(){$('b2').disabled=true;
  if(S2.phase==='shop'){let w=100;
-  for(const c of COSTS){$('say2').textContent=c[0]+' '+c[1]+': за ваш счёт.';await drop('L',c,false);w-=18;$('wl').style.width=w+'%';if(w<40)$('wl').style.background='linear-gradient(90deg,#ef4444,#f97316)';await wait(150)}
+  for(const c of COSTS){$('say2').textContent=c[0]+' '+c[1]+': за ваш счёт.';await drop('L',c,false);w-=18;$('wl').style.width=w+'%';if(w<40)$('wl').style.background='linear-gradient(90deg,#ef4444,#f97316)';await wait(RM?0:900)}
   const s=document.createElement('div');s.className='stamp bad';s.textContent='✖ Всё за свой счёт и с риском';$('sideL').appendChild(s);vib([40,30,40]);
   $('say2').textContent='Магазин: закупка, склад, сборы, доставка и риски, всё на вас. Теперь откройте свою платформу.';S2.phase='plat';$('b2').disabled=false;$('b2').textContent='🛡 Открыть платформу Atomy'}
  else if(S2.phase==='plat'){$('dome').classList.add('on');$('say2').textContent='Щит включён! Смотрите, что будет с теми же расходами.';await wait(500);
-  for(const c of COSTS){drop('R',c,true);await wait(380)}await wait(900);
-  for(const t of PLUS){const ch=document.createElement('span');ch.className='chip';ch.textContent=t;ch.style.animation='appear .6s cubic-bezier(.3,1.6,.5,1) both';$('chips').appendChild(ch);vib(15);await wait(450)}
+  for(const c of COSTS){$('say2').textContent=c[0]+' '+c[1]+': отскакивает от щита, для вас 0 ₸.';await drop('R',c,true);await wait(RM?0:500)}$('say2').textContent='Все расходы отскочили от щита. Что остаётся вам:';await wait(RM?0:900);
+  for(const t of PLUS){const ch=document.createElement('span');ch.className='chip';ch.textContent=t;ch.style.animation='appear .6s cubic-bezier(.3,1.6,.5,1) both';$('chips').appendChild(ch);vib(15);await wait(RM?0:1100)}
   const s=document.createElement('div');s.className='verdict';s.id='verd';s.textContent='✔ Маркетинг-план — просто система вознаграждений';document.querySelector('#sc2 .stage').after(s);
   $('say2').textContent='Никаких расходов, без лишних затрат, маркетинговые расходы возвращаются участникам. Создай свою платформу!';
   $('b2').hidden=true;$('w2').hidden=false;$('w2').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}}
