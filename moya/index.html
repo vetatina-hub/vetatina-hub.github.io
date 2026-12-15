@@ -40,6 +40,22 @@ input:focus,textarea:focus{outline:none;border-color:var(--fresh)}
 .err{color:var(--bad)}
 .how{background:#fff8e6;border-radius:14px;padding:10px 12px;margin-top:10px;font-size:14px}
 .hide{display:none!important}
+/* Анкеты «Хочу в клуб» — красный колокольчик (15.12) */
+.bell{position:fixed;top:12px;right:12px;z-index:20;border:0;border-radius:30px;background:#d92d20;color:#fff;font:800 16px Manrope,sans-serif;padding:10px 14px;box-shadow:0 0 0 0 rgba(217,45,32,.6);animation:ring 1.6s infinite;cursor:pointer}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(217,45,32,.6)}70%{box-shadow:0 0 0 14px rgba(217,45,32,0)}100%{box-shadow:0 0 0 0 rgba(217,45,32,0)}}
+.bell .b{display:inline-block;animation:shake 1.6s infinite;transform-origin:50% 0}
+@keyframes shake{0%,60%,100%{transform:rotate(0)}10%,30%,50%{transform:rotate(14deg)}20%,40%{transform:rotate(-14deg)}}
+#regBox{border:2px solid #d92d20;background:#fff5f4}
+#regBox h2{color:#b42318}
+.rg{background:#fff;border:1px solid #f3c3bd;border-radius:14px;padding:12px;margin-top:10px}
+.rg b{font-size:17px}
+.rg .ln{font-size:14px;margin-top:2px}
+.rg .warn{background:#fff3cd;border-radius:10px;padding:8px 10px;font-size:13px;margin-top:8px}
+.rg .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.rg .bt a,.rg .bt button{display:block;text-align:center;border:0;border-radius:12px;padding:11px 6px;font:800 14px Manrope,sans-serif;text-decoration:none;cursor:pointer}
+.rg .wa{background:#25d366;color:#fff}.rg .call{background:#e8eef4;color:var(--ink)}
+.rg .done{background:var(--ok);color:#fff;grid-column:1/-1;font-size:16px!important;padding:13px!important}.rg .del{background:#fff;color:var(--bad);border:1.5px solid #f3c3bd!important;grid-column:1/-1;padding:8px!important}
+body.ringing header{padding-top:68px}
 </style>
 </head>
 <body>
@@ -50,6 +66,12 @@ input:focus,textarea:focus{outline:none;border-color:var(--fresh)}
 <main>
 <div id="bad" class="hide"><section><h2>Ссылка не подходит</h2><p>Откройте «Моя страница» по своей ссылке из WhatsApp. Если ссылка потерялась, напишите в поддержку, вам пришлют новую.</p><a id="sup1" target="_blank" rel="noopener">Написать в поддержку</a></section></div>
 <div id="app" class="hide">
+<section id="regBox" class="hide">
+ <h2>🔔 Ждут регистрации <span id="regN"></span></h2>
+ <p class="hint" style="margin:0">Эти люди оставили анкету на вашей витрине. Позвоните и зарегистрируйте их на официальном сайте <b>вместе</b> — по вашей реферальной ссылке, код из СМС придёт человеку. После регистрации нажмите «✅ Зарегистрировал(а)» — анкета удалится. Анкеты видите только вы; через 30 дней они удаляются сами.</p>
+ <div id="regs"></div>
+ <div class="msg" id="gMsg"></div>
+</section>
 <section>
  <h2>🙋 Обо мне</h2>
  <label for="about">Одна строка о себе<span class="hint" style="display:block;font-weight:400">Видна сразу под вашим именем</span></label>
@@ -99,6 +121,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--fresh)}
 </div>
 </main>
 <button class="save hide" id="save">Сохранить</button>
+<button class="bell hide" id="bell" type="button"><span class="b">🔔</span> <span id="bellN"></span></button>
 <script>
 {
 const API='https://worker-production-f06e697d.up.railway.app', SUP='77781436982';
@@ -172,8 +195,35 @@ $('rAdd').onclick=()=>{
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rdel]');if(!b)return;
  if(!confirm('Удалить этот отзыв со страницы?'))return;$('rMsg').textContent='';revSend({act:'del',id:+b.dataset.rdel})});
+/* ---- анкеты «Хочу в клуб»: красный колокольчик, пока есть хоть одна ---- */
+let G=[];
+function plural(n){return n%10===1&&n%100!==11?'человек':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'человека':'человек'}
+function drawReg(){
+ const n=G.length;$('regBox').classList.toggle('hide',!n);$('bell').classList.toggle('hide',!n);document.body.classList.toggle('ringing',!!n);
+ $('bellN').textContent=n?`Ждут регистрации: ${n}`:'';$('regN').textContent=n?`· ${n} ${plural(n)}`:'';
+ document.title=(n?`(${n}) 🔔 `:'')+'Моя страница';
+ $('regs').innerHTML=G.map(g=>{const ph=String(g.phone||'').replace(/\D/g,''),first=g.name||'';
+  const wt=`Здравствуйте, ${first}! Вы оставили анкету на регистрацию в Coral Club на моей странице. Когда вам удобно созвониться? Зарегистрируемся вместе — это 5 минут.`;
+  return `<div class="rg"><b>${esc(g.name+' '+(g.surname||''))}</b>
+  <div class="ln">📞 +${esc(ph)} · 📍 ${esc(g.city||'')}</div>${g.email?`<div class="ln">✉️ ${esc(g.email)}</div>`:''}${g.tm?`<div class="ln">🕒 Удобно: ${esc(g.tm)}</div>`:''}
+  <div class="ln hint">Анкета от ${esc(g.created||'')}</div>
+  ${g.fam==='yes'?'<div class="warn">⚠️ В семье уже есть член клуба. По правилам Coral регистрироваться нужно под ним — уточните у человека.</div>':''}
+  <div class="bt"><a class="wa" href="https://wa.me/${ph}?text=${encodeURIComponent(wt)}" target="_blank" rel="noopener">WhatsApp</a><a class="call" href="tel:+${ph}">Позвонить</a>
+  <button class="done" data-gdone="${g.id}">✅ Зарегистрировал(а)</button><button class="del" data-gdel="${g.id}">🗑 Удалить</button></div></div>`}).join('');
+}
+function regDone(id){
+ $('gMsg').textContent='';
+ fetch(API+'/ap/reg/done',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p:P,k:K,id})})
+  .then(r=>r.json()).then(d=>{if(!d.ok)throw 0;G=d.reg||[];drawReg()})
+  .catch(()=>{$('gMsg').className='msg err';$('gMsg').textContent='Не получилось. Проверьте интернет и нажмите ещё раз.'});
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-gdone]'),b=e.target.closest('[data-gdel]');
+ if(a)regDone(+a.dataset.gdone);
+ if(b&&confirm('Удалить анкету без регистрации?'))regDone(+b.dataset.gdel)});
+$('bell').onclick=()=>$('regBox').scrollIntoView({behavior:'smooth',block:'start'});
 function load(d){
  D=d;MAX=d.max||MAX;document.body.className=d.co;
+ G=d.reg||[];drawReg();
  R=d.rev||[];$('revBox').classList.toggle('hide',d.co!=='coral');drawRev();
  S.vid=d.vid||[];S.ach=d.ach||[];S.ev=d.ev||[];$('about').value=d.about||'';$('bio').value=d.bio||'';
  $('hp').innerHTML=`${esc(d.name)}, здесь вы сами меняете свою страницу. Нажмите «Сохранить» — и изменения сразу появятся. <a href="${esc(d.page)}" target="_blank" rel="noopener">Открыть мою страницу ↗</a>`+(d.co==='coral'?`<br><a href="../biblioteka/?p=${encodeURIComponent(P)}&k=${encodeURIComponent(K)}">🎬 Библиотека команды</a> · <a href="../klienty/?p=${encodeURIComponent(P)}">📲 Мои клиенты</a>`:'')+(d.active?'':'<br><b>Страница сейчас выключена (не оплачен месяц). Изменения сохранятся и появятся после оплаты.</b>');
