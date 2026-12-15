@@ -133,6 +133,13 @@ header.wp h1,header.wp p{margin-right:clamp(126px,37vw,184px)}header.wp{min-heig
 .gm{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:14px 16px;border-radius:20px;color:#fff;text-decoration:none;background:radial-gradient(1.5px 1.5px at 18% 30%,#fff,transparent),radial-gradient(1px 1px at 72% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 44% 78%,#fff,transparent),linear-gradient(135deg,#061237,#14327f 60%,#0e7490);border:2px solid #f3cd6a;box-shadow:0 8px 20px #06123755}
 .gm i{font-style:normal;font-size:32px;flex:none}.gm div{flex:1}.gm b{display:block;font-size:18px;color:#fde68a;line-height:1.2}.gm span{display:block;font-size:13px;opacity:.95;margin-top:2px}
 .gm em{font-style:normal;font-weight:800;font-size:14px;background:#f3cd6a;color:#061237;border-radius:14px;padding:7px 12px;flex:none}
+.svc{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 10px;padding:14px 16px;border-radius:20px;border:2px solid #12a150;background:light-dark(#effbf4,#123826);color:var(--ink);text-align:left;font-family:inherit;cursor:pointer}
+.svc i{font-style:normal;font-size:30px;flex:none}.svc div{flex:1}.svc b{display:block;font-size:17px;line-height:1.2}.svc span{display:block;font-size:13px;color:var(--mut);margin-top:2px}.svc em{font-style:normal;font-weight:800;font-size:20px;color:#12a150}
+.svr{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}.svr .si{font-size:22px;flex:none;width:28px;text-align:center}.svr .sn{flex:1;min-width:0}.svr .sn b{display:block;font-size:14px;line-height:1.2}.svr .sn small{font-size:12px;color:var(--mut)}
+.svr.on .sn small{color:#12a150;font-weight:800}.sq{display:flex;align-items:center;gap:4px;flex:none}.sq span{width:74px;text-align:center;font-size:12.5px;font-weight:800}.sq button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;font-weight:800;cursor:pointer}
+.svtop{position:sticky;top:-2px;z-index:2;background:#12a150;color:#fff;border-radius:14px;padding:10px 12px;font-size:15px;text-align:center;margin:8px 0;box-shadow:0 4px 12px #12a15040}.svtop b{font-size:19px}
+.svt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 8px}.svt div{background:var(--bg);border-radius:14px;padding:10px;text-align:center}.svt small{display:block;font-size:12.5px;color:var(--mut)}.svt b{font-size:18px}
+.svt .y{grid-column:1/-1;background:#12a150;color:#fff}.svt .y small{color:#fff;opacity:.9}.svt .y b{font-size:26px}
 .faq{margin-top:18px}.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
 .faq summary{font-weight:800;font-size:15.5px;cursor:pointer}.faq p{margin:8px 0 0;font-size:14.5px}
 footer{font-size:13px;color:var(--mut);padding:28px 16px;text-align:center}
@@ -182,6 +189,7 @@ body.hb .fab{bottom:calc(84px + env(safe-area-inset-bottom))}
  <p>Продукция повседневного спроса: пасты, щётки, шампуни, порошки, витамины. Закончилась паста, понравилась — человек покупает снова. Поэтому повторные покупки идут сами.</p>
 </div></dialog><script>(function(){var d=document.getElementById("codlg");if(!d||d._h)return;d._h=1;var o=d.showModal.bind(d);d.showModal=function(){o();try{history.pushState({co:1},"")}catch(e){}};d.addEventListener("close",function(){if(history.state&&history.state.co)history.back()});addEventListener("popstate",function(){if(d.open)d.close()})})();</script>
  <button class="free0" type="button" onclick="regForm()"><i>🎉</i><div><b>Регистрация в Atomy — бесплатно</b><span>Нет стартовых пакетов, нет взносов, нет планов. Оставьте анкету — наставник поможет →</span></div></button>
+ <button class="svc" type="button" data-savc><i>💰</i><div><b>Сколько вы сэкономите за год?</b><span>Отметьте, что покупаете каждый месяц, и посчитайте</span></div><em>→</em></button>
  <a class="gm" id="gmc" href="platforma.html"><i>🎮</i><div><b>Построй свою платформу</b><span>Игра · 3 уровня · 3 минуты</span></div><em>▶ Играть</em></a>
  <nav class="sw" aria-label="Раздел"><a class="on" aria-current="page" href="#">🛍 Товары</a><a id="swb" href="biznes.html">💼 Бизнес</a></nav>
  <h2>Готовые наборы</h2>
@@ -337,13 +345,30 @@ function openCart(){
  ${wa?`<a class="btn wa" href="${wa}">Отправить заказ в WhatsApp</a>`:`<button class="btn wa" data-todo="wa">Отправить заказ в WhatsApp</button>`}`:''}
  ${regBtn()}<p class="hint" id="todo"></p>`);
 }
+/* Калькулятор экономии за год: цены из каталога (без регистрации p1 и для участника p2) */
+const SAV=[["F00505","🪥"],["F00510","🪥"],["F00601","🧴"],["F00631","🚿"],["F00828","🧺"],["F00829","🍽"],["F00973","☕"],["F00121","🍊"],["F00111","🐟"],["F00351","💄"]];
+const QS=[0,.5,1,2,3,4];let SQ=null;
+function savItems(){return SAV.map(([c,i])=>{const p=byC(c)||byC('8'+c.slice(1));return p&&!p.kr&&p.p1>p.p2?{p,i,k:c}:null}).filter(Boolean)}
+function qL(q){return q===0?'не беру':q===.5?'раз в 2 мес.':q+' в мес.'}
+function savCalc(){if(!SQ){try{SQ=JSON.parse(localStorage.getItem('at_sav')||'null')}catch(e){}if(!SQ)SQ={F00121:1}}
+ open(`<h3>💰 Сколько вы сэкономите за год?</h3><p class="hint">Отметьте, что вы и так покупаете. Расчёт по ценам каталога: без регистрации и для участника Atomy.</p><div id="savtop" class="svtop"></div><div id="savl"></div><div id="savr"></div>`);savDraw()}
+function savDraw(){let m=0,a=0,b=0,v=0;
+ $('savl').innerHTML=savItems().map(({p,i,k})=>{const q=SQ[k]||0;m+=(p.p1-p.p2)*q;a+=p.p1*q;b+=p.p2*q;v+=(p.pv||0)*q;
+  return `<div class="svr${q?' on':''}"><span class="si">${i}</span><div class="sn"><b>${esc(p.n)}</b><small>экономия ${fmt(p.p1-p.p2)} за шт.</small></div><div class="sq"><button data-sv="${k}" data-d="-1" aria-label="Реже">−</button><span>${qL(q)}</span><button data-sv="${k}" data-d="1" aria-label="Чаще">+</button></div></div>`}).join('');
+ const R=x=>fmt(Math.round(x));$('savtop').innerHTML=m?`За год вы сэкономите <b>${R(m*12)}</b>`:'Нажмите «+» у того, что покупаете';
+ $('savr').innerHTML=m?`<div class="svt"><div><small>За месяц</small><b>${R(m)}</b></div><div><small>За 3 месяца</small><b>${R(m*3)}</b></div><div><small>За полгода</small><b>${R(m*6)}</b></div><div class="y"><small>За год</small><b>${R(m*12)}</b></div></div>
+ <p class="hint">За год: без регистрации ${R(a*12)}, для участника ${R(b*12)}. Баллы: ${pvf(Math.round(v*12))} в год.</p>
+ <button class="btn reg" data-reg>🎁 Хочу покупать по цене участника</button>
+ <p class="hint">Расчёт при сегодняшних ценах каталога и выбранной частоте покупок. Регистрация в Atomy бесплатная.</p>`:'<p class="hint">Нажмите «+» у товаров, которые вы покупаете.</p>'}
 function pvInfo(){open(`<h3>Что такое PV</h3>
  <p><b>PV — это баллы за покупку.</b> У каждого товара Atomy свои баллы, они написаны на карточке.</p>
  <p>Покупать можно просто для себя: баллы ни к чему не обязывают, планов и обязательных покупок нет.</p>
  <p>Набрали <b>10 000 личных PV</b> — вы Торговый представитель, и баллы начинают копиться в ваших двух ветках. Подробнее в разделе «Бизнес».</p>
  <a class="btn add" href="${$('swb').href}">💼 Как устроен бизнес</a>`)}
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-c],[data-a],[data-m],[data-f],[data-o],[data-x],[data-todo],[data-s],[data-sa],[data-reg],[data-guide],[data-ct],[data-gk],[data-go],[data-save],[data-pvi],#openCart');if(!t)return;
+ const t=e.target.closest('[data-c],[data-a],[data-m],[data-f],[data-o],[data-x],[data-todo],[data-s],[data-sa],[data-reg],[data-guide],[data-ct],[data-gk],[data-go],[data-save],[data-pvi],[data-savc],[data-sv],#openCart');if(!t)return;
+ if(t.dataset.savc!==undefined){savCalc();return}
+ if(t.dataset.sv){const k=t.dataset.sv,i=QS.indexOf(SQ[k]||0)+ +t.dataset.d;SQ[k]=QS[Math.max(0,Math.min(QS.length-1,i))];if(!SQ[k])delete SQ[k];try{localStorage.setItem('at_sav',JSON.stringify(SQ))}catch(e){}savDraw();return}
  if(t.dataset.pvi!==undefined){pvInfo();return}
  if(t.dataset.reg!==undefined){openReg();return}
  if(t.dataset.guide!==undefined){guide();return}
