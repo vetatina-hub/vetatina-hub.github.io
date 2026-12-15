@@ -366,7 +366,7 @@ function head(){
   const miss=['phone','email','city'].filter(k=>!P[k]);
   const lbl={phone:'телефон',email:'e-mail',city:'город'};
   $('#head').innerHTML=`<div class="who"><div class="ph" style="${P.photo?`background-image:url('${esc(P.photo)}')`:''}">${P.photo?'':esc(ini)}</div>
-  <div><h1>${esc(fullName||'Имя консультанта')}</h1><div class="role">Независимый Дистрибьютор Coral Club</div>${P.city?`<div class="city">📍 ${esc(P.city)}</div>`:''}</div></div>
+  <div><h1>${esc(fullName||'Имя консультанта')}</h1><div class="role">Независимый Дистрибьютор<br>Coral Club</div>${P.city?`<div class="city">📍 ${esc(P.city)}</div>`:''}</div></div>
   ${P.about?`<div class="about">${esc(P.about)}</div>`:''}
   <div class="contacts">
     ${waNum()?`<a class="chip wa" href="${wa('Здравствуйте, '+firstName+'! Хочу задать вопрос.')}" target="_blank" rel="noopener">💬 WhatsApp</a><a class="chip" href="tel:+${waNum()}">📞 ${esc(P.phone)}</a>`:''}
