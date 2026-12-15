@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#00a3d9">
 <title>Личный каталог Atomy для партнёра</title>
-<meta name="claude:search" content="Страница-описание услуги для партнёров Atomy: путь клиента по каталогу, что меняется для партнёра, все функции (включая пункты брата 13.12), цена 4 990 до 31.12 → 9 990 + 2 990/мес и что входит в абонплату. Формулы Мадины 8 (глаза клиента) и 12 (польза и выгода).">
+<meta name="claude:search" content="Страница-описание услуги для партнёров Atomy: путь клиента по каталогу, что меняется для партнёра, все функции (включая пункты брата 13.12), цена 9 990 + 2 990/мес, команды Марины и Юли 4 990 до 31.12 и что входит в абонплату. Формулы Мадины 8 (глаза клиента) и 12 (польза и выгода).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -165,10 +165,10 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 18px 110px
 
 <section id="cena">
   <h2>Сколько стоит</h2>
-  <p class="sub">Одна цена для всех — и для партнёров, и для лидеров. Без скрытых доплат.</p>
+  <p class="sub">Без скрытых доплат.</p>
   <div class="price">
-    <div class="first" id="firstTag">Цена первых — до 31 декабря</div>
-    <div class="row"><div><b>Подключение</b><small>один раз: оформляем ваш каталог за день</small></div><div><span class="sum" id="setup">4 990 ₸</span><span class="old" id="setupNote">с 1 января 9 990 ₸</span></div></div>
+    <div class="first" id="firstTag">🎁 Командам Марины и Юли — подключение 4 990 ₸ до 31 декабря</div>
+    <div class="row"><div><b>Подключение</b><small>один раз: оформляем ваш каталог за день</small></div><div><span class="sum" id="setup">9 990 ₸</span></div></div>
     <div class="row"><div><b>Абонентская плата</b><small>каждый месяц, со второго месяца</small></div><div><span class="sum">2 990 ₸</span></div></div>
   </div>
   <div class="day">Это около 100 ₸ в день — меньше чашки кофе.</div>
@@ -217,7 +217,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 18px 110px
 {
 const SUP='77781436982';
 const $=id=>document.getElementById(id);
-if(new Date()>=new Date('2027-01-01T00:00:00+05:00')){$('setup').textContent='9 990 ₸';$('setupNote').remove();$('firstTag').remove()}
+if(new Date()>=new Date('2027-01-01T00:00:00+05:00')){$('firstTag').remove()}
 const p=new URLSearchParams(location.search).get('p');
 if(p&&/^[a-z0-9_-]{1,40}$/i.test(p))['go1','go2','go3'].forEach(id=>$(id).href='../anketa/?co=atomy&p='+encodeURIComponent(p));
 $('sup').href='https://wa.me/'+SUP+'?text='+encodeURIComponent('Здравствуйте! Вопрос про личный каталог Atomy.');
