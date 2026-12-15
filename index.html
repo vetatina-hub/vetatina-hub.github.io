@@ -3,366 +3,204 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Венера Татина · Академия Квантового Пространства</title>
-<meta name="description" content="Венера Татина — Мастер Разборов Квантовых Полей. Академия Квантового Пространства. Курсы Квантовый Взлёт и Денежный Взлёт, наставничество. Трансформация через законы квантового поля.">
+<title>Венера Татина · ИП Татина</title>
+<meta name="description" content="Венера Татина — мастер разборов. Курсы Квантовый Взлёт, Денежный Взлёт, Взлёт Мастера, наставничество Алхимия изобилия, разборы и диагностика, сервис «Ваш партнёр». ИП Татина, Казахстан.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --gold: #c9a96e;
-    --gold-light: #e8d5a3;
-    --deep: #0d0b08;
-    --card: #1a1610;
-    --text: #e8ddd0;
-    --muted: #9a8a78;
-  }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'Jost', sans-serif;
-    font-weight: 300;
-    background: var(--deep);
-    color: var(--text);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-  body::before {
-    content: '';
-    position: fixed; inset: 0;
-    background:
-      radial-gradient(ellipse 60% 50% at 80% 10%, rgba(201,169,110,0.07) 0%, transparent 60%),
-      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(201,169,110,0.05) 0%, transparent 60%);
-    pointer-events: none; z-index: 0;
-  }
-
-  /* HERO */
-  .hero {
-    position: relative; z-index: 1;
-    min-height: 100vh;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    text-align: center; padding: 60px 24px 80px;
-  }
-  .hero-label {
-    font-weight: 200; font-size: 10px;
-    letter-spacing: 0.35em; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 32px;
-    opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s;
-  }
-
-  /* Круглое фото */
-  .photo-circle-wrap {
-    position: relative; width: 164px; height: 164px;
-    margin: 0 auto 32px;
-    opacity: 0; animation: fadeUp 0.9s ease forwards 0.35s;
-  }
-  .photo-circle-wrap::before {
-    content: '';
-    position: absolute; inset: -3px; border-radius: 50%;
-    background: conic-gradient(var(--gold), #e8d5a3, #8a6a30, var(--gold));
-    z-index: 0; animation: rotateBorder 6s linear infinite;
-  }
-  @keyframes rotateBorder {
-    from { transform: rotate(0deg); } to { transform: rotate(360deg); }
-  }
-  .photo-circle {
-    position: relative; z-index: 1;
-    width: 160px; height: 160px;
-    border-radius: 50%; overflow: hidden;
-    border: 3px solid var(--deep);
-  }
-  .photo-circle img {
-    width: 100%; height: 100%;
-    object-fit: cover; object-position: center top;
-    display: block;
-  }
-
-  .hero-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300; font-size: clamp(48px, 11vw, 88px);
-    line-height: 1.0; letter-spacing: 0.02em;
-    color: var(--text); margin-bottom: 8px;
-    opacity: 0; animation: fadeUp 0.9s ease forwards 0.5s;
-  }
-  .hero-name em { font-style: italic; color: var(--gold-light); }
-  .divider {
-    width: 40px; height: 1px; background: var(--gold);
-    margin: 26px auto;
-    opacity: 0; animation: fadeUp 0.8s ease forwards 0.65s;
-  }
-  .hero-title {
-    font-weight: 200; font-size: clamp(11px, 2.5vw, 14px);
-    letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 22px;
-    opacity: 0; animation: fadeUp 0.8s ease forwards 0.75s;
-  }
-  .hero-desc {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300; font-style: italic;
-    font-size: clamp(17px, 3.5vw, 22px); line-height: 1.75;
-    color: var(--muted); max-width: 560px; margin: 0 auto 48px;
-    opacity: 0; animation: fadeUp 0.9s ease forwards 0.9s;
-  }
-  .hero-desc strong { color: var(--text); font-style: normal; font-weight: 400; }
-  .scroll-hint {
-    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
-    color: var(--muted);
-    opacity: 0; animation: fadeUp 0.8s ease forwards 1.2s;
-  }
-  .scroll-hint::after {
-    content: ''; display: block;
-    width: 1px; height: 40px;
-    background: linear-gradient(to bottom, var(--gold), transparent);
-    margin: 12px auto 0;
-  }
-
-  /* ABOUT + PORTRAIT */
-  .about-section {
-    position: relative; z-index: 1;
-    max-width: 860px; margin: 0 auto;
-    padding: 80px 24px;
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 60px; align-items: center;
-  }
-  @media (max-width: 640px) {
-    .about-section { grid-template-columns: 1fr; gap: 40px; }
-  }
-
-  .portrait-wrap { position: relative; }
-  .portrait-frame {
-    position: relative; overflow: hidden; border-radius: 4px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-  }
-  .portrait-frame::after {
-    content: '';
-    position: absolute; inset: 0;
-    border: 1px solid rgba(201,169,110,0.25);
-    border-radius: 4px; pointer-events: none; z-index: 2;
-  }
-  .portrait-frame img {
-    width: 100%; height: auto;
-    display: block; object-fit: cover;
-  }
-  .portrait-accent-tl {
-    position: absolute; top: -10px; left: -10px;
-    width: 40px; height: 40px;
-    border-top: 1px solid var(--gold);
-    border-left: 1px solid var(--gold);
-    opacity: 0.6;
-  }
-  .portrait-accent-br {
-    position: absolute; bottom: -10px; right: -10px;
-    width: 40px; height: 40px;
-    border-bottom: 1px solid var(--gold);
-    border-right: 1px solid var(--gold);
-    opacity: 0.6;
-  }
-
-  .section-label {
-    font-size: 9px; letter-spacing: 0.4em; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 24px;
-    display: flex; align-items: center; gap: 14px;
-  }
-  .section-label::after {
-    content: ''; flex: 1; max-width: 40px;
-    height: 1px; background: var(--gold); opacity: 0.4;
-  }
-  .about-text {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(17px, 3.2vw, 20px); line-height: 1.85;
-    color: var(--text); font-weight: 300;
-  }
-  .about-text p { margin-bottom: 16px; }
-  .about-text p:last-child { margin-bottom: 0; }
-  .about-text .highlight { color: var(--gold-light); font-style: italic; }
-
-  /* ORNAMENT */
-  .ornament {
-    text-align: center; color: var(--gold);
-    font-size: 16px; letter-spacing: 0.3em; opacity: 0.5;
-    position: relative; z-index: 1; padding: 0 24px 20px;
-  }
-
-  /* CARDS */
-  .cards-label {
-    text-align: center; font-size: 9px;
-    letter-spacing: 0.4em; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 40px;
-    display: flex; align-items: center; gap: 16px; justify-content: center;
-    position: relative; z-index: 1; padding: 0 24px;
-  }
-  .cards-label::before, .cards-label::after {
-    content: ''; flex: 1; max-width: 60px;
-    height: 1px; background: var(--gold); opacity: 0.4;
-  }
-  .cards {
-    display: flex; flex-direction: column; gap: 20px;
-    position: relative; z-index: 1;
-    max-width: 600px; margin: 0 auto; padding: 0 24px 80px;
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid rgba(201,169,110,0.15);
-    border-radius: 2px; padding: 32px 28px;
-    text-decoration: none; color: inherit; display: block;
-    position: relative; overflow: hidden;
-    transition: border-color 0.3s ease, transform 0.3s ease;
-  }
-  .card::before {
-    content: ''; position: absolute; top: 0; left: 0;
-    width: 2px; height: 0; background: var(--gold);
-    transition: height 0.4s ease;
-  }
-  .card:hover { border-color: rgba(201,169,110,0.4); transform: translateY(-2px); }
-  .card:hover::before { height: 100%; }
-  .card-tag {
-    font-size: 9px; letter-spacing: 0.35em; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 12px;
-  }
-  .card-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(24px, 6vw, 32px); font-weight: 300;
-    color: var(--text); line-height: 1.2; margin-bottom: 10px;
-  }
-  .card-title em { font-style: italic; color: var(--gold-light); }
-  .card-desc {
-    font-size: 14px; font-weight: 300; color: var(--muted);
-    line-height: 1.7; margin-bottom: 18px;
-  }
-  .card-cta {
-    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
-    color: var(--gold); display: flex; align-items: center; gap: 10px;
-  }
-  .card-cta::after {
-    content: ''; width: 24px; height: 1px; background: var(--gold);
-    transition: width 0.3s ease;
-  }
-  .card:hover .card-cta::after { width: 40px; }
-  .card-wa {
-    background: transparent; border: 1px solid rgba(201,169,110,0.25);
-    text-align: center;
-  }
-  .card-wa .card-cta { justify-content: center; }
-  .card-wa .card-cta::after { display: none; }
-
-  footer {
-    position: relative; z-index: 1; text-align: center;
-    padding: 40px 24px;
-    border-top: 1px solid rgba(201,169,110,0.1);
-    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  .reveal {
-    opacity: 0; transform: translateY(24px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reveal.visible { opacity: 1; transform: none; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#d9b46c;--gold2:#f3dca6;--deep:#0c0a07;--card:#17130d;--line:rgba(217,180,108,.25);--text:#efe5d6;--muted:#a8977f}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;font-weight:300;background:var(--deep);color:var(--text);line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 40% at 80% 0%,rgba(217,180,108,.16),transparent 70%),radial-gradient(50% 35% at 0% 40%,rgba(160,110,40,.12),transparent 70%),radial-gradient(70% 40% at 50% 100%,rgba(217,180,108,.08),transparent 70%)}
+a{color:var(--gold2)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.15}
+h2{font-size:clamp(30px,6vw,44px);text-align:center;margin-bottom:8px;background:linear-gradient(180deg,#fff3d1,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:var(--muted);margin-bottom:28px}
+section{padding:56px 0}
+.orn{text-align:center;color:var(--gold);letter-spacing:.6em;margin:6px 0 0;opacity:.7}
+/* шапка */
+nav.top{position:sticky;top:0;z-index:10;background:rgba(12,10,7,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:14px;height:58px;overflow-x:auto;scrollbar-width:none}
+nav.top .wrap::-webkit-scrollbar{display:none}
+nav.top b{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold2);white-space:nowrap;margin-right:auto}
+nav.top a{color:var(--text);text-decoration:none;font-size:14px;white-space:nowrap;opacity:.85}
+/* герой */
+.hero{padding:48px 20px 30px;text-align:center}
+.ph{width:170px;height:170px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 0 8px rgba(217,180,108,.08),0 0 60px rgba(217,180,108,.35)}
+.hero small{display:block;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);font-size:12px;margin:22px 0 8px}
+.hero h1{font-size:clamp(40px,9vw,68px);background:linear-gradient(180deg,#fff6dc,var(--gold) 70%,#a87c34);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .role{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--gold2);margin-top:4px}
+.hero p{max-width:620px;margin:18px auto 0;color:var(--text)}
+.btn{display:inline-block;margin-top:24px;padding:14px 30px;border-radius:40px;text-decoration:none;font-weight:500;color:#2a1c05;background:linear-gradient(180deg,#fff0c4,var(--gold) 55%,#b8862e);box-shadow:0 8px 30px rgba(217,180,108,.35),inset 0 1px 0 #fff}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold);box-shadow:none;margin-left:8px}
+/* о себе */
+.about{display:grid;grid-template-columns:240px 1fr;gap:30px;align-items:center}
+.about img{width:100%;border-radius:20px;border:1px solid var(--line)}
+.about p+p{margin-top:12px}
+@media(max-width:700px){.about{grid-template-columns:1fr}.about img{max-width:260px;margin:0 auto;display:block}}
+/* карточки */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{position:relative;background:linear-gradient(180deg,rgba(255,240,200,.06),rgba(255,240,200,.015));border:1px solid var(--line);border-radius:22px;padding:24px 22px;display:flex;flex-direction:column}
+.card.top{border-color:var(--gold);box-shadow:0 0 40px rgba(217,180,108,.18)}
+.card .tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.card h3{font-size:30px;margin:4px 0 8px;color:#fff3d8}
+.card p{color:var(--text);font-size:15.5px}
+.card ul{margin:10px 0 0 18px;font-size:15px;color:var(--text)}
+.price{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:15px;color:var(--muted)}
+.price b{display:block;font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--gold2);font-weight:600;line-height:1.1}
+.price s{color:var(--muted)}
+.card .more{margin-top:auto;padding-top:16px}
+.card .more a{display:inline-block;color:var(--gold2);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:2px;font-size:15px}
+/* оплата */
+.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.pay div{border:1px solid var(--line);border-radius:18px;padding:18px;background:rgba(255,240,200,.03)}
+.pay i{font-style:normal;font-size:26px}
+.pay b{display:block;color:var(--gold2);margin:6px 0 4px;font-weight:500}
+.pay span{font-size:14.5px;color:var(--text)}
+/* реквизиты */
+.req{border:1px solid var(--gold);border-radius:22px;padding:24px;background:rgba(217,180,108,.05)}
+.req dl{display:grid;grid-template-columns:200px 1fr;gap:8px 16px;font-size:15.5px}
+.req dt{color:var(--muted)}.req dd{color:#fff3d8}
+@media(max-width:600px){.req dl{grid-template-columns:1fr;gap:2px}.req dd{margin-bottom:8px}}
+.docs{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.docs a{border:1px solid var(--line);border-radius:30px;padding:9px 16px;text-decoration:none;font-size:14.5px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;text-align:center;color:var(--muted);font-size:13.5px}
+footer a{color:var(--muted)}
 </style>
 </head>
 <body>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-label">Академия Квантового Пространства</div>
-  <div class="photo-circle-wrap">
-    <div class="photo-circle">
-      <img src="foto-krugloye.jpg" width="160" height="160" loading="eager" alt="Венера Татина">
-    </div>
+<nav class="top"><div class="wrap">
+ <b>Венера Татина</b>
+ <a href="#programs">Программы</a><a href="#partner">Ваш партнёр</a><a href="#games">Игры</a><a href="#pay">Оплата</a><a href="#contacts">Контакты</a>
+</div></nav>
+
+<header class="hero wrap">
+ <img class="ph" src="foto-krugloye.jpg.jpeg" alt="Венера Татина">
+ <small>ИП Татина</small>
+ <h1>Венера Татина</h1>
+ <div class="role">Мастер разборов</div>
+ <p>Я помогаю людям выйти из застревания — в деньгах, отношениях, здоровье — через глубокую системную работу с квантовым полем. Не техники. Не позитивное мышление. Настоящая трансформация изнутри.</p>
+ <a class="btn" href="#programs">Выбрать программу</a><a class="btn ghost" href="https://wa.me/77781436982" target="_blank" rel="noopener">Написать</a>
+ <div class="orn">✦ · ✦ · ✦</div>
+</header>
+
+<section id="about"><div class="wrap about">
+ <img src="фото экспертность.jpeg" alt="Венера Татина">
+ <div>
+  <h2 style="text-align:left">О себе</h2>
+  <p>Работаю на пересечении системных разборов, квантового мышления и глубинной психологии. Провела более 100 личных разборов.</p>
+  <p>Со своей стороны могу сказать, что жизнь меняется не тогда, когда меняешь действия, — а когда меняешь поле, из которого действуешь. Моя миссия — дать тебе ключ к своему пространству. Туда, где рождаются деньги, любовь, здоровье и спокойствие.</p>
+ </div>
+</div></section>
+
+<section id="programs"><div class="wrap">
+ <h2>Программы и услуги</h2>
+ <p class="sub">Все цены в тенге. Оплата онлайн, доступ — после оплаты.</p>
+ <div class="grid">
+  <div class="card top">
+   <span class="tag">Флагманская программа · онлайн-курс</span>
+   <h3>Квантовый Взлёт</h3>
+   <p>Глубокая системная работа с мышлением, энергией и квантовым полем — деньги, отношения, здоровье, себя. Уроки в приложении курса, путь около 3 месяцев.</p>
+   <div class="price"><b>150 000 ₸</b>весь курс, доступ без срока<br>или Старт 50 000 ₸ + доплата 100 000 ₸<br>или 3 платежа по 50 000 ₸ — без банков и процентов</div>
+   <div class="more"><a href="https://vetatina-hub.github.io/kvantoviy-vzlet/">Подробнее о курсе →</a></div>
   </div>
-  <h1 class="hero-name">Венера <em>Татина</em></h1>
-  <div class="divider"></div>
-  <div class="hero-title">Мастер Разборов Квантовых Полей</div>
-  <p class="hero-desc">
-    Я помогаю людям выйти из застревания — в деньгах, отношениях, здоровье —
-    через <strong>глубокую системную работу</strong> с квантовым полем.<br>
-    Не техники. Не позитивное мышление.<br>
-    <strong>Настоящая трансформация изнутри.</strong>
-  </p>
-  <div class="scroll-hint">смотреть далее</div>
-</section>
-
-<!-- ABOUT + PORTRAIT -->
-<section class="about-section">
-  <div class="portrait-wrap reveal">
-    <div class="portrait-accent-tl"></div>
-    <div class="portrait-frame">
-      <img src="фото экспертность.jpeg" loading="lazy" alt="Венера Татина — портрет">
-    </div>
-    <div class="portrait-accent-br"></div>
+  <div class="card">
+   <span class="tag">Онлайн-курс · 23 урока</span>
+   <h3>Денежный Взлёт</h3>
+   <p>Финансовая грамотность: долги, доходы и расходы, 7 идей дохода без вложений и медитации. Проходишь в своём темпе.</p>
+   <div class="price"><b>9 900 ₸</b>доступ к урокам онлайн</div>
+   <div class="more"><a href="https://vetatina-hub.github.io/alkhimiya-deneg/">Подробнее о курсе →</a></div>
   </div>
-  <div class="reveal">
-    <div class="section-label">О себе</div>
-    <div class="about-text">
-      <p>Я <span class="highlight">Венера Татина</span> — Мастер Разборов Квантовых Полей.
-      Работаю на пересечении системных разборов, квантового мышления и глубинной психологии.</p>
-      <p>Со своей стороны могу сказать что жизнь меняется не тогда,
-      когда меняешь действия — а когда меняешь <span class="highlight">поле, из которого действуешь.</span></p>
-      <p>Моя миссия — дать тебе ключ к своему пространству. Туда, где рождаются деньги,
-      любовь, здоровье и спокойствие.</p>
-    </div>
+  <div class="card">
+   <span class="tag">Онлайн-курс для экспертов</span>
+   <h3>Взлёт Мастера</h3>
+   <p>Как упаковать свои знания в онлайн-курс с помощью ИИ.</p>
+   <div class="price"><b>90 000 ₸</b>доступ к урокам и разборам</div>
+   <div class="more"><a href="https://wa.me/77781436982?text=Хочу+узнать+про+Взлёт+Мастера" target="_blank" rel="noopener">Узнать подробнее →</a></div>
   </div>
-</section>
+  <div class="card top">
+   <span class="tag">Личное наставничество · 4 месяца</span>
+   <h3>Алхимия изобилия</h3>
+   <p>Личная работа с Венерой: индивидуальные разборы, практика иерархии, Денежный Взлёт и Квантовый Взлёт в сжатом формате, работа с новыми проектами. Для занятых людей, которые не хотят терять время. Мест мало.</p>
+   <div class="price"><b>690 000 ₸</b>4 месяца личной работы</div>
+   <div class="more"><a href="https://wa.me/77781436982?text=Хочу+узнать+про+наставничество" target="_blank" rel="noopener">Узнать условия →</a></div>
+  </div>
+  <div class="card">
+   <span class="tag">Личная консультация онлайн</span>
+   <h3>Индивидуальный разбор</h3>
+   <p>Глубокий личный разбор вашей ситуации: что держит в застревании и что делать дальше.</p>
+   <div class="price"><b>35 000 ₸ <s style="font-size:20px">50 000 ₸</s></b>сейчас действует скидка</div>
+   <div class="more"><a href="https://wa.me/77781436982?text=Хочу+на+индивидуальный+разбор" target="_blank" rel="noopener">Записаться →</a></div>
+  </div>
+  <div class="card">
+   <span class="tag">Короткая консультация онлайн</span>
+   <h3>Диагностика</h3>
+   <p>Короткая встреча: посмотрим, где вы сейчас и какой шаг вам подходит.</p>
+   <div class="price"><b>10 000 ₸</b>одна встреча</div>
+   <div class="more"><a href="https://wa.me/77781436982?text=Хочу+на+диагностику" target="_blank" rel="noopener">Записаться →</a></div>
+  </div>
+ </div>
+</div></section>
 
-<div class="ornament reveal">✦ · ✦ · ✦</div>
+<section id="partner"><div class="wrap">
+ <h2>Ваш партнёр</h2>
+ <p class="sub">Онлайн-сервис для партнёров сетевых компаний на moypartner.com</p>
+ <div class="grid">
+  <div class="card">
+   <span class="tag">Сервис · подписка</span>
+   <h3>Личный каталог партнёра</h3>
+   <p>Готовая личная страница-каталог Atomy или Coral Club с фото и WhatsApp партнёра: товары с ценами, корзина, заказ в WhatsApp, игра «Построй свою платформу», страница «Бизнес», помощник «Мои клиенты».</p>
+   <div class="price"><b>9 990 ₸</b>подключение, далее 2 990 ₸ в месяц<br>для команд лидеров — особая цена подключения 4 990 ₸</div>
+   <div class="more"><a href="vashpartner/">Подробнее о сервисе →</a></div>
+  </div>
+ </div>
+</div></section>
 
-<div class="cards-label reveal">Мои программы</div>
-<div class="cards">
-  <a class="card reveal" href="https://vetatina-hub.github.io/alkhimiya-deneg/" target="_blank">
-    <div class="card-tag">Курс · 23 урока · 9 900 ₸</div>
-    <div class="card-title"><em>Денежный</em> взлёт</div>
-    <div class="card-desc">Финансовая грамотность: долги, доходы и расходы, 7 идей дохода без вложений и медитации. Проходишь в своём темпе. Доступ к курсу — 2 недели.</div>
-    <div class="card-cta">Узнать подробнее</div>
-  </a>
-  <a class="card reveal" href="https://vetatina-hub.github.io/kvantoviy-vzlet/" target="_blank">
-    <div class="card-tag">Курс · 3 месяца · 9 модулей · 150 000 ₸ до 17 декабря</div>
-    <div class="card-title">Квантовый <em>Взлёт</em></div>
-    <div class="card-desc">Флагманская программа трансформации. Глубокая системная работа с мышлением, энергией и квантовым полем — деньги, отношения, здоровье, себя. Доступ на 3 месяца.</div>
-    <div class="card-cta">Узнать подробнее</div>
-  </a>
-  <a class="card reveal" href="https://wa.me/77781436982?text=Хочу+узнать+про+наставничество" target="_blank">
-    <div class="card-tag">Личное наставничество · 90 дней · 690 000 ₸</div>
-    <div class="card-title">Алхимия <em>изобилия</em></div>
-    <div class="card-desc">Личная работа с Венерой 90 дней: 8 индивидуальных разборов, практика иерархии, Денежный Взлёт и Квантовый Взлёт в сжатом формате, работа с новыми проектами. Для занятых людей, которые не хотят терять время. Мест мало.</div>
-    <div class="card-cta">Узнать условия</div>
-  </a>
-  <a class="card card-wa reveal" href="https://t.me/venera_tatina_bot" target="_blank">
-    <div class="card-tag">Бесплатно · Telegram</div>
-    <div class="card-title">Пройди бесплатный <em>тест</em></div>
-    <div class="card-desc">Узнай, что на самом деле держит тебя в застревании — тест за 2 минуты. А в подарок — практика трансформации.</div>
-    <div class="card-cta">Пройти тест в Telegram</div>
-  </a>
-  <a class="card card-wa reveal" href="https://wa.me/77781436982" target="_blank">
-    <div class="card-tag">Связь</div>
-    <div class="card-title">Написать <em>в WhatsApp</em></div>
-    <div class="card-desc">Есть вопрос? Хочешь понять, что тебе подойдёт?<br>Напиши — отвечу лично.</div>
-    <div class="card-cta">+7 778 143 69 82</div>
-  </a>
-</div>
+<section id="games"><div class="wrap">
+ <h2>Игры</h2>
+ <p class="sub">Бесплатно, прямо в телефоне</p>
+ <div class="grid">
+  <div class="card"><span class="tag">Игра-диагностика</span><h3>Своё место</h3><p>Узнайте, где вы сейчас и что мешает двигаться дальше.</p><div class="more"><a href="svoyo-mesto.html">Играть →</a></div></div>
+  <div class="card"><span class="tag">Бизнес-игра</span><h3>Построй свою платформу</h3><p>За несколько минут увидеть, куда уходят деньги покупателя и как устроен доход партнёра Atomy.</p><div class="more"><a href="atomy/platforma.html">Играть →</a></div></div>
+  <div class="card"><span class="tag">Бесплатно · Telegram</span><h3>Тест за 2 минуты</h3><p>Узнай, что на самом деле держит тебя в застревании. В подарок — практика трансформации.</p><div class="more"><a href="https://t.me/venera_tatina_bot" target="_blank" rel="noopener">Пройти тест →</a></div></div>
+ </div>
+</div></section>
 
-<footer>
-  В Е Н Е Р А &nbsp; Т А Т И Н А &nbsp; · &nbsp; А К А Д Е М И Я &nbsp; К В А Н Т О В О Г О &nbsp; П Р О С Т Р А Н С Т В А
-</footer>
+<section id="pay"><div class="wrap">
+ <h2>Оплата и получение услуги</h2>
+ <p class="sub">Как оплатить и что происходит после оплаты</p>
+ <div class="pay">
+  <div><i>💳</i><b>Банковской картой</b><span>Visa, Mastercard — онлайн на защищённой странице платёжного сервиса. Данные карты не передаются нам.</span></div>
+  <div><i>📱</i><b>Kaspi</b><span>Оплата по ссылке Kaspi Pay или QR-коду.</span></div>
+  <div><i>🧾</i><b>Частями</b><span>Квантовый Взлёт можно оплатить 3 платежами по 50 000 ₸ — напрямую, без банков и процентов.</span></div>
+  <div><i>✅</i><b>Получение услуги</b><span>После оплаты в течение 24 часов вы получаете доступ: ссылку на курс или приложение, запись на консультацию или ссылки на свой каталог — в WhatsApp или Telegram.</span></div>
+ </div>
+ <p style="margin-top:18px;color:var(--muted);font-size:14.5px">Все услуги оказываются онлайн, физическая доставка не требуется. Условия возврата — в разделе <a href="oplata-vozvrat.html">«Оплата и возврат»</a>.</p>
+</div></section>
 
-<script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 100);
-      }
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
+<section id="contacts"><div class="wrap">
+ <h2>Контакты и реквизиты</h2>
+ <p class="sub">Отвечаю лично</p>
+ <div class="req">
+  <dl>
+   <dt>Продавец</dt><dd>ИП Татина</dd>
+   <dt>ФИО</dt><dd>Татина Венера Еслямовна</dd>
+   <dt>ИИН</dt><dd>790805450226</dd>
+   <dt>Адрес</dt><dd>Республика Казахстан, г. Астана, ул. Бейбарыс-Султан, д. 25/4, кв. 62</dd>
+   <dt>Телефон, WhatsApp</dt><dd><a href="https://wa.me/77781436982">+7 778 143 69 82</a></dd>
+   <dt>E-mail</dt><dd><a href="mailto:vetatina@gmail.com">vetatina@gmail.com</a></dd>
+   <dt>Telegram</dt><dd><a href="https://t.me/venera_tatina_bot">@venera_tatina_bot</a></dd>
+   <dt>Сайт</dt><dd>moypartner.com</dd>
+  </dl>
+  <div class="docs"><a href="oferta.html">📄 Публичная оферта</a><a href="oplata-vozvrat.html">💳 Оплата и возврат</a><a href="privacy.html">🔒 Политика конфиденциальности</a></div>
+ </div>
+ <div style="text-align:center"><a class="btn" href="https://wa.me/77781436982" target="_blank" rel="noopener">Написать в WhatsApp</a></div>
+</div></section>
 
-<script>/* 18.12.2026 цена Квантового Взлёта сама меняется на 180 000 */
-(function(){if(Date.now()<Date.UTC(2026,11,17,19))return;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var t=n.nodeValue;t=t.replace("150 000 ₸ до 17 декабря","180 000 ₸").replace("до 17 декабря · потом 180 000 ₸","единым платежом").replace("доплата 130 000 ₸ (если Старт взят до 17 декабря)","доплата 160 000 ₸").replace("150 000 ₸","180 000 ₸");n.nodeValue=t}})();
-</script>
+<footer><div class="wrap">© 2026 ИП Татина · Венера Татина<br><a href="oferta.html">Оферта</a> · <a href="oplata-vozvrat.html">Оплата и возврат</a> · <a href="privacy.html">Конфиденциальность</a></div></footer>
 </body>
 </html>
