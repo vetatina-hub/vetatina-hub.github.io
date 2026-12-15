@@ -128,7 +128,13 @@ header.wp h1,header.wp p{margin-right:clamp(126px,37vw,184px)}header.wp{min-heig
 .line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .q{display:flex;align-items:center;gap:6px}.q button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .hint{font-size:13px;color:var(--mut)}
-.pv{display:inline-block;align-self:flex-start;background:light-dark(#e5f7fd,#1d3a5c);color:light-dark(#0087b8,#8fd0ff);font-size:12px;font-weight:800;padding:2px 8px;border-radius:10px}
+.pv{display:inline-block;align-self:flex-start;background:light-dark(#e5f7fd,#1d3a5c);color:light-dark(#0087b8,#8fd0ff);font-size:12px;font-weight:800;padding:2px 8px;border-radius:10px;border:0;font-family:inherit;cursor:pointer}
+.ec{align-self:flex-start;background:#12a150;color:#fff;font-size:12.5px;font-weight:800;padding:2px 8px;border-radius:10px}
+.gm{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:14px 16px;border-radius:20px;color:#fff;text-decoration:none;background:radial-gradient(1.5px 1.5px at 18% 30%,#fff,transparent),radial-gradient(1px 1px at 72% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 44% 78%,#fff,transparent),linear-gradient(135deg,#061237,#14327f 60%,#0e7490);border:2px solid #f3cd6a;box-shadow:0 8px 20px #06123755}
+.gm i{font-style:normal;font-size:32px;flex:none}.gm div{flex:1}.gm b{display:block;font-size:18px;color:#fde68a;line-height:1.2}.gm span{display:block;font-size:13px;opacity:.95;margin-top:2px}
+.gm em{font-style:normal;font-weight:800;font-size:14px;background:#f3cd6a;color:#061237;border-radius:14px;padding:7px 12px;flex:none}
+.faq{margin-top:18px}.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.faq summary{font-weight:800;font-size:15.5px;cursor:pointer}.faq p{margin:8px 0 0;font-size:14.5px}
 footer{font-size:13px;color:var(--mut);padding:28px 16px;text-align:center}
 @media (prefers-reduced-motion:reduce){.bar{transition:none}}
 .fab{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:8;transition:bottom .25s}
@@ -176,6 +182,7 @@ body.hb .fab{bottom:calc(84px + env(safe-area-inset-bottom))}
  <p>Продукция повседневного спроса: пасты, щётки, шампуни, порошки, витамины. Закончилась паста, понравилась — человек покупает снова. Поэтому повторные покупки идут сами.</p>
 </div></dialog><script>(function(){var d=document.getElementById("codlg");if(!d||d._h)return;d._h=1;var o=d.showModal.bind(d);d.showModal=function(){o();try{history.pushState({co:1},"")}catch(e){}};d.addEventListener("close",function(){if(history.state&&history.state.co)history.back()});addEventListener("popstate",function(){if(d.open)d.close()})})();</script>
  <button class="free0" type="button" onclick="regForm()"><i>🎉</i><div><b>Регистрация в Atomy — бесплатно</b><span>Нет стартовых пакетов, нет взносов, нет планов. Оставьте анкету — наставник поможет →</span></div></button>
+ <a class="gm" id="gmc" href="platforma.html"><i>🎮</i><div><b>Построй свою платформу</b><span>Игра · 3 уровня · 3 минуты</span></div><em>▶ Играть</em></a>
  <nav class="sw" aria-label="Раздел"><a class="on" aria-current="page" href="#">🛍 Товары</a><a id="swb" href="biznes.html">💼 Бизнес</a></nav>
  <h2>Готовые наборы</h2>
  <p class="hint" style="margin:-6px 0 10px">Не нужно разбираться во всём каталоге: выберите задачу и закажите набор целиком.</p>
@@ -186,6 +193,15 @@ body.hb .fab{bottom:calc(84px + env(safe-area-inset-bottom))}
  <div id="list"></div>
  <h2 id="evh">Акции и встречи</h2>
  <div id="evs"></div>
+ <section class="faq" aria-labelledby="faqh"><h2 id="faqh">Частые вопросы</h2>
+  <details><summary>Можно просто покупать для себя?</summary><p>Да. Регистрация бесплатная, и вы покупаете по цене участника. Приглашать людей не обязательно.</p></details>
+  <details><summary>Нужно покупать каждый месяц?</summary><p>Нет. Обязательных планов и покупок нет: покупаете, когда вам нужно.</p></details>
+  <details><summary>Можно заказать без регистрации?</summary><p>Да, по обычной цене. С бесплатной регистрацией та же покупка дешевле: корзина сама покажет, насколько.</p></details>
+  <details><summary>Что такое PV?</summary><p>Баллы за покупку, у каждого товара свои. Набрали 10 000 личных PV — вы Торговый представитель, и баллы начинают копиться в ваших двух ветках. Для покупок для себя баллы ни к чему не обязывают.</p></details>
+  <details><summary>Как проходит регистрация?</summary><p>Оставьте анкету, и наставник свяжется с вами и пройдёт регистрацию вместе с вами. Это бесплатно: нет стартовых пакетов и взносов.</p></details>
+  <details><summary>Как доставка в мой город?</summary><p>Корзина показывает, сколько осталось до бесплатной доставки. Как доставить в ваш город, подскажет наставник.</p></details>
+  <details><summary>Чем покупатель отличается от партнёра?</summary><p>Покупатель покупает для себя по цене участника. Партнёр ещё и приглашает людей в две ветки и получает вознаграждения по официальному плану Atomy. Подробнее в разделе «Бизнес» и в игре.</p></details>
+ </section>
  <a class="biz" href="biznes.html"><b>💼 Хотите бизнес с Atomy?</b><span>Игра «Построй свою платформу», две ветки, уровни и поощрения →</span></a>
 </div>
 <footer id="foot">Названия, цены и баллы PV с официальных сайтов atomy.kz и kr.atomy.com. Цены корейских товаров в тенге — с доставкой до Алматы. Заказ и консультация: WhatsApp +7 778 863 31 91.</footer>
@@ -245,7 +261,7 @@ function renderSets(){
 function first(t){const m=String(t||'').match(/^.*?[.!?](\s|$)/);return m?m[0]:String(t||'')}
 function openSet(id){
  const s=SETS.find(x=>x.id===id);if(!s)return;const it=setItems(s),t=setSum(s);
- const msg='Здравствуйте! Хочу заказать набор «'+s.n+'»:\n'+it.map(p=>p.n).join('\n')+'\nИтого: '+fmt(t.a);
+ const msg='Здравствуйте! Хочу заказать набор «'+s.n+'»:\n'+it.map(p=>p.n).join('\n')+'\nБез регистрации: '+fmt(t.a)+'\nС регистрацией: '+fmt(t.b);
  open(`<h3>${esc(s.n)}</h3><p class="hint">${s.official?'Официальный набор Atomy.':'Набор собран для удобства из отдельных товаров Atomy. Цена — сумма цен товаров.'}</p>
  ${it.map(p=>`<div class="it" data-o="${p.c}"><img src="${esc(p.img)}" alt=""><div><b>${esc(p.n)}</b><p>${esc(first(p.d&&p.d.text))}</p><p>${fmt(p.p2)} с регистрацией · ${pvf(p.pv||0)}</p></div></div>`).join('')}
  <div class="save">Без регистрации: <b>${fmt(t.a)}</b><br>С регистрацией: <b>${fmt(t.b)}</b> <span class="freebadge" style="margin:0">бесплатно</span><br>Экономия: <b>${fmt(t.a-t.b)}</b><br>Баллы: <b>${pvf(t.v)}</b></div>
@@ -261,7 +277,8 @@ function card(p){
  <div class="b"><h3 data-o="${p.c}">${esc(p.n)}</h3>
  ${p.kr?`<div class="pm">${fmt(krP(p))}</div><div class="pr">с доставкой до Алматы</div>`:`<div class="pr"><s>${fmt(p.p1)}</s></div>
  <div class="pm">${fmt(p.p2)} <span class="hint">с регистрацией</span></div>`}
- ${p.pv?`<span class="pv">${pvf(p.pv)}</span>`:''}
+ ${!p.kr&&p.p1>p.p2?`<div class="ec">Экономия ${fmt(p.p1-p.p2)}</div>`:''}
+ ${p.pv?`<button class="pv" type="button" data-pvi aria-label="Что такое PV">${pvf(p.pv)} ⓘ</button>`:''}
  <button class="add ${inC?'on':''}" data-a="${p.c}">${inC?'В корзине: '+inC:'В корзину'}</button></div></div>`;
 }
 function renderList(){
@@ -309,19 +326,25 @@ function openCart(){
  const row=c=>{const p=byC(c);return `<div class="line"><span>${esc(p.n)}<br><span class="hint">${p.kr?fmt(krP(p))+' с доставкой':fmt(p.p1)}</span></span><span class="q"><button data-m="${c}" aria-label="Меньше">−</button>${cart[c]}<button data-a="${c}" aria-label="Больше">+</button></span></div>`};
  const ls=a=>a.map(c=>`${byC(c).n} × ${cart[c]}`).join('\n');
  let msg='Здравствуйте! Хочу заказать:';
- if(kz.length)msg+='\n'+ls(kz)+'\nИтого: '+fmt(t.a);
+ if(kz.length)msg+='\n'+ls(kz)+'\nБез регистрации: '+fmt(t.a)+'\nС регистрацией: '+fmt(t.b);
  if(kr.length)msg+='\n\nИз Кореи:\n'+ls(kr)+'\n'+fmt(t.w)+' с доставкой до Алматы ('+won(t.ww)+')';
  msg+='\nБаллы: '+pvf(t.v);
  const wa=waLink(msg);
- open(`<h3>Корзина</h3>${keys.length?'':'<p>Пусто</p>'}${kz.map(row).join('')}
+ open(`<h3>Корзина</h3>${keys.length?'':'<p>Корзина пуста. Добавьте товары из каталога, и здесь появится кнопка заказа.</p>'}${kz.map(row).join('')}
  ${kz.length?`<div class="save">Без регистрации: <b>${fmt(t.a)}</b><br>С регистрацией: <b>${fmt(t.b)}</b> <span class="freebadge" style="margin:0">бесплатно</span><br>Вы сэкономите: <b>${fmt(t.a-t.b)}</b>${freeBlock(t.a)}</div>`:''}
  ${kr.length?`<h4>Из Кореи</h4>${kr.map(row).join('')}<div class="krbox">Итого: <b>${fmt(t.w)}</b> с доставкой до Алматы (${won(t.ww)} в Корее)<br><span class="hint">Доставка из Алматы в ваш город — отдельно.</span></div>`:''}
- <div class="save">Баллы за весь заказ: <b>${pvf(t.v)}</b></div>
- ${wa?`<a class="btn wa" href="${wa}">Отправить заказ в WhatsApp</a>`:`<button class="btn wa" data-todo="wa">Отправить заказ в WhatsApp</button>`}
+ ${keys.length?`<div class="save">Баллы за весь заказ: <b>${pvf(t.v)}</b></div>
+ ${wa?`<a class="btn wa" href="${wa}">Отправить заказ в WhatsApp</a>`:`<button class="btn wa" data-todo="wa">Отправить заказ в WhatsApp</button>`}`:''}
  ${regBtn()}<p class="hint" id="todo"></p>`);
 }
+function pvInfo(){open(`<h3>Что такое PV</h3>
+ <p><b>PV — это баллы за покупку.</b> У каждого товара Atomy свои баллы, они написаны на карточке.</p>
+ <p>Покупать можно просто для себя: баллы ни к чему не обязывают, планов и обязательных покупок нет.</p>
+ <p>Набрали <b>10 000 личных PV</b> — вы Торговый представитель, и баллы начинают копиться в ваших двух ветках. Подробнее в разделе «Бизнес».</p>
+ <a class="btn add" href="${$('swb').href}">💼 Как устроен бизнес</a>`)}
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-c],[data-a],[data-m],[data-f],[data-o],[data-x],[data-todo],[data-s],[data-sa],[data-reg],[data-guide],[data-ct],[data-gk],[data-go],[data-save],#openCart');if(!t)return;
+ const t=e.target.closest('[data-c],[data-a],[data-m],[data-f],[data-o],[data-x],[data-todo],[data-s],[data-sa],[data-reg],[data-guide],[data-ct],[data-gk],[data-go],[data-save],[data-pvi],#openCart');if(!t)return;
+ if(t.dataset.pvi!==undefined){pvInfo();return}
  if(t.dataset.reg!==undefined){openReg();return}
  if(t.dataset.guide!==undefined){guide();return}
  if(t.dataset.ct!==undefined){contact(t.dataset.ct);return}
@@ -385,7 +408,7 @@ function guideGo(k){
  hideSh();
  const sc=el=>el&&el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
  if(k==='sets')sc($('sets').previousElementSibling.previousElementSibling);
- else if(k==='plat')location.href='platforma.html'+(PID?'?p='+encodeURIComponent(PID):'');
+ else if(k==='plat')location.href=$('gmc').href;
  else if(k==='biz')location.href=$('swb').href;
  else if(k==='cats')sc($('cats'));
  else if(k==='q'){sc($('q'));$('q').focus()}
@@ -474,7 +497,7 @@ function regForm(){
  <label class="lb" for="rTm">Когда удобно позвонить</label><input class="inp" id="rTm" placeholder="например, после 18:00">
  <input class="hp" id="rHp" tabindex="-1" autocomplete="off" aria-hidden="true">
  <div class="safe">🔒 Анкету видит только ${esc(nm)}. Мы никому не передаём ваши данные и не просим документы, ИИН или пароли. После регистрации анкета удаляется, а если регистрации не было — удаляется сама через 30 дней.</div>
- <label class="agree"><input type="checkbox" id="rOk"> Согласен(на), чтобы ${esc(nm)} получил(а) эти данные и связался(лась) со мной</label>
+ <label class="agree"><input type="checkbox" id="rOk"> Согласен(на) передать эти данные ${PM?'наставнику ('+esc(nm)+')':'наставнику'}, чтобы со мной связались</label>
  <div class="err" id="rErr"></div><button class="btn wa" id="rSend">Отправить анкету</button></div>`);
  $('rSend').onclick=async()=>{
   const v={code:PID,name:$('rName').value.trim(),surname:$('rSur').value.trim(),phone:$('rPhone').value.trim(),city:$('rCity').value.trim(),email:'',tm:$('rTm').value.trim(),fam:'',consent:$('rOk').checked,hp:$('rHp').value};
@@ -502,7 +525,7 @@ function regForm(){
   if($('obme'))$('obme').onclick=aboutMe;
   if(location.hash==='#obo')aboutMe();
   if(location.hash==='#reg')regForm();
-  document.querySelector('.biz').href='biznes.html?p='+encodeURIComponent(pid);$('swb').href='biznes.html?p='+encodeURIComponent(pid);document.getElementById('help').href='pomosh.html?p='+encodeURIComponent(pid);
+  document.querySelector('.biz').href='biznes.html?p='+encodeURIComponent(pid);$('swb').href='biznes.html?p='+encodeURIComponent(pid);$('gmc').href='platforma.html?p='+encodeURIComponent(pid);document.getElementById('help').href='pomosh.html?p='+encodeURIComponent(pid);
   $('foot').textContent='Названия, цены и баллы PV с официальных сайтов atomy.kz и kr.atomy.com. Цены корейских товаров в тенге — с доставкой до Алматы. С вами: '+m.name+', WhatsApp +'+m.phone;
  }).catch(()=>{});}
 fetch('korea.json?v=1412').then(r=>r.ok?r.json():[]).then(a=>{for(const p of a){p.kr=1;GROUPS["Из Кореи"].push(p);if(!byC(p.c))DATA.push(p)}renderCats();renderList();renderBar()}).catch(()=>{});
