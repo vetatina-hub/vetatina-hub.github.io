@@ -244,7 +244,7 @@ footer{font-size:12.5px;color:var(--mut);padding:8px 16px 40px;text-align:center
    <h2 id="finT">Ваша платформа построена!</h2><p id="finS" style="margin:0;color:#dbe9ff"></p></div>
   <div class="glass"><h2>Ваш путь по уровням Atomy</h2><p class="src">Так выглядит путь по официальному плану Atomy: от первой покупки до мастера.</p><svg id="rsvg" role="img" aria-label="Путь по уровням Atomy"></svg></div>
   <div class="glass"><h2>С чего начнёте свою платформу?</h2><p class="src" style="margin-bottom:4px">Нажмите, и ваш партнёр Atomy получит сообщение в WhatsApp.</p><div id="choose"></div>
-   <button class="btn ghost" id="again">↻ Сыграть ещё раз</button></div>
+   <button class="btn gold" id="retry3" hidden>🎮 Попробовать другой путь</button><button class="btn ghost" id="again">↻ Сыграть ещё раз</button></div>
  </div>
 
  <div class="glass src2"><h2>💎 Откуда цифры</h2>
@@ -260,8 +260,8 @@ footer{font-size:12.5px;color:var(--mut);padding:8px 16px 40px;text-align:center
    <ul class="ls"><li>🍊 Витамин С <b>12 300 ₸</b> <i>9 000 PV</i></li><li>🪥 Зубная паста, 5 шт. <b>9 600 ₸</b> <i>4 000 PV</i></li><li>🎯 Итого в месяц <b>21 900 ₸</b> <i>13 000 PV</i></li></ul>
    <p class="nt">В игре каждый партнёр берёт такую корзину раз в месяц.</p></details>
   <details><summary>🚀 Уровни Atomy</summary>
-   <ul class="ls"><li>⭐ Торговый представитель <i>10 000 личных PV</i></li><li>🥉 Агент <i>600 000 PV</i></li><li>🥈 Специальный агент <i>1 400 000 PV</i></li><li>🥇 Дилер <i>3 000 000 PV</i></li><li>💎 Эксклюзивный дистрибьютор <i>4 800 000 PV</i></li></ul>
-   <p class="nt">Для Агента и выше — PV в меньшей ветке. Дальше мастера и их единовременные поощрения. По официальному плану Atomy.</p></details>
+   <ul class="ls"><li>⭐ Торговый представитель <i>10 000 личных PV</i></li><li>🥉 Агент <i>300 000 / 600 000 PV</i></li><li>🥈 Специальный агент <i>700 000 / 1 400 000 PV</i></li><li>🥇 Дилер <i>1 500 000 / 3 000 000 PV</i></li><li>💎 Эксклюзивный дистрибьютор <i>2 400 000 / 4 800 000 PV</i></li></ul>
+   <p class="nt">Первое число — накопление на личном аккаунте, второе — PV в меньшей ветке за прошлый месяц: подходит любой путь. Дальше мастера и их единовременные поощрения. По официальному плану Atomy.</p></details>
   <p class="dis">✨ <b>Это игра-пример, а не обещание дохода.</b> В жизни результат зависит от вас и вашей команды. Уровни 1 и 2 по официальным слайдам Atomy «Новая эпоха = Платформенный бизнес» и «Абсолютная цена и Абсолютное качество».</p>
  </div>
 </div>
@@ -355,12 +355,12 @@ async function cut1(i){if(S1.gone[i]||S1.phase!=='remove')return;
  pct('Убрано из 10 000 ₸','реклама и посредники, ≈ по данным отрасли','−'+tg(cut));
  $('say1').textContent='💥 '+(i===1?'Реклама убрана: −'+tg(14)+'!':N1[i].n+' убран: −'+tg(N1[i].r)+'!')+' '+(S1.left?'Осталось: '+S1.left+'.':'');draw1();
  $('b1').textContent='✂ Убрать посредника (осталось '+S1.left+')';await wait(500);S1.anim[i]=0;draw1();
- if(!S1.left){S1.phase='atomy';draw1();pct('Убрано из 10 000 ₸','реклама и посредники, ≈ по данным отрасли','−7 100 ₸');$('say1').textContent='В обычной цепочке из 10 000 ₸ около 7 100 ₸ (71%) — это реклама и посредники. В Atomy их нет! Появилась Atomy: прямой путь от завода к покупателю. Отправьте товар.';$('b1').hidden=false;$('b1').disabled=false;$('b1').textContent='🚀 Отправить путём Atomy'}}
-$('w1').onclick=()=>{P.l1=1;save();popup('⭐','Уровень 1 пройден!','Вы убрали посредников. <b>Когда мы объединяемся, цена снижается.</b>','Дальше: уровень 2',start2)};
+ if(!S1.left){S1.phase='atomy';draw1();pct('Убрано из 10 000 ₸','реклама и посредники, ≈ по данным отрасли','−7 100 ₸');$('say1').textContent='В этом условном примере из 10 000 ₸ около 7 100 ₸ (71%) — это реклама и посредники. Это модель обычного магазина, а не скидка Atomy: реальную разницу цен смотрите в каталоге. В Atomy этих звеньев нет! Появилась Atomy: прямой путь от завода к покупателю. Отправьте товар.';$('b1').hidden=false;$('b1').disabled=false;$('b1').textContent='🚀 Отправить путём Atomy'}}
+$('w1').onclick=()=>{P.l1=1;save();starsUpd();popup('⭐','Уровень 1 пройден!','Вы убрали посредников. <b>Когда мы объединяемся, цена снижается.</b>','Дальше: уровень 2',start2)};
 
 /* ---------- УРОВЕНЬ 2: щит платформы (слайд «Платформенный бизнес») ---------- */
 const COSTS=[["🛒","Закупка товара"],["🏚","Хранение на складе"],["🧾","Платформенные сборы"],["🎧","Доставка, CS, учёт"],["⚠️","Риски непродаж и инвестиций"]];
-const PLUS=["₸0 · все расходы = 0","👤 Только регистрация — бесплатно","🤲 Маркетинговые расходы возвращаются участникам","🧩 Построй свою личную платформу"];
+const PLUS=["🏪 Без аренды, склада и закупки товара","👤 Только регистрация — бесплатно","🤲 Маркетинговые расходы возвращаются участникам","🧩 Построй свою личную платформу"];
 let S2={};
 function start2(){S2={phase:'shop'};show('sc2');
  for(const s of['#sideL','#sideR'])document.querySelectorAll(s+' .fallc,'+s+' .stamp').forEach(x=>x.remove());$('verd')&&$('verd').remove();
@@ -378,13 +378,13 @@ async function run2(){$('b2').disabled=true;focusOn($('sideL').closest('.stage')
   const s=document.createElement('div');s.className='stamp bad';s.textContent='✖ Всё за свой счёт и с риском';$('sideL').appendChild(s);vib([40,30,40]);
   $('say2').textContent='Магазин: закупка, склад, сборы, доставка и риски, всё на вас. Теперь откройте свою платформу.';S2.phase='plat';$('b2').disabled=false;$('b2').textContent='🛡 Открыть платформу Atomy'}
  else if(S2.phase==='plat'){$('dome').classList.add('on');$('say2').textContent='Щит включён! Смотрите, что будет с теми же расходами.';await wait(500);
-  for(const c of COSTS){$('say2').textContent=c[0]+' '+c[1]+': отскакивает от щита, для вас 0 ₸.';await drop('R',c,true);await wait(RM?0:500)}$('say2').textContent='Все расходы отскочили от щита. Что остаётся вам:';await wait(RM?0:900);
+  for(const c of COSTS){$('say2').textContent=c[0]+' '+c[1]+': отскакивает от щита, это не ваш расход.';await drop('R',c,true);await wait(RM?0:500)}$('say2').textContent='Все расходы отскочили от щита. Что остаётся вам:';await wait(RM?0:900);
   for(const t of PLUS){const ch=document.createElement('span');ch.className='chip';ch.textContent=t;ch.style.animation='appear .6s cubic-bezier(.3,1.6,.5,1) both';$('chips').appendChild(ch);vib(15);await wait(RM?0:1100)}
   const s=document.createElement('div');s.className='verdict';s.id='verd';s.textContent='✔ Маркетинг-план — просто система вознаграждений';document.querySelector('#sc2 .stage').after(s);
-  $('say2').textContent='Никаких расходов, без лишних затрат, маркетинговые расходы возвращаются участникам. Создай свою платформу!';
+  $('say2').textContent='Для старта не нужно арендовать магазин, содержать склад и закупать товар. Маркетинговые расходы возвращаются участникам. Создай свою платформу!';
   $('b2').hidden=true;$('w2').hidden=false}}
 $('b2').onclick=run2;
-$('w2').onclick=()=>{P.l2=1;save();popup('🛡','Уровень 2 пройден!','Магазин: всё за свой счёт и с риском. Платформа Atomy: <b>все расходы = 0</b>, только бесплатная регистрация.','Дальше: построить платформу',start3)};
+$('w2').onclick=()=>{P.l2=1;save();starsUpd();popup('🛡','Уровень 2 пройден!','Магазин: всё за свой счёт и с риском. Платформа Atomy: <b>не нужно арендовать магазин, держать склад и закупать товар</b>, только бесплатная регистрация.','Дальше: построить платформу',start3)};
 
 /* ---------- УРОВЕНЬ 3: две башни ---------- */
 const BPV=13000,MONTHS=12,SHOW=60;
@@ -429,14 +429,20 @@ async function nextMonth(){
  $('say3').textContent=t;render3();
  if(lv!==LVLSEEN&&S.m>1){LVLSEEN=lv;popup(['🛍️','🧱','🏠','🏢','🏙','🌆'][LVN.indexOf(lv)],'Новый уровень: '+lv+'!','Меньшая башня набрала '+fmt(Math.min(S.Lc,S.Rc))+' PV.','Строить дальше')}else LVLSEEN=lv}
 $('pL').onclick=()=>invite('L');$('pR').onclick=()=>invite('R');$('next').onclick=()=>{if($('mo').textContent.startsWith('0 '))focusOn($('mo').closest('.hud'));nextMonth()};
-function finish3(){const lvI=LVN.indexOf(level());P.l3=1;P.best=Math.max(+P.best||0,lvI);P.last={lv:level(),team:S.team.length,mn:Math.min(S.Lc,S.Rc),skip:S.skip};save();LVLSEEN="Покупатель";
+function finish3(){if(!S.inv)S.skip++;const lvI=LVN.indexOf(level());P.l3=1;P.best=Math.max(+P.best||0,lvI);P.last={lv:level(),team:S.team.length,mn:Math.min(S.Lc,S.Rc),skip:S.skip,inv:S.team.filter(t=>t.by==='me').length};save();starsUpd();LVLSEEN="Покупатель";
  popup('🏙','Уровень 3 пройден!',`За 12 месяцев: команда ${fmt(S.team.length)} чел., уровень «${esc(level())}».`,'🏆 Получить медаль',finish)}
 
 /* ---------- ФИНАЛ ---------- */
 const ROAD=[["🛍️","Покупатель","Экономия на каждой покупке",null],["🧱","Торговый представитель","10 000 личных PV",null],["🏠","Агент","600 000 PV в меньшей ветке",null],["🏢","Специальный агент","1 400 000 PV в меньшей ветке",null],["🏙","Дилер","3 000 000 PV в меньшей ветке",null],["🌆","Эксклюзивный дистрибьютор","4 800 000 PV в меньшей ветке",null],["🌸","Мастер продаж","Поощрение Atomy 180 тыс. ₸","продаж"],["💎","Бриллиантовый мастер","Поощрение Atomy 530 тыс. ₸","бриллиант"],["🌹","Мастер Шаронской розы","700 тыс. ₸ + поездка на двоих","шаронск"],["⭐","Стар мастер и выше","Роял, Краун, Империал мастер","стар"]];
 function finish(){show('scFin');const L=P.last||{lv:'Торговый представитель',team:0,mn:0};
- $('finT').textContent='Ваша платформа построена!';
- $('finS').innerHTML=`⭐⭐⭐ Все 3 уровня пройдены.<br>В игре вы дошли до уровня <b style="color:var(--gold)">«${esc(L.lv)}»</b>, команда ${fmt(L.team)} чел.`+(L.skip?`<br><small>В ${L.skip} мес. вы никого не пригласили: попробуйте ещё раз!</small>`:'');
+ const inv=L.inv==null?(L.team?6:0):L.inv,lvB=`<b style="color:var(--gold)">«${esc(L.lv)}»</b>`;
+ if(!inv){$('medal').textContent='🛍';$('finT').textContent='Вы выбрали путь покупателя!';
+  $('finS').innerHTML=`⭐⭐⭐ Все 3 уровня пройдены.<br>12 месяцев вы покупали для себя по цене участника и набрали ${fmt(12*BPV)} личных PV. Ваш уровень: ${lvB}.<br><br>Хотите посмотреть, что изменится, если приглашать хотя бы одного человека?`}
+ else if(inv<6){$('medal').textContent='🌿';$('finT').textContent='Вы начинающий партнёр!';
+  $('finS').innerHTML=`⭐⭐⭐ Все 3 уровня пройдены.<br>Вы пригласили ${inv} чел., вся команда ${fmt(L.team)} чел. Уровень: ${lvB}.<br><br>Попробуйте приглашать каждый месяц и строить башни ровно: команда растёт сама.`}
+ else{$('medal').textContent='🏆';$('finT').textContent='Ваша платформа построена!';
+  $('finS').innerHTML=`⭐⭐⭐ Все 3 уровня пройдены.<br>Вы дошли до уровня ${lvB}, команда ${fmt(L.team)} чел.<br><small>Помните: 300 000 PV в ветке покупаете не вы один. Это покупки всей вашей команды, со всей глубины.</small>`+(L.skip?`<br><small>В ${L.skip} мес. вы никого не пригласили.</small>`:'')}
+ $('retry3').hidden=inv>=6;
  confetti(90);drawRoad();drawChoose();drawMap()}
 function drawRoad(){
  const n=ROAD.length,H=50+n*74,pts=ROAD.map((_,i)=>[i%2?262:98,40+i*74]);
@@ -456,7 +462,7 @@ function drawRoad(){
  const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();const st=ts=>{if(!t0)t0=ts;const f=Math.min(1,(ts-t0)/dur);put(target*(1-Math.pow(1-f,3)));if(f<1)requestAnimationFrame(st)};requestAnimationFrame(st)},{threshold:.3});io.observe($('rsvg'))}
 function drawChoose(){const O=[["🛍️","Сначала покупать для себя","Бесплатная регистрация и товары по цене участника"],["🏗","Построить свою платформу","Покупать для себя и приглашать в две ветки"],["💬","Сначала задать вопросы","Узнать подробнее, как всё устроено"]];
  $('choose').innerHTML=O.map(o=>`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Здравствуйте! Я прошёл(ла) игру «Построй свою платформу». Мой выбор: «'+o[1]+'». Подскажите, с чего начать?')}"><i>${o[0]}</i><div><b>${esc(o[1])}</b><span>${esc(o[2])}</span></div></a>`).join('')}
-$('again').onclick=()=>{P={};save();drawMap();show('scMap')};
+$('retry3').onclick=()=>start3();$('again').onclick=()=>{P={};save();drawMap();show('scMap')};
 
 drawMap();
 {let pid=new URLSearchParams(location.search).get('p');
