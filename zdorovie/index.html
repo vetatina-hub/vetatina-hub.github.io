@@ -217,9 +217,18 @@ h2{font-size:18px;font-weight:700;margin:14px 0 6px}
 .regf .safe{background:var(--seasoft);border-radius:10px;padding:10px 12px;font-size:13px;color:#24505a;margin-top:12px}
 .regf .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .freereg .btn.main{background:var(--sea)}
+.nextstep{background:var(--seasoft);border:1px solid #bfe3e1;border-radius:12px;padding:12px 14px;margin:14px 0 4px}
+.nextstep b{color:var(--navy);font-size:16px}
+.nextstep .ns{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:8px;color:#24505a}
+.nextstep .ns span{flex:none;width:22px;height:22px;border-radius:50%;background:var(--sea);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.nextstep .btn.main{background:var(--sea)}
+.btn.ghost2{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
 /* Две главные кнопки крупнее и цветные, чтобы не сливались с остальными (Венера, 15.12) */
 body .bigpick{background:var(--navy);border:0!important;color:#fff;padding:20px 18px!important;box-shadow:0 6px 18px rgba(15,53,84,.25)}
-body .bigpick.biz{background:linear-gradient(135deg,#c8942f,#e0a43a);box-shadow:0 6px 18px rgba(184,134,43,.3)}
+body .bigpick{position:relative;overflow:hidden}
+body .bigpick:before{content:'';position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0));pointer-events:none}
+body .bigpick.biz{background:linear-gradient(135deg,#a8741a,#e9c46a 45%,#c9952f 60%,#a06c16);box-shadow:0 6px 18px rgba(184,134,43,.3)}
+body .bigpick.biz b,body .bigpick.biz span{text-shadow:0 1px 2px rgba(0,0,0,.25)}
 body .bigpick b{color:#fff;font-size:21px!important}
 body .bigpick span{color:rgba(255,255,255,.88);font-size:14px}
 body .bigpick .ic{font-size:34px!important}
@@ -331,7 +340,7 @@ function regForm(){
   <div class="opt" id="rFam"><button data-v="no">Нет</button><button data-v="yes">Да</button></div>
   <p class="src" style="margin-top:6px">По правилам клуба, если в клубе уже есть ваш супруг(а), родители, дети, братья или сестры, регистрироваться нужно под ними.</p>
   <input class="hp" id="rHp" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <div class="safe">🔒 Анкету видит только ${esc(firstName)}. Мы никому не передаём ваши данные и не просим документы, ИИН или пароли. После регистрации анкета удаляется, а если регистрации не было — удаляется сама через 30 дней.</div>
+  <div class="safe">🔒 Анкету видит только ${esc(firstName)}. Мы никому не передаём ваши данные и не просим документы, ИИН или пароли. Анкета нужна, пока вы не зарегистрируетесь и не сделаете первый заказ, потом удаляется. Если до этого не дошло — удаляется сама, не позже чем через 4 месяца.</div>
   <label class="agree"><input type="checkbox" id="rOk"> Согласен(на), чтобы ${esc(firstName)} получил(а) эти данные и связался(лась) со мной</label>
   <div class="err" id="rErr"></div>
   <div class="btns"><button class="btn main full" id="rSend">Отправить анкету</button></div></div>`;
@@ -415,9 +424,13 @@ function openP(idx){
   ${i.use.length?`<h4>Способ применения</h4>${i.use.map(p=>`<p>${esc(p)}</p>`).join('')}`:''}
   ${i.contra.length?`<h4>Противопоказания</h4>${i.contra.map(p=>`<p>${esc(p)}</p>`).join('')}`:''}
   ${i.bad?'<div class="bad">БАД. НЕ ЯВЛЯЕТСЯ ЛЕКАРСТВЕННЫМ СРЕДСТВОМ</div>':''}
-  <div class="btns"><a class="btn main" href="${esc(P.productLink?P.productLink.replace('{url}',encodeURIComponent(i.url)):i.url)}" onclick="remember(${idx})">Подробнее на официальном сайте</a>
+  <div class="nextstep"><b>Как получить со скидкой −20%? 👇</b>
+  <div class="ns"><span>1</span>Оставьте анкету — ${esc(firstName)} позвонит, и вы вместе зарегистрируетесь в клубе. Это бесплатно.</div>
+  <div class="ns"><span>2</span>${esc(firstName)} поможет выбрать и оформить первый заказ.</div>
+  <div class="btns" style="margin-top:8px"><button class="btn main full" onclick="regForm()">📝 Оставить анкету</button>${ask?`<a class="btn wa full" href="${ask}" target="_blank" rel="noopener">Сначала задать вопрос</a>`:''}</div></div>
+  <div class="btns"><a class="btn ghost2" href="${esc(P.productLink?P.productLink.replace('{url}',encodeURIComponent(i.url)):i.url)}" onclick="remember(${idx})">Подробнее на официальном сайте</a>
   <div class="src" style="text-align:center">Чтобы вернуться сюда, нажмите «Назад» ←</div>
-  ${ask?`<a class="btn wa" href="${ask}" target="_blank" rel="noopener">Задать вопрос консультанту</a>`:''}</div>
+  </div>
   <p class="src" style="margin-top:12px">Материалы с официального сайта <a href="${OFFICIAL}" target="_blank" rel="noopener">Coral Club</a></p>`;
   openSheet();
 }
