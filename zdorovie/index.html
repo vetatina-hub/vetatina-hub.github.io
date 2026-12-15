@@ -217,6 +217,13 @@ h2{font-size:18px;font-weight:700;margin:14px 0 6px}
 .regf .safe{background:var(--seasoft);border-radius:10px;padding:10px 12px;font-size:13px;color:#24505a;margin-top:12px}
 .regf .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .freereg .btn.main{background:var(--sea)}
+/* «Назад» в шторках — отдельная полоска, не наезжает на заголовок (Венера, 15.12) */
+.sheet .x{top:-16px;display:block;width:calc(100% + 32px);margin:-16px -16px 12px;border-radius:22px 22px 0 0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 4px 10px rgba(15,53,84,.06);text-align:left;padding:14px 18px;font-size:16px}
+.regf .why{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+.regf .noem{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:8px;cursor:pointer}
+.regf .noem input{width:20px;height:20px;flex:none}
+.regf .sug{font-size:13px;margin-top:6px;color:var(--navy)}
+.regf .sug button{border:0;background:var(--seasoft);color:var(--navy);font-weight:800;border-radius:8px;padding:4px 8px;cursor:pointer}
 .nextstep{background:var(--seasoft);border:1px solid #bfe3e1;border-radius:12px;padding:12px 14px;margin:14px 0 4px}
 .nextstep b{color:var(--navy);font-size:16px}
 .nextstep .ns{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:8px;color:#24505a}
@@ -334,7 +341,10 @@ function regForm(){
   <label class="lb" for="rSur">Фамилия</label><input class="inp" id="rSur" autocomplete="family-name">
   <label class="lb" for="rPhone">Телефон (WhatsApp) *</label><input class="inp" id="rPhone" type="tel" inputmode="tel" placeholder="+7 7__ ___ __ __" autocomplete="tel">
   <label class="lb" for="rCity">Город *</label><input class="inp" id="rCity" autocomplete="address-level2">
-  <label class="lb" for="rMail">E-mail * <span style="font-weight:400;color:var(--muted)">(нужен для регистрации на сайте Coral Club)</span></label><input class="inp" id="rMail" type="email" inputmode="email" autocomplete="email">
+  <label class="lb" for="rMail">Электронная почта (e-mail) *</label><input class="inp" id="rMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="например: aigul@gmail.com">
+  <p class="why">Сайт Coral Club просит почту при регистрации. Обычно это адрес Gmail или Mail.ru — тот, что привязан к вашему телефону.</p>
+  <div class="sug" id="rSug"></div>
+  <label class="noem"><input type="checkbox" id="rNoEm"> У меня нет почты или не помню — ${esc(firstName)} поможет на звонке</label>
   <label class="lb" for="rTm">Когда удобно позвонить</label><input class="inp" id="rTm" placeholder="например, после 18:00">
   <label class="lb">Кто-то из вашей семьи уже в Coral Club?</label>
   <div class="opt" id="rFam"><button data-v="no">Нет</button><button data-v="yes">Да</button></div>
@@ -346,14 +356,20 @@ function regForm(){
   <div class="btns"><button class="btn main full" id="rSend">Отправить анкету</button></div></div>`;
   openSheet();
   let fam='';
+  /* частые опечатки в почте: подсказываем, а не ругаем */
+  const FIX={'gmial.com':'gmail.com','gmal.com':'gmail.com','gamil.com':'gmail.com','gmail.ru':'gmail.com','gmail.co':'gmail.com','gmai.com':'gmail.com','mail.ry':'mail.ru','mal.ru':'mail.ru','maill.ru':'mail.ru','yandex.kz':'yandex.kz','yandx.ru':'yandex.ru','inbox.r':'inbox.ru'};
+  const sug=()=>{const m=$('#rMail').value.trim().toLowerCase().replace(/\s/g,'');$('#rSug').innerHTML='';const p=m.split('@');
+    if(p.length===2&&FIX[p[1]]&&FIX[p[1]]!==p[1]){const ok=p[0]+'@'+FIX[p[1]];$('#rSug').innerHTML=`Может быть, <b>${esc(ok)}</b>? <button type="button" id="rFix">Исправить</button>`;$('#rFix').onclick=()=>{$('#rMail').value=ok;$('#rSug').innerHTML=''}}};
+  $('#rMail').addEventListener('blur',sug);
+  $('#rNoEm').onchange=()=>{const on=$('#rNoEm').checked;$('#rMail').disabled=on;if(on){$('#rMail').value='';$('#rSug').innerHTML=''}};
   $('#rFam').onclick=e=>{const b=e.target.closest('button');if(!b)return;fam=b.dataset.v;[...$('#rFam').children].forEach(x=>x.classList.toggle('on',x===b))};
   $('#rSend').onclick=async()=>{
     const v={code:pid,name:$('#rName').value.trim(),surname:$('#rSur').value.trim(),phone:$('#rPhone').value.trim(),city:$('#rCity').value.trim(),
-      email:$('#rMail').value.trim(),tm:$('#rTm').value.trim(),fam,consent:$('#rOk').checked,hp:$('#rHp').value};
+      email:$('#rMail').value.trim().replace(/\s/g,''),noemail:$('#rNoEm').checked,tm:$('#rTm').value.trim(),fam,consent:$('#rOk').checked,hp:$('#rHp').value};
     const err=t=>{$('#rErr').textContent=t};
     if(!v.name||!v.city)return err('Впишите имя и город');
     if(v.phone.replace(/\D/g,'').length<10)return err('Проверьте номер телефона');
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email))return err('Впишите e-mail — без него Coral Club не регистрирует');
+    if(!v.noemail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)){$('#rMail').focus();return err(v.email?'Проверьте почту: в ней должен быть знак @ и точка, например aigul@gmail.com':'Впишите почту или отметьте «У меня нет почты» — тогда поможем на звонке')}
     if(!v.consent)return err('Отметьте галочку согласия');
     const b=$('#rSend');b.disabled=true;b.textContent='Отправляю…';err('');
     let ok=false,why='';
@@ -365,7 +381,7 @@ function regForm(){
     if(why==='often')return err('Слишком много попыток. Попробуйте через час или напишите в WhatsApp.');
     if(why==='email')return err('Проверьте e-mail');
     if(waNum()){err('Не получилось отправить. Нажмите кнопку ниже — анкета откроется в WhatsApp.');
-      b.outerHTML=`<a class="btn wa full" target="_blank" rel="noopener" href="${wa('Здравствуйте, '+firstName+'! Хочу зарегистрироваться в клубе.\nИмя: '+v.name+' '+v.surname+'\nТелефон: '+v.phone+'\nГород: '+v.city+(v.email?'\nE-mail: '+v.email:'')+(v.tm?'\nУдобно звонить: '+v.tm:'')+(fam?'\nВ семье есть член клуба: '+(fam==='yes'?'да':'нет'):''))}">Отправить анкету в WhatsApp</a>`}
+      b.outerHTML=`<a class="btn wa full" target="_blank" rel="noopener" href="${wa('Здравствуйте, '+firstName+'! Хочу зарегистрироваться в клубе.\nИмя: '+v.name+' '+v.surname+'\nТелефон: '+v.phone+'\nГород: '+v.city+(v.email?'\nE-mail: '+v.email:v.noemail?'\nПочты нет или не помню — помогите на звонке':'')+(v.tm?'\nУдобно звонить: '+v.tm:'')+(fam?'\nВ семье есть член клуба: '+(fam==='yes'?'да':'нет'):''))}">Отправить анкету в WhatsApp</a>`}
     else err('Не получилось отправить. Попробуйте позже.');
   };
 }
