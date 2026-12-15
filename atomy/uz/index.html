@@ -190,8 +190,8 @@ body.hb .fab{bottom:calc(84px + env(safe-area-inset-bottom))}
 </div></dialog><script>(function(){var d=document.getElementById("codlg");if(!d||d._h)return;d._h=1;var o=d.showModal.bind(d);d.showModal=function(){o();try{history.pushState({co:1},"")}catch(e){}};d.addEventListener("close",function(){if(history.state&&history.state.co)history.back()});addEventListener("popstate",function(){if(d.open)d.close()})})();</script>
  <button class="free0" type="button" onclick="regForm()"><i>🎉</i><div><b>Регистрация в Atomy — бесплатно</b><span>Нет стартовых пакетов, нет взносов, нет планов. Оставьте анкету — наставник поможет →</span></div></button>
  <button class="svc" type="button" data-savc><i>💰</i><div><b>Сколько вы сэкономите за год?</b><span>Отметьте, что покупаете каждый месяц, и посчитайте</span></div><em>→</em></button>
- <a class="gm" id="gmc" href="../platforma.html"><i>🎮</i><div><b>Построй свою платформу</b><span>Игра · 3 уровня · 3 минуты</span></div><em>▶ Играть</em></a>
- <nav class="sw" aria-label="Раздел"><a class="on" aria-current="page" href="#">🛍 Товары</a><a id="swb" href="../biznes.html">💼 Бизнес</a></nav>
+ <a class="gm" id="gmc" href="platforma.html"><i>🎮</i><div><b>Построй свою платформу</b><span>Игра · 3 уровня · 3 минуты</span></div><em>▶ Играть</em></a>
+ <nav class="sw" aria-label="Раздел"><a class="on" aria-current="page" href="#">🛍 Товары</a><a id="swb" href="biznes.html">💼 Бизнес</a></nav>
  <h2>Готовые наборы</h2>
  <p class="hint" style="margin:-6px 0 10px">Не нужно разбираться во всём каталоге: выберите задачу и закажите набор целиком.</p>
  <div class="sets" id="sets"></div>
@@ -210,7 +210,7 @@ body.hb .fab{bottom:calc(84px + env(safe-area-inset-bottom))}
   <details><summary>Как доставка в мой город?</summary><p>Корзина показывает, сколько осталось до бесплатной доставки. Как доставить в ваш город, подскажет наставник.</p></details>
   <details><summary>Чем покупатель отличается от партнёра?</summary><p>Покупатель покупает для себя по цене участника. Партнёр ещё и приглашает людей в две ветки и получает вознаграждения по официальному плану Atomy. Подробнее в разделе «Бизнес» и в игре.</p></details>
  </section>
- <a class="biz" href="../biznes.html"><b>💼 Хотите бизнес с Atomy?</b><span>Игра «Построй свою платформу», две ветки, уровни и поощрения →</span></a>
+ <a class="biz" href="biznes.html"><b>💼 Хотите бизнес с Atomy?</b><span>Игра «Построй свою платформу», две ветки, уровни и поощрения →</span></a>
 </div>
 <footer id="foot">Названия, цены и баллы PV с официального сайта atomy.uz. Цены в сумах, Узбекистан. Заказ и консультация: WhatsApp +7 778 863 31 91.</footer>
 <p style="text-align:center;font-size:13px;margin:-14px 0 30px"><a id="help" href="../pomosh.html" style="color:#0087b8">Для партнёров: помощь и анкета</a></p>
@@ -547,7 +547,7 @@ function regForm(){
   if($('obme'))$('obme').onclick=aboutMe;
   if(location.hash==='#obo')aboutMe();
   if(location.hash==='#reg')regForm();
-  document.querySelector('.biz').href='../biznes.html?p='+encodeURIComponent(pid);$('swb').href='../biznes.html?p='+encodeURIComponent(pid);$('gmc').href='../platforma.html?p='+encodeURIComponent(pid);document.getElementById('help').href='../pomosh.html?p='+encodeURIComponent(pid);
+  document.querySelector('.biz').href='biznes.html?p='+encodeURIComponent(pid);$('swb').href='biznes.html?p='+encodeURIComponent(pid);$('gmc').href='platforma.html?p='+encodeURIComponent(pid);document.getElementById('help').href='../pomosh.html?p='+encodeURIComponent(pid);
   $('foot').textContent='Названия, цены и баллы PV с официального сайта atomy.uz. Цены в сумах, Узбекистан. С вами: '+m.name+', WhatsApp +'+m.phone;
  }).catch(()=>{});}
 }
