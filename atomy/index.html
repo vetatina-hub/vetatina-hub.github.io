@@ -63,6 +63,12 @@ h2{font-size:20px;margin:26px 0 12px}
 .cof i{position:absolute;right:10px;top:10px;font-style:normal;font-size:24px;line-height:1}
 .cof b{display:block;font-size:30px;font-weight:800;line-height:1.05;margin-top:16px;position:relative}
 .cof span{display:block;font-size:13px;line-height:1.3;opacity:.95;position:relative;font-weight:600}
+.co2{display:block;width:100%;margin-top:12px;padding:14px 14px 12px;border:0;border-radius:20px;color:#fff;text-align:left;font-family:inherit;cursor:pointer;background:linear-gradient(135deg,#00b6f0,#0a5fa8);box-shadow:0 8px 20px #0087b840}
+.co2 .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.co2 .h b{font-size:19px}.co2 .h em{font-style:normal;font-weight:800;font-size:13px;opacity:.95;white-space:nowrap}
+.co2 .s{display:block;font-size:13.5px;opacity:.92;margin-top:1px}
+.co2 .n{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.co2 .n div{background:#ffffff26;border-radius:12px;padding:6px 4px;text-align:center;line-height:1.15}
+.co2 .n i{display:block;font-style:normal;font-size:16px}.co2 .n b{display:block;font-size:15px;margin-top:2px}.co2 .n small{display:block;font-size:10.5px;opacity:.92}
 .co1{display:flex;gap:12px;align-items:center;width:100%;margin-top:12px;padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:left;font-family:inherit;cursor:pointer}
 .co1 i{font-style:normal;font-size:26px;flex:none}.co1 div{flex:1}.co1 b{display:block;font-size:16px}.co1 span{display:block;font-size:13px;color:var(--mut)}.co1 em{font-style:normal;font-weight:800;font-size:13px;color:light-dark(#0087b8,#00b6f0);white-space:nowrap}
 .cob{width:100%;min-height:48px;border:2px solid #00b6f0;background:transparent;color:light-dark(#0087b8,#00b6f0);border-radius:16px;font-weight:800;font-size:16px;font-family:inherit;cursor:pointer}
@@ -155,7 +161,7 @@ body.hb .fab{bottom:calc(84px + env(safe-area-inset-bottom))}
 <div class="wrap">
  <div id="me"></div>
  <form class="search" id="qf" role="search" onsubmit="return false"><span>⌕</span><input id="q" type="search" enterkeyhint="search" placeholder="Найти: омега, витамин, протеин…" aria-label="Поиск по каталогу"><button type="submit" id="qgo">Найти</button></form>
-<button class="co1" type="button" onclick="document.getElementById('codlg').showModal()"><i aria-hidden="true">🏢</i><div><b>Что такое Atomy</b><span>Корейская компания с 2009 года · 59 стран · 16+ млн участников</span></div><em>Подробнее →</em></button>
+<button class="co2" type="button" onclick="document.getElementById('codlg').showModal()"><div class="h"><b>Что такое Atomy</b><em>Подробнее →</em></div><span class="s">Корейская компания с 2009 года</span><div class="n"><div><i>🌍</i><b>59</b><small>стран</small></div><div><i>👥</i><b>16+ млн</b><small>участников</small></div><div><i>🏆</i><b>№1</b><small>в Корее и Азии</small></div><div><i>📈</i><b>7-е</b><small>место в мире</small></div></div></button>
 <dialog id="codlg" class="codlg" aria-labelledby="codh" onclick="if(event.target===this)this.close()"><div class="in">
  <button class="cox" type="button" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button>
  <h2 id="codh">О компании Atomy</h2>
