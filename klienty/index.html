@@ -390,7 +390,18 @@ function locked(){
   $('#view').innerHTML=`<div class="card empty" style="margin-top:16px"><div class="big">🔐</div><b style="color:var(--ink)">«Мои клиенты» открывается партнёрам с личной страницей.</b><br><br>Если вы уже подключены — откройте помощник по своей ссылке из WhatsApp.<div class="btns" style="justify-content:center"><a class="btn main" href="../vashpartner/">Подробнее и подключение</a></div></div>`;
 }
 $('#view').innerHTML='<div class="empty">Открываю…</div>';
-access().then(ok=>ok?render():locked());
+/* Из «Моей страницы»: человек из анкеты сделал первый заказ → #add={n,ph,note}. Данные только в ссылке (после #, на сервер не уходят). */
+function addFromLink(){
+  const m=location.hash.match(/^#add=(.+)$/);if(!m)return;
+  history.replaceState(null,'',location.pathname+location.search);
+  let a;try{a=JSON.parse(decodeURIComponent(m[1]))}catch(e){return}
+  const ph=String(a.ph||'').replace(/\D/g,'');
+  const ex=ph&&S.clients.find(c=>String(c.phone||'').replace(/\D/g,'').slice(-10)===ph.slice(-10));
+  if(ex){openClient(ex.id);toast('Этот клиент уже есть — добавьте покупку');return}
+  editClient();$('#cName').value=String(a.n||'').slice(0,80);$('#cPhone').value=String(a.ph||'').slice(0,30);$('#cNote').value=String(a.note||'').slice(0,300);
+  toast('Впишите первый заказ и нажмите «Сохранить»');setTimeout(()=>{const b=$('#bP');if(b)b.focus()},120);
+}
+access().then(ok=>{if(ok){render();addFromLink()}else locked()});
 </script>
 </body>
 </html>
