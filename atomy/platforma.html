@@ -155,6 +155,13 @@ h1{font-size:clamp(30px,9vw,42px);line-height:1.05;margin:14px 0 4px;font-weight
 .dock{position:relative}
 .dock .say{margin-top:6px}.dock .btn{margin-top:8px}
 @media (max-width:640px){.stage svg{max-height:46vh;width:auto;max-width:100%;margin:0 auto}.chips{top:66px}.chip{font-size:11px;padding:4px 7px;margin:2px;line-height:1.2}.city{height:min(380px,44vh)}.how{font-size:13.5px;padding:8px 10px}.say{font-size:14px;min-height:0}.btn{padding:13px;font-size:16px}}
+.hud.h4{grid-template-columns:.8fr .8fr 1.3fr 1.1fr}.hud.h4 b{font-size:13.5px}
+.goal .btn{display:block;margin-top:10px}.goal .btn small{display:block;font-size:12.5px;font-weight:700;opacity:.85;margin-top:2px}
+.kop{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-top:8px}
+.kop div{border-radius:14px;padding:6px 4px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);line-height:1.15}
+.kop i{display:block;font-style:normal;font-size:17px}.kop small{display:block;font-size:10.5px;color:var(--mut);font-weight:700}.kop b{display:block;font-size:12.5px;margin-top:2px;word-break:break-word}
+.kop .tot{grid-column:1/-1;background:linear-gradient(180deg,#fff3c4,#f3cd6a 50%,#d7951f);color:#3a2205;border:0}.kop .tot small{color:#5a3a0a;font-size:11.5px}.kop .tot b{font-size:20px}.kop .tot span{display:block;font-size:11px;font-weight:700;color:#5a3a0a}
+.kop.fin{margin-top:12px;text-align:center}
 .pads{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .pads .btn{margin:0;font-size:15px;padding:12px 8px}
 .bal{margin-top:10px}
@@ -223,18 +230,25 @@ footer{font-size:12.5px;color:var(--mut);padding:8px 16px 40px;text-align:center
  <!-- УРОВЕНЬ 3 -->
  <div id="sc3" hidden>
   <div class="glass"><h2>Уровень 3 · Две башни</h2>
-   <div class="how"><b>Как играть:</b> у вас 12 месяцев. Каждый месяц вы берёте свою корзину и можете <b>пригласить одного человека</b> в левую или правую башню. Ваши партнёры тоже учатся приглашать. <b>Уровень растёт по меньшей башне</b>, поэтому стройте ровно.</div>
-   <div class="hud"><div><small>Месяц</small><b id="mo">0 / 12</b></div><div><small>Команда</small><b id="tm">0</b></div><div><small>Уровень</small><b id="lv">Покупатель</b></div></div>
+   <div class="how"><b>Как играть:</b> выберите цель. Один ход — <b>2 недели</b>. Каждый ход можно <b>пригласить одного человека</b> в левую или правую башню, ваши партнёры тоже приглашают. <b>Срока нет</b>: играйте, пока не дойдёте до цели. Шаги считаются по <b>меньшей башне</b>, поэтому стройте ровно.</div>
+   <div class="goal" id="goal"><button class="btn gold" data-g="1">🌸 Мастер продаж<small>2,5 млн PV в каждой ветке за 2 недели</small></button><button class="btn gold" data-g="2">💎 Бриллиантовый мастер<small>по 2 Мастера продаж в каждой ветке</small></button><button class="btn gold" data-g="3">🌹 Мастер Шаронской розы<small>по 2 Бриллиантовых в каждой ветке</small></button></div>
+   <div id="play3" hidden>
+   <div class="hud h4"><div><small>Время</small><b id="mo">0</b></div><div><small>Команда</small><b id="tm">0</b></div><div><small>Уровень</small><b id="lv">Покупатель</b></div><div><small>Ранг</small><b id="rk">—</b></div></div>
+   <div class="kop" id="kop"><div><i>🤝</i><small>Спонсорские</small><b id="kSp">0 ₸</b></div><div><i>🌸</i><small>Мастерские</small><b id="kMs">0 ₸</b></div><div><i>🏢</i><small>Центру</small><b id="kCe">нет центра</b></div><div><i>🎁</i><small>Поощрения</small><b id="kAw">0 ₸</b></div><div class="tot"><small>Всего заработано в игре</small><b id="kTot">0 ₸</b><span id="kStep"></span></div></div>
    <div class="stage city"><div class="sky3"></div><div class="skyline"></div><div class="ground"></div>
     <div class="tower L" id="tL"></div><div class="tower R" id="tR"></div><div class="more" id="mL" style="left:calc(25% - 73px)"></div><div class="more" id="mR" style="left:calc(75% - 73px)"></div>
     <div class="base">ВЫ · ваша личная платформа</div>
     <div class="lbl L" id="lL"></div><div class="lbl R" id="lR"></div>
-    <div class="hint3" id="hint3">Нажмите «Начать первый месяц»</div>
+    <div class="hint3" id="hint3"></div>
    </div>
    <div class="bal"><small>Баланс башен: чем ближе к середине, тем лучше</small><div class="balbar"><i id="balI" style="width:50%"></i></div></div>
-   <div class="dock"><div class="say" id="say3" aria-live="polite">Ваша платформа пока пустая. Внизу золотой фундамент — это вы.</div>
-   <div class="pads"><button class="btn cyan" id="pL" disabled>👋 В левую</button><button class="btn cyan" id="pR" disabled>👋 В правую</button></div>
-   <button class="btn gold" id="next">▶ Начать первый месяц</button></div>
+   </div>
+   <div class="dock"><div class="say" id="say3" aria-live="polite"></div>
+   <div id="ctl3"><div class="pads"><button class="btn cyan" id="pL" disabled>👋 В левую</button><button class="btn cyan" id="pR" disabled>👋 В правую</button></div>
+   <div class="pads"><button class="btn gold" id="next">⏭ +2 недели</button><button class="btn ghost" id="fast">⏩ +3 месяца</button></div>
+   <button class="btn ghost" id="cen" hidden>🏢 Открыть свой центр (+3% с посылок)</button>
+   <button class="btn ghost" id="end3" hidden>🏁 Закончить и посмотреть итог</button></div></div>
+   <p class="src" style="margin-top:8px">Игра-пример по опыту лидеров: корзина партнёра 13 000 PV в месяц, каждый приглашает одного человека раз в 3 месяца, шаг = множитель × 1 400 ₸, PV в ветках копятся без срока; центр — половина посылок команды. Множители, пороги и поощрения — официальный план atomy.kz. Не обещание дохода.</p>
   </div>
  </div>
 
@@ -386,63 +400,100 @@ async function run2(){$('b2').disabled=true;focusOn($('sideL').closest('.stage')
 $('b2').onclick=run2;
 $('w2').onclick=()=>{P.l2=1;save();starsUpd();popup('🛡','Уровень 2 пройден!','Магазин: всё за свой счёт и с риском. Платформа Atomy: <b>не нужно арендовать магазин, держать склад и закупать товар</b>, только бесплатная регистрация.','Дальше: построить платформу',start3)};
 
-/* ---------- УРОВЕНЬ 3: две башни ---------- */
-const BPV=13000,MONTHS=12,SHOW=60;
+/* ---------- УРОВЕНЬ 3: две башни до цели (объяснение Юли 15.12, официальный план atomy.kz) ----------
+ Ход = 2 недели (мастерский период). Корзина партнёра 13 000 PV в месяц = 6 500 PV за ход.
+ Каждый партнёр приглашает одного человека раз в 3 месяца (6 ходов), в свою ветку.
+ Спонсорские: шаг в день; если в среднем за день в меньшей ветке < 300 000 PV — шагов = меньшая ветка / 300 000;
+ иначе 14 шагов по классу дневного оборота. Множитель ограничен уровнем дистрибьютора. × 1 400 ₸ (СНГ, по опыту лидеров).
+ Мастерские за ход: Мастер продаж ≈150 000, Бриллиантовый ≈260 000, Шаронская роза ≈270 000 ₸ (по опыту лидеров, примерно).
+ Поощрения разово (atomy.kz): 180 000 / 530 000 / 700 000 ₸. Центр: 3% с посылок команды (корзина 21 900 ₸ в месяц). */
+const BP=6500,BT=10950,N=1400,KINV=6,SHOW=60;
 const LVN=["Покупатель","Торговый представитель","Агент","Специальный агент","Дилер","Эксклюзивный дистрибьютор"];
-const LV=[[600000,"Агент"],[1400000,"Специальный агент"],[3000000,"Дилер"],[4800000,"Эксклюзивный дистрибьютор"]];
-let S=null;
-function level(){if(!S||S.my<10000)return"Покупатель";const m=Math.min(S.Lc,S.Rc);let n="Торговый представитель";for(const [t,name] of LV)if(m>=t)n=name;return n}
-function start3(){S={m:0,my:0,Lc:0,Rc:0,team:[],inv:false,skip:0,newIdx:new Set()};show('sc3');
- $('say3').textContent='Ваша платформа пока пустая. Внизу золотой фундамент — это вы.';$('hint3').textContent='Нажмите «Начать первый месяц»';$('next').hidden=false;render3()}
-function render3(){
- const lN=S.team.filter(t=>t.side==='L'),rN=S.team.filter(t=>t.side==='R');
- for(const [s,arr] of [['L',lN],['R',rN]]){$('t'+s).innerHTML=arr.slice(0,SHOW).map(t=>`<div class="blk ${t.by==='me'?'me':''} ${S.newIdx.has(S.team.indexOf(t))?'new':''}"></div>`).join('');
-  $('m'+s).textContent=arr.length>SHOW?'+'+fmt(arr.length-SHOW)+' ещё':'';
-  const pv=s==='L'?S.Lc:S.Rc;$('l'+s).innerHTML=`${s==='L'?'Левая':'Правая'}: ${arr.length} чел.<span>${fmt(pv)} PV</span>`}
- const sm=!S.team.length||S.Lc===S.Rc?null:(S.Lc<S.Rc?'L':'R');
- for(const s of['L','R']){$('t'+s).classList.toggle('hot',sm===s);$('l'+s).classList.toggle('hot',sm===s)}
- if(S.m>0)$('hint3').textContent=sm?'✨ Светится меньшая башня: уровень растёт по ней':S.team.length?'Башни ровные, отлично!':'Пригласите первого партнёра';
- const tot=lN.length+rN.length;$('balI').style.width=(tot?lN.length/tot*100:50)+'%';
- $('mo').textContent=S.m+' / '+MONTHS;$('tm').textContent=fmt(S.team.length);$('lv').textContent=level();
- const can=S.m>0&&S.m<=MONTHS&&!S.inv;$('pL').disabled=$('pR').disabled=!can;
- $('next').textContent=S.m===0?'▶ Начать первый месяц':S.m>=MONTHS?'🏆 Посмотреть итог':'⏭ Следующий месяц';S.newIdx.clear()}
+const LVCAP=[0,5,15,30,60,300];
+const CLS=[[50e6,300],[20e6,250],[6e6,150],[2.4e6,90],[1.5e6,60],[7e5,30]];
+const RK=[null,{n:"Мастер продаж",i:"🌸",need:2.5e6,lv:3,ms:150000,aw:180000},{n:"Бриллиантовый мастер",i:"💎",need:10e6,lv:4,ms:260000,aw:530000},{n:"Мастер Шаронской розы",i:"🌹",need:40e6,lv:5,ms:270000,aw:700000}];
+let S=null,LVLSEEN=0;
+function mo(t){const m=t/2;return m<1?(t?'2 недели':'0'):(Number.isInteger(m)?fmt(m):String(m).replace('.',','))+' мес.'}
 function flyTo(emoji,from,toEl){if(RM)return Promise.resolve();const r=toEl.getBoundingClientRect(),f=from.getBoundingClientRect(),d=document.createElement('div');d.className='fly';d.textContent=emoji;document.body.appendChild(d);
  d.style.left=(f.left+f.width/2-13)+'px';d.style.top=(f.top+f.height/2-13)+'px';
  const dx=r.left+r.width/2-(f.left+f.width/2),dy=r.top-(f.top+f.height/2);
  return d.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx/2}px,${dy-60}px) scale(1.3)`},{transform:`translate(${dx}px,${dy}px) scale(.5)`,opacity:.3}],{duration:650,easing:'ease-in-out'}).finished.then(()=>d.remove())}
-async function invite(side){if(S.inv)return;S.inv=true;$('pL').disabled=$('pR').disabled=true;vib(20);
- await flyTo('🧑',$(side==='L'?'pL':'pR'),$('t'+side));
- S.team.push({side,j:S.m,by:'me'});S.newIdx.add(S.team.length-1);
- const l=S.team.filter(t=>t.side==='L').length,r=S.team.length-l;
- $('say3').textContent=`🎉 Новый партнёр в ${side==='L'?'левой':'правой'} башне! Слева ${l}, справа ${r}.`+(Math.abs(l-r)>=2?' Одна башня отстаёт, помогите ей.':'');render3()}
-let LVLSEEN="Покупатель";
-async function nextMonth(){
- if(S.m>=MONTHS){finish3();return}
- if(S.m>0&&!S.inv)S.skip++;
- S.m++;S.my+=BPV;const before=S.team.length;
- const n=S.team.length;for(let i=0;i<n;i++){const t=S.team[i],age=S.m-t.j;if(age>0&&age%3===0&&S.team.length<400)S.team.push({side:t.side,j:S.m,by:'team'})}
- for(const t of S.team)if(t.j<S.m){if(t.side==='L')S.Lc+=BPV;else S.Rc+=BPV}
- const grown=S.team.length-before;for(let i=before;i<S.team.length;i++)S.newIdx.add(i);
- if(grown&&!RM){const k=Math.min(grown,6);for(let i=0;i<k;i++)flyTo('🧑',$('next'),$('t'+S.team[before+i].side));await wait(500)}
- S.inv=false;const lv=level();
- let t=`Месяц ${S.m}: ваша корзина +13 000 PV.`;if(S.m===1)t+=' 10 000 личных PV: вы Торговый представитель! Пригласите первого партнёра.';if(grown)t+=` Ваши партнёры пригласили ещё ${grown} чел.`;
- $('say3').textContent=t;render3();
- if(lv!==LVLSEEN&&S.m>1){LVLSEEN=lv;popup(['🛍️','🧱','🏠','🏢','🏙','🌆'][LVN.indexOf(lv)],'Новый уровень: '+lv+'!','Меньшая башня набрала '+fmt(Math.min(S.Lc,S.Rc))+' PV.','Строить дальше')}else LVLSEEN=lv}
-$('pL').onclick=()=>invite('L');$('pR').onclick=()=>invite('R');$('next').onclick=()=>{if($('mo').textContent.startsWith('0 '))focusOn($('mo').closest('.hud'));nextMonth()};
-function finish3(){if(!S.inv)S.skip++;const lvI=LVN.indexOf(level());P.l3=1;P.best=Math.max(+P.best||0,lvI);P.last={lv:level(),team:S.team.length,mn:Math.min(S.Lc,S.Rc),skip:S.skip,inv:S.team.filter(t=>t.by==='me').length};save();starsUpd();LVLSEEN="Покупатель";
- popup('🏙','Уровень 3 пройден!',`За 12 месяцев: команда ${fmt(S.team.length)} чел., уровень «${esc(level())}».`,'🏆 Получить медаль',finish)}
+function lvName(){return LVN[S?S.lv:0]}
+function start3(){S={t:0,my:0,L:[],R:[],meL:0,meR:0,prev:0,lv:0,rk:0,goal:0,center:false,inv:false,invN:0,pay:{sp:0,ms:0,ce:0,aw:0},aL:0,aR:0,tips:{},newL:0,newR:0,steps:0,stepsLast:0,mult:0};
+ LVLSEEN=0;show('sc3');$('goal').hidden=false;$('play3').hidden=true;$('ctl3').hidden=true;
+ $('say3').textContent='Выберите цель: до какого ранга мастера вы хотите дойти?';render3()}
+function setGoal(g){S.goal=g;$('goal').hidden=true;$('play3').hidden=false;$('ctl3').hidden=false;
+ $('say3').innerHTML='Цель: <b>'+RK[g].i+' '+RK[g].n+'</b>. Нажмите «+2 недели». Каждый ход можно пригласить одного человека в левую или правую башню.';render3();focusOn($('kop'))}
+function render3(){
+ const nL=S.L.length,nR=S.R.length,gl=nL*BP,gr=nR*BP;
+ for(const [s,n,me,nw] of [['L',nL,S.meL,S.newL],['R',nR,S.meR,S.newR]]){const k=Math.min(n,SHOW),mk=Math.min(me,k),nk=Math.min(nw,k);
+  $('t'+s).innerHTML=Array.from({length:k},(_,i)=>`<div class="blk ${i<mk?'me':''} ${i>=k-nk?'new':''}"></div>`).join('');
+  $('m'+s).textContent=n>SHOW?'+'+fmt(n-SHOW)+' ещё':'';
+  $('l'+s).innerHTML=`${s==='L'?'Левая':'Правая'}: ${fmt(n)} чел.<span>${fmt(s==='L'?gl:gr)} PV за 2 недели</span>`}
+ const sm=!nL&&!nR||nL===nR?null:(nL<nR?'L':'R');
+ for(const s of['L','R']){$('t'+s).classList.toggle('hot',sm===s);$('l'+s).classList.toggle('hot',sm===s)}
+ $('hint3').textContent=!S.goal?'Выберите цель':S.t===0?'Нажмите «+2 недели»':sm?'✨ Шаги считаются по меньшей башне':(nL?'Башни ровные, отлично!':'Пригласите первого партнёра');
+ const tot=nL+nR;$('balI').style.width=(tot?nL/tot*100:50)+'%';
+ $('mo').textContent=mo(S.t);$('tm').textContent=fmt(tot);$('lv').textContent=lvName();$('rk').textContent=S.rk?RK[S.rk].i+' '+RK[S.rk].n.replace('Мастер ','М. '):'—';
+ const p=S.pay;$('kSp').textContent=fmt(p.sp)+' ₸';$('kMs').textContent=fmt(p.ms)+' ₸';$('kCe').textContent=S.center?fmt(p.ce)+' ₸':'нет центра';$('kAw').textContent=fmt(p.aw)+' ₸';
+ $('kTot').textContent=fmt(p.sp+p.ms+p.ce+p.aw)+' ₸';
+ $('kStep').textContent=S.stepsLast?`за последние 2 недели: ${S.stepsLast} шаг. × ${S.mult} × 1 400 ₸`:'шагов пока нет';
+ const can=S.goal&&S.t>0&&!S.inv;$('pL').disabled=$('pR').disabled=!can;
+ $('cen').hidden=S.center||S.lv<2;$('end3').hidden=S.t<12}
+function invite(side){if(S.inv||!S.goal||!S.t)return;S.inv=true;vib(20);
+ (side==='L'?S.L:S.R).push(0);if(side==='L'){S.meL++;S.newL=1;S.newR=0}else{S.meR++;S.newR=1;S.newL=0}S.invN++;
+ flyTo('🧑',$(side==='L'?'pL':'pR'),$('t'+side));
+ const l=S.L.length,r=S.R.length;$('say3').textContent=`🎉 Новый партнёр в ${side==='L'?'левой':'правой'} башне! Слева ${fmt(l)}, справа ${fmt(r)}.`+(Math.abs(l-r)>=2&&l+r<10?' Одна башня отстаёт, помогите ей.':'');render3()}
+function tip(k,icon,title,text){if(S.tips[k])return false;S.tips[k]=1;popup(icon,title,text,'Дальше');return true}
+function period(){
+ S.t++;S.my+=BP;S.newL=S.newR=0;
+ for(const arr of [S.L,S.R]){let nw=0;for(let i=0;i<arr.length;i++){if(arr[i]>0&&arr[i]%KINV===0&&arr.length+nw<60000)nw++;arr[i]++}for(let i=0;i<nw;i++)arr.push(0);if(arr===S.L)S.newL+=nw;else S.newR+=nw}
+ const gl=S.L.length*BP,gr=S.R.length*BP,sm=Math.min(gl,gr),month=sm+S.prev;S.prev=sm;
+ let lv=S.my>=10000?1:0;if(lv){if(month>=4.8e6||S.my>=2.4e6)lv=5;else if(month>=3e6||S.my>=1.5e6)lv=4;else if(month>=1.4e6||S.my>=7e5)lv=3;else if(month>=6e5||S.my>=3e5)lv=2}
+ S.lv=Math.max(S.lv,lv);
+ S.aL+=gl;S.aR+=gr;let steps=0,mult=0;if(S.lv>=1){const day=sm/14;mult=S.lv>=2?15:5;if(day>=3e5){steps=14;for(const [th,m] of CLS)if(day>=th){mult=m;break}S.aL=Math.max(0,S.aL-sm);S.aR=Math.max(0,S.aR-sm)}else{steps=Math.floor(Math.min(S.aL,S.aR)/3e5);S.aL-=steps*3e5;S.aR-=steps*3e5}mult=Math.min(mult,LVCAP[S.lv])}
+ S.stepsLast=steps;S.mult=mult;S.steps+=steps;S.pay.sp+=steps*mult*N;
+ let q=0;for(let r=3;r>=1;r--)if(sm>=RK[r].need&&S.lv>=RK[r].lv){q=r;break}
+ if(q)S.pay.ms+=RK[q].ms;
+ const up=q>S.rk?q:0;if(up){for(let r=S.rk+1;r<=q;r++)S.pay.aw+=RK[r].aw;S.rk=q}
+ if(S.center)S.pay.ce+=Math.round(.03*(S.L.length+S.R.length)/2*BT);
+ return {steps,mult,up,q}}
+async function nextP(n){if(!S.goal)return;
+ let ev=null;for(let i=0;i<n;i++){const was=S.lv,r=period();S.inv=false;
+  if(r.up||S.lv>=2&&!S.tips['lv'+S.lv]||r.steps&&!S.tips.step){ev={r,was};break}}
+ const grown=S.newL+S.newR;
+ if(grown&&!RM){const k=Math.min(grown,6);for(let i=0;i<k;i++)flyTo('🧑',$('next'),$(i%2&&S.newR?'tR':'tL'))}
+ const r=ev?ev.r:{steps:S.stepsLast,mult:S.mult};
+ $('say3').textContent=`${mo(S.t)}: ваша корзина +6 500 PV.`+(S.t===2?' 13 000 личных PV — вы Торговый представитель! Пригласите первого партнёра.':'')+(grown?` Ваши партнёры пригласили ещё ${fmt(grown)} чел.`:'')+(r.steps?` Закрыто шагов: ${r.steps}, +${fmt(r.steps*r.mult*N)} ₸.`:'');
+ render3();
+ if(ev){const {r,was}=ev;
+  if(r.up){const g=RK[S.rk];
+   if(S.rk>=S.goal){popup(g.i,'Вы '+g.n+'!',`Цель достигнута за ${mo(S.t)}<br>Подарок от компании: <b>${fmt(g.aw)} ₸</b> разово.<br>Ранг не забирают: подтверждать его не обязательно.`,'🏆 Посмотреть итог',finish3);return}
+   popup(g.i,'Вы '+g.n+'!',`Подарок от компании: <b>${fmt(g.aw)} ₸</b> — разово, за первое закрытие ранга.<br>Мастерские выплаты теперь каждые 2 недели.<br><b>Ранг не забирают</b>: даже если в следующий период не подтвердите, вы остаётесь мастером.`,'Строить дальше');return}
+  if(r.steps&&!S.tips.step){S.tips.step=1;popup('🤝','Первый шаг закрыт!',`В меньшей ветке набралось 300 000 PV — это шаг: <b>+${fmt(r.mult*N)} ₸</b> (множитель ${r.mult} × 1 400 ₸).<br><br><b>300 000 PV покупаете не вы.</b> Это покупки всей вашей команды, на любой глубине. Сроков нет: шаг можно закрыть за день, за месяц или за год.`,'Дальше');return}
+  if(S.lv>=2&&!S.tips['lv'+S.lv]){S.tips['lv'+S.lv]=1;const txt={2:'Теперь за тот же шаг 300 000 PV платят ×15 вместо ×5: <b>21 000 ₸</b> вместо 7 000 ₸.<br>Уровень дистрибьютора — это сколько вам платят за шаг.',3:'Шаг 700 000 PV в день теперь даёт ×30: <b>42 000 ₸</b>. С этого уровня можно стать Мастером продаж.',4:'Шаг 1,5 млн PV в день — ×60: <b>84 000 ₸</b>.',5:'Высший уровень: множители до ×300, до <b>420 000 ₸</b> в день. Потолок — 50 млн PV.'}[S.lv]||'';
+   if(txt){popup(['🛍️','🧱','🏠','🏢','🏙','🌆'][S.lv],'Новый уровень: '+LVN[S.lv]+'!',txt,'Строить дальше');return}}}
+ if(S.t>=24&&!S.invN&&!S.tips.buyer){S.tips.buyer=1;popup('🛍','Год без приглашений',`Вы покупаете для себя по цене участника — это тоже путь.<br>Но команда не растёт: шаги и мастерские выплаты начинаются, когда вы приглашаете.`,'Понятно')}}
+function finish3(){P.l3=1;const best=S.rk?5+S.rk:S.lv;P.best=Math.max(+P.best||0,best);
+ P.last={lv:lvName(),team:S.L.length+S.R.length,inv:S.invN,t:S.t,rk:S.rk,goal:S.goal,pay:S.pay,steps:S.steps,center:S.center};save();starsUpd();finish()}
+$('goal').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)setGoal(+b.dataset.g)});
+$('pL').onclick=()=>invite('L');$('pR').onclick=()=>invite('R');
+$('next').onclick=()=>nextP(1);$('fast').onclick=()=>nextP(6);
+$('cen').onclick=()=>{S.center=true;popup('🏢','Вы открыли центр!','Руководитель образовательного центра получает <b>3%</b> со всех посылок, которые проходят через его центр, даже из других структур. В игре считаем, что через ваш центр заказывает половина вашей команды.','Дальше');render3()};
+$('end3').onclick=()=>finish3();
 
 /* ---------- ФИНАЛ ---------- */
 const ROAD=[["🛍️","Покупатель","Экономия на каждой покупке",null],["🧱","Торговый представитель","10 000 личных PV",null],["🏠","Агент","600 000 PV в меньшей ветке",null],["🏢","Специальный агент","1 400 000 PV в меньшей ветке",null],["🏙","Дилер","3 000 000 PV в меньшей ветке",null],["🌆","Эксклюзивный дистрибьютор","4 800 000 PV в меньшей ветке",null],["🌸","Мастер продаж","Поощрение Atomy 180 тыс. ₸","продаж"],["💎","Бриллиантовый мастер","Поощрение Atomy 530 тыс. ₸","бриллиант"],["🌹","Мастер Шаронской розы","700 тыс. ₸ + поездка на двоих","шаронск"],["⭐","Стар мастер и выше","Роял, Краун, Империал мастер","стар"]];
-function finish(){show('scFin');const L=P.last||{lv:'Торговый представитель',team:0,mn:0};
- const inv=L.inv==null?(L.team?6:0):L.inv,lvB=`<b style="color:var(--gold)">«${esc(L.lv)}»</b>`;
- if(!inv){$('medal').textContent='🛍';$('finT').textContent='Вы выбрали путь покупателя!';
-  $('finS').innerHTML=`⭐⭐⭐ Все 3 уровня пройдены.<br>12 месяцев вы покупали для себя по цене участника и набрали ${fmt(12*BPV)} личных PV. Ваш уровень: ${lvB}.<br><br>Хотите посмотреть, что изменится, если приглашать хотя бы одного человека?`}
- else if(inv<6){$('medal').textContent='🌿';$('finT').textContent='Вы начинающий партнёр!';
-  $('finS').innerHTML=`⭐⭐⭐ Все 3 уровня пройдены.<br>Вы пригласили ${inv} чел., вся команда ${fmt(L.team)} чел. Уровень: ${lvB}.<br><br>Попробуйте приглашать каждый месяц и строить башни ровно: команда растёт сама.`}
- else{$('medal').textContent='🏆';$('finT').textContent='Ваша платформа построена!';
-  $('finS').innerHTML=`⭐⭐⭐ Все 3 уровня пройдены.<br>Вы дошли до уровня ${lvB}, команда ${fmt(L.team)} чел.<br><small>Помните: 300 000 PV в ветке покупаете не вы один. Это покупки всей вашей команды, со всей глубины.</small>`+(L.skip?`<br><small>В ${L.skip} мес. вы никого не пригласили.</small>`:'')}
- $('retry3').hidden=inv>=6;
+function finish(){show('scFin');const L=P.last||{lv:'Торговый представитель',team:0,inv:0,t:0,rk:0,goal:1,pay:{sp:0,ms:0,ce:0,aw:0}};
+ const p=L.pay||{sp:0,ms:0,ce:0,aw:0},tot=p.sp+p.ms+p.ce+p.aw,rk=L.rk||0,lvB=`<b style="color:var(--gold)">«${esc(L.lv)}»</b>`;
+ let ic,ti,tx;
+ if(rk&&rk>=(L.goal||1)){ic=RK[rk].i;ti='Цель достигнута: '+RK[rk].n+'!';tx=`За ${mo(L.t)} вы построили команду ${fmt(L.team)} чел. и дошли до ранга мастера.`}
+ else if(rk){ic=RK[rk].i;ti='Вы '+RK[rk].n+'!';tx=`За ${mo(L.t)}: команда ${fmt(L.team)} чел., уровень ${lvB}. До цели «${RK[L.goal].n}» ещё немного — продолжите в новой игре.`}
+ else if(!L.inv){ic='🛍';ti='Вы выбрали путь покупателя!';tx=`${mo(L.t)} вы покупали для себя по цене участника. Ваш уровень: ${lvB}.<br>Хотите посмотреть, что изменится, если приглашать хотя бы одного человека?`}
+ else{ic='🌿';ti='Вы начинающий партнёр!';tx=`За ${mo(L.t)}: вы пригласили ${fmt(L.inv)} чел., вся команда ${fmt(L.team)} чел. Уровень: ${lvB}.<br>Приглашайте каждые 2 недели и стройте башни ровно — команда растёт сама.`}
+ $('medal').textContent=ic;$('finT').textContent=ti;
+ $('finS').innerHTML=`⭐⭐⭐ Все 3 уровня пройдены.<br>${tx}`+(tot?`<div class="kop fin"><div><i>🤝</i><small>Спонсорские</small><b>${fmt(p.sp)} ₸</b></div><div><i>🌸</i><small>Мастерские</small><b>${fmt(p.ms)} ₸</b></div><div><i>🏢</i><small>Центру</small><b>${L.center?fmt(p.ce)+' ₸':'—'}</b></div><div><i>🎁</i><small>Поощрения</small><b>${fmt(p.aw)} ₸</b></div><div class="tot"><small>Всего в игре</small><b>${fmt(tot)} ₸</b></div></div><small style="display:block;margin-top:6px;color:#a9bbe0">Игра-пример по опыту лидеров, не обещание дохода.</small>`:'');
+ $('retry3').hidden=false;$('retry3').textContent=rk||L.inv?'🎮 Сыграть с другой целью':'🎮 Попробовать другой путь';
  confetti(90);drawRoad();drawChoose();drawMap()}
 function drawRoad(){
  const n=ROAD.length,H=50+n*74,pts=ROAD.map((_,i)=>[i%2?262:98,40+i*74]);
