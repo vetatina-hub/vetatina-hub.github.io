@@ -63,6 +63,8 @@ h2{font-size:20px;margin:26px 0 12px}
 .cof i{position:absolute;right:10px;top:10px;font-style:normal;font-size:24px;line-height:1}
 .cof b{display:block;font-size:30px;font-weight:800;line-height:1.05;margin-top:16px;position:relative}
 .cof span{display:block;font-size:13px;line-height:1.3;opacity:.95;position:relative;font-weight:600}
+.co1{display:flex;gap:12px;align-items:center;width:100%;margin-top:12px;padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:left;font-family:inherit;cursor:pointer}
+.co1 i{font-style:normal;font-size:26px;flex:none}.co1 div{flex:1}.co1 b{display:block;font-size:16px}.co1 span{display:block;font-size:13px;color:var(--mut)}.co1 em{font-style:normal;font-weight:800;font-size:13px;color:light-dark(#0087b8,#00b6f0);white-space:nowrap}
 .cob{width:100%;min-height:48px;border:2px solid #00b6f0;background:transparent;color:light-dark(#0087b8,#00b6f0);border-radius:16px;font-weight:800;font-size:16px;font-family:inherit;cursor:pointer}
 .codlg{border:0;padding:0;width:min(760px,100%);max-width:100%;max-height:92vh;margin:auto auto 0;border-radius:24px 24px 0 0;background:var(--card);color:var(--ink)}
 .codlg::backdrop{background:#0008}
@@ -153,12 +155,7 @@ body.hb .fab{bottom:calc(84px + env(safe-area-inset-bottom))}
 <div class="wrap">
  <div id="me"></div>
  <form class="search" id="qf" role="search" onsubmit="return false"><span>⌕</span><input id="q" type="search" enterkeyhint="search" placeholder="Найти: омега, витамин, протеин…" aria-label="Поиск по каталогу"><button type="submit" id="qgo">Найти</button></form>
-<section class="co" aria-labelledby="coh">
- <h2 id="coh">Что такое Atomy</h2>
- <p>Корейская компания с 2009 года. Абсолютное качество по абсолютной цене.</p>
- <div class="cof"><div><i aria-hidden="true">🌍</i><b>59</b><span>стран мира</span></div><div><i aria-hidden="true">👥</i><b>16+ млн</b><span>участников</span></div><div><i aria-hidden="true">🏆</i><b>№1</b><span>в Корее и в Азии</span></div><div><i aria-hidden="true">📈</i><b>7-е</b><span>место в мире по товарообороту</span></div></div>
- <button class="cob" type="button" onclick="document.getElementById('codlg').showModal()">Подробнее о компании →</button>
-</section>
+<button class="co1" type="button" onclick="document.getElementById('codlg').showModal()"><i aria-hidden="true">🏢</i><div><b>Что такое Atomy</b><span>Корейская компания с 2009 года · 59 стран · 16+ млн участников</span></div><em>Подробнее →</em></button>
 <dialog id="codlg" class="codlg" aria-labelledby="codh" onclick="if(event.target===this)this.close()"><div class="in">
  <button class="cox" type="button" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button>
  <h2 id="codh">О компании Atomy</h2>
@@ -177,19 +174,18 @@ body.hb .fab{bottom:calc(84px + env(safe-area-inset-bottom))}
  <h2>Готовые наборы</h2>
  <p class="hint" style="margin:-6px 0 10px">Не нужно разбираться во всём каталоге: выберите задачу и закажите набор целиком.</p>
  <div class="sets" id="sets"></div>
- <a class="biz" href="biznes.html"><b>Бизнес с Atomy</b><span>Как устроено партнёрство: первая корзина, две ветки, уровни и поощрения →</span></a>
- <a class="plat" id="plat" href="platforma.html"><b>🏗 Построй свою платформу</b><span>и узнай, как выйти на системный доход: 3 шага, около 3 минут →</span></a>
- <h2 id="evh">Акции и встречи</h2>
- <div id="evs"></div>
  <h2>Группы</h2>
  <div class="cats" id="cats"></div>
  <h2 id="ttl">Здоровье</h2>
  <div id="list"></div>
+ <h2 id="evh">Акции и встречи</h2>
+ <div id="evs"></div>
+ <a class="biz" href="biznes.html"><b>💼 Хотите бизнес с Atomy?</b><span>Игра «Построй свою платформу», две ветки, уровни и поощрения →</span></a>
 </div>
 <footer id="foot">Названия, цены и баллы PV с официальных сайтов atomy.kz и kr.atomy.com. Цены корейских товаров в тенге — с доставкой до Алматы. Заказ и консультация: WhatsApp +7 778 863 31 91.</footer>
 <p style="text-align:center;font-size:13px;margin:-14px 0 30px"><a id="help" href="pomosh.html" style="color:#0087b8">Для партнёров: помощь и анкета</a></p>
 
-<div class="fab"><button class="g" data-guide>🧭 Гид по сайту</button><button class="c" data-ct="">💬 Связаться</button></div>
+<div class="fab"><button class="c" data-guide>💬 Помощь</button></div>
 <div class="bar" id="bar"><div class="in"><div class="t" id="bt"></div><button id="openCart">Корзина</button></div></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="sh" id="sh"></div></div>
 
@@ -364,27 +360,27 @@ function openReg(){
  ${show?`<a class="btn reg" href="${esc(REG_URL)}" target="_blank" rel="noopener">Перейти к регистрации</a>`:`<a class="btn reg" href="${waLink('Здравствуйте! Хочу зарегистрироваться в Atomy и покупать по цене для участников.')}" target="_blank" rel="noopener">Хочу зарегистрироваться</a>`}`);
 }
 const GUIDE=[
+ ['ct','💬','Написать в WhatsApp','Задать вопрос или оставить заявку'],
  ['sets','🎁','Готовые наборы','Набор под задачу целиком: витамины, кожа, дом'],
- ['game','🎮','Кто вы? Игра за 1 минуту','Покупатель, новичок или мастер: каким будет ваш сад'],
- ['biz','🌱','Мои возможности','Что Atomy может дать вам и вашему будущему'],
+ ['plat','🏗','Построй свою платформу','Игра на 3 минуты: как устроен бизнес Atomy'],
+ ['biz','💼','Бизнес с Atomy','Две ветки, уровни и поощрения'],
  ['cats','🗂️','Группы товаров','Здоровье, красота, дом, Из Кореи'],
  ['q','🔎','Поиск','Найти товар по названию'],
  ['fav','♥','Избранное','Товары, которые вы сохранили'],
  ['cart','🛒','Корзина','Сколько стоит и сколько вы сэкономите'],
  ['ev','📣','Акции и встречи','Акции Atomy и встречи вашего партнёра'],
  ['me','🙋','Ваш партнёр','Кто с вами в Atomy, достижения, видео'],
- ['ct','💬','Связаться','Задать вопрос или оставить заявку'],
  ['save','⭐','Сохранить страницу','Значок на экране телефона, чтобы не терять'],
  ['own','✨','Хочу такую же страницу','Для партнёров Atomy: своя страница с вашим фото']];
 function guide(){
- open(`<h3>🧭 Гид по сайту</h3><p class="hint">Нажмите на раздел — сразу перейдёте туда.</p>`+GUIDE.filter(g=>g[0]!=='me'||PM).map(g=>g[0]==='own'?`<a class="gd" href="usluga.html${PID?'?p='+encodeURIComponent(PID):''}" target="_blank" rel="noopener"><i>${g[1]}</i><div><b>${g[2]}</b><span>${g[3]}</span></div></a>`:`<button class="gd" data-gk="${g[0]}"><i>${g[1]}</i><div><b>${g[2]}</b><span>${g[3]}</span></div></button>`).join(''));
+ open(`<h3>💬 Помощь</h3><p class="hint">Напишите нам или нажмите на раздел — сразу перейдёте туда.</p>`+GUIDE.filter(g=>g[0]!=='me'||PM).map(g=>g[0]==='own'?`<a class="gd" href="usluga.html${PID?'?p='+encodeURIComponent(PID):''}" target="_blank" rel="noopener"><i>${g[1]}</i><div><b>${g[2]}</b><span>${g[3]}</span></div></a>`:`<button class="gd" data-gk="${g[0]}"><i>${g[1]}</i><div><b>${g[2]}</b><span>${g[3]}</span></div></button>`).join(''));
 }
 function guideGo(k){
  hideSh();
  const sc=el=>el&&el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
  if(k==='sets')sc($('sets').previousElementSibling.previousElementSibling);
- else if(k==='game')location.href=document.querySelector('.gm').href;
- else if(k==='biz')location.href=document.querySelector('.biz').href;
+ else if(k==='plat')location.href='platforma.html'+(PID?'?p='+encodeURIComponent(PID):'');
+ else if(k==='biz')location.href=$('swb').href;
  else if(k==='cats')sc($('cats'));
  else if(k==='q'){sc($('q'));$('q').focus()}
  else if(k==='fav'){cat='Избранное';renderCats();renderList();sc($('ttl'))}
@@ -500,7 +496,7 @@ function regForm(){
   if($('obme'))$('obme').onclick=aboutMe;
   if(location.hash==='#obo')aboutMe();
   if(location.hash==='#reg')regForm();
-  document.querySelector('.biz').href='biznes.html?p='+encodeURIComponent(pid);$('swb').href='biznes.html?p='+encodeURIComponent(pid);document.getElementById('help').href='pomosh.html?p='+encodeURIComponent(pid);$('plat').href='platforma.html?p='+encodeURIComponent(pid);
+  document.querySelector('.biz').href='biznes.html?p='+encodeURIComponent(pid);$('swb').href='biznes.html?p='+encodeURIComponent(pid);document.getElementById('help').href='pomosh.html?p='+encodeURIComponent(pid);
   $('foot').textContent='Названия, цены и баллы PV с официальных сайтов atomy.kz и kr.atomy.com. Цены корейских товаров в тенге — с доставкой до Алматы. С вами: '+m.name+', WhatsApp +'+m.phone;
  }).catch(()=>{});}
 fetch('korea.json?v=1412').then(r=>r.ok?r.json():[]).then(a=>{for(const p of a){p.kr=1;GROUPS["Из Кореи"].push(p);if(!byC(p.c))DATA.push(p)}renderCats();renderList();renderBar()}).catch(()=>{});
