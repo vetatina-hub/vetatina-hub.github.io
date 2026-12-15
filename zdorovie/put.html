@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ваш путь в Coral Club — игра за 1 минуту</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ЧЕРНОВИК 15.12 «Путь в клубе». Правила Coral: только официальные условия (coral-club.kz «Условия регистрации»), без сумм в тенге, без обещаний дохода, без слов о лечении. */
+:root{--ink:#14212d;--muted:#5d6b78;--line:#dde3e9;--sea:#1b8a8f;--seasoft:#e2f3f2;--navy:#0f3554;--gold:#c9952f;--coral:#ff6f61}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#f3f5f7;color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:15px;line-height:1.5}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(160deg,#e3f5f4,#d2eeee 55%,#fdf1dc);padding:16px 0 14px;border-radius:0 0 22px 22px}
+.top{display:flex;align-items:center;gap:10px}
+.top a{border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:8px;padding:6px 12px;font-weight:800;font-size:13px;text-decoration:none}
+.top span{font-size:13px;color:var(--sea);font-weight:800}
+h1{font-size:22px;margin:12px 0 4px;color:var(--navy);line-height:1.2}
+.sub{font-size:14px;color:#3d5566;margin:0}
+/* дорога */
+.road{position:relative;margin:16px 0 6px;height:74px}
+.road .ln{position:absolute;left:22px;right:22px;top:24px;height:6px;border-radius:3px;background:#dfe7ec}
+.road .fill{position:absolute;left:22px;top:24px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--sea),var(--gold));transition:width .7s ease}
+.road .st{position:absolute;top:10px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:#fff;border:3px solid #dfe7ec;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .4s}
+.road .st.on{border-color:var(--sea);box-shadow:0 0 0 4px rgba(27,138,143,.15)}
+.road .st.gold.on{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,149,47,.18)}
+.road .lb{position:absolute;top:50px;width:84px;margin-left:-42px;text-align:center;font-size:11px;font-weight:700;color:var(--muted);line-height:1.15}
+.road .me{position:absolute;top:-14px;margin-left:-12px;font-size:22px;transition:left .7s ease;animation:hop 1.2s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-4px)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px rgba(15,53,84,.05);animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.tag{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--sea);border-radius:8px;padding:3px 9px}
+.tag.gold{background:linear-gradient(135deg,#a8741a,#e9c46a 45%,#c9952f 60%,#a06c16)}
+.card h2{font-size:19px;margin:8px 0 6px;color:var(--navy);line-height:1.25}
+.card p{margin:6px 0;font-size:14.5px;color:#2f4657}
+.big{font-size:30px;font-weight:800;color:var(--sea);line-height:1.1;margin:6px 0 2px}
+.big.gold{color:#a8741a}
+.q{font-weight:800;color:var(--navy);margin-top:12px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px 14px;font-weight:800;font-size:15px;cursor:pointer;text-align:center;text-decoration:none;margin-top:8px;font-family:inherit}
+.b1{background:var(--sea);color:#fff}
+.b2{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.bg{background:linear-gradient(135deg,#a8741a,#e9c46a 45%,#c9952f 60%,#a06c16);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.reg{background:linear-gradient(135deg,#ff6f61,#ff9466);color:#fff;box-shadow:0 4px 12px rgba(255,111,97,.35)}
+.wa{background:#25d366;color:#fff}
+.note{background:var(--seasoft);border-radius:10px;padding:10px 12px;font-size:13.5px;color:#24505a;margin-top:10px}
+.friends{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px;min-height:44px}
+.friends i{font-style:normal;font-size:28px;animation:pop .35s ease both}
+@keyframes pop{from{transform:scale(0)}}
+input[type=range]{width:100%;accent-color:var(--sea);margin-top:8px}
+.src{font-size:12px;color:var(--muted);margin:12px 0 30px;text-align:center}
+.src a{color:var(--sea)}
+.res{text-align:center}
+.res .ic{font-size:46px;margin-top:4px}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.conf i{position:absolute;top:-20px;font-style:normal;font-size:20px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><a href="#" id="back">← На витрину</a><span>🎮 Игра за 1 минуту</span></div>
+ <h1>Ваш путь в Coral Club</h1>
+ <p class="sub">Пройдите шаги и посмотрите, что открывается на каждом. Всё по официальным условиям клуба.</p>
+ <div class="road" id="road"></div>
+</div></header>
+<main class="wrap" id="v"></main>
+<div class="conf" id="conf"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const code=(new URLSearchParams(location.search).get('p')||localStorage.getItem('cc_p')||'').replace(/[^\w-]/g,'');
+let NAME='консультант',PHONE='';
+$('#back').href='./'+(code?'?p='+code:'');
+const SHOW='./'+(code?'?p='+code:'');
+function wa(t){return PHONE?'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t):''}
+fetch('https://worker-production-f06e697d.up.railway.app/ap/p/'+encodeURIComponent(code||'x')).then(r=>r.json()).then(d=>{
+  if(d&&d.ok&&d.co==='coral'){NAME=String(d.name||'').trim().split(/\s+/)[0]||NAME;PHONE=String(d.phone||'').replace(/\D/g,'');draw()}
+}).catch(()=>{});
+
+/* станции пути — официальные статусы */
+const ST=[['🌱','Кандидат'],['🏷️','Потребитель'],['⭐','Премиум'],['🏆','Директор']];
+let step=0,path='',friends=2;
+function road(at){
+  const w=$('#road').clientWidth||300,pos=i=>22+i*((w-44)/3);
+  const lb=i=>i===0?'margin-left:-22px;text-align:left':i===3?'margin-left:-62px;text-align:right':'';
+  $('#road').innerHTML=`<div class="ln"></div><div class="fill" style="width:${pos(at)-22}px"></div>`+
+   ST.map((s,i)=>`<div class="st ${i<=at?'on':''} ${i>=2?'gold':''}" style="left:${pos(i)}px">${s[0]}</div><div class="lb" style="left:${pos(i)}px;${lb(i)}">${s[1]}</div>`).join('')+
+   `<div class="me" style="left:${pos(at)}px">🙂</div>`;
+}
+const S=[
+ ()=>{road(0);return `<div class="card"><span class="tag">Шаг 1 · Регистрация</span>
+  <h2>Вы зарегистрировались в клубе</h2>
+  <p>Регистрация бесплатная. Вы получаете клубный номер и статус кандидата.</p>
+  <div class="big">−20%</div><p>клубный дисконт от розничной цены — <b>30 дней</b></p>
+  <p class="q">Что сделаете в эти 30 дней?</p>
+  <button class="btn b1" onclick="go(1,'self')">🛒 Выберу продукты для себя и семьи</button>
+  <button class="btn b2" onclick="go('wait')">👀 Пока просто посмотрю</button></div>`},
+ ()=>{road(1);return `<div class="card"><span class="tag">Шаг 2 · Стартовый заказ</span>
+  <h2>Вы — потребитель</h2>
+  <p>Стартовый заказ на любое количество баллов — и дисконт становится <b>бессрочным</b>.</p>
+  <div class="big">−20% навсегда</div>
+  <p>А ещё у вас появляется своя реферальная ссылка: друзья по ней тоже получают скидку 20%, а вы — кешбэк с их покупок.</p>
+  <p class="q">Поделитесь ссылкой?</p>
+  <button class="btn b1" onclick="go(2,'share')">🔗 Да, расскажу друзьям</button>
+  <button class="btn b2" onclick="fin('self')">🏡 Нет, пользуюсь только сам(а)</button></div>`},
+ ()=>{road(2);return `<div class="card"><span class="tag gold">Шаг 3 · Делюсь с друзьями</span>
+  <h2>Скольким друзьям вы бы рассказали?</h2>
+  <div class="friends" id="fr"></div>
+  <input type="range" min="1" max="8" value="${friends}" id="rng">
+  <p id="frt"></p>
+  <p>Когда ваши личные покупки и покупки по вашей рекомендации наберут <b>500 баллов</b>, вы — премиум-потребитель:</p>
+  <div class="big gold">кешбэк 10%</div><p>от балловой стоимости заказов</p>
+  <p class="q">Интересно идти дальше?</p>
+  <button class="btn bg" onclick="go(3,'biz')">🚀 Да, хочу узнать про следующую ступень</button>
+  <button class="btn b2" onclick="fin('share')">🔗 Мне достаточно делиться</button></div>`},
+ ()=>{road(3);return `<div class="card"><span class="tag gold">Шаг 4 · Своё дело</span>
+  <h2>Директор</h2>
+  <div class="big gold">25% кешбэк</div><p>со всех покупок</p>
+  <p>и дополнительно <b>от 10 до 25%</b> от покупок тех, кто вступил в клуб по вашей рекомендации.</p>
+  <div class="note">Партнёрство с Coral Club — собственный бизнес без классических предпринимательских рисков, с поддержкой наставника и проверенными инструкциями.</div>
+  <button class="btn bg" onclick="fin('biz')">🏆 Посмотреть мой путь</button></div>`}
+];
+function friendsDraw(){
+  $('#fr').innerHTML=Array.from({length:friends},(_,i)=>`<i style="animation-delay:${i*.05}s">${['👩','👨','👵','👱‍♀️','🧔','👩‍🦱','👨‍🦳','🧑'][i]}</i>`).join('');
+  $('#frt').innerHTML=`<b>${friends}</b> ${friends===1?'друг получит':'друзей получат'} клубную скидку −20%, а вы — кешбэк с их покупок.`;
+}
+function draw(){
+  if(step==='wait'){road(0);$('#v').innerHTML=`<div class="card"><span class="tag">Без обязательств</span>
+   <h2>Ничего страшного</h2><p>Если за 30 дней покупки не будет, клубный номер просто отключится. Никаких штрафов и обязательств.</p>
+   <p>Захотите — ${esc(NAME)} поможет выбрать продукты по вашей цели.</p>
+   <button class="btn b1" onclick="go(1,'self')">🛒 Всё-таки выберу продукты</button>
+   <a class="btn b2" href="${SHOW}">🎯 Посмотреть подбор по цели</a></div>${src()}`;return}
+  if(typeof step==='string'&&step.startsWith('fin'))return res(step.slice(4));
+  $('#v').innerHTML=S[step]()+src();
+  if(step===2){friendsDraw();$('#rng').oninput=e=>{friends=+e.target.value;friendsDraw()}}
+}
+function go(n,p){step=n;if(p)path=p;draw();scrollTo({top:0,behavior:'smooth'})}
+function fin(p){step='fin:'+p;draw();scrollTo({top:0,behavior:'smooth'});confetti()}
+function res(p){
+  const R={self:['🏡','Путь «Для себя и семьи»','Бессрочная скидка −20% на продукты для себя и близких.',1],
+           share:['🔗','Путь «Делюсь и получаю кешбэк»','Скидка −20% для вас и ваших друзей, кешбэк с их покупок.',2],
+           biz:['🏆','Путь «Своё дело»','Своё дело с наставником: кешбэк и бонусы растут вместе с командой.',3]}[p]||['🌱','Ваш путь','',0];
+  road(R[3]);
+  const t='Здравствуйте, '+NAME+'! Я прошёл(ла) игру «Путь в клубе». Мой путь: '+R[1].replace('Путь ','')+'. Расскажите, с чего начать?';
+  $('#v').innerHTML=`<div class="card res"><div class="ic">${R[0]}</div><h2>${R[1]}</h2><p>${R[2]}</p>
+   <p class="q" style="margin-top:14px">С чего начать? 👇</p>
+   <p style="text-align:left">1. Оставьте анкету — ${esc(NAME)} позвонит, и вы вместе зарегистрируетесь. Это бесплатно и без обязательств.<br>2. ${p==='biz'?esc(NAME)+' расскажет, как устроено партнёрство.':esc(NAME)+' поможет выбрать первый заказ.'}</p>
+   <a class="btn reg" href="${SHOW}#reg">📝 Оставить анкету</a>
+   ${wa(t)?`<a class="btn wa" href="${wa(t)}" target="_blank" rel="noopener">Написать ${esc(NAME)} свой путь</a>`:''}
+   <button class="btn b2" onclick="path='';go(0)">🔄 Пройти ещё раз</button></div>${src()}`;
+}
+function src(){return `<p class="src">Условия — с официального сайта: <a href="https://coral-club.kz/faq/conditionofregistration/" target="_blank" rel="noopener">«Условия регистрации», coral-club.kz</a>.<br>Это игра-иллюстрация, а не обещание дохода.</p>`}
+function confetti(){const c=$('#conf');c.innerHTML=Array.from({length:22},()=>`<i style="left:${Math.random()*100}%;animation-delay:${Math.random()*.6}s">${['🎉','✨','🪸','⭐'][Math.floor(Math.random()*4)]}</i>`).join('');setTimeout(()=>c.innerHTML='',3200)}
+addEventListener('resize',()=>draw());
+draw();
+</script>
+</body>
+</html>
