@@ -111,6 +111,8 @@ h3{font-size:18px;margin:16px 0 4px}
 .ladder .in{padding:0 14px 14px 56px;font-size:15px}.ladder .in p{margin:4px 0}
 .ladder .get{display:inline-block;margin-top:6px;background:var(--card);border-radius:12px;padding:8px 12px;font-weight:800}
 .ladder .sep{font-weight:800;margin:10px 0 0;color:var(--mut);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.plat{display:flex;flex-direction:column;gap:4px;margin:12px 0 4px;padding:16px 18px;border-radius:20px;background:linear-gradient(135deg,#0a4fa3,#00b6f0);color:#fff;text-decoration:none;box-shadow:0 8px 20px #0a4fa340}
+.plat b{font-size:20px}.plat span{font-size:14px;opacity:.95}
 .free0{display:flex;gap:12px;align-items:center;margin:12px 0 4px;padding:14px 16px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#12a150,#2fd27a);box-shadow:0 8px 20px #12a15045;text-decoration:none}
 .free0 i{font-style:normal;font-size:30px;flex:none}.free0 b{display:block;font-size:19px;line-height:1.2}.free0 span{display:block;font-size:13.5px;opacity:.95;margin-top:2px}
 </style>
@@ -144,6 +146,7 @@ h3{font-size:18px;margin:16px 0 4px}
  <p>Продукция повседневного спроса: пасты, щётки, шампуни, порошки, витамины. Закончилась паста, понравилась — человек покупает снова. Поэтому повторные покупки идут сами.</p>
 </div></dialog>
 <nav class="sw" aria-label="Раздел"><a href="./">🛍 Товары</a><a class="on" aria-current="page" href="#">💼 Бизнес</a></nav>
+<a class="plat" id="plat" href="platforma.html"><b>🏗 Построй свою платформу</b><span>Игра на 3 минуты: как устроен бизнес Atomy и как выйти на системный доход →</span></a>
 <a class="free0" id="free0" href="./#reg"><i>🎉</i><div><b>Регистрация в Atomy — бесплатно</b><span>Нет стартовых пакетов, нет взносов, нет планов. Оставьте анкету — наставник поможет →</span></div></a>
 <section id="plus">
  <h2>Преимущества маркетинга Atomy</h2>
@@ -321,7 +324,7 @@ $('join').href='https://wa.me/'+WA+'?text='+encodeURIComponent(joinTxt);
  if(pid&&/^[a-z0-9_-]{1,40}$/i.test(pid))fetch('partners.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(all=>all[pid]||fetch('https://worker-production-f06e697d.up.railway.app/ap/p/'+pid.toLowerCase()).then(r=>r.ok?r.json():null).catch(()=>null)).then(m=>{if(!m)return;
   PHONE=m.phone;drawPath();$('mnm').textContent=m.name;$('mab').textContent=m.about||'';if(m.photo){$('mph').src=m.photo;$('mph').alt=m.name}else $('mph').remove();$('mnt').style.display='flex';$('mwa').href='https://wa.me/'+m.phone+'?text='+encodeURIComponent('Здравствуйте, '+m.name.split(' ')[0]+'! Пишу со страницы «Бизнес с Atomy».');{const o=$('mob');o.hidden=false;o.textContent='Обо мне · достижения';o.href='./?p='+encodeURIComponent(pid)+'#obo'}$('join').href='https://wa.me/'+m.phone+'?text='+encodeURIComponent(joinTxt);
   {const f=m.name.split(' ')[0];$('join').textContent='Хочу в команду к '+(/[ая]$/.test(f)?f.slice(0,-1)+'е':f);}
-  document.querySelectorAll('a[href="./"]').forEach(a=>a.href='./?p='+encodeURIComponent(pid));
+  document.querySelectorAll('a[href="./"]').forEach(a=>a.href='./?p='+encodeURIComponent(pid));$('plat').href='platforma.html?p='+encodeURIComponent(pid);
   document.querySelector('footer').lastChild.textContent=' Вопросы: '+m.name+', WhatsApp +'+m.phone+'.';
  }).catch(()=>{});}
 }
