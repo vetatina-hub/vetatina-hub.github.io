@@ -334,7 +334,7 @@ function regForm(){
   <label class="lb" for="rSur">Фамилия</label><input class="inp" id="rSur" autocomplete="family-name">
   <label class="lb" for="rPhone">Телефон (WhatsApp) *</label><input class="inp" id="rPhone" type="tel" inputmode="tel" placeholder="+7 7__ ___ __ __" autocomplete="tel">
   <label class="lb" for="rCity">Город *</label><input class="inp" id="rCity" autocomplete="address-level2">
-  <label class="lb" for="rMail">E-mail (по желанию)</label><input class="inp" id="rMail" type="email" inputmode="email" autocomplete="email">
+  <label class="lb" for="rMail">E-mail * <span style="font-weight:400;color:var(--muted)">(нужен для регистрации на сайте Coral Club)</span></label><input class="inp" id="rMail" type="email" inputmode="email" autocomplete="email">
   <label class="lb" for="rTm">Когда удобно позвонить</label><input class="inp" id="rTm" placeholder="например, после 18:00">
   <label class="lb">Кто-то из вашей семьи уже в Coral Club?</label>
   <div class="opt" id="rFam"><button data-v="no">Нет</button><button data-v="yes">Да</button></div>
@@ -353,6 +353,7 @@ function regForm(){
     const err=t=>{$('#rErr').textContent=t};
     if(!v.name||!v.city)return err('Впишите имя и город');
     if(v.phone.replace(/\D/g,'').length<10)return err('Проверьте номер телефона');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email))return err('Впишите e-mail — без него Coral Club не регистрирует');
     if(!v.consent)return err('Отметьте галочку согласия');
     const b=$('#rSend');b.disabled=true;b.textContent='Отправляю…';err('');
     let ok=false,why='';
