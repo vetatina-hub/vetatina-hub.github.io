@@ -130,6 +130,28 @@ h1{font-size:clamp(30px,9vw,42px);line-height:1.05;margin:14px 0 4px;font-weight
 .lbl.L{left:2%}.lbl.R{right:2%}.lbl span{display:block;font-weight:600;color:var(--mut);font-size:10.5px}
 .lbl.hot{color:var(--gold)}
 .hint3{position:absolute;top:8px;left:8px;right:8px;text-align:center;font-size:12px;font-weight:800;color:#fde68a;background:rgba(0,0,0,.35);border-radius:12px;padding:3px 8px}
+.src2{background:linear-gradient(180deg,rgba(16,43,86,.85),rgba(7,22,51,.9))!important}
+.src2 h2{font-size:19px;margin:0 0 10px;color:#46e9ff}
+.src2 .ex{border-radius:16px;padding:12px;background:linear-gradient(135deg,rgba(255,209,102,.16),rgba(70,233,255,.08));border:1px solid rgba(255,209,102,.5)}
+.src2 .exh{font-weight:800;font-size:15px}
+.src2 .exr{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;text-align:center}
+.src2 .exr div{flex:1}.src2 .exr small{display:block;font-size:11.5px;color:#bcd2f5}
+.src2 .exr s{font-size:19px;font-weight:800;color:#bcd2f5;opacity:.8}.src2 .exr b{font-size:24px;color:#ffd166}
+.src2 .exr .ar{flex:none;font-size:20px;color:#ffd166}
+.src2 .exs{margin-top:8px;text-align:center;font-size:14px}.src2 .exs b{color:#ffd166}.src2 i{font-style:normal;color:#50f5b0;font-weight:700}
+.src2 .exn{text-align:center;font-size:11px;color:#bcd2f5;margin-top:4px}
+.src2 details{margin-top:8px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(70,233,255,.3)}
+.src2 summary{list-style:none;cursor:pointer;padding:11px 36px 11px 12px;font-weight:800;font-size:14.5px;position:relative}
+.src2 summary::-webkit-details-marker{display:none}
+.src2 summary::after{content:"⌄";position:absolute;right:12px;top:6px;font-size:20px;color:#46e9ff;transition:transform .25s}
+.src2 details[open] summary::after{transform:rotate(180deg)}
+.src2 summary em{font-style:normal;color:#50f5b0;font-size:12.5px;margin-left:4px}
+.src2 .ls{list-style:none;margin:0;padding:0 12px 4px}
+.src2 .ls li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;padding:6px 0;border-top:1px solid rgba(255,255,255,.08);font-size:14px}
+.src2 .ls b{margin-left:auto;color:#ffd166}.src2 .ls b+i{margin-left:0}.src2 .ls li>i:only-of-type{margin-left:auto}
+.src2 .nt{font-size:12px;color:#bcd2f5;margin:2px 12px 10px}
+.src2 .hl{font-size:13.5px;margin:0 12px 12px;padding:8px 10px;border-radius:10px;background:rgba(70,233,255,.12)}.src2 .hl b{color:#46e9ff}
+.src2 .dis{font-size:12.5px;color:#bcd2f5;margin:12px 2px 0}.src2 .dis b{color:#fff}
 .dock{position:relative}
 .dock .say{margin-top:6px}.dock .btn{margin-top:8px}
 @media (max-width:640px){.stage svg{max-height:46vh;width:auto;max-width:100%;margin:0 auto}.chips{top:66px}.chip{font-size:11px;padding:4px 7px;margin:2px;line-height:1.2}.city{height:min(380px,44vh)}.how{font-size:13.5px;padding:8px 10px}.say{font-size:14px;min-height:0}.btn{padding:13px;font-size:16px}}
@@ -225,11 +247,22 @@ footer{font-size:12.5px;color:var(--mut);padding:8px 16px 40px;text-align:center
    <button class="btn ghost" id="again">↻ Сыграть ещё раз</button></div>
  </div>
 
- <div class="glass" style="background:rgba(255,255,255,.05)"><h2 style="font-size:17px">Откуда цифры</h2>
-  <p class="src">Уровни 1 и 2 по официальным слайдам Atomy «Новая эпоха = Платформенный бизнес» и «Абсолютная цена и Абсолютное качество». Доли цены в обычной цепочке примерные, по данным отрасли: годовой отчёт L'Oréal за 2025 год (производство ≈26% цены бренда, реклама и продвижение 32,2% продаж), маржа дистрибьютора 10–20% (Umbrex), магазин 35–50% розничной цены (Precedence Research). У разных товаров доли разные. Atomy: выплаты участникам до 35% дохода от продаж (официальный план вознаграждений Atomy KZ).</p>
-  <p class="src">Цены: Витамин С 12 300 ₸ для участника, 16 000 ₸ без регистрации, 9 000 PV; зубная паста, 5 шт.: 9 600 ₸, 4 000 PV (atomy.kz, 11.12.2026). В игре каждый партнёр берёт такую корзину (13 000 PV) раз в месяц.</p>
-  <p class="src">Уровни по официальному плану Atomy: Торговый представитель с 10 000 личных PV; Агент, Специальный агент, Дилер, Эксклюзивный дистрибьютор по PV в меньшей ветке (600 000, 1 400 000, 3 000 000, 4 800 000); мастера и их единовременные поощрения.</p>
-  <p class="src"><b>Это игра-пример, а не обещание дохода.</b> В жизни результат зависит от вас и вашей команды.</p>
+ <div class="glass src2"><h2>💎 Откуда цифры</h2>
+  <div class="ex"><div class="exh">🍊 На примере: Витамин С</div>
+   <div class="exr"><div><small>Без регистрации</small><s>16 000 ₸</s></div><div class="ar">→</div><div><small>Участнику Atomy</small><b>12 300 ₸</b></div></div>
+   <div class="exs">Экономия <b>3 700 ₸</b> на одной банке · <i>9 000 PV</i></div>
+   <div class="exn">Цены atomy.kz на 11.12.2026</div></div>
+  <details><summary>🛍 Из чего складывается цена в обычном магазине</summary>
+   <ul class="ls"><li>🏭 Производство <b>≈26%</b></li><li>📢 Реклама и продвижение <b>32,2%</b></li><li>🚚 Дистрибьютор <b>10–20%</b></li><li>🏬 Магазин <b>35–50%</b></li></ul>
+   <p class="nt">Примерные доли по отрасли, у разных товаров разные. Источники: годовой отчёт L'Oréal 2025, Umbrex, Precedence Research.</p>
+   <p class="hl">💙 Atomy: выплаты участникам до <b>35%</b> дохода от продаж (официальный план вознаграждений Atomy KZ).</p></details>
+  <details><summary>🛒 Корзина в игре <em>13 000 PV</em></summary>
+   <ul class="ls"><li>🍊 Витамин С <b>12 300 ₸</b> <i>9 000 PV</i></li><li>🪥 Зубная паста, 5 шт. <b>9 600 ₸</b> <i>4 000 PV</i></li><li>🎯 Итого в месяц <b>21 900 ₸</b> <i>13 000 PV</i></li></ul>
+   <p class="nt">В игре каждый партнёр берёт такую корзину раз в месяц.</p></details>
+  <details><summary>🚀 Уровни Atomy</summary>
+   <ul class="ls"><li>⭐ Торговый представитель <i>10 000 личных PV</i></li><li>🥉 Агент <i>600 000 PV</i></li><li>🥈 Специальный агент <i>1 400 000 PV</i></li><li>🥇 Дилер <i>3 000 000 PV</i></li><li>💎 Эксклюзивный дистрибьютор <i>4 800 000 PV</i></li></ul>
+   <p class="nt">Для Агента и выше — PV в меньшей ветке. Дальше мастера и их единовременные поощрения. По официальному плану Atomy.</p></details>
+  <p class="dis">✨ <b>Это игра-пример, а не обещание дохода.</b> В жизни результат зависит от вас и вашей команды. Уровни 1 и 2 по официальным слайдам Atomy «Новая эпоха = Платформенный бизнес» и «Абсолютная цена и Абсолютное качество».</p>
  </div>
 </div>
 <div class="wrap"><a class="out" id="out" href="index.html">← Вернуться в каталог Atomy</a></div>
