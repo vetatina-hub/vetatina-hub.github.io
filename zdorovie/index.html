@@ -204,6 +204,27 @@ h2{font-size:18px;font-weight:700;margin:14px 0 6px}
 .bigpick .ic{font-size:26px!important}
 .bigpick.biz{border-color:var(--line);background:#fff;border-left:4px solid var(--gold)}
 .bigpick:not(.biz){border-left:4px solid var(--navy)}
+/* Анкета «Хочу в клуб» (15.12) */
+.freereg{background:#fff;border:1px solid var(--line);border-left:4px solid var(--sea);border-radius:10px;padding:14px;margin:4px 0 10px}
+.freereg b{display:block;font-size:16px;color:var(--navy)}
+.freereg .pts{margin:8px 0 0;padding:0;list-style:none;font-size:14px;color:#2f4657}
+.freereg .pts li{padding:3px 0 3px 24px;position:relative}
+.freereg .pts li:before{content:'✓';position:absolute;left:2px;color:var(--sea);font-weight:800}
+.freereg .btn{margin-top:10px}
+.regf label.lb{display:block;font-size:13px;font-weight:700;margin:10px 0 4px;color:var(--navy)}
+.regf .inp{margin-top:0}
+.regf .err{color:#c0392b;font-size:13px;font-weight:700;margin-top:8px;min-height:1em}
+.regf .safe{background:var(--seasoft);border-radius:10px;padding:10px 12px;font-size:13px;color:#24505a;margin-top:12px}
+.regf .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.freereg .btn.main{background:var(--sea)}
+/* Две главные кнопки крупнее и цветные, чтобы не сливались с остальными (Венера, 15.12) */
+body .bigpick{background:var(--navy);border:0!important;color:#fff;padding:20px 18px!important;box-shadow:0 6px 18px rgba(15,53,84,.25)}
+body .bigpick.biz{background:linear-gradient(135deg,#c8942f,#e0a43a);box-shadow:0 6px 18px rgba(184,134,43,.3)}
+body .bigpick b{color:#fff;font-size:21px!important}
+body .bigpick span{color:rgba(255,255,255,.88);font-size:14px}
+body .bigpick .ic{font-size:34px!important}
+body .bigpick .pick{background:#fff!important;color:var(--navy)!important;font-size:18px;padding:14px}
+body .bigpick.biz .pick{color:#7a5410!important}
 .bigpick .pick{border-radius:8px;font-size:16px}
 /* нижняя панель вместо плавающих кнопок: ничего не закрывает */
 .fabs{left:0;right:0;bottom:0;flex-direction:row;gap:0;background:#fff;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));align-items:stretch}
@@ -287,7 +308,56 @@ function tabs(){
 function vHome(){
   $('#view').innerHTML=`<h2>Что вас интересует? 👇</h2><p class="lead">Нажмите на кнопку — покажу только нужное. Переключиться можно в любой момент.</p>
   <div class="bigpick" onclick="go('goal')"><div class="row"><div class="ic">🌿</div><div><b>Продукция</b><span>Для себя и семьи: подбор по цели, каталог, отзывы, скидка −20%</span></div></div><button class="btn main full pick">Смотреть продукцию →</button></div>
-  <div class="bigpick biz" onclick="go('how')"><div class="row"><div class="ic">💼</div><div><b>Бизнес с Coral Club</b><span>Как это устроено, первые шаги, достижения команды</span></div></div><button class="btn main full pick">Узнать о бизнесе →</button></div>`;
+  <div class="bigpick biz" onclick="go('how')"><div class="row"><div class="ic">💼</div><div><b>Бизнес с Coral Club</b><span>Как это устроено, первые шаги, достижения команды</span></div></div><button class="btn main full pick">Узнать о бизнесе →</button></div>
+  <div class="freereg"><b>📝 Регистрация в клубе — бесплатно</b>
+  <ul class="pts"><li>Регистрация ничего не стоит</li><li>Покупать сразу не нужно: никаких обязательств, пока вы сами не выберете продукцию</li><li>30 дней действует клубная скидка −20%. Если покупки не будет, клубный номер просто отключится</li></ul>
+  <button class="btn main full" onclick="regForm()">Оставить анкету — ${esc(firstName)} поможет зарегистрироваться</button>
+  <p class="src" style="margin-top:8px">Источник: <a href="${OFFICIAL}/faq/conditionofregistration/" target="_blank" rel="noopener">«Условия регистрации», coral-club.kz</a></p></div>`;
+}
+
+/* ===== Анкета «Хочу в клуб» (Алгазы, 15.12): данные видит только консультант на «Моей странице» ===== */
+const AP_BASE='https://worker-production-f06e697d.up.railway.app';
+function regForm(){
+  $('#sheetIn').innerHTML=`<button class="x" onclick="closeSheet()">← Назад</button><h3>📝 Анкета для регистрации в клубе</h3>
+  <p class="lead" style="margin-top:8px">${esc(fullName||'Консультант')} позвонит вам, и вы вместе зарегистрируетесь на официальном сайте Coral Club. Код подтверждения придёт на ваш телефон.</p>
+  <div class="regf">
+  <label class="lb" for="rName">Имя *</label><input class="inp" id="rName" autocomplete="given-name">
+  <label class="lb" for="rSur">Фамилия</label><input class="inp" id="rSur" autocomplete="family-name">
+  <label class="lb" for="rPhone">Телефон (WhatsApp) *</label><input class="inp" id="rPhone" type="tel" inputmode="tel" placeholder="+7 7__ ___ __ __" autocomplete="tel">
+  <label class="lb" for="rCity">Город *</label><input class="inp" id="rCity" autocomplete="address-level2">
+  <label class="lb" for="rMail">E-mail (по желанию)</label><input class="inp" id="rMail" type="email" inputmode="email" autocomplete="email">
+  <label class="lb" for="rTm">Когда удобно позвонить</label><input class="inp" id="rTm" placeholder="например, после 18:00">
+  <label class="lb">Кто-то из вашей семьи уже в Coral Club?</label>
+  <div class="opt" id="rFam"><button data-v="no">Нет</button><button data-v="yes">Да</button></div>
+  <p class="src" style="margin-top:6px">По правилам клуба, если в клубе уже есть ваш супруг(а), родители, дети, братья или сестры, регистрироваться нужно под ними.</p>
+  <input class="hp" id="rHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="safe">🔒 Анкету видит только ${esc(firstName)}. Мы никому не передаём ваши данные и не просим документы, ИИН или пароли. После регистрации анкета удаляется, а если регистрации не было — удаляется сама через 30 дней.</div>
+  <label class="agree"><input type="checkbox" id="rOk"> Согласен(на), чтобы ${esc(firstName)} получил(а) эти данные и связался(лась) со мной</label>
+  <div class="err" id="rErr"></div>
+  <div class="btns"><button class="btn main full" id="rSend">Отправить анкету</button></div></div>`;
+  openSheet();
+  let fam='';
+  $('#rFam').onclick=e=>{const b=e.target.closest('button');if(!b)return;fam=b.dataset.v;[...$('#rFam').children].forEach(x=>x.classList.toggle('on',x===b))};
+  $('#rSend').onclick=async()=>{
+    const v={code:pid,name:$('#rName').value.trim(),surname:$('#rSur').value.trim(),phone:$('#rPhone').value.trim(),city:$('#rCity').value.trim(),
+      email:$('#rMail').value.trim(),tm:$('#rTm').value.trim(),fam,consent:$('#rOk').checked,hp:$('#rHp').value};
+    const err=t=>{$('#rErr').textContent=t};
+    if(!v.name||!v.city)return err('Впишите имя и город');
+    if(v.phone.replace(/\D/g,'').length<10)return err('Проверьте номер телефона');
+    if(!v.consent)return err('Отметьте галочку согласия');
+    const b=$('#rSend');b.disabled=true;b.textContent='Отправляю…';err('');
+    let ok=false,why='';
+    try{const r=await fetch(AP_BASE+'/ap/reg',{method:'POST',body:JSON.stringify(v)});const d=await r.json();ok=!!d.ok;why=d.reason||''}catch(e){why='net'}
+    if(ok){$('#sheetIn').innerHTML=`<button class="x" onclick="closeSheet()">← Назад</button><h3>✅ Анкета отправлена</h3>
+      <p class="lead" style="margin-top:8px">${esc(firstName)} свяжется с вами${v.tm?' ('+esc(v.tm)+')':''}, и вы вместе пройдёте регистрацию. Это займёт 5 минут.</p>
+      ${waNum()?`<div class="btns"><a class="btn wa full" href="${wa('Здравствуйте, '+firstName+'! Я оставил(а) анкету на регистрацию в клубе. Меня зовут '+v.name+'.')}" target="_blank" rel="noopener">Написать ${esc(firstName)} в WhatsApp</a></div>`:''}`;return}
+    b.disabled=false;b.textContent='Отправить анкету';
+    if(why==='often')return err('Слишком много попыток. Попробуйте через час или напишите в WhatsApp.');
+    if(why==='email')return err('Проверьте e-mail');
+    if(waNum()){err('Не получилось отправить. Нажмите кнопку ниже — анкета откроется в WhatsApp.');
+      b.outerHTML=`<a class="btn wa full" target="_blank" rel="noopener" href="${wa('Здравствуйте, '+firstName+'! Хочу зарегистрироваться в клубе.\nИмя: '+v.name+' '+v.surname+'\nТелефон: '+v.phone+'\nГород: '+v.city+(v.email?'\nE-mail: '+v.email:'')+(v.tm?'\nУдобно звонить: '+v.tm:'')+(fam?'\nВ семье есть член клуба: '+(fam==='yes'?'да':'нет'):''))}">Отправить анкету в WhatsApp</a>`}
+    else err('Не получилось отправить. Попробуйте позже.');
+  };
 }
 function vSteps(){
   $('#view').innerHTML=`<h2>Первые шаги</h2><p class="lead">Что сделать в первую неделю, чтобы начать.</p>
