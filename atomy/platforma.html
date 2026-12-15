@@ -18,8 +18,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;
  background-size:260px 260px}
 button{font:inherit;cursor:pointer;color:inherit}
 .wrap{max-width:560px;margin:0 auto;padding:12px 14px 40px;position:relative}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.top a{color:var(--mut);text-decoration:none;font-weight:700;font-size:14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:40;padding:8px 0;background:linear-gradient(#030b1f,#030b1fe6 70%,#030b1f00)}
+.top a{color:#fff;text-decoration:none;font-weight:800;font-size:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:6px 12px}
+.out{display:block;text-align:center;margin:18px auto 0;max-width:560px;color:#fff;font-weight:800;text-decoration:none;border:2px solid rgba(255,255,255,.35);border-radius:16px;padding:13px}
 .stars{font-weight:800;font-size:15px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:3px 12px}
 h1{font-size:clamp(30px,9vw,42px);line-height:1.05;margin:14px 0 4px;font-weight:800;text-align:center;
  background:linear-gradient(180deg,#fff 20%,#9fe8ff 60%,#3b9bff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 12px rgba(34,211,238,.55))}
@@ -228,6 +229,7 @@ footer{font-size:12.5px;color:var(--mut);padding:8px 16px 40px;text-align:center
   <p class="src"><b>Это игра-пример, а не обещание дохода.</b> В жизни результат зависит от вас и вашей команды.</p>
  </div>
 </div>
+<div class="wrap"><a class="out" id="out" href="index.html">← Вернуться в каталог Atomy</a></div>
 <footer>Независимый партнёр Atomy. <span id="ft"></span></footer>
 
 <script>
@@ -283,7 +285,7 @@ function draw1(){
  N1.forEach((n,i)=>{const mid=i>0&&i<5;if(mid&&S1.gone[i]&&!S1.anim[i])return;
   const cls=S1.anim[i]?'class="poof"':'';
   if(mid&&S1.phase==='remove'&&!S1.gone[i])g.push(`<circle class="ring" cx="${n.x}" cy="${n.y}" r="30" fill="none" stroke="#f3cd6a" stroke-width="3"/>`);
-  g.push(`<g ${cls} ${mid&&S1.phase==='remove'?`class="clk" data-m="${i}"`:''}>`+orb(n.x,n.y,n.i,mid?'r':'b','n'+i)+`<text x="${n.x}" y="${n.y+44}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">${esc(n.n)}</text>`+((i===0||S1.passed>i)&&n.p&&!(S1.phase==='atomy'&&i>0)?pill(n.x+(n.x<180?40:-40),n.y-24,(S1.phase==='remove'&&mid?'−'+tg(n.r):(i?'+':'')+tg(n.p)),S1.phase==='remove'&&mid?'#ef4444':n.c):'')+`</g>`)});
+  g.push(`<g ${cls} ${mid&&S1.phase==='remove'?`class="clk" data-m="${i}"`:''}>`+orb(n.x,n.y,n.i,mid?'r':'b','n'+i)+`<text x="${n.x}" y="${n.y+44}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">${esc(n.n)}</text>`+((i===0||S1.passed>i)&&n.p&&!(S1.phase==='atomy'&&i>0)?pill(n.x+(n.x<180?40:-40),n.y-24,(S1.phase==='remove'&&mid?'+'+tg(n.r):(i?'+':'')+tg(n.p)),S1.phase==='remove'&&mid?'#ef4444':n.c):'')+`</g>`)});
  if(S1.phase==='atomy')g.push(`<g class="appear">`+orb(ATOMY.x,ATOMY.y,'⚛','c','na')+`<text x="${ATOMY.x}" y="${ATOMY.y+46}" text-anchor="middle" font-size="14" font-weight="800" fill="#a5f3fc">Atomy</text></g>`);
  g.push(`<text id="box" x="${N1[0].x}" y="${N1[0].y}" font-size="26" text-anchor="middle" dominant-baseline="middle" opacity="${S1.phase==='run'||S1.phase==='atomy'?1:0}" style="filter:drop-shadow(0 3px 4px #000)">📦</text>`);
  $('s1').innerHTML=g.join('')}
@@ -297,23 +299,25 @@ function start1(){S1={phase:'idle',gone:{},anim:{},passed:0,left:4};draw1();pct(
 async function moveBox(dur,onStep){const p=$('p1'),L=p.getTotalLength(),box=$('box'),t0=performance.now();
  const stops=[...document.querySelectorAll('#s1 g[id^="n"],#na')].length;
  return new Promise(res=>{const st=t=>{const f=RM?1:Math.min(1,(t-t0)/dur),q=p.getPointAtLength(L*f);box.setAttribute('x',q.x);box.setAttribute('y',q.y);onStep&&onStep(L*f);if(f<1)requestAnimationFrame(st);else res()};requestAnimationFrame(st)})}
-async function run1(){$('b1').disabled=true;
+async function run1(){if(S1.phase==='remove'){const i=N1.findIndex((n,j)=>j>0&&j<5&&!S1.gone[j]);if(i>0)cut1(i);return}
+ $('b1').disabled=true;
  if(S1.phase==='idle'){S1.phase='run';$('box').setAttribute('opacity',1);
   const NL=[0];for(let i=1;i<N1.length;i++)NL.push(NL[i-1]+Math.hypot(N1[i].x-N1[i-1].x,N1[i].y-N1[i-1].y));
   await moveBox(4200,len=>{for(let i=1;i<5;i++)if(S1.passed<i+1&&len>=NL[i]-1){S1.passed=i+1;const n=N1[i];pct('Цена растёт','крем за 10 000 ₸, доли ≈ по данным отрасли',tg(sumP()));$('say1').textContent=n.i+' '+n.n+': '+n.t+' (+'+tg(n.p)+').';vib(20);
    const w=document.createElementNS('http://www.w3.org/2000/svg','g');w.innerHTML=pill(n.x+(n.x<180?40:-40),n.y-24,'+'+tg(n.p),n.c);$('s1').insertBefore(w,$('box'))}});
   S1.passed=5;S1.phase='remove';draw1();pct('Покупатель платит','а произвести крем стоит ≈1 100 ₸: в 9 раз меньше','10 000 ₸');$('chek').innerHTML='<b>🧾 Куда ушли 10 000 ₸ покупателя</b>'+N1.filter(n=>n.p).map(n=>n.i===N1[1].i?['<div><span>📣 Реклама бренда</span><b>'+tg(14)+' · 14%</b></div>','<div><span>🏢 Прибыль и расходы компании</span><b>'+tg(18)+' · 18%</b></div>'].join(''):'<div><span>'+n.i+' '+(n.i===N1[0].i?'Производство крема':esc(n.n))+'</span><b>'+tg(n.p)+' · '+n.p+'%</b></div>').join('')+'<div class="tot"><span>Итого платит покупатель</span><b>10 000 ₸</b></div>';$('chek').hidden=false;
-  $('say1').textContent='Из 10 000 ₸ на сам крем уходит только ≈1 100 ₸. Остальное — реклама и посредники. Тапайте по красным звеньям и убирайте их!';$('b1').hidden=true}
+  $('say1').textContent='Из 10 000 ₸ на сам крем уходит только ≈1 100 ₸. Остальное — реклама и посредники. Уберите их: нажмите кнопку ниже или тапайте по красным звеньям.';$('b1').hidden=false;$('b1').disabled=false;$('b1').textContent='✂ Убрать посредника (осталось 4)';$('b1').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});return}
  else if(S1.phase==='atomy'){await moveBox(1400);pct('Возвращается участникам','официальный план вознаграждений Atomy','до 35%');$('pbar').innerHTML='<i style="width:35%;background:linear-gradient(90deg,#22d3ee,#1e6bff)"></i>';
   $('say1').textContent='⚛ Atomy принадлежит более 10 миллионов участников, благодаря большим объёмам себестоимость ниже. Atomy не тратит средства на рекламу продукции, а выплачивает эти средства участникам: до 35% от продаж. И 100% товарооборота засчитывается.';
   $('b1').hidden=true;$('fact1').hidden=false;$('w1').hidden=false;$('w1').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}}
 $('b1').onclick=run1;
-$('s1').addEventListener('click',async e=>{const g=e.target.closest('[data-m]');if(!g||S1.phase!=='remove')return;const i=+g.dataset.m;if(S1.gone[i])return;
+$('s1').addEventListener('click',e=>{const g=e.target.closest('[data-m]');if(g&&S1.phase==='remove')cut1(+g.dataset.m)});
+async function cut1(i){if(S1.gone[i]||S1.phase!=='remove')return;
  S1.gone[i]=1;S1.anim[i]=1;S1.left--;vib(25);const cut=N1.reduce((s,n,j)=>s+(S1.gone[j]?n.r:0),0);
  pct('Убрано из 10 000 ₸','реклама и посредники, ≈ по данным отрасли','−'+tg(cut));
  $('say1').textContent='💥 '+(i===1?'Реклама убрана: −'+tg(14)+'!':N1[i].n+' убран: −'+tg(N1[i].r)+'!')+' '+(S1.left?'Осталось: '+S1.left+'.':'');draw1();
- await wait(500);S1.anim[i]=0;draw1();
- if(!S1.left){S1.phase='atomy';draw1();pct('Убрано из 10 000 ₸','реклама и посредники, ≈ по данным отрасли','−7 100 ₸');$('say1').textContent='В обычной цепочке из 10 000 ₸ около 7 100 ₸ (71%) — это реклама и посредники. В Atomy их нет! Появилась Atomy: прямой путь от завода к покупателю. Отправьте товар.';$('b1').hidden=false;$('b1').disabled=false;$('b1').textContent='🚀 Отправить путём Atomy'}});
+ $('b1').textContent='✂ Убрать посредника (осталось '+S1.left+')';await wait(500);S1.anim[i]=0;draw1();
+ if(!S1.left){S1.phase='atomy';draw1();pct('Убрано из 10 000 ₸','реклама и посредники, ≈ по данным отрасли','−7 100 ₸');$('say1').textContent='В обычной цепочке из 10 000 ₸ около 7 100 ₸ (71%) — это реклама и посредники. В Atomy их нет! Появилась Atomy: прямой путь от завода к покупателю. Отправьте товар.';$('b1').hidden=false;$('b1').disabled=false;$('b1').textContent='🚀 Отправить путём Atomy'}}
 $('w1').onclick=()=>{P.l1=1;save();popup('⭐','Уровень 1 пройден!','Вы убрали посредников. <b>Когда мы объединяемся, цена снижается.</b>','Дальше: уровень 2',start2)};
 
 /* ---------- УРОВЕНЬ 2: щит платформы (слайд «Платформенный бизнес») ---------- */
@@ -421,7 +425,7 @@ drawMap();
  try{if(pid)localStorage.setItem('at_p',pid);else pid=localStorage.getItem('at_p')}catch(e){}
  if(pid&&/^[a-z0-9_-]{1,40}$/i.test(pid))fetch('partners.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(all=>all[pid]||fetch('https://worker-production-f06e697d.up.railway.app/ap/p/'+pid.toLowerCase()).then(r=>r.ok?r.json():null).catch(()=>null)).then(m=>{if(!m)return;
   WA=m.phone;PART=m;if(!$('scFin').hidden){drawChoose();drawRoad()}
-  document.querySelector('a.bk').href='index.html?p='+encodeURIComponent(pid);
+  document.querySelector('a.bk').href='index.html?p='+encodeURIComponent(pid);$('out').href='index.html?p='+encodeURIComponent(pid);
   $('ft').textContent='Вопросы: '+m.name+', WhatsApp +'+m.phone+'.';
  }).catch(()=>{});}
 </script>
