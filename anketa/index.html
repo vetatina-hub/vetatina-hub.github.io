@@ -150,12 +150,12 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fresh)}
 const API="https://worker-production-f06e697d.up.railway.app", SUP="77781436982";
 const $=id=>document.getElementById(id), v=id=>$(id).value.trim();
 const NEWYEAR=new Date()>=new Date('2027-01-01T00:00:00+05:00');
-/* Тексты по компаниям. Цены: Atomy 4 990 до 31.12, с 1 января 9 990; Coral сразу 9 990; дальше 2 990 в месяц у всех. */
+/* Тексты по компаниям. Цены (Венера 15.12): обычная 9 990 у всех; особая цена команды (Марина, Юля: 4 990 до 31.12) приходит из бота /ap/price по коду «кто пригласил». Дальше 2 990 в месяц у всех. */
 const CO={
  atomy:{name:'Atomy',h1:'Личный каталог Atomy',hp:'Ваше фото, ваш номер, все товары с ценами и PV. Клиент выбирает сам, а готовый заказ приходит вам в WhatsApp.',
   phone:'Сюда будут приходить заказы, например 8 777 123 45 67',city:['Город и центр',''],about:'Например: 5 лет в Atomy · Мастер «Шаронская роза»',
   bio:'3–6 предложений своими словами: кто вы, почему Atomy, чем можете помочь',pre:'…?p=',reg:'Ссылка или ID для регистрации новых участников',
-  price:NEWYEAR?'9 990 ₸':'4 990 ₸',priceh:NEWYEAR?'Дальше 2 990 ₸ в месяц.':'<b style="color:var(--ink)">Цена первых — до 31 декабря.</b> С 1 января подключение 9 990 ₸. Дальше 2 990 ₸ в месяц.'},
+  price:'9 990 ₸',priceh:'Дальше 2 990 ₸ в месяц.'},
  coral:{name:'Coral Club',h1:'Личная страница партнёра Coral Club',hp:'Ваше фото и контакты, продукты с официальными описаниями, подбор по цели. Вопросы клиентов приходят вам в WhatsApp. Всё по правилам Coral Club.',
   phone:'Сюда будут приходить вопросы клиентов, например 8 777 123 45 67',city:['Город','Один город, где вы живёте (так требуют правила Coral Club)'],about:'Например: 5 лет в Coral Club · Директор',
   bio:'3–6 предложений своими словами: как пришли в Coral Club, чем продукт помог вам и семье, чем можете помочь',pre:'…?p=',reg:'Реферальная ссылка из личного кабинета',
@@ -239,6 +239,9 @@ $('f').addEventListener('submit',e=>{
  fetch(API+'/ap/anketa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.json()).then(d=>{
   if(!d.ok){const why={code_taken:'Этот адрес уже занят, выберите другой',code_bad:'Адрес страницы: только латинские буквы и цифры',fields:'Проверьте имя, номер, e-mail и тексты о себе',photo:'Добавьте фото',photo_big:'Фото слишком большое, выберите другое',often:'Слишком много попыток, попробуйте через час'};throw new Error(why[d.reason]||'')}
   sent=body.code;$('price').textContent=CO[co].price;$('priceh').innerHTML=CO[co].priceh;
+  fetch(API+'/ap/price?co='+co+'&sp='+encodeURIComponent(body.sp||'')).then(r=>r.json()).then(x=>{if(!x||!x.team||sent!==body.code)return;
+   const fm=n=>Number(n).toLocaleString('ru-RU')+' ₸';$('price').textContent=fm(x.price);
+   $('priceh').innerHTML='<b style="color:var(--ink)">🎁 Привилегия вашей команды'+(x.until?' — до '+x.until:'')+'.</b> '+(x.until?'Потом подключение '+CO[co].price+'. ':'')+'Дальше 2 990 ₸ в месяц.'}).catch(()=>{});
   $('f').classList.add('hide');$('pay').classList.remove('hide');$('s1').className='st ok';$('s2').className='st on';scrollTo({top:0,behavior:'smooth'});
  }).catch(err=>{
   $('go').disabled=false;$('go').textContent='Отправить анкету';
