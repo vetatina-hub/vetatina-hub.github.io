@@ -229,6 +229,11 @@ h2{font-size:18px;font-weight:700;margin:14px 0 6px}
 .nextstep .ns{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:8px;color:#24505a}
 .nextstep .ns span{flex:none;width:22px;height:22px;border-radius:50%;background:var(--sea);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
 .nextstep .btn.main{background:var(--sea)}
+#endBox:empty{display:none}
+#endBox .nextstep{margin:6px auto 18px}
+#endBox .nextstep.biz{background:linear-gradient(135deg,#fff8e6,#fdf0cc);border-color:#ecd28f}
+#endBox .nextstep.biz .ns span{background:#b8860b}
+#endBox .nextstep.biz .btn.main{background:linear-gradient(135deg,#a8741a,#e9c46a 45%,#c9952f 60%,#a06c16);text-shadow:0 1px 2px rgba(0,0,0,.25)}
 .btn.ghost2{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
 /* Две главные кнопки крупнее и цветные, чтобы не сливались с остальными (Венера, 15.12) */
 body .bigpick{background:var(--navy);border:0!important;color:#fff;padding:20px 18px!important;box-shadow:0 6px 18px rgba(15,53,84,.25)}
@@ -258,6 +263,49 @@ footer{padding-bottom:90px}
 .p .t{background:linear-gradient(160deg,#f2f7fc,#e3eef8);border-top:1px solid #d5e3ef;padding:9px 10px 10px;margin:0 4px 4px;border-radius:0 0 7px 7px;color:var(--navy);flex:1}
 .p .f{color:#4f6679}
 .g{background:#e8f1f9;color:var(--navy);border:1px solid #c5d8ea}
+/* ===== ЯРЧЕ И ЛЕГЧЕ (Венера, 15.12): светлая шапка, разделы своим цветом, анкета — коралловая ===== */
+header{background:linear-gradient(160deg,#e3f5f4 0%,#d2eeee 55%,#fdf1dc 100%);color:var(--ink);border-radius:0 0 22px 22px;padding:18px 0 16px}
+header .ph{border:3px solid #fff;box-shadow:0 4px 14px rgba(27,138,143,.25);background-color:#cfe9e8;color:var(--sea)}
+header .who h1{color:var(--navy)}
+header .role{color:var(--sea);font-weight:700;opacity:1}
+header .city,header .about{color:#3d5566;opacity:1}
+header .chip{background:#fff;color:var(--navy);border:1px solid #cfe3e6;box-shadow:0 1px 3px rgba(15,53,84,.06)}
+header .chip.wa{background:var(--wa);color:#fff;border-color:var(--wa)}
+header .missing{background:#fff3d6;color:#6b4a0e}
+/* Продукция — бирюзовая, Бизнес — золотая */
+body .bigpick:not(.biz){background:linear-gradient(135deg,#137a80,#22a6a0 55%,#1b8a8f)}
+body .bigpick:not(.biz) .pick{color:#136a6e!important}
+.seg button.on.s-p{background:linear-gradient(135deg,#1b8a8f,#2bb3a8);color:#fff}
+.seg button.on.s-b{background:linear-gradient(135deg,#a8741a,#e9c46a 45%,#c9952f 60%,#a06c16);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.seg button:not(.on){color:#5d6b78}
+.chips .tab.on{font-weight:800}
+.chips.c-p .tab.on{background:#e2f3f2;color:#0f6a6e;box-shadow:inset 0 -3px 0 #1b8a8f}
+.chips.c-b .tab.on{background:#fbf1da;color:#7a5410;box-shadow:inset 0 -3px 0 #c9952f}
+.back{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+/* анкета везде одного кораллового цвета — сразу видно */
+body .btn.reg{background:linear-gradient(135deg,#ff6f61,#ff9466)!important;color:#fff!important;box-shadow:0 4px 12px rgba(255,111,97,.35);text-shadow:none}
+/* Coral Club в цифрах (с официального сайта, страница «Компания») */
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 4px}
+.fact{border-radius:16px;padding:14px 12px;color:#fff;position:relative;overflow:hidden;min-height:96px}
+.fact:after{content:'';position:absolute;right:-18px;bottom:-18px;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.18)}
+.fact .n{font-size:22px;font-weight:800;line-height:1.1;padding-right:22px;white-space:nowrap}
+.fact .t{font-size:13px;opacity:.95;margin-top:4px}
+.fact .e{position:absolute;right:10px;top:8px;font-size:20px}
+.fact.f1{background:linear-gradient(135deg,#1b8a8f,#3cc0b4)}
+.fact.f2{background:linear-gradient(135deg,#2f6fb5,#56a3e0)}
+.fact.f3{background:linear-gradient(135deg,#ff6f61,#ffa36b)}
+.fact.f4{background:linear-gradient(135deg,#b07a1e,#e9c46a)}
+/* полоска продуктов на главном экране */
+.strip{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;margin:0 -2px}
+.strip::-webkit-scrollbar{display:none}
+.strip .sp{flex:none;width:132px;background:#fff;border:1px solid #d6e6ee;border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 2px 8px rgba(15,53,84,.06)}
+.strip .sp .im{height:110px;background:#fff center/contain no-repeat;margin:6px}
+.strip .sp b{display:block;font-size:12.5px;padding:0 8px 10px;color:var(--navy);line-height:1.25}
+/* «Старт за 7 дней» в «Первых шагах» */
+.st7{background:linear-gradient(160deg,#fff8e6,#fdf0cc);border:1px solid #ecd28f;border-radius:16px;padding:14px}
+.st7 .d{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed #e7cf95;font-size:14px}
+.st7 .d:last-of-type{border:0}
+.st7 .d i{flex:none;font-style:normal;background:#c9952f;color:#fff;font-weight:800;font-size:12px;border-radius:8px;padding:3px 7px}
 .g.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 </style>
 </head>
@@ -265,6 +313,7 @@ footer{padding-bottom:90px}
 <header><div class="wrap" id="head"></div></header>
 <nav class="tabs"><div class="wrap backrow" id="backRow"></div><div class="wrap in" id="tabs"></div></nav>
 <main class="wrap" id="view"></main>
+<div class="wrap" id="endBox"></div>
 <footer id="foot"></footer>
 <div class="fabs"><button class="fab g" onclick="guide()">Гид по сайту</button><button class="fab c" onclick="contact()">Связаться со мной</button></div>
 <div class="sheet-bg" id="sheetBg"></div>
@@ -283,6 +332,7 @@ let pid=new URLSearchParams(location.search).get('p');
 if(pid&&P_ALL[pid])localStorage.setItem('cc_p',pid);else pid=localStorage.getItem('cc_p');
 if(!pid||!P_ALL[pid])pid=window.DEFAULT_PARTNER;
 const P=P_ALL[pid]||{};
+const DEMO=new URLSearchParams(location.search).has('demo');
 const fullName=[P.name,P.surname].filter(Boolean).join(' ');
 const firstName=P.name||'консультант';
 function waNum(){let d=(P.phone||'').replace(/\D/g,'');if(d.length===11&&d[0]==='8')d='7'+d.slice(1);return d}
@@ -303,7 +353,7 @@ function head(){
     <button class="chip" onclick="saveHelp()">⭐ Сохранить страницу</button>
     ${(P.socials||[]).map(s=>`<a class="chip" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join('')}
   </div>
-  ${miss.length?`<div class="missing">Образец: ещё нужно добавить ${miss.map(k=>lbl[k]).join(', ')} — по правилам Coral они обязательны в шапке.</div>`:''}`;
+  ${miss.length&&DEMO?`<div class="missing">Образец: ещё нужно добавить ${miss.map(k=>lbl[k]).join(', ')} — по правилам Coral они обязательны в шапке.</div>`:''}`;
 }
 
 /* ===== Вкладки ===== */
@@ -318,8 +368,8 @@ function tabs(){
   if(TAB==='home'){$('#backRow').innerHTML='';$('#tabs').innerHTML='';return}
   $('#backRow').innerHTML=`<button class="back" onclick="navBack()">← Назад</button><span class="here">${GUIDE[TAB][0]} ${TABS.find(t=>t[0]===TAB)[1]}</span>`;
   const S=SECS[SEC]||SECS.p;
-  $('#tabs').innerHTML=`<div class="seg">${Object.entries(SECS).map(([s,o])=>`<button class="${s===SEC?'on':''}" onclick="go(SECS.${s}.tabs[0])">${o.t}</button>`).join('')}</div>
-  <div class="chips">${S.tabs.map(k=>`<button class="tab ${k===TAB?'on':''}" onclick="go('${k}')">${TABS.find(t=>t[0]===k)[1]}</button>`).join('')}</div>`;
+  $('#tabs').innerHTML=`<div class="seg">${Object.entries(SECS).map(([s,o])=>`<button class="s-${s} ${s===SEC?'on':''}" onclick="go(SECS.${s}.tabs[0])">${o.t}</button>`).join('')}</div>
+  <div class="chips c-${SEC||'p'}">${S.tabs.filter(k=>k===TAB||!emptyTab(k)).map(k=>`<button class="tab ${k===TAB?'on':''}" onclick="go('${k}')">${TABS.find(t=>t[0]===k)[1]}</button>`).join('')}</div>`;
 }
 function vHome(){
   $('#view').innerHTML=`<h2>Что вас интересует? 👇</h2><p class="lead">Нажмите на кнопку — покажу только нужное. Переключиться можно в любой момент.</p>
@@ -327,8 +377,41 @@ function vHome(){
   <div class="bigpick biz" onclick="go('how')"><div class="row"><div class="ic">💼</div><div><b>Бизнес с Coral Club</b><span>Как это устроено, первые шаги, достижения команды</span></div></div><button class="btn main full pick">Узнать о бизнесе →</button></div>
   <div class="freereg"><b>📝 Регистрация в клубе — бесплатно</b>
   <ul class="pts"><li>Регистрация ничего не стоит</li><li>Покупать сразу не нужно: никаких обязательств, пока вы сами не выберете продукцию</li><li>30 дней действует клубная скидка −20%. Если покупки не будет, клубный номер просто отключится</li></ul>
-  <button class="btn main full" onclick="regForm()">Оставить анкету — ${esc(firstName)} поможет зарегистрироваться</button>
-  <p class="src" style="margin-top:8px">Источник: <a href="${OFFICIAL}/faq/conditionofregistration/" target="_blank" rel="noopener">«Условия регистрации», coral-club.kz</a></p></div>`;
+  <button class="btn main full reg" onclick="regForm()">📝 Оставить анкету — ${esc(firstName)} поможет зарегистрироваться</button>
+  <p class="src" style="margin-top:8px">Источник: <a href="${OFFICIAL}/faq/conditionofregistration/" target="_blank" rel="noopener">«Условия регистрации», coral-club.kz</a></p></div>
+  ${stripHtml()}
+  <h2>Coral Club в цифрах</h2>
+  <div class="facts">
+   <div class="fact f1"><span class="e">🍁</span><div class="n">1998</div><div class="t">первый офис компании — Торонто, Канада</div></div>
+   <div class="fact f2"><span class="e">🌍</span><div class="n">24 страны</div><div class="t">представительства компании</div></div>
+   <div class="fact f3"><span class="e">🏭</span><div class="n">14 стран</div><div class="t">производство</div></div>
+   <div class="fact f4"><span class="e">🏷️</span><div class="n">−20%</div><div class="t">клубная скидка на продукцию</div></div>
+  </div>
+  <p class="src">Источник: <a href="${OFFICIAL}/company/" target="_blank" rel="noopener">«Компания», coral-club.kz</a></p>`;
+}
+/* продукты с главной страницы официального сайта — полоской с фото */
+const STRIP=['Коло-Вада','Парашилд','Гидрамакс','Корал Детокс','ФлексиКор','Колострум'];
+function stripHtml(){
+  const L=STRIP.map(n=>D.items.findIndex(i=>i.img&&i.n.toLowerCase().includes(n.toLowerCase()))).filter((x,j,a)=>x>=0&&a.indexOf(x)===j);
+  if(L.length<3)return '';
+  return `<h2>Посмотрите продукты 👇</h2><div class="strip">${L.map(idx=>`<div class="sp" onclick="openP(${idx})"><div class="im" style="background-image:url('${esc(D.items[idx].img)}')"></div><b>${esc(D.items[idx].n)}</b></div>`).join('')}
+  <div class="sp" onclick="go('goal')" style="display:flex;align-items:center;justify-content:center;text-align:center;background:#e2f3f2"><b style="padding:10px">Весь каталог →</b></div></div>`;
+}
+/* Пустое клиентам не показываем (Венера, 15.12). Заготовки «Здесь будут…» видно только по ссылке с &demo=1 */
+function emptyTab(k){
+  if(DEMO)return false;
+  const V=P.videos||[];
+  if(k==='rev')return !(P.reviews||[]).length&&!V.some(v=>v.kind!=='achieve');
+  if(k==='ach')return !(P.achievements||[]).length&&!V.some(v=>v.kind==='achieve');
+  if(k==='vid')return !V.length;
+  return false;
+}
+function tidy(){
+  if(DEMO)return;
+  const v=$('#view');
+  v.querySelectorAll('.card').forEach(c=>{if(!c.textContent.trim()&&!c.querySelector('img,iframe'))c.remove()});
+  v.querySelectorAll('h2').forEach(h=>{let n=h.nextElementSibling;const lead=n&&n.classList.contains('lead')?n:null;if(lead)n=lead.nextElementSibling;
+    if(!n||n.tagName==='H2'){if(lead)lead.remove();h.remove()}});
 }
 
 /* ===== Анкета «Хочу в клуб» (Алгазы, 15.12): данные видит только консультант на «Моей странице» ===== */
@@ -387,7 +470,12 @@ function regForm(){
 }
 function vSteps(){
   $('#view').innerHTML=`<h2>Первые шаги</h2><p class="lead">Что сделать в первую неделю, чтобы начать.</p>
-  ${sample('Сюда встанет «Старт за 7 дней»: шаги по дням с галочками, готовые сообщения для знакомых и сценарии видео. Собираю отдельно, покажу.')}
+  <div class="st7"><b style="font-size:17px;color:#7a5410">🚀 Старт за 7 дней</b>
+  <p class="lead" style="margin:6px 0 6px">Так выглядит первая неделя нового партнёра. ${esc(firstName)} ведёт по шагам, всё готово заранее.</p>
+  <div class="d"><i>День 1</i><div>Оформить свою страницу: фото, пара слов о себе</div></div>
+  <div class="d"><i>Дни 2–3</i><div>Рассказать знакомым — готовые сообщения, отправка в одно касание</div></div>
+  <div class="d"><i>Дни 4–7</i><div>Снять 2 коротких видео по готовым сценариям</div></div>
+  <p class="src" style="margin:8px 0 0">Страницу с галочками и готовыми текстами ${esc(firstName)} откроет вам после регистрации.</p></div>
   <div class="btns"><button class="btn main" onclick="go('who')">Какой путь мне подходит?</button>${waNum()?`<a class="btn wa" href="${wa('Здравствуйте, '+firstName+'! Хочу узнать, с чего начать в Coral Club.')}" target="_blank" rel="noopener">Спросить ${esc(firstName)}, с чего начать</a>`:''}</div>`;
 }
 function vAch(){
@@ -414,7 +502,18 @@ function go(k,opt,mode){
   if(mode!=='pop'){const n=(history.state&&history.state.n)||0;const st={tab:k,goal:GOAL,opt:opt??null,n:mode==='replace'?n:n+1};
     if(mode==='replace'||(history.state&&history.state.tab===k&&!history.state.sheet))history.replaceState(st,'');else history.pushState(st,'')}
   for(const s in SECS)if(SECS[s].tabs.includes(k)){SEC=s;localStorage.setItem('cc_sec',s)}
-  TAB=k;tabs();({home:vHome,steps:vSteps,ach:vAch,prod:vProd,goal:vGoal,me:vMe,how:vHow,news:vNews,rev:vRev2,vid:vVid,who:vWho,join:vJoin})[k](opt);const t=$('nav.tabs');if(window.scrollY>t.offsetTop)window.scrollTo({top:t.offsetTop})}
+  TAB=k;tabs();({home:vHome,steps:vSteps,ach:vAch,prod:vProd,goal:vGoal,me:vMe,how:vHow,news:vNews,rev:vRev2,vid:vVid,who:vWho,join:vJoin})[k](opt);tidy();$('#endBox').innerHTML=endBlock(k);const t=$('nav.tabs');if(window.scrollY>t.offsetTop)window.scrollTo({top:t.offsetTop})}
+
+/* ===== Концовка каждого раздела (Венера, 15.12): человек всегда видит, что делать дальше — без цен, без тупика ===== */
+function endBlock(k){
+  if(k==='home')return '';
+  const biz=SEC==='b';
+  const q=wa(biz?'Здравствуйте, '+firstName+'! Хочу узнать о бизнесе с Coral Club.':'Здравствуйте, '+firstName+'! Хочу спросить про продукцию.');
+  return `<div class="nextstep${biz?' biz':''}"><b>${biz?'Хотите попробовать? С чего начать 👇':'Как получить со скидкой −20%? 👇'}</b>
+  <div class="ns"><span>1</span>Оставьте анкету — ${esc(firstName)} позвонит, и вы вместе зарегистрируетесь в клубе. Это бесплатно и без обязательств.</div>
+  <div class="ns"><span>2</span>${biz?esc(firstName)+' расскажет, как устроено партнёрство, и поможет сделать первые шаги.':esc(firstName)+' поможет выбрать и оформить первый заказ.'}</div>
+  <div class="btns" style="margin-top:8px"><button class="btn main full reg" onclick="regForm()">📝 Оставить анкету</button>${q?`<a class="btn wa full" href="${q}" target="_blank" rel="noopener">${biz?'Сначала спросить о бизнесе':'Сначала задать вопрос'}</a>`:''}</div></div>`;
+}
 
 /* ===== Продукты ===== */
 let G='',Q='',GOAL='';
@@ -444,7 +543,7 @@ function openP(idx){
   <div class="nextstep"><b>Как получить со скидкой −20%? 👇</b>
   <div class="ns"><span>1</span>Оставьте анкету — ${esc(firstName)} позвонит, и вы вместе зарегистрируетесь в клубе. Это бесплатно.</div>
   <div class="ns"><span>2</span>${esc(firstName)} поможет выбрать и оформить первый заказ.</div>
-  <div class="btns" style="margin-top:8px"><button class="btn main full" onclick="regForm()">📝 Оставить анкету</button>${ask?`<a class="btn wa full" href="${ask}" target="_blank" rel="noopener">Сначала задать вопрос</a>`:''}</div></div>
+  <div class="btns" style="margin-top:8px"><button class="btn main full reg" onclick="regForm()">📝 Оставить анкету</button>${ask?`<a class="btn wa full" href="${ask}" target="_blank" rel="noopener">Сначала задать вопрос</a>`:''}</div></div>
   <div class="btns"><a class="btn ghost2" href="${esc(P.productLink?P.productLink.replace('{url}',encodeURIComponent(i.url)):i.url)}" onclick="remember(${idx})">Подробнее на официальном сайте</a>
   <div class="src" style="text-align:center">Чтобы вернуться сюда, нажмите «Назад» ←</div>
   </div>
@@ -477,7 +576,7 @@ const OPP=[
  ['🧭','Опыт и поддержка наставника','Система партнерства Coral Club работает по правилу «Помоги стать успешным другому, чтобы самому добиться успеха». Партнеры и наставники передают новичкам накопленный опыт ведения бизнеса, это помогает совершать меньше ошибок и быстрее достигать результата.'],
  ['✈️','События и путешествия','Несколько раз в году мы собираемся всей международной командой: знакомимся, делимся опытом, вдохновляем друг друга и просто радуемся жизни вместе. Эти встречи мотивируют нас продолжать учиться новому и расти профессионально']
 ];
-function sample(t){return `<div class="sample">✍️ ${t}</div>`}
+function sample(t){return DEMO?`<div class="sample">✍️ ${t}</div>`:''}
 function ytId(u){const m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:''}
 function video(v){const id=ytId(v.url);return `<div class="card">${id?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${id}" loading="lazy" allowfullscreen title="${esc(v.t)}"></iframe></div>`:''}<b>${esc(v.t)}</b>${v.src?`<div class="src">${esc(v.src)}</div>`:''}${id?'':`<div class="btns"><a class="btn" href="${esc(v.url)}" target="_blank" rel="noopener">Смотреть видео</a></div>`}</div>`}
 function vMe(){
