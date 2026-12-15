@@ -145,6 +145,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fresh)}
 <section id="done" class="hide">
  <h2>🌿 Спасибо!</h2>
  <p>Мы проверим оплату и пришлём ссылку на вашу страницу в WhatsApp в течение дня.</p>
+ <div id="tgbox" class="hide" style="margin-top:14px;padding:14px;border-radius:16px;background:#eef6ff;border:1px solid #cfe3ff"><b>🔔 Подключите уведомления в Telegram</b><p class="hint" style="margin:6px 0 10px;color:var(--mut)">Туда придут ссылки на вашу страницу, напоминания об оплате и продление — ничего не потеряется.</p><a class="cta" id="tglink" style="background:#229ED9;color:#fff" target="_blank" rel="noopener">Подключить Telegram</a></div>
  <p class="hint" style="color:var(--mut)">Вопросы — <a id="help" target="_blank" rel="noopener">написать в поддержку</a>.</p>
 </section>
 </main>
@@ -247,6 +248,7 @@ $('f').addEventListener('submit',e=>{
  if(co==='atomy')body.lvl=v('lvl');else{body.email=v('email');body.soc=v('soc')}
  fetch(API+'/ap/anketa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.json()).then(d=>{
   if(!d.ok){const why={code_taken:'Этот адрес уже занят, выберите другой',code_bad:'Адрес страницы: только латинские буквы и цифры',fields:'Проверьте имя, номер, e-mail и тексты о себе',photo:'Добавьте фото',photo_big:'Фото слишком большое, выберите другое',often:'Слишком много попыток, попробуйте через час'};throw new Error(why[d.reason]||'')}
+  if(d.tg){$('tglink').href=d.tg;$('tgbox').classList.remove('hide')}
   sent=body.code;$('price').textContent=CO[co].price;$('priceh').innerHTML=CO[co].priceh;
   fetch(API+'/ap/price?co='+co+'&sp='+encodeURIComponent(body.sp||'')).then(r=>r.json()).then(x=>{if(!x||!x.team||sent!==body.code)return;
    const fm=n=>Number(n).toLocaleString('ru-RU')+' ₸';$('price').textContent=fm(x.price);
