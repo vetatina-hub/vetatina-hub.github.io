@@ -68,7 +68,7 @@ body.ringing header{padding-top:68px}
 <div id="app" class="hide">
 <section id="regBox" class="hide">
  <h2>🔔 Ждут регистрации <span id="regN"></span></h2>
- <p class="hint" style="margin:0">Эти люди оставили анкету на вашей витрине. Позвоните и зарегистрируйте их на официальном сайте <b>вместе</b> — по вашей реферальной ссылке, код из СМС придёт человеку. После регистрации нажмите «✅ Зарегистрировал(а)» — анкета удалится. Анкеты видите только вы; через 30 дней они удаляются сами.</p>
+ <p class="hint" style="margin:0">Эти люди оставили анкету на вашей витрине. Позвоните и зарегистрируйте их на официальном сайте <b>вместе</b> — под вашим номером, код из СМС придёт человеку. После регистрации нажмите «✅ Зарегистрировал(а)» — анкета удалится. Анкеты видите только вы; через 30 дней они удаляются сами.</p>
  <div id="regs"></div>
  <div class="msg" id="gMsg"></div>
 </section>
@@ -203,11 +203,11 @@ function drawReg(){
  $('bellN').textContent=n?`Ждут регистрации: ${n}`:'';$('regN').textContent=n?`· ${n} ${plural(n)}`:'';
  document.title=(n?`(${n}) 🔔 `:'')+'Моя страница';
  $('regs').innerHTML=G.map(g=>{const ph=String(g.phone||'').replace(/\D/g,''),first=g.name||'';
-  const wt=`Здравствуйте, ${first}! Вы оставили анкету на регистрацию в Coral Club на моей странице. Когда вам удобно созвониться? Зарегистрируемся вместе — это 5 минут.`;
+  const wt=`Здравствуйте, ${first}! Вы оставили анкету на регистрацию в ${D.co==='atomy'?'Atomy':'Coral Club'} на моей странице. Когда вам удобно созвониться? Зарегистрируемся вместе — это 5 минут.`;
   return `<div class="rg"><b>${esc(g.name+' '+(g.surname||''))}</b>
   <div class="ln">📞 +${esc(ph)} · 📍 ${esc(g.city||'')}</div>${g.email?`<div class="ln">✉️ ${esc(g.email)}</div>`:''}${g.tm?`<div class="ln">🕒 Удобно: ${esc(g.tm)}</div>`:''}
   <div class="ln hint">Анкета от ${esc(g.created||'')}</div>
-  ${g.fam==='yes'?'<div class="warn">⚠️ В семье уже есть член клуба. По правилам Coral регистрироваться нужно под ним — уточните у человека.</div>':''}
+  ${g.fam==='yes'&&D.co==='coral'?'<div class="warn">⚠️ В семье уже есть член клуба. По правилам Coral регистрироваться нужно под ним — уточните у человека.</div>':''}
   <div class="bt"><a class="wa" href="https://wa.me/${ph}?text=${encodeURIComponent(wt)}" target="_blank" rel="noopener">WhatsApp</a><a class="call" href="tel:+${ph}">Позвонить</a>
   <button class="done" data-gdone="${g.id}">✅ Зарегистрировал(а)</button><button class="del" data-gdel="${g.id}">🗑 Удалить</button></div></div>`}).join('');
 }
