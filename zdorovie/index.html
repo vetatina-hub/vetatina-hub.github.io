@@ -386,6 +386,18 @@ body .btn.reg{background:#0b5563!important;color:#fff!important;box-shadow:0 0 0
 .st7 .d{border-bottom-color:#f0c6b8}
 .st7 .d i{background:#d9775f}
 .st7>b{color:#a94f39!important}
+/* «Мои возможности»: каждая карточка отдельно, с коралловым абрисом (Венера, 15.12) */
+.opps{margin-bottom:12px}
+.opps .ach{background:#fff;border:1.5px solid #e59a85;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 3px 10px rgba(217,119,95,.12)}
+.opps .ach:last-child{border:1.5px solid #e59a85}
+.opps .ach .ic{width:44px;height:44px;border-radius:50%;background:#fbe9e3;display:flex;align-items:center;justify-content:center;flex:none}
+.opps .ach b{color:#0b5563;font-size:16px}
+.opps.my .ach a{display:inline-block;background:#fbe9e3;color:#a94f39!important;border-radius:10px;padding:6px 12px;text-decoration:none}
+.opps.op .ach,.opps.op .ach:last-child{border-color:#9fd3d0;box-shadow:0 3px 10px rgba(26,143,140,.1)}
+.opps.op .ach .ic{background:#d8efee}
+/* строка рядом с «Назад» — это подпись, где вы сейчас, а не кнопка */
+.here{display:flex;flex-direction:column;line-height:1.2;color:#0b5563}
+.here small{font-size:11px;font-weight:600;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -445,7 +457,7 @@ let TAB='prod';
 function tabs(){
   $('nav.tabs').classList.toggle('hide',TAB==='home');document.body.classList.toggle('home',TAB==='home');
   if(TAB==='home'){$('#backRow').innerHTML='';$('#tabs').innerHTML='';return}
-  $('#backRow').innerHTML=`<button class="back" onclick="navBack()">← Назад</button><span class="here">${GUIDE[TAB][0]} ${TABS.find(t=>t[0]===TAB)[1]}</span>`;
+  $('#backRow').innerHTML=`<button class="back" onclick="navBack()">← Назад</button><span class="here"><small>Вы сейчас здесь:</small>${GUIDE[TAB][0]} ${TABS.find(t=>t[0]===TAB)[1]}</span>`;
   const S=SECS[SEC]||SECS.p;
   $('#tabs').innerHTML=`<div class="seg">${Object.entries(SECS).map(([s,o])=>`<button class="s-${s} ${s===SEC?'on':''}" onclick="go(SECS.${s}.tabs[0])">${o.t}</button>`).join('')}</div>
   <div class="chips c-${SEC||'p'}">${S.tabs.filter(k=>k===TAB||!emptyTab(k)).map(k=>`<button class="tab ${k===TAB?'on':''}" onclick="go('${k}')">${TABS.find(t=>t[0]===k)[1]}</button>`).join('')}</div>`;
@@ -686,10 +698,10 @@ function vHow(){
    ['🚀','Будущее — своё дело','Собственный бизнес без классических предпринимательских рисков, с наставником, обучением и событиями команды.','me','Познакомиться со мной']];
   $('#view').innerHTML=`<h2>Мои возможности</h2><p class="lead">Что клуб может дать вам — сегодня и в будущем. Подумайте, что ближе именно вам.</p>
   ${gameBtn()}
-  <div class="card">${MY.map(m=>`<div class="ach"><div class="ic">${m[0]}</div><div style="flex:1"><b>${m[1]}</b><p style="margin:4px 0 6px;font-size:14px;color:#2f4657">${m[2]}</p><a href="#" onclick="go('${m[3]}');return false" style="font-size:13px;font-weight:800;color:var(--sea)">${m[4]} →</a></div></div>`).join('')}</div>
+  <div class="opps my">${MY.map(m=>`<div class="ach"><div class="ic">${m[0]}</div><div style="flex:1"><b>${m[1]}</b><p style="margin:4px 0 6px;font-size:14px;color:#2f4657">${m[2]}</p><a href="#" onclick="go('${m[3]}');return false" style="font-size:13px;font-weight:800;color:var(--sea)">${m[4]} →</a></div></div>`).join('')}</div>
   ${waNum()?`<div class="btns" style="margin-top:0;margin-bottom:6px"><a class="btn wa" href="${wa('Здравствуйте, '+firstName+'! Хочу узнать, какие возможности подойдут именно мне.')}" target="_blank" rel="noopener">Обсудить мои возможности с ${esc(firstName)}</a></div>`:''}
   <h2>Возможности Coral Club</h2><p class="lead">Тексты — с открытых страниц официального сайта Coral Club.</p>
-  <div class="card">${OPP.map(o=>`<div class="ach"><div class="ic">${o[0]}</div><div><b>${o[1]}</b><p style="margin:4px 0 0;font-size:14px;color:#2f4657">${o[2]}</p></div></div>`).join('')}
+  <div class="opps op">${OPP.map(o=>`<div class="ach"><div class="ic">${o[0]}</div><div><b>${o[1]}</b><p style="margin:4px 0 0;font-size:14px;color:#2f4657">${o[2]}</p></div></div>`).join('')}
   <div class="src" style="margin-top:8px">Источник: <a href="${OFFICIAL}/possibilities/" target="_blank" rel="noopener">«Возможности», coral-club.kz</a></div></div>
   <h2>Как устроен клуб</h2>
   <div class="card">${HOW.map((h,n)=>`<div class="step"><div class="num">${n+1}</div><div><b>${h[0]}</b><p>${h[1]}</p></div></div>`).join('')}
