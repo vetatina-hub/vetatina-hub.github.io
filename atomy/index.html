@@ -86,6 +86,12 @@ header.wp h1,header.wp p{margin-right:clamp(126px,37vw,184px)}header.wp{min-heig
 .add{margin-top:6px;border:0;border-radius:12px;background:var(--fresh);color:#fff;font-weight:800;padding:10px;min-height:44px}
 .add.on{background:var(--leaf);color:#fff}
 .soon{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:22px;text-align:center;color:var(--mut)}
+/* «Советует …» — любимые товары партнёра (17.12) */
+.rec{margin:0 0 18px}.rec h2{margin:0 0 2px}
+.rec .sub{color:var(--mut);font-size:14px;margin:0 0 10px}
+.recrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 10px}
+.recrow>.p{flex:0 0 min(46%,210px);scroll-snap-align:start}
+.rq{font-size:13px;line-height:1.35;color:light-dark(#7a4b00,#f5d48a);background:light-dark(#fff8e6,#3a2e10);border-radius:10px;padding:6px 8px;margin-bottom:2px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--leaf);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #0003;transform:translateY(110%);transition:transform .25s}
 .bar.show{transform:none}
 .bar .in{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center}
@@ -173,6 +179,7 @@ body.hb .fab{bottom:calc(84px + env(safe-area-inset-bottom))}
 </header>
 <div class="wrap">
  <div id="me"></div>
+ <section id="rec" class="rec" hidden></section>
  <form class="search" id="qf" role="search" onsubmit="return false"><span>⌕</span><input id="q" type="search" enterkeyhint="search" placeholder="Найти: омега, витамин, протеин…" aria-label="Поиск по каталогу"><button type="submit" id="qgo">Найти</button></form>
 <button class="co2" type="button" onclick="document.getElementById('codlg').showModal()"><div class="h"><b>Что такое Atomy</b><em>Подробнее →</em></div><span class="s">Корейская компания с 2009 года</span><div class="n"><div><i>🌍</i><b>59</b><small>стран</small></div><div><i>👥</i><b>16+ млн</b><small>участников</small></div><div><i>🏆</i><b>№1</b><small>в Корее и Азии</small></div><div><i>📈</i><b>7-е</b><small>место в мире</small></div></div></button>
 <dialog id="codlg" class="codlg" aria-labelledby="codh" onclick="if(event.target===this)this.close()"><div class="in">
@@ -539,11 +546,20 @@ function regForm(){
   err('Нажмите кнопку ниже — анкета откроется в WhatsApp.');
   b.outerHTML=`<a class="btn wa" target="_blank" rel="noopener" href="${waLink('Здравствуйте'+(PM?', '+pName():'')+'! Хочу зарегистрироваться в Atomy.\nИмя: '+v.name+' '+v.surname+'\nТелефон: '+v.phone+'\nГород: '+v.city+(v.tm?'\nУдобно звонить: '+v.tm:''))}">Отправить анкету в WhatsApp</a>`};
 }
+/* «Советует …»: до 8 любимых товаров партнёра с его словами («Моя страница» → бот) */
+let REC=[];
+function renderRec(){
+ const el=$('rec');if(!el)return;const it=REC.map(x=>[byC(x.c),x.t]).filter(x=>x[0]);
+ if(!it.length||!PM){el.hidden=true;el.innerHTML='';return}
+ el.hidden=false;
+ el.innerHTML=`<h2>⭐ Советует ${esc(PM.name)}</h2><p class="sub">То, что я выбираю для себя и близких</p><div class="recrow">${it.map(([p,t])=>t?card(p).replace('<div class="b">',`<div class="b"><div class="rq">«${esc(t)}»</div>`):card(p)).join('')}</div>`;
+}
+{const rl0=renderList;renderList=function(){rl0();renderRec()}}
 /* личная ссылка партнёра: ?p=id (запоминается на этом телефоне) */
 {let pid=new URLSearchParams(location.search).get('p');
  try{if(pid)localStorage.setItem('at_p',pid);else pid=localStorage.getItem('at_p')}catch(e){}
- if(pid&&/^[a-z0-9_-]{1,40}$/i.test(pid))fetch('partners.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(all=>{const api=fetch('https://worker-production-f06e697d.up.railway.app/ap/p/'+pid.toLowerCase()).then(r=>r.ok?r.json():null).catch(()=>null);if(!all[pid])return api;/* партнёр из partners.json: то, что он сам добавил в «Моя страница», показываем поверх */return api.then(a=>{const m=Object.assign({},all[pid]);if(a&&a.ok)for(const k of ['about','bio','ach','vid','ev']){const v=a[k];if(Array.isArray(v)?v.length:v)m[k]=v}return m})}).then(m=>{if(!m)return;
-  WA_PHONE=m.phone;if(m.reg)REG_URL=m.reg;PM=m;PID=pid.toLowerCase();EVS=arr(m.ev);renderEv();loadGoing();
+ if(pid&&/^[a-z0-9_-]{1,40}$/i.test(pid))fetch('partners.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(all=>{const api=fetch('https://worker-production-f06e697d.up.railway.app/ap/p/'+pid.toLowerCase()).then(r=>r.ok?r.json():null).catch(()=>null);if(!all[pid])return api;/* партнёр из partners.json: то, что он сам добавил в «Моя страница», показываем поверх */return api.then(a=>{const m=Object.assign({},all[pid]);if(a&&a.ok)for(const k of ['about','bio','ach','vid','ev','rec']){const v=a[k];if(Array.isArray(v)?v.length:v)m[k]=v}return m})}).then(m=>{if(!m)return;
+  WA_PHONE=m.phone;if(m.reg)REG_URL=m.reg;PM=m;PID=pid.toLowerCase();EVS=arr(m.ev);renderEv();loadGoing();REC=Array.isArray(m.rec)?m.rec:[];renderRec();
   const me=$('me');me.className='me';
   if(m.photo){const h=document.querySelector('header');h.classList.add('wp');const im=document.createElement('img');im.className='hph';im.src=m.photo;im.alt=m.name;h.appendChild(im)}
   me.innerHTML=`<div><small>С вами в Atomy</small><b>${esc(m.name)}</b>${m.about?`<span class="ab">${esc(m.about)}</span>`:''}<a href="${waLink('Здравствуйте, '+m.name.split(' ')[0]+'! Пишу из каталога Atomy.')}" target="_blank" rel="noopener">Написать в WhatsApp</a>${(arr(m.bio).length||arr(m.ach||m.achievements).length||arr(m.vid||m.videos).length)?`<button class="ob" id="obme">Обо мне${arr(m.ach||m.achievements).length?' · достижения':''}</button>`:''}</div>`;
