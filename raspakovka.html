@@ -83,6 +83,9 @@ input:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(21
 .inrow textarea{min-height:54px;max-height:180px;resize:none;border-radius:22px}
 .send{flex:none;width:54px;height:54px;border-radius:50%;border:0;font-size:20px;cursor:pointer;background:var(--wine);color:#fff;box-shadow:0 6px 16px rgba(107,29,51,.3)}
 .hint{font-size:12.5px;color:var(--mut);margin:6px 4px 0}
+.mic{flex:none;width:54px;height:54px;border-radius:50%;border:1px solid var(--rose);font-size:22px;cursor:pointer;background:#fff;color:var(--wine)}
+.mic.on{background:var(--rose);color:#fff;animation:micp 1.2s ease-in-out infinite}
+@keyframes micp{0%,100%{box-shadow:0 0 0 0 rgba(217,167,169,.7)}50%{box-shadow:0 0 0 10px rgba(217,167,169,0)}}
 /* конверт */
 .env{position:relative;width:280px;height:190px;margin:110px auto 24px;cursor:pointer;perspective:900px}
 .env .back{position:absolute;inset:0;background:linear-gradient(180deg,#8a2c45,#6b1d33);border-radius:10px;box-shadow:0 18px 40px rgba(107,29,51,.3)}
@@ -233,15 +236,28 @@ function hello(){
 
 function modes(){
   show(`<p class="eyebrow">Шаг первый</p><h2 class="center">${S.name?esc(S.name)+", к":"К"}ак пойдём?</h2><div class="rule">✦</div>
-  <p class="center mut">Я задаю по одному вопросу и жду ответа. Прерваться можно в любой момент — всё сохранится на этом телефоне.</p>
-  <button class="btn mode" data-m="express"><b>Экспресс</b><span>до 8 вопросов · около 15–20 минут</span></button>
-  <button class="btn sec mode" data-m="deep"><b>Глубоко</b><span>до 24 вопросов · можно в несколько подходов</span></button>
+  <p class="center mut">Я задаю по одному вопросу и жду ответа. Не обязательно проходить всё за один раз: остановись на любом вопросе и вернись, когда будет время — сегодня, завтра или через пару дней. Разговор продолжится с того же места, просто открой эту ссылку на этом же телефоне.</p>
+  <button class="btn mode" data-m="deep"><b>Начать распаковку</b><span>до 24 вопросов · можно по частям, в любой день</span></button>
   <div class="card small">
-    <p>🎤 <b>Отвечать можно голосом:</b> нажми микрофон на клавиатуре телефона и просто говори.</p>
+    <p>🎤 <b>Отвечать можно голосом:</b> нажми кнопку 🎤 рядом с полем ответа и просто говори. На телефоне подойдёт и микрофон на клавиатуре.</p>
     <p>🔒 Личные подробности можно пропустить. Имена клиентов, переписку и закрытые материалы не присылай.</p>
     <p class="mut" style="margin:0">Внизу будут кнопки: «Пропустить» — другая тема, «Личное» — убрать последний эпизод из итогов, «Пауза» — краткий конспект, «Собери итог» — готовлю всё сразу.</p>
   </div>`);
   document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{ S.mode=b.dataset.m; S.msgs=[]; S.q=0; S.of=S.mode==="deep"?24:8; S.done=false; save(); chat(true); });
+}
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null;
+function micStop(){ if(rec){ try{rec.stop();}catch(e){} } }
+function micToggle(tx){
+  if(rec){ micStop(); return; }
+  rec=new SR(); rec.lang="ru-RU"; rec.continuous=true; rec.interimResults=true;
+  const base=tx.value?tx.value.replace(/\s*$/," "):""; let fin="";
+  rec.onresult=e=>{ let tmp=""; for(let i=e.resultIndex;i<e.results.length;i++){ const r=e.results[i]; if(r.isFinal) fin+=r[0].transcript+" "; else tmp+=r[0].transcript; }
+    tx.value=base+fin+tmp; tx.dispatchEvent(new Event("input")); };
+  rec.onerror=e=>{ if(e.error==="not-allowed"||e.error==="service-not-allowed") $("#mh").textContent="🎤 Разреши браузеру доступ к микрофону (значок в адресной строке) или используй микрофон на клавиатуре."; };
+  rec.onend=()=>{ rec=null; if($("#mic")) $("#mic").classList.remove("on"); };
+  try{ rec.start(); $("#mic").classList.add("on"); }catch(e){ rec=null; }
 }
 
 function chat(first){
@@ -256,8 +272,8 @@ function chat(first){
       <button class="chip" data-c="Пауза">Пауза</button>
       <button class="chip gold" id="fin">✦ Собери итог</button>
     </div>
-    <div class="inrow"><textarea id="tx" rows="2" placeholder="Напиши или надиктуй ответ…"></textarea><button class="send" id="sd" aria-label="Отправить">➤</button></div>
-    <p class="hint">🎤 Микрофон на клавиатуре — чтобы ответить голосом. Ответы сохраняются на этом телефоне.</p>
+    <div class="inrow"><textarea id="tx" rows="2" placeholder="Напиши или надиктуй ответ…"></textarea>${SR?`<button class="mic" id="mic" aria-label="Говорить">🎤</button>`:""}<button class="send" id="sd" aria-label="Отправить">➤</button></div>
+    <p class="hint" id="mh">${SR?"🎤 Нажми микрофон и говори — текст появится сам. Нажми ещё раз, чтобы остановить.":"🎤 Микрофон на клавиатуре телефона — чтобы ответить голосом."} Ответы сохраняются на этом телефоне.</p>
   </div>`);
   (S.msgs||[]).forEach(m=>bubble(m.r,m.t,false));
   if(S.paused) bubble("sys","Ты на паузе. Продолжить можно с того же места — просто ответь на вопрос выше.",false);
@@ -265,7 +281,8 @@ function chat(first){
   const tx=$("#tx");
   tx.addEventListener("input",()=>{ tx.style.height="auto"; tx.style.height=Math.min(180,tx.scrollHeight)+"px"; S.draft=tx.value; save(); });
   tx.value=S.draft||"";
-  $("#sd").onclick=()=>send(tx.value);
+  if($("#mic")) $("#mic").onclick=()=>micToggle(tx);
+  $("#sd").onclick=()=>{ micStop(); send(tx.value); };
   document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>send(b.dataset.c));
   $("#fin").onclick=finish;
   if(first || !(S.msgs||[]).length || S.msgs[S.msgs.length-1].r==="u") ask();
