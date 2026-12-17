@@ -174,7 +174,7 @@ const REASONS={
   daily:"На сегодня приложение уже много поработало. Твои ответы сохранены — продолжим завтра.",
   spent:"Лимит этого кода закончился. Напиши Венере, она поможет.",
   turns:"Вопросов уже очень много — самое время нажать «Собери итог».",
-  finals:"Итог по этому коду уже собран нужное число раз. Он сохранён на этом телефоне.",
+  finals:"По этому коду итог уже собран два раза — это все попытки подарка. Итог сохранён на том телефоне, где ты проходила распаковку. Если нужно пройти ещё раз, напиши Венере 🤍",
   short:"Пока ответов маловато для итога. Ответь ещё на пару вопросов.",
   money:"Приложение сейчас отдыхает. Твои ответы сохранены, загляни чуть позже.",
   busy:"Сейчас много людей одновременно. Нажми ещё раз через минуту.",
@@ -227,7 +227,7 @@ function hello(){
     const r=await api("/rp/check",{code,dev:dev(),name},20000);
     $("#go").disabled=false;
     if(!r.ok){ $("#er").textContent=why(r.reason); return; }
-    Object.assign(S,{name,code,ok:true}); save(); modes();
+    Object.assign(S,{name,code,ok:true,fl:r.finals_left}); save(); modes();
   };
 }
 
@@ -326,7 +326,7 @@ async function finish(){
     show(`<h2 class="center">Немного подождём</h2><p class="center">${esc(why(r.reason))}</p><button class="btn" id="re">↻ Попробовать ещё раз</button><button class="btn sec" id="bk">← Вернуться к разговору</button>`);
     $("#re").onclick=finish; $("#bk").onclick=()=>chat(); return;
   }
-  S.result=r; S.result.at=new Date().toLocaleDateString("ru-RU"); S.opened=false; save(); envelope();
+  if(typeof S.fl==="number") S.fl=Math.max(0,S.fl-1); S.result=r; S.result.at=new Date().toLocaleDateString("ru-RU"); S.opened=false; save(); envelope();
 }
 
 // ------------------------------------------------ итог: письмо из конверта
@@ -405,15 +405,15 @@ function result(tab){
   <div class="tabs"><button class="tab ${tab==="letter"?"on":""}" data-t="letter">Письмо</button><button class="tab ${tab==="profile"?"on":""}" data-t="profile">Профиль</button><button class="tab ${tab==="reels"?"on":""}" data-t="reels">Рилс</button></div>
   ${body}
   <button class="btn sec" id="all">Скачать всё одним файлом</button>
-  <button class="btn sec" id="again" style="opacity:.6;border:0">Пройти заново</button>`);
+  ${S.fl===0?`<p class="center mut small">Это был твой последний итог по этому коду. Обязательно скачай его 🤍</p>`:`<button class="btn sec" id="again" style="opacity:.6;border:0">Пройти заново</button>`}`);
   document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>result(b.dataset.t));
   if($("#cp1")) $("#cp1").onclick=e=>copy(R.letter,e.target);
   if($("#cp2")) $("#cp2").onclick=e=>copy(R.profile_md,e.target);
   if($("#dl")) $("#dl").onclick=()=>download(R.profile_md,fileName());
   document.querySelectorAll("[data-cp]").forEach(b=>b.onclick=e=>{ const s=R.scripts[+b.dataset.cp]; copy(s.text,e.target); });
   $("#all").onclick=()=>download(allText(),"Распаковка мастера"+(S.name?" ("+S.name+")":"")+".md");
-  $("#again").onclick=()=>{ if(!confirm("Начать новую распаковку? Этот итог останется, только если ты его скачала.")) return;
-    S={name:S.name,code:S.code,ok:true}; save(); modes(); };
+  if($("#again")) $("#again").onclick=()=>{ if(!confirm("Начать новую распаковку? Этот итог останется, только если ты его скачала.")) return;
+    S={name:S.name,code:S.code,ok:true,fl:S.fl}; save(); modes(); };
 }
 
 start();
