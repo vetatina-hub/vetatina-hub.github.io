@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Моя страница</title>
-<meta name="claude:search" content="«Моя страница»: партнёр по секретной ссылке (?p=код&k=ключ) сам добавляет до 5 видео, достижения, свои встречи и текст о себе; сохраняется в бот Венеры (/ap/me) и сразу видно на его странице.">
+<meta name="claude:search" content="«Моя страница»: партнёр по секретной ссылке (?p=код&k=ключ) сам добавляет до 5 видео, достижения, свои встречи, текст о себе и «Я советую» (до 8 любимых товаров Atomy со своими словами — встают первыми в его каталоге); сохраняется в бот Венеры (/ap/me) и сразу видно на его странице.">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f6f7f9;--card:#fff;--ink:#1f2933;--mut:#6b7280;--fresh:#2f6f8f;--line:#dfe6ee;--ok:#16a34a;--bad:#b42318}
@@ -62,6 +62,16 @@ body.ringing header{padding-top:68px}
 .left{display:inline-block;border-radius:20px;padding:3px 10px;font-weight:800;font-size:13px;margin-top:6px;background:#fdf3e1;color:#8a5a00}
 .left.hot{background:#d92d20;color:#fff}
 .rg .order{background:var(--fresh);color:#fff;grid-column:1/-1;font-size:16px!important;padding:13px!important}
+/* «Я советую» (17.12) */
+#recBox{border:2px solid #f5b82e;background:#fffdf5}
+.rc{border:1px solid #f0dca8;border-radius:14px;padding:10px 12px;margin-top:8px;background:#fff}
+.rc .top{display:flex;gap:10px;align-items:center}
+.rc .top b{flex:1;font-size:15px;line-height:1.3}
+.rc .top button{border:0;background:#fff5f4;border-radius:50%;width:40px;height:40px;font-size:18px;color:var(--bad);flex:none;cursor:pointer}
+.rc input{margin-top:8px;font-size:15px;padding:10px}
+.fd{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;margin-top:6px;font:600 15px Manrope,sans-serif;color:var(--ink);cursor:pointer;min-height:48px}
+.fd span{flex:1}.fd i{font-style:normal;font-weight:800;color:var(--fresh);font-size:20px}
+.fd:disabled{opacity:.5;cursor:default}
 </style>
 </head>
 <body>
@@ -82,6 +92,15 @@ body.ringing header{padding-top:68px}
  <h2>⏳ Зарегистрированы — ждём первый заказ <span id="regdN"></span></h2>
  <p class="hint" style="margin:0">По условиям Coral клубный номер отключается, если за 30 дней после регистрации не было покупки. Помогите человеку выбрать стартовый заказ. Когда заказ сделан — нажмите «🛒 Первый заказ»: человек перейдёт в «Мои клиенты» на вашем телефоне и удалится отсюда.</p>
  <div id="regds"></div>
+</section>
+<section id="recBox" class="hide">
+ <h2>⭐ Я советую <span class="hint" id="rccnt"></span></h2>
+ <p class="hint" style="margin:0">Отметьте свои любимые товары и напишите пару слов о каждом. Они встанут <b>первыми</b> в вашем каталоге под заголовком «Советует <span id="rcName"></span>». Так ваша страница отличается от других.</p>
+ <div id="recs"></div>
+ <label for="recQ">Добавить товар</label>
+ <input id="recQ" type="search" enterkeyhint="search" placeholder="Начните писать: омега, витамин, крем…" autocomplete="off">
+ <div id="recFound"></div>
+ <div class="msg err" id="recErr"></div>
 </section>
 <section>
  <h2>🙋 Обо мне</h2>
@@ -247,10 +266,38 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-gdone]'),b
   /* сначала открываем «Мои клиенты» с готовой карточкой (данные только в ссылке → на телефон партнёра), потом стираем с сервера */
   const u='../klienty/?p='+encodeURIComponent(P)+'#add='+encodeURIComponent(JSON.stringify({n:(g.name+' '+(g.surname||'')).trim(),ph:'+'+String(g.phone||'').replace(/\D/g,''),note:'Из анкеты на витрине'+(g.city?', '+g.city:'')+(g.reg_at?'. Зарегистрирован(а) '+g.reg_at:'')}));
   const w=window.open(u,'_blank');if(!w)location.href=u;regDone(g.id,'order')}});
+/* ---- «Я советую»: товары берём из каталога Atomy (Казахстан или Узбекистан) ---- */
+let REC=[],CAT=null,catLoading=false;
+function catLoad(){
+ if(CAT||catLoading||!D)return;catLoading=true;const dir=D.uz?'../atomy/uz/':'../atomy/';
+ Promise.all([fetch(dir+'index.html',{cache:'no-cache'}).then(r=>r.text()),D.uz?Promise.resolve([]):fetch(dir+'korea.json').then(r=>r.ok?r.json():[]).catch(()=>[])])
+  .then(([h,kr])=>{const a=h.indexOf('const GROUPS='),b=h.indexOf(';\nconst DATA=');if(a<0||b<0)throw 0;
+   const g=JSON.parse(h.slice(a+13,b)),m=new Map();for(const p of Object.values(g).flat())if(!m.has(p.c))m.set(p.c,p.n);
+   for(const p of kr)if(!m.has(p.c))m.set(p.c,p.n+' (из Кореи)');CAT=m;drawRec()})
+  .catch(()=>{catLoading=false;$('recErr').textContent='Не получилось загрузить каталог. Проверьте интернет и обновите страницу.'});
+}
+function drawRec(){
+ const mx=(MAX&&MAX.rec)||8;$('rccnt').textContent=`${REC.length} из ${mx}`;
+ $('recs').innerHTML=REC.map((x,i)=>`<div class="rc"><div class="top"><b>${CAT?(CAT.has(x.c)?esc(CAT.get(x.c)):'<span style="color:var(--bad)">Этого товара больше нет в каталоге — уберите его</span>'):'Загружаю…'}</b><button data-rcdel="${i}" aria-label="Убрать">✕</button></div><input data-rct="${i}" maxlength="140" value="${esc(x.t||'')}" placeholder="Пара слов: почему советуете"></div>`).join('');
+ const full=REC.length>=mx;$('recQ').disabled=full;$('recQ').placeholder=full?`Уже ${mx} товаров — уберите один, чтобы добавить другой`:'Начните писать: омега, витамин, крем…';
+ recFind();
+}
+function recFind(){
+ const q=$('recQ').value.trim().toLowerCase();if(!q||!CAT){$('recFound').innerHTML=q&&!CAT?'<p class="hint">Загружаю каталог…</p>':'';return}
+ const have=new Set(REC.map(x=>x.c)),out=[];for(const [c,n] of CAT){if(n.toLowerCase().includes(q)){out.push([c,n]);if(out.length>=8)break}}
+ $('recFound').innerHTML=out.length?out.map(([c,n])=>`<button class="fd" data-rcadd="${esc(c)}" ${have.has(c)?'disabled':''}><span>${esc(n)}</span><i>${have.has(c)?'✓':'＋'}</i></button>`).join(''):'<p class="hint">Не нашли. Попробуйте другое слово.</p>';
+}
+$('recQ').addEventListener('input',recFind);$('recQ').addEventListener('focus',catLoad);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-rcadd]'),d=e.target.closest('[data-rcdel]');
+ if(a&&REC.length<((MAX&&MAX.rec)||8)){REC.push({c:a.dataset.rcadd,t:''});$('recQ').value='';mark();drawRec();const ins=document.querySelectorAll('[data-rct]');ins.length&&ins[ins.length-1].focus()}
+ if(d){REC.splice(+d.dataset.rcdel,1);mark();drawRec()}});
+document.addEventListener('input',e=>{const t=e.target.closest('[data-rct]');if(!t)return;REC[+t.dataset.rct].t=t.value;mark()});
 function load(d){
  D=d;MAX=d.max||MAX;document.body.className=d.co;
  G=d.reg||[];drawReg();
  R=d.rev||[];$('revBox').classList.toggle('hide',d.co!=='coral');drawRev();
+ REC=(d.rec||[]).map(x=>({c:x.c,t:x.t||''}));$('recBox').classList.toggle('hide',d.co!=='atomy');$('rcName').textContent=d.name;
+ if(d.co==='atomy'){drawRec();if(REC.length)catLoad()}
  S.vid=d.vid||[];S.ach=d.ach||[];S.ev=d.ev||[];$('about').value=d.about||'';$('bio').value=d.bio||'';
  $('hp').innerHTML=`${esc(d.name)}, здесь вы сами меняете свою страницу. Нажмите «Сохранить» — и изменения сразу появятся. <a href="${esc(d.page)}" target="_blank" rel="noopener">Открыть мою страницу ↗</a>`+(d.co==='coral'?`<br><a href="../biblioteka/?p=${encodeURIComponent(P)}&k=${encodeURIComponent(K)}">🎬 Библиотека команды</a> · <a href="../klienty/?p=${encodeURIComponent(P)}">📲 Мои клиенты</a>`:'')+(d.active?'':'<br><b>Страница сейчас выключена (не оплачен месяц). Изменения сохранятся и появятся после оплаты.</b>');
  $('app').classList.remove('hide');$('save').classList.remove('hide');dirty=false;$('save').textContent='Сохранено ✓';$('save').className='save ok';draw();
@@ -258,7 +305,7 @@ function load(d){
 $('save').onclick=()=>{
  if(!dirty)return;
  $('save').disabled=true;$('save').textContent='Сохраняю…';$('msg').textContent='';
- fetch(API+'/ap/me',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p:P,k:K,about:$('about').value,bio:$('bio').value,vid:S.vid,ach:S.ach,ev:S.ev})})
+ fetch(API+'/ap/me',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({p:P,k:K,about:$('about').value,bio:$('bio').value,vid:S.vid,ach:S.ach,ev:S.ev},D&&D.co==='atomy'?{rec:REC}:{}))})
  .then(r=>r.json()).then(d=>{if(!d.ok)throw new Error(d.reason==='key'?'Ссылка не подходит, попросите новую в поддержке.':d.reason==='vid_max'?'Не больше 5 видео.':d.reason==='often'?'Слишком часто, попробуйте через несколько минут.':'');load(d);$('msg').className='msg';$('msg').innerHTML='✅ Сохранено. <a href="'+esc(d.page)+'" target="_blank" rel="noopener">Посмотреть, как видят клиенты ↗</a>'})
  .catch(e=>{$('save').textContent='Сохранить';$('msg').className='msg err';$('msg').textContent=e.message||'Не получилось сохранить. Проверьте интернет и нажмите ещё раз.'})
  .finally(()=>{$('save').disabled=false});
