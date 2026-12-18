@@ -248,7 +248,7 @@ $('f').addEventListener('submit',e=>{
  const body={co,photo};['code','name','phone','about','bio','reg','city','ev','sp','ach','vid','rshow'].forEach(k=>body[k]=v(k));
  if(co==='atomy')body.lvl=v('lvl');else{body.email=v('email');body.soc=v('soc')}
  fetch(API+'/ap/anketa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.json()).then(d=>{
-  if(!d.ok){const why={code_taken:'Этот адрес уже занят, выберите другой',code_bad:'Адрес страницы: только латинские буквы и цифры',fields:'Проверьте имя, номер, e-mail и тексты о себе',photo:'Добавьте фото',photo_big:'Фото слишком большое, выберите другое',often:'Слишком много попыток, попробуйте через час'};throw new Error(why[d.reason]||'')}
+  if(!d.ok){const why={code_taken:'Этот адрес уже занят, выберите другой',code_bad:'Адрес страницы: только латинские буквы и цифры',fields:'Проверьте имя, e-mail и тексты о себе',phone:'Проверьте номер WhatsApp: напишите его с кодом страны, например +7 701 123 45 67 или +1 212 555 12 34',photo:'Добавьте фото',photo_big:'Фото слишком большое, выберите другое',often:'Слишком много попыток, попробуйте через час'};throw new Error(why[d.reason]||'')}
   if(d.tg){$('tglink').href=d.tg;$('tgbox').classList.remove('hide')}
   sent=body.code;$('price').textContent=CO[co].price;$('priceh').innerHTML=CO[co].priceh;
   fetch(API+'/ap/price?co='+co+'&sp='+encodeURIComponent(body.sp||'')).then(r=>r.json()).then(x=>{if(!x||!x.team||sent!==body.code)return;
