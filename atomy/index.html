@@ -86,6 +86,8 @@ header.wp h1,header.wp p{margin-right:clamp(126px,37vw,184px)}header.wp{min-heig
 .add{margin-top:6px;border:0;border-radius:12px;background:var(--fresh);color:#fff;font-weight:800;padding:10px;min-height:44px}
 .add.on{background:var(--leaf);color:#fff}
 .soon{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:22px;text-align:center;color:var(--mut)}
+/* 18.12: бизнес и игра Юли — только её команде (body.ybiz), остальным игра «Копилка выгоды» */
+body:not(.ybiz) .yb{display:none!important}body.ybiz .nb{display:none!important}
 /* «Советует …» — любимые товары партнёра (17.12) */
 .rec{margin:0 0 18px}.rec h2{margin:0 0 2px}
 .rec .sub{color:var(--mut);font-size:14px;margin:0 0 10px}
@@ -197,8 +199,9 @@ body.hb .fab{bottom:calc(84px + env(safe-area-inset-bottom))}
 </div></dialog><script>(function(){var d=document.getElementById("codlg");if(!d||d._h)return;d._h=1;var o=d.showModal.bind(d);d.showModal=function(){o();try{history.pushState({co:1},"")}catch(e){}};d.addEventListener("close",function(){if(history.state&&history.state.co)history.back()});addEventListener("popstate",function(){if(d.open)d.close()})})();</script>
  <button class="free0" type="button" onclick="regForm()"><i>🎉</i><div><b>Регистрация в Atomy — бесплатно</b><span>Нет стартовых пакетов, нет взносов, нет планов. Оставьте анкету — наставник поможет →</span></div></button>
  <button class="svc" type="button" data-savc><i>💰</i><div><b>Сколько вы сэкономите за год?</b><span>Отметьте, что покупаете каждый месяц, и посчитайте</span></div><em>→</em></button>
- <a class="gm" id="gmc" href="platforma.html"><i>🎮</i><div><b>Построй свою платформу</b><span>Игра · 3 уровня · 3 минуты</span></div><em>▶ Играть</em></a>
- <nav class="sw" aria-label="Раздел"><a class="on" aria-current="page" href="#">🛍 Товары</a><a id="swb" href="biznes.html">💼 Бизнес</a></nav>
+ <a class="gm nb" id="gms" href="ekonomiya.html"><i>🏦</i><div><b>Копилка выгоды</b><span>Игра · 3 шага · 2 минуты</span></div><em>▶ Играть</em></a>
+ <a class="gm yb" id="gmc" href="platforma.html"><i>🎮</i><div><b>Построй свою платформу</b><span>Игра · 3 уровня · 3 минуты</span></div><em>▶ Играть</em></a>
+ <nav class="sw yb" aria-label="Раздел"><a class="on" aria-current="page" href="#">🛍 Товары</a><a id="swb" href="biznes.html">💼 Бизнес</a></nav>
  <h2>Готовые наборы</h2>
  <p class="hint" style="margin:-6px 0 10px">Не нужно разбираться во всём каталоге: выберите задачу и закажите набор целиком.</p>
  <div class="sets" id="sets"></div>
@@ -217,7 +220,7 @@ body.hb .fab{bottom:calc(84px + env(safe-area-inset-bottom))}
   <details><summary>Как доставка в мой город?</summary><p>Корзина показывает, сколько осталось до бесплатной доставки. Как доставить в ваш город, подскажет наставник.</p></details>
   <details><summary>Чем покупатель отличается от партнёра?</summary><p>Покупатель покупает для себя по цене участника. Партнёр ещё и приглашает людей в две ветки и получает вознаграждения по официальному плану Atomy. Подробнее в разделе «Бизнес» и в игре.</p></details>
  </section>
- <a class="biz" href="biznes.html"><b>💼 Хотите бизнес с Atomy?</b><span>Игра «Построй свою платформу», две ветки, уровни и поощрения →</span></a>
+ <a class="biz yb" href="biznes.html"><b>💼 Хотите бизнес с Atomy?</b><span>Игра «Построй свою платформу», две ветки, уровни и поощрения →</span></a>
 </div>
 <footer id="foot">Названия, цены и баллы PV с официальных сайтов atomy.kz и kr.atomy.com. Цены корейских товаров в тенге — с доставкой до Алматы. Заказ и консультация: WhatsApp +7 778 143 69 82.</footer>
 <p style="text-align:center;font-size:13px;margin:-14px 0 30px"><a id="help" href="pomosh.html" style="color:#0087b8">Для партнёров: помощь и анкета</a></p>
@@ -425,6 +428,7 @@ const GUIDE=[
  ['sets','🎁','Готовые наборы','Набор под задачу целиком: витамины, кожа, дом'],
  ['plat','🏗','Построй свою платформу','Игра на 3 минуты: как устроен бизнес Atomy'],
  ['biz','💼','Бизнес с Atomy','Две ветки, уровни и поощрения'],
+ ['eko','🏦','Копилка выгоды','Игра на 2 минуты: выгода с бесплатной регистрацией'],
  ['cats','🗂️','Группы товаров','Здоровье, красота, дом, Из Кореи'],
  ['q','🔎','Поиск','Найти товар по названию'],
  ['fav','♥','Избранное','Товары, которые вы сохранили'],
@@ -434,7 +438,7 @@ const GUIDE=[
  ['save','⭐','Сохранить страницу','Значок на экране телефона, чтобы не терять'],
  ['own','✨','Хочу такую же страницу','Для партнёров Atomy: своя страница с вашим фото']];
 function guide(){
- open(`<h3>💬 Помощь</h3><p class="hint">Напишите нам или нажмите на раздел — сразу перейдёте туда.</p>`+GUIDE.filter(g=>g[0]!=='me'||PM).map(g=>g[0]==='own'?`<a class="gd" href="usluga.html${PID?'?p='+encodeURIComponent(PID):''}" target="_blank" rel="noopener"><i>${g[1]}</i><div><b>${g[2]}</b><span>${g[3]}</span></div></a>`:`<button class="gd" data-gk="${g[0]}"><i>${g[1]}</i><div><b>${g[2]}</b><span>${g[3]}</span></div></button>`).join(''));
+ open(`<h3>💬 Помощь</h3><p class="hint">Напишите нам или нажмите на раздел — сразу перейдёте туда.</p>`+GUIDE.filter(g=>(g[0]!=='me'||PM)&&(document.body.classList.contains('ybiz')?g[0]!=='eko':g[0]!=='plat'&&g[0]!=='biz')).map(g=>g[0]==='own'?`<a class="gd" href="usluga.html${PID?'?p='+encodeURIComponent(PID):''}" target="_blank" rel="noopener"><i>${g[1]}</i><div><b>${g[2]}</b><span>${g[3]}</span></div></a>`:`<button class="gd" data-gk="${g[0]}"><i>${g[1]}</i><div><b>${g[2]}</b><span>${g[3]}</span></div></button>`).join(''));
 }
 function guideGo(k){
  hideSh();
@@ -442,6 +446,7 @@ function guideGo(k){
  if(k==='sets')sc($('sets').previousElementSibling.previousElementSibling);
  else if(k==='plat')location.href=$('gmc').href;
  else if(k==='biz')location.href=$('swb').href;
+ else if(k==='eko')location.href=$('gms').href;
  else if(k==='cats')sc($('cats'));
  else if(k==='q'){sc($('q'));$('q').focus()}
  else if(k==='fav'){cat='Избранное';renderCats();renderList();sc($('ttl'))}
@@ -558,7 +563,7 @@ function renderRec(){
 /* личная ссылка партнёра: ?p=id (запоминается на этом телефоне) */
 {let pid=new URLSearchParams(location.search).get('p');
  try{if(pid)localStorage.setItem('at_p',pid);else pid=localStorage.getItem('at_p')}catch(e){}
- if(pid&&/^[a-z0-9_-]{1,40}$/i.test(pid))fetch('partners.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(all=>{const api=fetch('https://worker-production-f06e697d.up.railway.app/ap/p/'+pid.toLowerCase()).then(r=>r.ok?r.json():null).catch(()=>null);if(!all[pid])return api;/* партнёр из partners.json: то, что он сам добавил в «Моя страница», показываем поверх */return api.then(a=>{const m=Object.assign({},all[pid]);if(a&&a.ok)for(const k of ['about','bio','ach','vid','ev','rec']){const v=a[k];if(Array.isArray(v)?v.length:v)m[k]=v}return m})}).then(m=>{if(!m)return;
+ if(pid&&/^[a-z0-9_-]{1,40}$/i.test(pid))fetch('partners.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(all=>{const api=fetch('https://worker-production-f06e697d.up.railway.app/ap/p/'+pid.toLowerCase()).then(r=>r.ok?r.json():null).catch(()=>null);if(!all[pid])return api;/* партнёр из partners.json: то, что он сам добавил в «Моя страница», показываем поверх */return api.then(a=>{const m=Object.assign({},all[pid]);if(a&&a.ok)for(const k of ['about','bio','ach','vid','ev','rec','biz']){const v=a[k];if(Array.isArray(v)?v.length:v)m[k]=v}return m})}).then(m=>{if(!m)return;
   WA_PHONE=m.phone;if(m.reg)REG_URL=m.reg;PM=m;PID=pid.toLowerCase();EVS=arr(m.ev);renderEv();loadGoing();REC=Array.isArray(m.rec)?m.rec:[];renderRec();
   const me=$('me');me.className='me';
   if(m.photo){const h=document.querySelector('header');h.classList.add('wp');const im=document.createElement('img');im.className='hph';im.src=m.photo;im.alt=m.name;h.appendChild(im)}
@@ -566,7 +571,7 @@ function renderRec(){
   if($('obme'))$('obme').onclick=aboutMe;
   if(location.hash==='#obo')aboutMe();
   if(location.hash==='#reg')regForm();
-  document.querySelector('.biz').href='biznes.html?p='+encodeURIComponent(pid);$('swb').href='biznes.html?p='+encodeURIComponent(pid);$('gmc').href='platforma.html?p='+encodeURIComponent(pid);document.getElementById('help').href='pomosh.html?p='+encodeURIComponent(pid);
+  document.querySelector('.biz').href='biznes.html?p='+encodeURIComponent(pid);$('swb').href='biznes.html?p='+encodeURIComponent(pid);$('gmc').href='platforma.html?p='+encodeURIComponent(pid);$('gms').href='ekonomiya.html?p='+encodeURIComponent(pid);if(m.biz)document.body.classList.add('ybiz');document.getElementById('help').href='pomosh.html?p='+encodeURIComponent(pid);
   $('foot').textContent='Названия, цены и баллы PV с официальных сайтов atomy.kz и kr.atomy.com. Цены корейских товаров в тенге — с доставкой до Алматы. С вами: '+m.name+', WhatsApp +'+m.phone;
  }).catch(()=>{});}
 fetch('korea.json?v=1412').then(r=>r.ok?r.json():[]).then(a=>{for(const p of a){p.kr=1;GROUPS["Из Кореи"].push(p);if(!byC(p.c))DATA.push(p)}renderCats();renderList();renderBar()}).catch(()=>{});
