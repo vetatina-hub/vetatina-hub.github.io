@@ -35,6 +35,16 @@ h1 em{font-style:normal;color:#fff3c4}
 section{padding:30px 0 4px}
 h2{font-size:24px;line-height:1.2;margin:0 0 6px;font-weight:800;text-wrap:balance}
 .sub{color:var(--mut);margin:0 0 18px}
+/* 18.12 проба и «зачем это вам» */
+.trial{margin-top:16px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:12px 14px;font-size:15.5px;line-height:1.4}
+.trial b{color:#fff3c4}
+.why{display:grid;gap:12px}
+.wy{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px}
+.wy .was{color:var(--mut);font-size:14.5px;display:flex;gap:8px}
+.wy .now{font-weight:800;font-size:16.5px;line-height:1.3;margin-top:8px;display:flex;gap:8px}
+.wy .now i,.wy .was i{font-style:normal;flex:none}
+.tryb{background:var(--sunsoft);border:1px solid #f3d78a;border-radius:20px;padding:16px;margin-top:14px}
+.tryb b{display:block;font-size:17px;margin-bottom:4px}
 /* путь клиента */
 .route{position:relative;padding-left:4px}
 .rt{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:18px}
@@ -92,11 +102,28 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 18px 110px
   <div class="tag">🌿 Личный каталог Atomy</div>
   <h1>Человек открывает вашу ссылку и&nbsp;видит <em>вас</em></h1>
   <p>Ваше фото, ваше имя и ваш WhatsApp, а под ними весь каталог Atomy Казахстан с ценами и PV. Клиент выбирает сам, а готовый заказ приходит вам.</p>
-  <a class="cta sun" id="go1" href="../anketa/?co=atomy">Хочу свой каталог</a>
+  <div class="trial">🎁 <b>Первые 3 дня — бесплатно.</b> Страница включается сразу: посмотрите изнутри, как всё работает, отправьте ссылку паре клиентов, а потом решите.</div>
+  <a class="cta sun" id="go1" href="../anketa/?co=atomy">🎁 Попробовать 3 дня бесплатно</a>
   <a class="cta ghost" href="./?p=marina" target="_blank" rel="noopener">Посмотреть пример →</a>
 </div></div>
 
 <main class="wrap">
+
+<section>
+  <h2>Зачем это вам</h2>
+  <p class="sub">Четыре вещи, на которые у партнёра уходят силы и клиенты.</p>
+  <div class="why">
+    <div class="wy"><div class="was"><i>😕</i>Клиент заказывает на общем сайте или у другого партнёра — и вы его теряете</div>
+      <div class="now"><i>✅</i>По вашей ссылке он видит только вас, и заказ приходит только вам</div></div>
+    <div class="wy"><div class="was"><i>😕</i>Вечера уходят на фото прайсов, подсчёты и «а сколько стоит это?»</div>
+      <div class="now"><i>✅</i>Клиент сам собирает корзину, вам приходит готовый заказ с суммой</div></div>
+    <div class="wy"><div class="was"><i>😕</i>Трудно объяснить, зачем регистрироваться</div>
+      <div class="now"><i>✅</i>Игра «Копилка выгоды» показывает человеку выгоду на его же покупках — вы не уговариваете</div></div>
+    <div class="wy"><div class="was"><i>😕</i>Забываете, кому пора напомнить о повторном заказе</div>
+      <div class="now"><i>✅</i>«Мои клиенты» каждое утро подсказывают, кому написать, и сообщение уходит одной кнопкой</div></div>
+  </div>
+  <div class="tryb"><b>🎁 Попробуйте 3 дня бесплатно</b>Заполните анкету — страница с вашим фото включится без оплаты. Загляните во всё изнутри: каталог, «Мою страницу», «Мои клиенты». Понравится — оплачиваете подключение, нет — ничего не платите.</div>
+</section>
 
 <section>
   <h2>Как это выглядит глазами вашего клиента</h2>
@@ -194,7 +221,8 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 18px 110px
   <p class="sub">Без скрытых доплат.</p>
   <div class="price">
     <div class="first" id="firstTag">🎁 Командам Марины и Юли — подключение 4 990 ₸ до 31 декабря</div>
-    <div class="row"><div><b>Подключение</b><small>один раз: оформляем ваш каталог за день</small></div><div><span class="sum" id="setup">9 990 ₸</span></div></div>
+    <div class="row"><div><b>Первые 3 дня</b><small>пробуете страницу с клиентами, без оплаты</small></div><div><span class="sum">0 ₸</span></div></div>
+    <div class="row"><div><b>Подключение</b><small>один раз, если решили остаться; первый месяц уже включён</small></div><div><span class="sum" id="setup">9 990 ₸</span></div></div>
     <div class="row"><div><b>Абонентская плата</b><small>каждый месяц, со второго месяца</small></div><div><span class="sum">2 990 ₸</span></div></div>
   </div>
   <div class="day">Это около 100 ₸ в день — меньше чашки кофе.</div>
@@ -217,13 +245,14 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 18px 110px
 <section>
   <h2>Как подключиться</h2>
   <div class="st"><div class="n">1</div><div><b>Заполните анкету</b><span>Фото, имя, WhatsApp, пара строк о себе. С телефона за 5 минут.</span></div></div>
-  <div class="st"><div class="n">2</div><div><b>Оплатите подключение</b><span>Через Kaspi.</span></div></div>
-  <div class="st"><div class="n">3</div><div><b>Получите ссылку в WhatsApp</b><span>В течение дня. Отправляете клиентам и ставите в профиль.</span></div></div>
-  <a class="cta sky" id="go2" href="../anketa/?co=atomy">Заполнить анкету</a>
+  <div class="st"><div class="n">2</div><div><b>3 дня пробуете бесплатно</b><span>В течение дня приходят ссылки в WhatsApp. Отправьте каталог паре клиентов, заполните «Мою страницу», загляните в «Мои клиенты».</span></div></div>
+  <div class="st"><div class="n">3</div><div><b>Остаётесь — оплачиваете через Kaspi</b><span>Не подошло — ничего не платите: на 4-й день страница просто встаёт на паузу.</span></div></div>
+  <a class="cta sky" id="go2" href="../anketa/?co=atomy">🎁 Попробовать 3 дня бесплатно</a>
 </section>
 
 <section class="faq">
   <h2>Вопросы</h2>
+  <details><summary>Можно сначала попробовать?</summary><p>Да. Первые 3 дня страница работает бесплатно, со всеми функциями. Бот напомнит перед концом пробы. Не оплатите — страница встанет на паузу, но всё, что вы заполнили, сохранится, и после оплаты включится как было.</p></details>
   <details><summary>Мне нужно что-то уметь?</summary><p>Нет. Вы заполняете анкету с телефона, каталог оформляем мы. Если захотите что-то поменять — фото, текст, встречи, видео — просто напишите нам.</p></details>
   <details><summary>Откуда цены и описания?</summary><p>Только с официального сайта atomy.kz. Мы ничего не придумываем и не меняем.</p></details>
   <details><summary>Можно не показывать ссылку на регистрацию?</summary><p>Да. В анкете есть вопрос «Ссылку на регистрацию показывать клиентам?». Ответите «нет, пусть сначала пишут мне» — вместо ссылки у человека будет кнопка «Хочу зарегистрироваться», и он придёт к вам в WhatsApp.</p></details>
@@ -237,7 +266,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 18px 110px
 </main>
 
 <footer>Независимый сервис личных каталогов. Не является официальным сайтом Atomy.<br>Вопросы: <a id="sup" href="#" target="_blank" rel="noopener">написать в WhatsApp</a></footer>
-<div class="float"><a class="cta wa" id="go3" href="../anketa/?co=atomy">🌿 Хочу свой каталог</a></div>
+<div class="float"><a class="cta wa" id="go3" href="../anketa/?co=atomy">🎁 3 дня бесплатно — попробовать</a></div>
 
 <script>
 {
