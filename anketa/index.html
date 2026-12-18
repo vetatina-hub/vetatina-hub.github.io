@@ -120,8 +120,9 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fresh)}
  </div>
  <label for="ev">Ваши встречи<small>Каждая встреча с новой строки. Например: Суббота 11:00 — встреча для новичков. Клиенты смогут нажать «Иду»</small></label>
  <textarea id="ev" style="min-height:80px"></textarea>
- <label for="sp">Кто вас пригласил</label>
- <input id="sp">
+ <label for="sp">Кто рассказал вам об этом каталоге<small>Имя и фамилия партнёра, от которого вы узнали о личном каталоге. Здесь не нужно писать, как вы пришли в компанию.</small></label>
+ <input id="sp" placeholder="Например: Юлия Ким">
+ <div class="hint" id="spOk" style="color:#16794a;font-weight:700"></div>
 </section>
 <section class="c-coral">
  <label class="chk"><input type="checkbox" id="dist"> Я в статусе Дистрибьютор Coral Club</label>
@@ -266,6 +267,13 @@ $('paid').addEventListener('click',()=>{
  });
 });
 }
+</script>
+<script>
+/* 18.12: открыли по ссылке партнёра (?p=код) — показываем, кто пригласил, и не даём случайно стереть */
+{const q=new URLSearchParams(location.search).get('p'),i=document.getElementById('sp'),ok=document.getElementById('spOk');
+ if(q&&/^[a-z0-9_-]{1,40}$/i.test(q))fetch('https://worker-production-f06e697d.up.railway.app/ap/p/'+q.toLowerCase()).then(r=>r.ok?r.json():null).then(d=>{
+  if(!d||!d.ok||!d.name)return;i.value=q;i.readOnly=true;i.style.background='#f1f5f9';
+  ok.textContent='✓ Вас пригласил(а): '+d.name}).catch(()=>{});}
 </script>
 </body>
 </html>
