@@ -220,7 +220,6 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 18px 110px
   <h2>Сколько стоит</h2>
   <p class="sub">Без скрытых доплат.</p>
   <div class="price">
-    <div class="first" id="firstTag">🎁 Командам Марины и Юли — подключение 4 990 ₸ до 31 декабря</div>
     <div class="row"><div><b>Первые 3 дня</b><small>пробуете страницу с клиентами, без оплаты</small></div><div><span class="sum">0 ₸</span></div></div>
     <div class="row"><div><b>Подключение</b><small>один раз, если решили остаться; первый месяц уже включён</small></div><div><span class="sum" id="setup">9 990 ₸</span></div></div>
     <div class="row"><div><b>Абонентская плата</b><small>каждый месяц, со второго месяца</small></div><div><span class="sum">2 990 ₸</span></div></div>
@@ -272,7 +271,6 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 18px 110px
 {
 const SUP='77781436982';
 const $=id=>document.getElementById(id);
-if(new Date()>=new Date('2027-01-01T00:00:00+05:00')){$('firstTag').remove()}
 const p=new URLSearchParams(location.search).get('p');
 if(p&&/^[a-z0-9_-]{1,40}$/i.test(p))['go1','go2','go3'].forEach(id=>$(id).href='../anketa/?co=atomy&p='+encodeURIComponent(p));
 $('sup').href='https://wa.me/'+SUP+'?text='+encodeURIComponent('Здравствуйте! Вопрос про личный каталог Atomy.');
