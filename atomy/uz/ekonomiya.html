@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Копилка выгоды — игра</title>
+<meta name="description" content="Игра на 2 минуты: соберите свою обычную корзину на месяц и посмотрите, сколько сэкономите за год с бесплатной регистрацией в Atomy.">
+<meta name="claude:search" content="Игра «Копилка выгоды» (18.12): для покупателя, вместо «Построй свою платформу» у всех команд, кроме команды Юли. 3 шага: корзина на месяц из обычных товаров (цены из каталога index.html), включить бесплатную регистрацию (цены с регистрацией), год вперёд — 12 копилок. В конце WhatsApp партнёру и «Положить корзину в каталог» (at_cart). Работает и в atomy/uz/ (сумы).">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#eef4ff;--mut:#a9bbe0;--cy:#22d3ee;--bl:#1e6bff;--gold:#f3cd6a;--grn:#22c55e;--red:#ef4444}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100vh;padding-bottom:110px;
+ background:radial-gradient(120% 60% at 50% 0%,#1d3fa8 0%,#0b1d5c 40%,#050b2a 75%,#02040f 100%) fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;
+ background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(1.2px 1.2px at 40% 70%,#cfe,transparent),radial-gradient(1px 1px at 85% 60%,#fff,transparent),radial-gradient(1.4px 1.4px at 10% 85%,#fff,transparent),radial-gradient(1px 1px at 55% 45%,#bdf,transparent);
+ background-size:260px 260px}
+button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:12px 14px 30px;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:40;padding:8px 0;background:linear-gradient(#030b1f,#030b1fe6 70%,#030b1f00)}
+.top a{color:#fff;text-decoration:none;font-weight:800;font-size:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:6px 12px}
+.stars{font-weight:800;font-size:15px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:3px 12px}
+h1{font-size:clamp(30px,9vw,42px);line-height:1.05;margin:14px 0 4px;font-weight:800;text-align:center;
+ background:linear-gradient(180deg,#fff 20%,#ffe9a8 60%,#f3cd6a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 12px rgba(243,205,106,.45))}
+.sub{text-align:center;font-weight:700;color:#cfe6ff;margin:0 0 6px}
+.glass{position:relative;border-radius:22px;padding:16px;margin:14px 0;overflow:clip;
+ background:radial-gradient(140% 70% at 50% -25%,rgba(255,255,255,.34) 0,rgba(255,255,255,.10) 55%,rgba(255,255,255,0) 56%),linear-gradient(150deg,rgba(40,110,255,.55),rgba(14,30,110,.75) 60%,rgba(34,211,238,.35));
+ border:1px solid rgba(255,255,255,.35);box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 24px rgba(30,107,255,.35),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -12px 22px rgba(0,0,0,.25)}
+.glass h2{margin:0 0 6px;font-size:22px;line-height:1.2}
+.how{background:rgba(0,0,0,.25);border:1px dashed rgba(255,255,255,.35);border-radius:14px;padding:10px 12px;font-size:14.5px;margin-top:8px}
+.how b{color:var(--gold)}
+.steps{display:flex;gap:8px;justify-content:center;margin:6px 0 2px}
+.steps i{width:34px;height:8px;border-radius:8px;background:rgba(255,255,255,.2)}
+.steps i.on{background:linear-gradient(90deg,#fde68a,#f3cd6a);box-shadow:0 0 10px rgba(243,205,106,.8)}
+.btn{display:block;width:100%;border:0;border-radius:30px;padding:15px;font-size:17px;font-weight:800;margin-top:12px;position:relative;isolation:isolate;transition:transform .15s;text-align:center;text-decoration:none}
+.btn:active{transform:scale(.96)}
+.btn::before{content:"";position:absolute;left:6%;right:6%;top:2px;height:48%;border-radius:30px 30px 50% 50%/30px 30px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.05));pointer-events:none;z-index:-1}
+.btn.gold{background:linear-gradient(180deg,#fff3c4 0%,#f3cd6a 40%,#d7951f 100%);color:#3a2205;box-shadow:0 8px 26px rgba(240,180,60,.5),inset 0 -3px 6px rgba(150,80,0,.35)}
+.btn.cyan{background:linear-gradient(90deg,#22d3ee,#1e6bff);color:#fff;box-shadow:0 8px 26px rgba(30,107,255,.6)}
+.btn.wa{background:linear-gradient(180deg,#5ef08f,#1fb457);color:#fff;box-shadow:0 8px 22px rgba(37,211,102,.45);text-align:left;display:flex;gap:12px;align-items:center;padding:13px 18px;border-radius:22px}
+.btn.wa i{font-style:normal;font-size:28px}.btn.wa b{display:block;font-size:16.5px;line-height:1.2}.btn.wa span{font-size:13px;font-weight:600;opacity:.95}
+.btn.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);color:#dbe9ff}
+.btn:disabled{opacity:.4}
+.pulse{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.04);box-shadow:0 0 34px rgba(243,205,106,.8)}}
+/* шаг 1: товары */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.it{position:relative;border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:12px 10px 10px;text-align:left;
+ background:radial-gradient(140% 70% at 50% -30%,rgba(255,255,255,.28),rgba(255,255,255,.05) 55%,transparent 56%),rgba(10,30,90,.65);display:flex;flex-direction:column;gap:4px;min-height:132px}
+.it .e{font-size:30px;line-height:1}
+.it .n{font-weight:700;font-size:14px;line-height:1.25}
+.it .pr{font-weight:800;color:var(--gold);font-size:15px;margin-top:auto}
+.it .pr s{color:var(--mut);font-weight:600;font-size:13px;margin-right:4px}
+.it.on{border-color:#f3cd6a;box-shadow:0 0 0 2px #f3cd6a,0 0 22px rgba(243,205,106,.45)}
+.it .q{position:absolute;top:8px;right:8px;min-width:30px;height:30px;border-radius:15px;background:linear-gradient(180deg,#fde68a,#d7951f);color:#3a2205;font-weight:800;display:grid;place-items:center;padding:0 8px}
+.it .mn{position:absolute;top:44px;right:8px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.35);color:#fff;font-weight:800;line-height:1}
+.find{width:100%;font:16px Manrope,sans-serif;border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:12px;margin-top:10px;background:rgba(0,0,0,.3);color:#fff}
+.find::placeholder{color:#a9bbe0}
+/* нижняя панель */
+.bar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:540px;margin:0 auto;z-index:50;border-radius:22px;padding:10px 12px;display:flex;gap:10px;align-items:center;
+ background:linear-gradient(150deg,rgba(14,30,110,.95),rgba(6,18,55,.97));border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.bar .t{flex:1;font-size:14px;line-height:1.3}.bar .t b{font-size:18px;color:var(--gold)}
+.bar .btn{width:auto;margin:0;padding:12px 18px;font-size:16px;flex:none}
+/* шаг 2: выключатель */
+.sw{display:flex;align-items:center;gap:14px;width:100%;border:1px solid rgba(255,255,255,.4);border-radius:22px;padding:14px;background:rgba(0,0,0,.3);margin-top:12px;text-align:left}
+.sw .tr{width:78px;height:44px;border-radius:22px;background:#334155;position:relative;flex:none;transition:background .3s;box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
+.sw .tr::after{content:"";position:absolute;top:4px;left:4px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#cbd5e1);transition:left .3s;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.sw.on .tr{background:linear-gradient(90deg,#22c55e,#16a34a);box-shadow:0 0 18px rgba(34,197,94,.7)}
+.sw.on .tr::after{left:38px}
+.sw b{display:block;font-size:17px}.sw span{font-size:13px;color:var(--mut)}
+.rows{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.row{display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.22);border-radius:12px;padding:8px 10px;font-size:14px}
+.row .n{flex:1;line-height:1.25}.row .v{font-weight:800;white-space:nowrap}
+.row .v s{color:var(--mut);font-weight:600;margin-right:4px}.row .v em{font-style:normal;color:#86efac}
+.big{text-align:center;margin-top:14px}
+.big small{display:block;color:var(--mut);font-weight:700}
+.big b{display:block;font-size:clamp(34px,11vw,48px);line-height:1.1;color:#86efac;text-shadow:0 0 24px rgba(34,197,94,.6)}
+/* шаг 3: копилки */
+.jars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px}
+.jar{aspect-ratio:3/4;border-radius:12px 12px 16px 16px;border:2px solid rgba(255,255,255,.45);position:relative;overflow:hidden;background:rgba(0,0,0,.25)}
+.jar i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#fde68a,#d7951f);transition:height .45s ease}
+.jar.full i{height:100%}
+.jar span{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:11px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000;z-index:2}
+/* монетки, конфетти, медаль */
+.coin{position:fixed;z-index:80;pointer-events:none;font-size:22px;animation:fly .9s ease-out forwards}
+@keyframes fly{to{transform:translateY(-90px) scale(1.3);opacity:0}}
+.conf{position:fixed;top:-20px;z-index:90;width:9px;height:14px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.pop{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(2,4,15,.7);padding:20px}
+.pop .card{max-width:380px;width:100%;text-align:center;border-radius:26px;padding:22px 18px;background:linear-gradient(160deg,#1d3fa8,#0b1d5c);border:2px solid #f3cd6a;box-shadow:0 0 40px rgba(243,205,106,.5);animation:in .4s ease-out}
+@keyframes in{from{transform:scale(.6);opacity:0}}
+.medal{font-size:72px;line-height:1;filter:drop-shadow(0 0 18px rgba(243,205,106,.9))}
+.pop h3{margin:8px 0 4px;font-size:24px;color:#fde68a}
+.note{font-size:12.5px;color:var(--mut);text-align:center;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a id="back" href="./">← В каталог</a><span class="stars" id="stars">⭐ 0/3</span></div>
+ <h1>Копилка выгоды</h1>
+ <p class="sub">Игра на 2 минуты · 3 шага</p>
+ <div class="steps"><i id="d1" class="on"></i><i id="d2"></i><i id="d3"></i></div>
+
+ <section id="s1" class="glass">
+  <h2>🧺 Шаг 1. Ваша корзина на месяц</h2>
+  <p style="margin:0">Нажмите на то, чем ваша семья пользуется каждый месяц. Нажали ещё раз — стало 2 штуки.</p>
+  <div class="grid" id="grid"><p class="how">Загружаю товары…</p></div>
+  <input class="find" id="find" type="search" placeholder="Нет вашего? Найдите: крем, чай, витамин…" autocomplete="off">
+  <div class="grid" id="found"></div>
+ </section>
+
+ <section id="s2" class="glass" hidden>
+  <h2>🔓 Шаг 2. Включите регистрацию</h2>
+  <p style="margin:0">Регистрация в Atomy <b style="color:var(--gold)">бесплатная</b>: без взносов и стартовых пакетов. Посмотрите, что станет с вашей корзиной.</p>
+  <button class="sw" id="sw" type="button"><span class="tr"></span><span><b>Бесплатная регистрация</b><span id="swh">Нажмите, чтобы включить</span></span></button>
+  <div class="rows" id="rows"></div>
+  <div class="big" id="mbig" hidden><small>Экономия за месяц</small><b id="msum">0</b></div>
+ </section>
+
+ <section id="s3" class="glass" hidden>
+  <h2>🏦 Шаг 3. Год вперёд</h2>
+  <p style="margin:0">Если покупать эту корзину каждый месяц, экономия складывается в копилки.</p>
+  <div class="jars" id="jars"></div>
+  <div class="big"><small>Экономия за год</small><b id="ysum">0</b></div>
+ </section>
+
+ <section id="fin" class="glass" hidden>
+  <h2>🎉 Ваша выгода посчитана</h2>
+  <p style="margin:0" id="finT"></p>
+  <a class="btn wa" id="wa" target="_blank" rel="noopener" hidden><i>💬</i><div><b id="waB">Зарегистрироваться бесплатно</b><span id="waS">Партнёр поможет за 5 минут</span></div></a>
+  <button class="btn gold" id="toCart" type="button">🧺 Положить эту корзину в каталог</button>
+  <button class="btn ghost" id="again" type="button">↺ Собрать другую корзину</button>
+ </section>
+ <p class="note" id="note"></p>
+</div>
+<div class="bar" id="bar"><div class="t" id="barT">Выберите товары</div><button class="btn gold" id="next" type="button" disabled>Дальше →</button></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const UZ=location.pathname.includes('/uz/');
+const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/,/g,' ')+(UZ?' сум':' ₸');
+const qp=new URLSearchParams(location.search);let pid=(qp.get('p')||'').toLowerCase();
+try{if(!pid)pid=localStorage.getItem('at_p')||''}catch(e){}
+if(!/^[a-z0-9_-]{1,40}$/.test(pid))pid='';
+$('back').href='./'+(pid?'?p='+encodeURIComponent(pid):'');
+/* обычные товары на каждый месяц: ищем в каталоге по словам */
+const KW=[['🪥',['зубная паста']],['🧴',['шампунь']],['🚿',['гель для душа']],['🧼',['мыло для рук','жидкое мыло','мыло']],['🍊',['витамин с']],['🐟',['омега']],
+ ['🦠',['пробиотик']],['👕',['стиральный порошок','стираль']],['💇',['кондиционер']],['🌙',['питательный крем','крем для лица']],['🍽️',['для посуд']],['🧽',['очищающая пенка','пенка']]];
+let DATA=[],PICK=[],Q={},step=1,stars=0,reg=false,month=0,partner=null;
+const byC=c=>DATA.find(p=>p.c===c);
+function emo(p){for(const [e,ks] of KW)if(ks.some(k=>p.n.toLowerCase().includes(k)))return e;return '🛍️'}
+function pick(){const used=new Set();PICK=[];
+ for(const [e,ks] of KW){let hit=null;
+  for(const k of ks){const ok=p=>!used.has(p.c)&&p.p1>p.p2&&!/распродано/i.test(p.note||'')&&!/набор|сет|\+/i.test(p.n);
+   hit=DATA.find(p=>ok(p)&&p.n.toLowerCase().startsWith(k))||DATA.find(p=>ok(p)&&p.n.toLowerCase().includes(k));if(hit)break}
+  if(hit){used.add(hit.c);PICK.push([e,hit])}}
+}
+function tile(e,p){const q=Q[p.c]||0;
+ return `<button type="button" class="it ${q?'on':''}" data-add="${esc(p.c)}"><span class="e">${e}</span><span class="n">${esc(p.n)}</span><span class="pr">${fmt(p.p1)}</span>${q?`<span class="q">×${q}</span><span class="mn" data-min="${esc(p.c)}" role="button" aria-label="Убрать одну">−</span>`:''}</button>`}
+function draw1(){
+ $('grid').innerHTML=PICK.length?PICK.map(([e,p])=>tile(e,p)).join(''):'<p class="how">Не получилось загрузить товары. Обновите страницу.</p>';
+ const ex=Object.keys(Q).filter(c=>!PICK.some(([,p])=>p.c===c)).map(byC).filter(Boolean);
+ find(ex);
+ let n=0,s=0;for(const c in Q){const p=byC(c);if(p){n+=Q[c];s+=p.p1*Q[c]}}
+ $('barT').innerHTML=n?`${n} шт · обычная цена<br><b>${fmt(s)}</b>`:'Выберите хотя бы 3 товара';
+ $('next').disabled=n<3;$('next').classList.toggle('pulse',n>=3);
+}
+function find(extra){const q=$('find').value.trim().toLowerCase();
+ let a=extra||[];if(q.length>=2){const have=new Set(PICK.map(([,p])=>p.c));a=a.concat(DATA.filter(p=>p.p1>p.p2&&!have.has(p.c)&&!a.includes(p)&&p.n.toLowerCase().includes(q)).slice(0,6))}
+ $('found').innerHTML=a.map(p=>tile(emo(p),p)).join('');
+}
+function coin(x,y,t){const c=document.createElement('div');c.className='coin';c.textContent=t||'🪙';c.style.left=(x-11)+'px';c.style.top=(y-11)+'px';document.body.appendChild(c);setTimeout(()=>c.remove(),950)}
+function confetti(){const col=['#fde68a','#f3cd6a','#22d3ee','#86efac','#f9a8d4','#fff'];for(let i=0;i<70;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=col[i%col.length];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4000)}}
+function star(){stars++;$('stars').textContent=`⭐ ${stars}/3`}
+function popup(medal,title,text,btn,cb){const w=document.createElement('div');w.className='pop';w.innerHTML=`<div class="card"><div class="medal">${medal}</div><h3>${title}</h3><p>${text}</p><button class="btn gold" type="button">${btn}</button></div>`;
+ document.body.appendChild(w);w.querySelector('button').onclick=()=>{w.remove();cb&&cb()}}
+document.addEventListener('click',e=>{
+ const m=e.target.closest('[data-min]');if(m&&step===1){const c=m.dataset.min;Q[c]--;if(Q[c]<=0)delete Q[c];draw1();return}
+ const a=e.target.closest('[data-add]');if(a&&step===1){const c=a.dataset.add;Q[c]=(Q[c]||0)+1;coin(e.clientX,e.clientY,'+1');draw1()}
+});
+$('find').addEventListener('input',()=>draw1());
+function show(n){step=n;['s1','s2','s3','fin'].forEach((id,i)=>$(id).hidden=i+1!==n);for(let i=1;i<=3;i++)$('d'+i).classList.toggle('on',i<=Math.min(n,3));
+ $('bar').hidden=n>2;scrollTo({top:0,behavior:'smooth'})}
+function lines(){return Object.keys(Q).map(c=>[byC(c),Q[c]]).filter(x=>x[0])}
+function draw2(){
+ $('rows').innerHTML=lines().map(([p,q])=>`<div class="row"><span class="n">${esc(p.n)}${q>1?' ×'+q:''}</span><span class="v">${reg?`<s>${fmt(p.p1*q)}</s><em>${fmt(p.p2*q)}</em>`:fmt(p.p1*q)}</span></div>`).join('');
+ const a=lines().reduce((t,[p,q])=>t+p.p1*q,0),b=lines().reduce((t,[p,q])=>t+p.p2*q,0);month=a-b;
+ $('barT').innerHTML=reg?`С регистрацией<br><b>${fmt(b)}</b>`:`Обычная цена<br><b>${fmt(a)}</b>`;
+}
+function count(el,to,ms){const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/ms);el.textContent=fmt(to*k);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+$('next').onclick=()=>{
+ if(step===1){star();popup('🧺','Корзина собрана!','Теперь посмотрим, сколько она стоит с бесплатной регистрацией.','Дальше',()=>{show(2);reg=false;$('sw').classList.remove('on');$('mbig').hidden=true;$('next').disabled=true;$('next').classList.remove('pulse');draw2()});return}
+ if(step===2){star();show(3);year()}
+};
+$('sw').onclick=e=>{if(reg)return;reg=true;$('sw').classList.add('on');$('swh').textContent='Включено ✓';
+ for(let i=0;i<10;i++)setTimeout(()=>coin(e.clientX+(Math.random()*160-80),e.clientY+(Math.random()*40-20)),i*60);
+ draw2();$('mbig').hidden=false;count($('msum'),month,900);$('next').disabled=false;$('next').classList.add('pulse');$('next').textContent='Год вперёд →'};
+function year(){
+ $('jars').innerHTML=Array.from({length:12},(_,i)=>`<div class="jar"><i></i><span>${i+1}</span></div>`).join('');
+ const J=[...document.querySelectorAll('.jar')];$('ysum').textContent=fmt(0);
+ J.forEach((j,i)=>setTimeout(()=>{j.classList.add('full');$('ysum').textContent=fmt(month*(i+1));
+  const r=j.getBoundingClientRect();coin(r.left+r.width/2,r.top+r.height/2);
+  if(i===11)setTimeout(()=>{star();confetti();popup('🏅','Год выгоды!',`С бесплатной регистрацией эта корзина за год экономит <b style="color:#86efac">${fmt(month*12)}</b>.`,'Посмотреть итог',fin)},500)},350*i+300));
+}
+function fin(){show(4);
+ $('finT').innerHTML=`Ваша корзина на месяц с регистрацией дешевле на <b style="color:#86efac">${fmt(month)}</b>, а за год — на <b style="color:#86efac">${fmt(month*12)}</b>. Регистрация бесплатная, ваш партнёр поможет её пройти.`;
+ if(partner&&partner.phone){const first=(partner.name||'').split(' ')[0];$('wa').hidden=false;$('waB').textContent='Зарегистрироваться бесплатно';$('waS').textContent=(first?'Партнёр '+first:'Ваш партнёр')+' поможет за 5 минут';
+  $('wa').href='https://wa.me/'+String(partner.phone).replace(/\D/g,'')+'?text='+encodeURIComponent(`Здравствуйте${first?', '+first:''}! Я прошёл(ла) игру «Копилка выгоды»: с регистрацией моя корзина на месяц дешевле на ${fmt(month)}. Хочу зарегистрироваться бесплатно, помогите, пожалуйста.`)}
+}
+$('toCart').onclick=()=>{let cart={};try{cart=JSON.parse(localStorage.getItem('at_cart')||'{}')}catch(e){}
+ for(const c in Q)cart[c]=(cart[c]||0)+Q[c];try{localStorage.setItem('at_cart',JSON.stringify(cart))}catch(e){}
+ location.href='./'+(pid?'?p='+encodeURIComponent(pid):'')};
+$('again').onclick=()=>{Q={};stars=0;$('stars').textContent='⭐ 0/3';$('next').textContent='Дальше →';$('find').value='';show(1);draw1()};
+/* товары — из каталога этой же папки; партнёр — из бота или partners.json */
+fetch('index.html',{cache:'no-cache'}).then(r=>r.text()).then(h=>{const a=h.indexOf('const GROUPS='),b=h.indexOf(';\nconst DATA=');if(a<0||b<0)throw 0;
+ const m=new Map();for(const p of Object.values(JSON.parse(h.slice(a+13,b))).flat())if(!m.has(p.c)&&p.p1&&p.p2)m.set(p.c,p);DATA=[...m.values()];pick();draw1()})
+ .catch(()=>{$('grid').innerHTML='<p class="how">Не получилось загрузить товары. Проверьте интернет и обновите страницу.</p>'});
+$('note').textContent='Цены — из каталога Atomy '+(UZ?'Узбекистан (atomy.uz)':'Казахстан (atomy.kz)')+'. Экономия за год — если покупать ту же корзину каждый месяц.';
+if(pid)fetch((UZ?'../':'')+'partners.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(all=>all[pid]||fetch('https://worker-production-f06e697d.up.railway.app/ap/p/'+pid).then(r=>r.ok?r.json():null).catch(()=>null))
+ .then(m=>{if(m&&m.phone)partner=m}).catch(()=>{});
+}
+</script>
+</body>
+</html>
