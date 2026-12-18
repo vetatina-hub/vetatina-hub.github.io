@@ -278,6 +278,8 @@ $('paid').addEventListener('click',()=>{
 <script>
 /* 18.12: открыли по ссылке партнёра (?p=код) — показываем, кто пригласил, и не даём случайно стереть */
 {const q=new URLSearchParams(location.search).get('p'),i=document.getElementById('sp'),ok=document.getElementById('spOk');
+ /* 18.12 Венера: по ссылке партнёра (Юли и др.) вопрос «кто рассказал» не задаём, код уже в поле, цена команды ставится сама */
+ if(q&&/^[a-z0-9_-]{1,40}$/i.test(q)){i.value=q;i.style.display='none';document.querySelector('label[for="sp"]').style.display='none'}
  if(q&&/^[a-z0-9_-]{1,40}$/i.test(q))fetch('https://worker-production-f06e697d.up.railway.app/ap/p/'+q.toLowerCase()).then(r=>r.ok?r.json():null).then(d=>{
   if(!d||!d.ok||!d.name)return;i.value=q;i.readOnly=true;i.style.background='#f1f5f9';
   ok.textContent='✓ Вас пригласил(а): '+d.name}).catch(()=>{});}
