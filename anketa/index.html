@@ -85,7 +85,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fresh)}
  <label for="name">Имя и фамилия<small>Так вас увидят клиенты</small></label>
  <input id="name" autocomplete="name">
  <label for="phone">Номер WhatsApp<small id="phoneh"></small></label>
- <input id="phone" type="tel" inputmode="tel" autocomplete="tel">
+ <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 777 123 45 67">
+ <div id="phonev" style="font-size:13px;margin:-6px 0 12px;color:#2e7d32"></div>
  <div class="c-coral">
   <label for="email">E-mail<small>По правилам Coral Club e-mail обязательно стоит на странице</small></label>
   <input id="email" type="email" inputmode="email" autocomplete="email">
@@ -159,11 +160,11 @@ const NEWYEAR=new Date()>=new Date('2027-01-01T00:00:00+05:00');
 /* Тексты по компаниям. Цены (Венера 15.12): обычная 9 990 у всех; особая цена команды (Марина, Юля: 4 990 до 31.12) приходит из бота /ap/price по коду «кто пригласил». Дальше 2 990 в месяц у всех. */
 const CO={
  atomy:{name:'Atomy',h1:'Личный каталог Atomy',hp:'Ваше фото, ваш номер, все товары с ценами и PV. Клиент выбирает сам, а готовый заказ приходит вам в WhatsApp.',
-  phone:'Сюда будут приходить заказы, например 8 777 123 45 67',city:['Город и центр',''],about:'Например: 5 лет в Atomy · Мастер «Шаронская роза»',
+  phone:'Сюда будут приходить заказы. Пишите с кодом страны: Казахстан +7…, Узбекистан +998…, США +1…',city:['Город и центр',''],about:'Например: 5 лет в Atomy · Мастер «Шаронская роза»',
   bio:'3–6 предложений своими словами: кто вы, почему Atomy, чем можете помочь',pre:'…?p=',reg:'Ссылка или ID для регистрации новых участников',
   price:'9 990 ₸',priceh:'Дальше 2 990 ₸ в месяц.'},
  coral:{name:'Coral Club',h1:'Личная страница партнёра Coral Club',hp:'Ваше фото и контакты, продукты с официальными описаниями, подбор по цели. Вопросы клиентов приходят вам в WhatsApp. Всё по правилам Coral Club.',
-  phone:'Сюда будут приходить вопросы клиентов, например 8 777 123 45 67',city:['Город','Один город, где вы живёте (так требуют правила Coral Club)'],about:'Например: 5 лет в Coral Club · Директор',
+  phone:'Сюда будут приходить вопросы клиентов. Пишите с кодом страны: Казахстан +7…, Узбекистан +998…, США +1…',city:['Город','Один город, где вы живёте (так требуют правила Coral Club)'],about:'Например: 5 лет в Coral Club · Директор',
   bio:'3–6 предложений своими словами: как пришли в Coral Club, чем продукт помог вам и семье, чем можете помочь',pre:'…?p=',reg:'Реферальная ссылка из личного кабинета',
   price:'9 990 ₸',priceh:'Дальше 2 990 ₸ в месяц.'}
 };
@@ -283,6 +284,14 @@ $('paid').addEventListener('click',()=>{
  if(q&&/^[a-z0-9_-]{1,40}$/i.test(q))fetch('https://worker-production-f06e697d.up.railway.app/ap/p/'+q.toLowerCase()).then(r=>r.ok?r.json():null).then(d=>{
   if(!d||!d.ok||!d.name)return;i.value=q;i.readOnly=true;i.style.background='#f1f5f9';
   ok.textContent='✓ Вас пригласил(а): '+d.name}).catch(()=>{});}
+
+// 19.12: показываем, как запишется номер (как в боте), чтобы не потерять код страны
+(function(){const i=document.getElementById('phone'),o=document.getElementById('phonev');if(!i||!o)return;
+ function norm(x){let d=(x||'').replace(/\D/g,'');if(d.length==11&&d[0]=='8')d='7'+d.slice(1);if(d.length==10)d='7'+d;if(d.length==9)d='998'+d;return d}
+ function show(){const raw=i.value.trim(),d=norm(raw);if(raw.replace(/\D/g,'').length<9){o.textContent='';return}
+  const c=d.startsWith('998')?'Узбекистан':d[0]=='7'?'Казахстан':d[0]=='1'?'США / Канада':'';
+  o.style.color='#2e7d32';o.textContent='Номер запишется так: +'+d+(c?' ('+c+')':'')+'. Если страна другая — допишите код страны с «+» в начале.';}
+ i.addEventListener('input',show);i.addEventListener('blur',show);})();
 </script>
 </body>
 </html>
