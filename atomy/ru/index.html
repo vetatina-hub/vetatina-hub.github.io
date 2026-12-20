@@ -317,7 +317,7 @@ function freeBlock(sum){
  const pct=Math.min(100,Math.round(sum/FREE*100));
  return FREE?`<div class="prog"><i style="width:${pct}%"></i></div><div class="hint">${sum>=FREE?'Доставка бесплатная 🎉':'До бесплатной доставки: '+fmt(FREE-sum)}</div>`:'<div class="hint">Условия доставки уточните у партнёра.</div>';
 }
-function waLink(text){return WA_PHONE?'#send='+encodeURIComponent(text):''}
+function waLink(text){window.RU_PH=WA_PHONE;return WA_PHONE?'#send='+encodeURIComponent(text):''}
 function regBtn(){return `<button class="btn reg" data-reg>Зарегистрироваться и покупать дешевле</button>`}
 function open(html){$('sh').innerHTML='<button class="x" data-x aria-label="Закрыть">✕</button>'+html;$('sh').scrollTop=0;if(!$('sheet').classList.contains('open')){try{history.pushState({sh:1},'')}catch(e){}}$('sheet').classList.add('open')}
 function closeSh(){if(!$('sheet').classList.contains('open'))return;if(history.state&&history.state.sh){history.back()}else{$('sheet').classList.remove('open')}}
@@ -594,7 +594,7 @@ function renderRec(){
 <button class="x" type="button" id="rsX">Отмена</button><p id="rsN" style="margin-top:8px;font-size:12px"></p></div></div>
 <script>
 function ruSend(text){
- if(!WA_PHONE)return;
+ const WA_PHONE=window.RU_PH;if(!WA_PHONE)return;
  const box=document.getElementById('rusend');
  document.getElementById('rsW').href='https://wa.me/'+WA_PHONE+'?text='+encodeURIComponent(text);
  const t=document.getElementById('rsT');t.href='https://t.me/+'+WA_PHONE;
