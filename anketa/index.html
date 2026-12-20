@@ -161,7 +161,7 @@ const NEWYEAR=new Date()>=new Date('2027-01-01T00:00:00+05:00');
 const CO={
  atomy:{name:'Atomy',h1:'Личный каталог Atomy',hp:'Ваше фото, ваш номер, все товары с ценами и PV. Клиент выбирает сам, а готовый заказ приходит вам в WhatsApp.',
   phone:'Сюда будут приходить заказы. Пишите с кодом страны: Казахстан +7…, Узбекистан +998…, США +1…',city:['Город и центр',''],about:'Например: 5 лет в Atomy · Мастер «Шаронская роза»',
-  bio:'3–6 предложений своими словами: кто вы, почему Atomy, чем можете помочь',pre:'…?p=',reg:'Ссылка или ID для регистрации новых участников',
+  bio:'3–6 предложений своими словами: кто вы, почему Atomy, чем можете помочь',pre:'…?p=',reg:'Ссылка для регистрации новых участников<small>Вставьте ссылку полностью, как её даёт приложение Atomy: она начинается с https://. Только номер ID не подойдёт: по номеру ссылку собрать нельзя.</small>',
   price:'9 990 ₸',priceh:'Дальше 2 990 ₸ в месяц.'},
  coral:{name:'Coral Club',h1:'Личная страница партнёра Coral Club',hp:'Ваше фото и контакты, продукты с официальными описаниями, подбор по цели. Вопросы клиентов приходят вам в WhatsApp. Всё по правилам Coral Club.',
   phone:'Сюда будут приходить вопросы клиентов. Пишите с кодом страны: Казахстан +7…, Узбекистан +998…, США +1…',city:['Город','Один город, где вы живёте (так требуют правила Coral Club)'],about:'Например: 5 лет в Coral Club · Директор',
@@ -175,7 +175,7 @@ function pick(c){
  const t=CO[c];
  $('h1').textContent=t.h1;$('hp').textContent=t.hp;$('phoneh').textContent=t.phone;
  $('cityl').innerHTML=t.city[0]+(t.city[1]?'<small>'+t.city[1]+'</small>':'');
- $('abouth').textContent=t.about;$('bioh').textContent=t.bio;$('pre').textContent=t.pre;$('regl').textContent=t.reg;
+ $('abouth').textContent=t.about;$('bioh').textContent=t.bio;$('pre').textContent=t.pre;$('regl').innerHTML=t.reg;
  document.querySelectorAll('.c-atomy').forEach(e=>e.classList.toggle('hide',c!=='atomy'));
  document.querySelectorAll('.c-coral').forEach(e=>e.classList.toggle('hide',c!=='coral'));
  $('rest').classList.remove('hide');$('err').textContent='';
@@ -245,6 +245,7 @@ $('f').addEventListener('submit',e=>{
  if(co==='coral'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){$('err').textContent='Проверьте e-mail';$('email').focus();return}
  if(!$('agree').checked){$('err').textContent='Отметьте согласие на обработку персональных данных';return}
  if(co==='coral'&&!$('dist').checked){$('err').textContent='Отметьте, что вы в статусе Дистрибьютор Coral Club';return}
+ if(v('reg')&&!/^https?:\/\/\S+\.\S+/i.test(v('reg'))){$('err').textContent=co==='atomy'?'Ссылка для регистрации: вставьте ссылку полностью, она начинается с https:// (только номер ID не подойдёт). Если ссылки нет, оставьте поле пустым.':'Реферальная ссылка: вставьте её полностью, она начинается с https://';$('reg').focus();return}
  if(!codeOk){$('err').textContent='Выберите свободный адрес страницы';$('code').focus();return}
  $('err').textContent='';$('go').disabled=true;$('go').textContent='Отправляю…';
  const body={co,photo};['code','name','phone','about','bio','reg','city','ev','sp','ach','vid','rshow'].forEach(k=>body[k]=v(k));
