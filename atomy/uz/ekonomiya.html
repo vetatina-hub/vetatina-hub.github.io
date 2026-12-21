@@ -209,7 +209,7 @@ function year(){
 }
 function fin(){show(4);
  $('finT').innerHTML=`Ваша корзина на месяц с регистрацией дешевле на <b style="color:#86efac">${fmt(month)}</b>, а за год — на <b style="color:#86efac">${fmt(month*12)}</b>. Регистрация бесплатная, ваш партнёр поможет её пройти.`;
- if(partner&&partner.phone){const first=fnm(partner.name);$('wa').hidden=false;$('waB').textContent='Зарегистрироваться бесплатно';$('waS').textContent=(first?'Партнёр '+first:'Ваш партнёр')+' поможет за 5 минут';
+ if(partner&&partner.phone){const first=(partner.fname||fnm(partner.name));$('wa').hidden=false;$('waB').textContent='Зарегистрироваться бесплатно';$('waS').textContent=(first?'Партнёр '+first:'Ваш партнёр')+' поможет за 5 минут';
   $('wa').href='https://wa.me/'+String(partner.phone).replace(/\D/g,'')+'?text='+encodeURIComponent(`Здравствуйте${first?', '+first:''}! Я прошёл(ла) игру «Копилка выгоды»: с регистрацией моя корзина на месяц дешевле на ${fmt(month)}. Хочу зарегистрироваться бесплатно, помогите, пожалуйста.`)}
 }
 $('toCart').onclick=()=>{let cart={};try{cart=JSON.parse(localStorage.getItem('at_cart')||'{}')}catch(e){}
