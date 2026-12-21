@@ -104,6 +104,8 @@ body.ringing header{padding-top:68px}
 </section>
 <section>
  <h2>🙋 Обо мне</h2>
+ <label for="fname">Как к вам обращаться<span class="hint" style="display:block;font-weight:400">Только имя, например «Елена». Так вас приветствуют клиенты и бот</span></label>
+ <input id="fname" maxlength="40" autocomplete="given-name">
  <label for="about">Одна строка о себе<span class="hint" style="display:block;font-weight:400">Видна сразу под вашим именем</span></label>
  <input id="about" maxlength="100">
  <label for="bio">Рассказ о себе<span class="hint" style="display:block;font-weight:400">Каждый абзац с новой строки</span></label>
@@ -186,7 +188,7 @@ function addTo(k,id){const t=$(id).value.replace(/\s+/g,' ').trim();if(!t||S[k].
 $('vAdd').onclick=addVid;$('vNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addVid()}});
 $('aAdd').onclick=()=>addTo('ach','aNew');$('aNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTo('ach','aNew')}});
 $('eAdd').onclick=()=>addTo('ev','eNew');$('eNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTo('ev','eNew')}});
-['about','bio'].forEach(id=>$(id).addEventListener('input',mark));
+['fname','about','bio'].forEach(id=>$(id).addEventListener('input',mark));
 /* ---- отзывы клиентов: сохраняются сразу, отдельно от кнопки «Сохранить» ---- */
 let R=[],rImg='';
 function drawRev(){
@@ -299,13 +301,14 @@ function load(d){
  REC=(d.rec||[]).map(x=>({c:x.c,t:x.t||''}));$('recBox').classList.toggle('hide',d.co!=='atomy');$('rcName').textContent=d.name;
  if(d.co==='atomy'){drawRec();if(REC.length)catLoad()}
  S.vid=d.vid||[];S.ach=d.ach||[];S.ev=d.ev||[];$('about').value=d.about||'';$('bio').value=d.bio||'';
- $('hp').innerHTML=`${esc(d.name)}, здесь вы сами меняете свою страницу. Нажмите «Сохранить» — и изменения сразу появятся. <a href="${esc(d.page)}" target="_blank" rel="noopener">Открыть мою страницу ↗</a>`+(d.co==='coral'?`<br><a href="../biblioteka/?p=${encodeURIComponent(P)}&k=${encodeURIComponent(K)}">🎬 Библиотека команды</a> · <a href="../klienty/?p=${encodeURIComponent(P)}">📲 Мои клиенты</a>`:'')+(d.active?'':'<br><b>Страница сейчас выключена (не оплачен месяц). Изменения сохранятся и появятся после оплаты.</b>');
+ $('fname').value=d.fname||d.fname_auto||'';
+ $('hp').innerHTML=`${esc(d.fname||d.fname_auto||d.name)}, здесь вы сами меняете свою страницу. Нажмите «Сохранить» — и изменения сразу появятся. <a href="${esc(d.page)}" target="_blank" rel="noopener">Открыть мою страницу ↗</a>`+(d.co==='coral'?`<br><a href="../biblioteka/?p=${encodeURIComponent(P)}&k=${encodeURIComponent(K)}">🎬 Библиотека команды</a> · <a href="../klienty/?p=${encodeURIComponent(P)}">📲 Мои клиенты</a>`:'')+(d.active?'':'<br><b>Страница сейчас выключена (не оплачен месяц). Изменения сохранятся и появятся после оплаты.</b>');
  $('app').classList.remove('hide');$('save').classList.remove('hide');dirty=false;$('save').textContent='Сохранено ✓';$('save').className='save ok';draw();
 }
 $('save').onclick=()=>{
  if(!dirty)return;
  $('save').disabled=true;$('save').textContent='Сохраняю…';$('msg').textContent='';
- fetch(API+'/ap/me',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({p:P,k:K,about:$('about').value,bio:$('bio').value,vid:S.vid,ach:S.ach,ev:S.ev},D&&D.co==='atomy'?{rec:REC}:{}))})
+ fetch(API+'/ap/me',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({p:P,k:K,fname:$('fname').value.trim(),about:$('about').value,bio:$('bio').value,vid:S.vid,ach:S.ach,ev:S.ev},D&&D.co==='atomy'?{rec:REC}:{}))})
  .then(r=>r.json()).then(d=>{if(!d.ok)throw new Error(d.reason==='key'?'Ссылка не подходит, попросите новую в поддержке.':d.reason==='vid_max'?'Не больше 5 видео.':d.reason==='often'?'Слишком часто, попробуйте через несколько минут.':'');load(d);$('msg').className='msg';$('msg').innerHTML='✅ Сохранено. <a href="'+esc(d.page)+'" target="_blank" rel="noopener">Посмотреть, как видят клиенты ↗</a>'})
  .catch(e=>{$('save').textContent='Сохранить';$('msg').className='msg err';$('msg').textContent=e.message||'Не получилось сохранить. Проверьте интернет и нажмите ещё раз.'})
  .finally(()=>{$('save').disabled=false});
