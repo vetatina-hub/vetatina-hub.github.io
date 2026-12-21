@@ -201,7 +201,8 @@ body.hb .fab{bottom:calc(84px + env(safe-area-inset-bottom))}
   <div class="hl"><b>Atomy</b><p>Товар может быть один, но лучший. Например, одна зубная щётка: с ионами золота, антибактериальная, по самой низкой цене. Поэтому покупают не глядя.</p></div>
  </div>
  <p>Продукция повседневного спроса: пасты, щётки, шампуни, порошки, витамины. Закончилась паста, понравилась — человек покупает снова. Поэтому повторные покупки идут сами.</p>
-</div></dialog><script>(function(){var d=document.getElementById("codlg");if(!d||d._h)return;d._h=1;var o=d.showModal.bind(d);d.showModal=function(){o();try{history.pushState({co:1},"")}catch(e){}};d.addEventListener("close",function(){if(history.state&&history.state.co)history.back()});addEventListener("popstate",function(){if(d.open)d.close()})})();</script>
+</div></dialog><script>/* имя без фамилии (21.12) */function fnm(n){var w=String(n||'').trim().split(/\s+/);if(w.length<2)return w[0]||'';var S=/(ова|ева|ёва|ов|ев|ёв|ский|цкий|ская|цкая|енко|ко|ук|юк|ян|ых|их|улы|кызы|бек|баев|баева)$/i,K=/^(ким|цой|пак|ли|хан|тен|шин|тян|югай|огай|когай|пя|хегай)$/i,W=/(ина|ына|ин|ын)$/i,N=/^(марина|галина|алина|карина|полина|мадина|дина|нина|ирина|арина|регина|зарина|амина|ангелина|валентина|кристина|екатерина|василина|альбина|эльвина|элина|сабина|раушанина)$/i;return (S.test(w[0])||K.test(w[0])||(W.test(w[0])&&!N.test(w[0])))&&!S.test(w[1])&&!K.test(w[1])&&!W.test(w[1])?w[1]:w[0]}</script>
+<script>(function(){var d=document.getElementById("codlg");if(!d||d._h)return;d._h=1;var o=d.showModal.bind(d);d.showModal=function(){o();try{history.pushState({co:1},"")}catch(e){}};d.addEventListener("close",function(){if(history.state&&history.state.co)history.back()});addEventListener("popstate",function(){if(d.open)d.close()})})();</script>
  <button class="free0" type="button" onclick="regForm()"><i>🎉</i><div><b>Регистрация в Atomy — бесплатно</b><span>Нет стартовых пакетов, нет взносов, нет планов. Оставьте анкету — наставник поможет →</span></div></button>
  <button class="svc" type="button" data-savc><i>💰</i><div><b>Сколько вы сэкономите за год?</b><span>Отметьте, что покупаете каждый месяц, и посчитайте</span></div><em>→</em></button>
  <a class="gm nb" id="gms" href="ekonomiya.html"><i>🏦</i><div><b>Копилка выгоды</b><span>Игра · 3 шага · 2 минуты</span></div><em>▶ Играть</em></a>
@@ -420,7 +421,7 @@ Promise.all([1,2,3].map(i=>fetch('imgs_'+i+'.json').then(r=>r.ok?r.json():{}).th
 const API='https://worker-production-f06e697d.up.railway.app', SUP='77781436982';
 let PM=null, PID='', GOING={};
 const arr=x=>Array.isArray(x)?x.filter(Boolean):String(x||'').split('\n').map(s=>s.trim()).filter(Boolean);
-const pName=()=>PM?PM.name.split(' ')[0]:'';
+const pName=()=>PM?fnm(PM.name):'';
 function openReg(){
  const show=REG_URL&&(!PM||PM.rshow!=='no');
  open(`<h3>Регистрация в Atomy</h3><p><span class="freebadge">✔ Регистрация бесплатная</span><br>Нет стартовых пакетов, нет взносов, нет планов. С регистрацией вы покупаете по цене для участников и получаете баллы PV.</p>
@@ -572,7 +573,7 @@ function renderRec(){
   WA_PHONE=m.phone;if(m.reg)REG_URL=m.reg;PM=m;PID=pid.toLowerCase();EVS=arr(m.ev);renderEv();loadGoing();REC=Array.isArray(m.rec)?m.rec:[];renderRec();
   const me=$('me');me.className='me';
   if(m.photo){const h=document.querySelector('header');h.classList.add('wp');const im=document.createElement('img');im.className='hph';im.src=m.photo;im.alt=m.name;h.appendChild(im)}
-  me.innerHTML=`<div><small>С вами в Atomy</small><b>${esc(m.name)}</b>${m.about?`<span class="ab">${esc(m.about)}</span>`:''}<a href="${waLink('Здравствуйте, '+m.name.split(' ')[0]+'! Пишу из каталога Atomy.')}" target="_blank" rel="noopener">Написать в WhatsApp</a>${(arr(m.bio).length||arr(m.ach||m.achievements).length||arr(m.vid||m.videos).length)?`<button class="ob" id="obme">Обо мне${arr(m.ach||m.achievements).length?' · достижения':''}</button>`:''}</div>`;
+  me.innerHTML=`<div><small>С вами в Atomy</small><b>${esc(m.name)}</b>${m.about?`<span class="ab">${esc(m.about)}</span>`:''}<a href="${waLink('Здравствуйте, '+fnm(m.name)+'! Пишу из каталога Atomy.')}" target="_blank" rel="noopener">Написать в WhatsApp</a>${(arr(m.bio).length||arr(m.ach||m.achievements).length||arr(m.vid||m.videos).length)?`<button class="ob" id="obme">Обо мне${arr(m.ach||m.achievements).length?' · достижения':''}</button>`:''}</div>`;
   if($('obme'))$('obme').onclick=aboutMe;
   if(location.hash==='#obo')aboutMe();
   if(location.hash==='#reg')regForm();
