@@ -82,8 +82,11 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fresh)}
 </section>
 <section>
  <h2>О вас</h2>
- <label for="name">Имя и фамилия<small>Так вас увидят клиенты</small></label>
- <input id="name" autocomplete="name">
+ <label for="fname">Имя<small>Так к вам будут обращаться: «Здравствуйте, Елена!»</small></label>
+ <input id="fname" autocomplete="given-name">
+ <label for="lname">Фамилия<small>Вместе с именем её увидят клиенты на странице</small></label>
+ <input id="lname" autocomplete="family-name">
+ <input id="name" type="hidden">
  <label for="phone">Номер WhatsApp<small id="phoneh"></small></label>
  <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 777 123 45 67">
  <div id="phonev" style="font-size:13px;margin:-6px 0 12px;color:#2e7d32"></div>
@@ -212,7 +215,8 @@ function autoCode(){
   h.textContent='Не удалось подобрать, впишите адрес сами';h.style.color='#b42318';
  },500);
 }
-$('name').addEventListener('input',autoCode);
+const fullName=()=>{$('name').value=[v('fname').trim(),v('lname').trim()].filter(Boolean).join(' ');autoCode()};
+$('fname').addEventListener('input',fullName);$('lname').addEventListener('input',fullName);
 $('city').addEventListener('input',autoCode);
 $('code').addEventListener('input',()=>{$('code').dataset.own=1;atok++;$('code').value=$('code').value.toLowerCase().replace(/[^a-z0-9-]/g,'');checkCode()});
 function checkCode(){
@@ -236,7 +240,8 @@ $('photo').addEventListener('change',e=>{
 $('f').addEventListener('submit',e=>{
  e.preventDefault();
  if(!co){$('err').textContent='Выберите компанию';return}
- const need=[['photo','фото'],['name','имя'],['phone','номер WhatsApp']];
+ $('name').value=[v('fname').trim(),v('lname').trim()].filter(Boolean).join(' ');
+ const need=[['photo','фото'],['fname','имя'],['lname','фамилию'],['phone','номер WhatsApp']];
  if(co==='coral')need.push(['email','e-mail'],['city','город']);
  need.push(['about','строку о себе'],['bio','текст «Обо мне»'],['code','адрес страницы']);
  const miss=need.filter(([id])=>id==='photo'?!photo:!v(id));
@@ -248,7 +253,7 @@ $('f').addEventListener('submit',e=>{
  if(v('reg')&&!/^https?:\/\/\S+\.\S+/i.test(v('reg'))){$('err').textContent=co==='atomy'?'Ссылка для регистрации: вставьте ссылку полностью, она начинается с https:// (только номер ID не подойдёт). Если ссылки нет, оставьте поле пустым.':'Реферальная ссылка: вставьте её полностью, она начинается с https://';$('reg').focus();return}
  if(!codeOk){$('err').textContent='Выберите свободный адрес страницы';$('code').focus();return}
  $('err').textContent='';$('go').disabled=true;$('go').textContent='Отправляю…';
- const body={co,photo};['code','name','phone','about','bio','reg','city','ev','sp','ach','vid','rshow'].forEach(k=>body[k]=v(k));
+ const body={co,photo};['code','name','fname','phone','about','bio','reg','city','ev','sp','ach','vid','rshow'].forEach(k=>body[k]=v(k).trim());
  if(co==='atomy')body.lvl=v('lvl');else{body.email=v('email');body.soc=v('soc')}
  fetch(API+'/ap/anketa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.json()).then(d=>{
   if(!d.ok){const why={code_taken:'Этот адрес уже занят, выберите другой',code_bad:'Адрес страницы: только латинские буквы и цифры',fields:'Проверьте имя, e-mail и тексты о себе',phone:'Проверьте номер WhatsApp: напишите его с кодом страны, например +7 701 123 45 67 или +1 212 555 12 34',photo:'Добавьте фото',photo_big:'Фото слишком большое, выберите другое',often:'Слишком много попыток, попробуйте через час'};throw new Error(why[d.reason]||'')}
