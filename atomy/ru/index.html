@@ -52,6 +52,7 @@ h2{font-size:20px;margin:26px 0 12px}
 .me b{display:block;font-size:18px;line-height:1.2}.me small{color:var(--mut);font-size:13px}
 .me a{display:inline-block;margin-top:6px;background:#25d366;color:#06351a;font-weight:800;text-decoration:none;border-radius:12px;padding:8px 12px;font-size:14px}
 .me+.search{margin-top:0}
+.me a.of{margin-left:6px;background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:6px 12px}
 .me .ob{margin:6px 0 0 6px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;border-radius:12px;padding:6px 12px;font-size:14px;min-height:36px}
 .me .ab{display:block;font-size:14px;color:var(--mut);line-height:1.35;margin-top:2px}
 .sw{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--bg);padding:10px 0;margin-top:4px}
@@ -566,12 +567,12 @@ function renderRec(){
 /* личная ссылка партнёра: ?p=id (запоминается на этом телефоне) */
 {let pid=new URLSearchParams(location.search).get('p');
  try{if(pid)localStorage.setItem('at_p',pid);else pid=localStorage.getItem('at_p')}catch(e){}
- if(pid&&/^[a-z0-9_-]{1,40}$/i.test(pid))fetch('../partners.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(all=>{const api=fetch('https://worker-production-f06e697d.up.railway.app/ap/p/'+pid.toLowerCase()).then(r=>r.ok?r.json():null).catch(()=>null);if(!all[pid])return api;/* партнёр из partners.json: то, что он сам добавил в «Моя страница», показываем поверх */return api.then(a=>{const m=Object.assign({},all[pid]);if(a&&a.ok)for(const k of ['about','bio','ach','vid','ev','rec','biz']){const v=a[k];if(Array.isArray(v)?v.length:v)m[k]=v}return m})}).then(m=>{if(!m)return;
+ if(pid&&/^[a-z0-9_-]{1,40}$/i.test(pid))fetch('../partners.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(all=>{const api=fetch('https://worker-production-f06e697d.up.railway.app/ap/p/'+pid.toLowerCase()).then(r=>r.ok?r.json():null).catch(()=>null);if(!all[pid])return api;/* партнёр из partners.json: то, что он сам добавил в «Моя страница», показываем поверх */return api.then(a=>{const m=Object.assign({},all[pid]);if(a&&a.ok)for(const k of ['about','bio','ach','vid','ev','rec','biz','fname','office']){const v=a[k];if(Array.isArray(v)?v.length:v)m[k]=v}return m})}).then(m=>{if(!m)return;
   if(m.photo&&!/^(https?:|data:|\/)/.test(m.photo))m.photo='../'+m.photo;
   WA_PHONE=m.phone;if(m.reg)REG_URL=m.reg;PM=m;PID=pid.toLowerCase();EVS=arr(m.ev);renderEv();loadGoing();REC=Array.isArray(m.rec)?m.rec:[];renderRec();
   const me=$('me');me.className='me';
   if(m.photo){const h=document.querySelector('header');h.classList.add('wp');const im=document.createElement('img');im.className='hph';im.src=m.photo;im.alt=m.name;h.appendChild(im)}
-  me.innerHTML=`<div><small>С вами в Atomy</small><b>${esc(m.name)}</b>${m.about?`<span class="ab">${esc(m.about)}</span>`:''}<a href="${waLink('Здравствуйте, '+(m.fname||fnm(m.name))+'! Пишу из каталога Atomy.')}" target="_blank" rel="noopener">Написать</a>${(arr(m.bio).length||arr(m.ach||m.achievements).length||arr(m.vid||m.videos).length)?`<button class="ob" id="obme">Обо мне${arr(m.ach||m.achievements).length?' · достижения':''}</button>`:''}</div>`;
+  me.innerHTML=`<div><small>С вами в Atomy</small><b>${esc(m.name)}</b>${m.about?`<span class="ab">${esc(m.about)}</span>`:''}<a href="${waLink('Здравствуйте, '+(m.fname||fnm(m.name))+'! Пишу из каталога Atomy.')}" target="_blank" rel="noopener">Написать</a>${m.office&&/^https:\/\/([a-z0-9-]+\.)*2gis\.[a-z]{2,4}\//i.test(m.office)?`<a class="of" href="${esc(m.office)}" target="_blank" rel="noopener">📍 Мой офис на карте</a>`:''}${(arr(m.bio).length||arr(m.ach||m.achievements).length||arr(m.vid||m.videos).length)?`<button class="ob" id="obme">Обо мне${arr(m.ach||m.achievements).length?' · достижения':''}</button>`:''}</div>`;
   if($('obme'))$('obme').onclick=aboutMe;
   if(location.hash==='#obo')aboutMe();
   if(location.hash==='#reg')regForm();
