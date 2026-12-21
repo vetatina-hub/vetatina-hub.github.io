@@ -109,6 +109,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fresh)}
  <div class="c-atomy">
   <label for="lvl">Ваш уровень в Atomy<small>Ваше фото встанет на эту ступень в игре</small></label>
   <select id="lvl"><option value="">Не указывать</option><option>Торговый представитель</option><option>Агент</option><option>Специальный агент</option><option>Дилер</option><option>Эксклюзивный дистрибьютор</option><option>Мастер продаж</option><option>Бриллиантовый мастер</option><option>Мастер Шаронской розы</option><option>Стар мастер</option><option>Роял мастер и выше</option></select>
+  <label for="office">Ваш офис или пункт выдачи на карте<small>По желанию. Откройте место в 2ГИС → «Поделиться» → «Скопировать ссылку» и вставьте сюда. Можно просто написать адрес. Если офиса нет, оставьте пустым. Домашний адрес не пишите</small></label>
+  <input id="office" maxlength="300" placeholder="https://go.2gis.com/…">
  </div>
  <label for="reg" id="regl"></label>
  <input id="reg">
@@ -251,10 +253,11 @@ $('f').addEventListener('submit',e=>{
  if(!$('agree').checked){$('err').textContent='Отметьте согласие на обработку персональных данных';return}
  if(co==='coral'&&!$('dist').checked){$('err').textContent='Отметьте, что вы в статусе Дистрибьютор Coral Club';return}
  if(v('reg')&&!/^https?:\/\/\S+\.\S+/i.test(v('reg'))){$('err').textContent=co==='atomy'?'Ссылка для регистрации: вставьте ссылку полностью, она начинается с https:// (только номер ID не подойдёт). Если ссылки нет, оставьте поле пустым.':'Реферальная ссылка: вставьте её полностью, она начинается с https://';$('reg').focus();return}
+ if(co==='atomy'&&/https?:\/\//i.test(v('office'))&&!/https?:\/\/([a-z0-9-]+\.)*2gis\.[a-z]{2,4}\//i.test(v('office'))){$('err').textContent='Офис на карте: вставьте ссылку именно из 2ГИС или просто напишите адрес';$('office').focus();return}
  if(!codeOk){$('err').textContent='Выберите свободный адрес страницы';$('code').focus();return}
  $('err').textContent='';$('go').disabled=true;$('go').textContent='Отправляю…';
  const body={co,photo};['code','name','fname','phone','about','bio','reg','city','ev','sp','ach','vid','rshow'].forEach(k=>body[k]=v(k).trim());
- if(co==='atomy')body.lvl=v('lvl');else{body.email=v('email');body.soc=v('soc')}
+ if(co==='atomy'){body.lvl=v('lvl');body.office=v('office').trim()}else{body.email=v('email');body.soc=v('soc')}
  fetch(API+'/ap/anketa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.json()).then(d=>{
   if(!d.ok){const why={code_taken:'Этот адрес уже занят, выберите другой',code_bad:'Адрес страницы: только латинские буквы и цифры',fields:'Проверьте имя, e-mail и тексты о себе',phone:'Проверьте номер WhatsApp: напишите его с кодом страны, например +7 701 123 45 67 или +1 212 555 12 34',photo:'Добавьте фото',photo_big:'Фото слишком большое, выберите другое',often:'Слишком много попыток, попробуйте через час'};throw new Error(why[d.reason]||'')}
   if(d.tg){$('tglink').href=d.tg;$('tgbox').classList.remove('hide')}
