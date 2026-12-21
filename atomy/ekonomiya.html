@@ -142,6 +142,7 @@ h1{font-size:clamp(30px,9vw,42px);line-height:1.05;margin:14px 0 4px;font-weight
  <p class="note" id="note"></p>
 </div>
 <div class="bar" id="bar"><div class="t" id="barT">Выберите товары</div><button class="btn gold" id="next" type="button" disabled>Дальше →</button></div>
+<script>/* имя без фамилии (21.12) */function fnm(n){var w=String(n||'').trim().split(/\s+/);if(w.length<2)return w[0]||'';var S=/(ова|ева|ёва|ов|ев|ёв|ский|цкий|ская|цкая|енко|ко|ук|юк|ян|ых|их|улы|кызы|бек|баев|баева)$/i,K=/^(ким|цой|пак|ли|хан|тен|шин|тян|югай|огай|когай|пя|хегай)$/i,W=/(ина|ына|ин|ын)$/i,N=/^(марина|галина|алина|карина|полина|мадина|дина|нина|ирина|арина|регина|зарина|амина|ангелина|валентина|кристина|екатерина|василина|альбина|эльвина|элина|сабина|раушанина)$/i;return (S.test(w[0])||K.test(w[0])||(W.test(w[0])&&!N.test(w[0])))&&!S.test(w[1])&&!K.test(w[1])&&!W.test(w[1])?w[1]:w[0]}</script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -165,7 +166,7 @@ function pick(){const used=new Set();PICK=[];
   if(hit){used.add(hit.c);PICK.push([e,hit])}}
 }
 function tile(e,p){const q=Q[p.c]||0;
- return `<button type="button" class="it ${q?'on':''}" data-add="${esc(p.c)}"><span class="e">${e}</span><span class="n">${esc(p.n)}</span><span class="pr">${fmt(p.p1)}</span>${q?`<span class="q">×${q}</span><span class="mn" data-min="${esc(p.c)}" role="button" aria-label="Убрать одну">−</span>`:''}</button>`}
+ return `<button type="button" class="it ${q?'on':''}" data-add="${esc(p.c)}"><span class="e">${e}</span><span class="n">${esc(p.n)}</span><span class="pr">${fmt(p.p1)}<small style="display:block;font-size:.6em;font-weight:600;opacity:.75;letter-spacing:0">до регистрации</small></span>${q?`<span class="q">×${q}</span><span class="mn" data-min="${esc(p.c)}" role="button" aria-label="Убрать одну">−</span>`:''}</button>`}
 function draw1(){
  $('grid').innerHTML=PICK.length?PICK.map(([e,p])=>tile(e,p)).join(''):'<p class="how">Не получилось загрузить товары. Обновите страницу.</p>';
  const ex=Object.keys(Q).filter(c=>!PICK.some(([,p])=>p.c===c)).map(byC).filter(Boolean);
@@ -213,7 +214,7 @@ function year(){
 }
 function fin(){show(4);
  $('finT').innerHTML=`Ваша корзина на месяц с регистрацией дешевле на <b style="color:#86efac">${fmt(month)}</b>, а за год — на <b style="color:#86efac">${fmt(month*12)}</b>. Регистрация бесплатная, ваш партнёр поможет её пройти.`;
- if(partner&&partner.phone){const first=(partner.name||'').split(' ')[0];$('wa').hidden=false;$('waB').textContent='Зарегистрироваться бесплатно';$('waS').textContent=(first?'Партнёр '+first:'Ваш партнёр')+' поможет за 5 минут';
+ if(partner&&partner.phone){const first=fnm(partner.name);$('wa').hidden=false;$('waB').textContent='Зарегистрироваться бесплатно';$('waS').textContent=(first?'Партнёр '+first:'Ваш партнёр')+' поможет за 5 минут';
   $('wa').href='https://wa.me/'+String(partner.phone).replace(/\D/g,'')+'?text='+encodeURIComponent(`Здравствуйте${first?', '+first:''}! Я прошёл(ла) игру «Копилка выгоды»: с регистрацией моя корзина на месяц дешевле на ${fmt(month)}. Хочу зарегистрироваться бесплатно, помогите, пожалуйста.`)}
 }
 $('toCart').onclick=()=>{let cart={};try{cart=JSON.parse(localStorage.getItem('at_cart')||'{}')}catch(e){}
