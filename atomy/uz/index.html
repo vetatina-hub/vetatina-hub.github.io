@@ -178,6 +178,13 @@ body.hb .fab{bottom:calc(84px + env(safe-area-inset-bottom))}
 .vd{aspect-ratio:16/9;width:100%;border:0;border-radius:14px;margin-top:8px;background:#000}
 .consult{background:light-dark(#e5f7fd,#1d3a5c);border-radius:16px;padding:14px;margin:10px 0}
 @media (prefers-reduced-motion:reduce){.fab{transition:none}}
+.rgc{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:14px;padding:8px 12px;margin-bottom:10px}.rgc small{display:block;color:var(--mut,#667);font-size:12px}
+.rgbar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.rgbar i{display:block;height:100%;background:#12a150;border-radius:8px}
+.rgstep{font-size:13px;font-weight:700;color:#12a150;margin:6px 0 2px}
+.rgcard{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card,#fff);color:var(--ink);border-radius:16px;padding:12px 14px;margin:10px 0;font:inherit;position:relative;cursor:pointer}
+.rgcard b{font-size:17px}.rgcard .z{position:absolute;right:14px;top:12px;background:#12a150;color:#fff;font-weight:800;border-radius:20px;padding:2px 10px;font-size:13px}
+.rgcard small{display:block;margin-top:2px}.rgcard ul{margin:8px 0 0;padding-left:18px;font-size:14px}.rgcard.alt{border-style:dashed}
+.rghelp{display:block;text-align:center;margin-top:14px;color:inherit;font-size:14px}.rgchk{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -530,31 +537,51 @@ renderEv();
 if(location.hash==='#reg')setTimeout(()=>{if(!$('sheet').classList.contains('open'))regForm()},1800);
 /* Анкета «Хочу зарегистрироваться» (как у Coral, 15.12): данные видит только наставник на «Моей странице» (колокольчик) */
 function regForm(){
- const nm=PM?pName():'Наставник';
- open(`<h3>📝 Анкета для регистрации в Atomy</h3><span class="freebadge">✔ Регистрация бесплатная</span><p class="hint">${esc(nm)} позвонит вам, и вы вместе зарегистрируетесь на официальном сайте Atomy.</p>
- <div class="regf"><label class="lb" for="rName">Имя *</label><input class="inp" id="rName" autocomplete="given-name">
- <label class="lb" for="rSur">Фамилия</label><input class="inp" id="rSur" autocomplete="family-name">
- <label class="lb" for="rPhone">Телефон (WhatsApp) *</label><input class="inp" id="rPhone" type="tel" inputmode="tel" placeholder="+7 7__ ___ __ __" autocomplete="tel">
- <label class="lb" for="rCity">Город *</label><input class="inp" id="rCity" autocomplete="address-level2">
- <label class="lb" for="rTm">Когда удобно позвонить</label><input class="inp" id="rTm" placeholder="например, после 18:00">
- <input class="hp" id="rHp" tabindex="-1" autocomplete="off" aria-hidden="true">
- <div class="safe">🔒 Анкету видит только ${esc(nm)}. Мы никому не передаём ваши данные и не просим документы, ИИН или пароли. После регистрации анкета удаляется, а если регистрации не было — удаляется сама через 30 дней.</div>
- <label class="agree"><input type="checkbox" id="rOk"> Согласен(на) передать эти данные ${PM?'наставнику ('+esc(nm)+')':'наставнику'}, чтобы со мной связались</label>
- <div class="err" id="rErr"></div><button class="btn wa" id="rSend">Отправить анкету</button></div>`);
- $('rSend').onclick=async()=>{
-  const v={code:PID,name:$('rName').value.trim(),surname:$('rSur').value.trim(),phone:$('rPhone').value.trim(),city:$('rCity').value.trim(),email:'',tm:$('rTm').value.trim(),fam:'',consent:$('rOk').checked,hp:$('rHp').value};
-  const err=t=>{$('rErr').textContent=t};
-  if(!v.name||!v.city)return err('Впишите имя и город');
-  if(v.phone.replace(/\D/g,'').length<10)return err('Проверьте номер телефона');
-  if(!v.consent)return err('Отметьте галочку согласия');
-  const b=$('rSend');b.disabled=true;b.textContent='Отправляю…';err('');
-  let ok=false,why='';
-  if(PID){try{const r=await fetch(API+'/ap/reg',{method:'POST',body:JSON.stringify(v)});const d=await r.json();ok=!!d.ok;why=d.reason||''}catch(e){why='net'}}
-  if(ok){open(`<h3>✅ Анкета отправлена</h3><p>${esc(nm)} свяжется с вами${v.tm?' ('+esc(v.tm)+')':''}, и вы вместе пройдёте регистрацию.</p><a class="btn wa" href="${waLink('Здравствуйте'+(PM?', '+pName():'')+'! Я оставил(а) анкету на регистрацию в Atomy. Меня зовут '+v.name+'.')}" target="_blank" rel="noopener">Написать ${esc(nm)} в WhatsApp</a>`);return}
-  b.disabled=false;b.textContent='Отправить анкету';
-  if(why==='often')return err('Слишком много попыток. Попробуйте через час или напишите в WhatsApp.');
-  err('Нажмите кнопку ниже — анкета откроется в WhatsApp.');
-  b.outerHTML=`<a class="btn wa" target="_blank" rel="noopener" href="${waLink('Здравствуйте'+(PM?', '+pName():'')+'! Хочу зарегистрироваться в Atomy.\nИмя: '+v.name+' '+v.surname+'\nТелефон: '+v.phone+'\nГород: '+v.city+(v.tm?'\nУдобно звонить: '+v.tm:''))}">Отправить анкету в WhatsApp</a>`};
+ const nm=PM?pName():'Наставник', ph=PM&&PM.photo?`<img src="${esc(PM.photo)}" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover">`:'<i style="font-size:30px;font-style:normal">🙋</i>';
+ const S={who:'',v:{}};
+ const help=`<a class="rghelp" href="${waLink('Здравствуйте'+(PM?', '+pName():'')+'! Хочу зарегистрироваться в Atomy, помогите мне, пожалуйста.')}" target="_blank" rel="noopener">Сложно заполнить? <b>Помогите мне</b></a>`;
+ const head=(n,title)=>`<div class="rgc">${ph}<div><small>Ваш консультант</small><b>${esc(PM?PM.name:'Партнёр Atomy')}</b></div></div>
+  <div class="rgbar"><i style="width:${n*33.4}%"></i></div><p class="rgstep">Шаг ${n} из 3 · ${title}</p>`;
+ const step1=()=>{open(head(1,'Кто вы?')+`<h3>Регистрация в Atomy — бесплатно</h3><p class="hint">Без взносов и обязательных покупок. Платите только за товары, которые сами закажете.</p>
+  <button class="rgcard" data-w="Клиент"><b>🛍️ Клиент</b><span class="z">0 сум</span><small>Покупаю для себя и семьи</small><ul><li>Цены для участников на весь каталог</li><li>Акции и подарки</li><li>${esc(nm)} ответит на вопросы о товарах</li></ul></button>
+  <button class="rgcard" data-w="Партнёр"><b>🤝 Партнёр</b><span class="z">0 сум</span><small>Покупаю и советую</small><ul><li>Цены, как у клиента</li><li>Бонусы по маркетинг-плану Atomy</li><li>${esc(nm)} поможет на старте — вы не одни</li></ul></button>
+  <button class="rgcard alt" data-w="Пусть меня зарегистрируют"><b>🙌 Не хочу разбираться сам(а)</b><small>${esc(nm)} зарегистрирует вас и пришлёт логин и пароль</small></button>
+  <p class="hint">Доход в Atomy зависит от ваших действий и не гарантируется.</p>${help}`);
+  document.querySelectorAll('.rgcard').forEach(c=>c.onclick=()=>{S.who=c.dataset.w;step2()})};
+ const f=(id,lb,ex='')=>`<label class="lb" for="${id}">${lb}</label><input class="inp" id="${id}" value="${esc(S.v[id]||'')}" ${ex}>`;
+ const step2=()=>{open(head(2,'Данные')+`<h3>Данные для регистрации</h3><p class="hint">Atomy регистрирует по настоящим данным, как в паспорте.</p><div class="regf">
+  ${f('rSur','Фамилия *','autocomplete="family-name"')}${f('rName','Имя *','autocomplete="given-name"')}${f('rMid','Отчество','autocomplete="additional-name"')}
+  <label class="lb">Пол</label><div class="opt" id="rSex">${['Женский','Мужской'].map(x=>`<button type="button" class="${S.v.sex===x?'on':''}">${x}</button>`).join('')}</div>
+  ${f('rBd','Дата рождения *','type="date"')}<p class="hint" style="margin:2px 0 0">Нужна Atomy: регистрация с 18 лет.</p>
+  ${f('rPhone','Мобильный телефон *','type="tel" inputmode="tel" placeholder="+998 __ ___ __ __" autocomplete="tel"')}
+  ${f('rCity','Город *','autocomplete="address-level2"')}${f('rMail','Электронная почта','type="email" autocomplete="email"')}
+  <label class="lb">Куда прислать логин и пароль *</label><div class="opt" id="rWhere">${['WhatsApp','Telegram','Позвонить'].map(x=>`<button type="button" class="${S.v.where===x?'on':''}">${x}</button>`).join('')}</div>
+  <div class="err" id="rErr"></div>
+  <div style="display:flex;gap:8px"><button class="btn" id="rBack" style="flex:1;background:var(--bg);color:var(--ink);border:2px solid var(--line)">Назад</button><button class="btn wa" id="rNext" style="flex:2">Дальше</button></div></div>${help}`);
+  const pick=(id,key)=>$(id).onclick=e=>{if(e.target.tagName!=='BUTTON')return;S.v[key]=e.target.textContent;[...$(id).children].forEach(x=>x.classList.toggle('on',x===e.target))};
+  pick('rSex','sex');pick('rWhere','where');
+  $('rBack').onclick=step1;
+  $('rNext').onclick=()=>{['rSur','rName','rMid','rBd','rPhone','rCity','rMail'].forEach(k=>S.v[k]=$(k).value.trim());
+   const v=S.v,err=x=>$('rErr').textContent=x;
+   if(!v.rSur||!v.rName)return err('Впишите фамилию и имя');
+   if(!v.rBd)return err('Укажите дату рождения');
+   const age=(Date.now()-new Date(v.rBd))/31557600000;if(!(age>=18))return err('Регистрация в Atomy — с 18 лет');
+   if(v.rPhone.replace(/\D/g,'').length<10)return err('Проверьте номер телефона');
+   if(!v.rCity)return err('Впишите город');
+   if(!v.where)return err('Выберите, куда прислать логин и пароль');
+   step3()}};
+ const step3=()=>{const v=S.v,bd=v.rBd.split('-').reverse().join('.');
+  const txt='Здравствуйте'+(PM?', '+pName():'')+'! Хочу зарегистрироваться в Atomy.\nКак: '+S.who+'\nФИО: '+[v.rSur,v.rName,v.rMid].filter(Boolean).join(' ')+(v.sex?'\nПол: '+v.sex:'')+'\nДата рождения: '+bd+'\nТелефон: '+v.rPhone+'\nГород: '+v.rCity+(v.rMail?'\nПочта: '+v.rMail:'')+'\nЛогин и пароль прислать: '+v.where;
+  open(head(3,'Проверьте')+`<h3>Всё верно?</h3><div class="rgchk">${esc(txt.split('\n').slice(1).join('\n')).replace(/\n/g,'<br>')}</div><div class="regf">
+  <div class="safe">🔒 Анкета уходит прямо в мессенджер вашему консультанту. Мы её не храним. Паспорт, ИИН и пароли мы не просим.</div>
+  <label class="agree"><input type="checkbox" id="rOk"> Согласен(на) передать эти данные консультанту (${esc(PM?PM.name:nm)}) для регистрации в Atomy</label>
+  <div class="err" id="rErr"></div>
+  <div style="display:flex;gap:8px"><button class="btn" id="rBack" style="flex:1;background:var(--bg);color:var(--ink);border:2px solid var(--line)">Назад</button><button class="btn wa" id="rSend" style="flex:2">Отправить анкету</button></div></div>`);
+  $('rBack').onclick=step2;
+  $('rSend').onclick=()=>{if(!$('rOk').checked){$('rErr').textContent='Отметьте галочку согласия';return}
+   if(PID)fetch(API+'/ap/reg',{method:'POST',body:JSON.stringify({code:PID,name:v.rName,surname:v.rSur,phone:v.rPhone,city:v.rCity,email:'',tm:'',fam:'',consent:true,hp:''})}).catch(()=>{});
+   if(typeof ruSend==='function')ruSend(txt);else{const u=waLink(txt);if(u)window.open(u,'_blank','noopener')}}};
+ step1();
 }
 /* «Советует …»: до 8 любимых товаров партнёра с его словами («Моя страница» → бот) */
 let REC=[];
