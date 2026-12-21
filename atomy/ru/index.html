@@ -418,7 +418,7 @@ Promise.all([1,2,3].map(i=>fetch('imgs_'+i+'.json').then(r=>r.ok?r.json():{}).th
 const API='https://worker-production-f06e697d.up.railway.app', SUP='77781436982';
 let PM=null, PID='', GOING={};
 const arr=x=>Array.isArray(x)?x.filter(Boolean):String(x||'').split('\n').map(s=>s.trim()).filter(Boolean);
-const pName=()=>PM?fnm(PM.name):'';
+const pName=()=>PM?(PM.fname||fnm(PM.name)):'';
 function openReg(){
  const show=REG_URL&&(!PM||PM.rshow!=='no');
  open(`<h3>Регистрация в Atomy</h3><p><span class="freebadge">✔ Регистрация бесплатная</span><br>Нет стартовых пакетов, нет взносов, нет планов. С регистрацией вы покупаете по цене для участников и получаете баллы PV.</p>
@@ -571,7 +571,7 @@ function renderRec(){
   WA_PHONE=m.phone;if(m.reg)REG_URL=m.reg;PM=m;PID=pid.toLowerCase();EVS=arr(m.ev);renderEv();loadGoing();REC=Array.isArray(m.rec)?m.rec:[];renderRec();
   const me=$('me');me.className='me';
   if(m.photo){const h=document.querySelector('header');h.classList.add('wp');const im=document.createElement('img');im.className='hph';im.src=m.photo;im.alt=m.name;h.appendChild(im)}
-  me.innerHTML=`<div><small>С вами в Atomy</small><b>${esc(m.name)}</b>${m.about?`<span class="ab">${esc(m.about)}</span>`:''}<a href="${waLink('Здравствуйте, '+fnm(m.name)+'! Пишу из каталога Atomy.')}" target="_blank" rel="noopener">Написать</a>${(arr(m.bio).length||arr(m.ach||m.achievements).length||arr(m.vid||m.videos).length)?`<button class="ob" id="obme">Обо мне${arr(m.ach||m.achievements).length?' · достижения':''}</button>`:''}</div>`;
+  me.innerHTML=`<div><small>С вами в Atomy</small><b>${esc(m.name)}</b>${m.about?`<span class="ab">${esc(m.about)}</span>`:''}<a href="${waLink('Здравствуйте, '+(m.fname||fnm(m.name))+'! Пишу из каталога Atomy.')}" target="_blank" rel="noopener">Написать</a>${(arr(m.bio).length||arr(m.ach||m.achievements).length||arr(m.vid||m.videos).length)?`<button class="ob" id="obme">Обо мне${arr(m.ach||m.achievements).length?' · достижения':''}</button>`:''}</div>`;
   if($('obme'))$('obme').onclick=aboutMe;
   if(location.hash==='#obo')aboutMe();
   if(location.hash==='#reg')regForm();
