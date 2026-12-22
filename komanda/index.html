@@ -45,7 +45,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fresh)}
 <body>
 <header>
  <div class="who"><img src="https://moypartner.com/atomy/p/venera.jpg" alt="Венера Татина"><h1>Личная страница для моей команды</h1></div>
- <p>Здравствуйте! Я Венера Татина. Вы уже в моей команде Atomy, поэтому для вас личная страница бесплатно. Заполните анкету, и я её подключу.</p>
+ <p>Здравствуйте! Я Венера Татина. Вы уже в моей команде Atomy, поэтому подключение и первый месяц для вас бесплатно. Заполните анкету, и страница включится сразу.</p>
 </header>
 <main>
 <form id="f" novalidate>
@@ -58,6 +58,20 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fresh)}
   <li>Помощника «Мои клиенты» и простой инструктаж</li>
  </ul>
  <p class="hint">Доход в Atomy зависит от ваших действий и не гарантируется.</p>
+</section>
+
+<section>
+ <h2>Сколько это стоит</h2>
+ <ul>
+  <li><b>Подключение: 0 ₸</b></li>
+  <li><b>Первый месяц: 0 ₸</b></li>
+ </ul>
+ <p>Через месяц вы решаете сами. Если страница вам помогает и вы готовы идти дальше, выберете один из двух вариантов:</p>
+ <ul>
+  <li><b>Только каталог, 2 990 ₸ в месяц.</b> Всё, что написано выше, и мини-курс «Первые шаги»</li>
+  <li><b>Каталог + продвижение, всё вместе, 4 990 ₸ в месяц.</b> Каталог уже входит. Добавятся готовые посты и видео с вашим именем, ассистент для клиентов и подбор ухода по фото. Сейчас готовим</li>
+ </ul>
+ <p class="hint">Если не захотите продолжать, платить ничего не нужно. Страница встанет на паузу, всё заполненное сохранится.</p>
 </section>
 
 <section>
@@ -94,11 +108,12 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fresh)}
 </form>
 
 <section id="done" hidden>
- <h2>Анкета получена 🌿</h2>
- <p><b>Остался один шаг:</b> нажмите кнопку и отправьте мне сообщение, чтобы я знала, что вы готовы.</p>
+ <h2 id="dh">Анкета получена 🌿</h2>
+ <div id="onbox" hidden><p id="ont"></p><a class="cta" id="mylink" target="_blank" rel="noopener">Открыть мою страницу</a></div>
+ <p id="step"><b>Остался один шаг:</b> нажмите кнопку и отправьте мне сообщение, чтобы я знала, что вы готовы.</p>
  <a class="cta wa" id="wa" target="_blank" rel="noopener">Отправить Венере в WhatsApp</a>
- <div id="tgbox" hidden><p>Подключите Telegram, туда придут ссылки на вашу страницу.</p><a class="cta tg" id="tg" target="_blank" rel="noopener">Подключить Telegram</a></div>
- <p class="hint">Я включу вашу страницу и пришлю ссылки.</p>
+ <div id="tgbox" hidden><p>Подключите Telegram, туда сразу придут все ваши ссылки: страница, «Мои клиенты» и инструктаж.</p><a class="cta tg" id="tg" target="_blank" rel="noopener">Подключить Telegram</a></div>
+ <p class="hint" id="last">Я включу вашу страницу и пришлю ссылки.</p>
 </section>
 </main>
 <script>
@@ -153,6 +168,7 @@ $('f').onsubmit=async e=>{
   const d=await r.json();
   if(!d.ok){const w={code_taken:'Этот адрес уже занят, впишите другой',code_bad:'Адрес страницы: только латинские буквы и цифры',phone:'Проверьте номер WhatsApp, напишите его с кодом страны',photo:'Добавьте фото ещё раз',photo_big:'Фото слишком большое, выберите другое',often:'Слишком много попыток, попробуйте через час'};throw new Error(w[d.reason]||'')}
   $('wa').href=wa(letter());if(d.tg){$('tg').href=d.tg;$('tgbox').hidden=false}
+  if(d.on){$('dh').textContent='Ваша страница готова 🌿';$('ont').textContent='Она уже работает, бесплатно до '+d.until+'.';$('mylink').href=d.link;$('onbox').hidden=false;$('step').textContent='Напишите мне, чтобы мы были на связи:';$('last').textContent='Если что-то не получится, напишите мне, помогу.'}
   $('f').hidden=true;$('done').hidden=false;scrollTo(0,0);
  }catch(x){$('go').disabled=false;$('go').textContent='Отправить анкету';
   $('err').textContent=x instanceof TypeError||x instanceof SyntaxError||!x.message?'Не получилось отправить. Проверьте интернет и нажмите ещё раз.':x.message}
