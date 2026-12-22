@@ -330,7 +330,8 @@ function drawNav(d){
  const e=encodeURIComponent,c=d.uz?'&c=uz':d.ru?'&c=ru':'',kurs='kurs' in d?d.kurs:d.active;
  const row=(u,i,t,s,k)=>`<a class="nv ${k||''}" href="${esc(u)}" target="_blank" rel="noopener"><i>${i}</i><span><b>${t}</b><small>${s}</small></span></a>`;
  $('nOpen').href=d.page;
- $('nList').innerHTML=(kurs?row(`../atomy/kurs/?p=${e(P)}${c}#k=${e(K)}`,'🎓','Обучение','5 коротких уроков, по одному в день','sun')
+ $('nList').innerHTML=(Date.now()<Date.parse('2027-01-14')?row('../atomy/otkrytka/#p='+e(P)+'&n='+e(d.fname||d.fname_auto||d.name||''),'🎄','Новогодняя открытка','С вашим фото и именем'):'')
+  +(kurs?row(`../atomy/kurs/?p=${e(P)}${c}#k=${e(K)}`,'🎓','Обучение','5 коротких уроков, по одному в день','sun')
    :'<div class="nv off"><i>🎓</i><span><b>Обучение</b><small>Откроется сразу после оплаты</small></span></div>')
   +row('../atomy/klienty/?p='+e(P),'📲','Мои клиенты','Кому написать сегодня')
   +(d.uz?row('../atomy/uz/biznes.html?p='+e(P),'💼','Бизнес с Atomy','Уровни и шаги в сумах')+row('../atomy/uz/platforma.html?p='+e(P),'🎮','Игра «Построй свою платформу»','Для новых людей, в сумах'):'')
