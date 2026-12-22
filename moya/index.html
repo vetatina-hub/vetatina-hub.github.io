@@ -73,6 +73,11 @@ body.ringing header{padding-top:68px}
 .fd span{flex:1}.fd i{font-style:normal;font-weight:800;color:var(--fresh);font-size:20px}
 .fd:disabled{opacity:.5;cursor:default}
 </style>
+<style>
+.hn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.hn b{display:block;font-size:30px;line-height:1.2}.hn span{font-size:14px}
+.hb{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;margin-top:14px;text-align:center;font-size:12px}
+.hb i{display:block;background:#00a0d8;border-radius:6px 6px 2px 2px;margin:3px 0}
+</style>
 </head>
 <body>
 <header>
@@ -82,6 +87,12 @@ body.ringing header{padding-top:68px}
 <main>
 <div id="bad" class="hide"><section><h2>Ссылка не подходит</h2><p>Откройте «Моя страница» по своей ссылке из WhatsApp. Если ссылка потерялась, напишите в поддержку, вам пришлют новую.</p><a id="sup1" target="_blank" rel="noopener">Написать в поддержку</a></section></div>
 <div id="app" class="hide">
+<section id="hitBox" class="hide">
+ <h2>👀 Заходы на мою страницу</h2>
+ <div class="hn"><div><b id="h1"></b><span>сегодня</span></div><div><b id="h7"></b><span>за 7 дней</span></div><div><b id="h30"></b><span>за 30 дней</span></div></div>
+ <div class="hb" id="hDays"></div>
+ <p class="hint" style="margin:10px 0 0">Один телефон считается один раз в день. Считаем с 22 декабря 2026 года.</p>
+</section>
 <section id="regBox" class="hide">
  <h2>🔔 Ждут регистрации <span id="regN"></span></h2>
  <p class="hint" style="margin:0">Эти люди оставили анкету на вашей витрине. Позвоните и зарегистрируйте их на официальном сайте <b>вместе</b> — <span id="regHow">по вашей реферальной ссылке</span>, код из СМС придёт человеку. После регистрации нажмите «✅ Зарегистрировал(а)». Анкеты видите только вы; без регистрации они удаляются сами через 90 дней.</p>
@@ -301,6 +312,8 @@ document.addEventListener('input',e=>{const t=e.target.closest('[data-rct]');if(
 function load(d){
  D=d;MAX=d.max||MAX;document.body.className=d.co;
  G=d.reg||[];drawReg();
+ {const h=d.hits;$('hitBox').classList.toggle('hide',!h);if(h){$('h1').textContent=h.today;$('h7').textContent=h.d7;$('h30').textContent=h.d30;
+  const mx=Math.max(1,...h.days.map(x=>x[1]));$('hDays').innerHTML=h.days.map(([t,n])=>`<div>${+n}<i style="height:${4+Math.round(n/mx*60)}px"></i>${esc(t)}</div>`).join('')}}
  R=d.rev||[];$('revBox').classList.toggle('hide',d.co!=='coral');drawRev();
  REC=(d.rec||[]).map(x=>({c:x.c,t:x.t||''}));$('recBox').classList.toggle('hide',d.co!=='atomy');$('rcName').textContent=d.name;
  if(d.co==='atomy'){drawRec();if(REC.length)catLoad()}
