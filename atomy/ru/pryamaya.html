@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Россия · Каталог Atomy</title>
+<meta property="og:title" content="Каталог Atomy · Россия · цены в рублях">
+<meta property="og:description" content="Корейская продукция для здоровья, красоты и дома. Выберите товары, сложите в корзину и закажите. Регистрация в Atomy бесплатная.">
+<meta property="og:image" content="https://moypartner.com/atomy/og-katalog.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Мобильный каталог корейской продукции Atomy в фирменном голубом стиле. Группы товаров кнопками, карточки с фото и двумя ценами, поиск, избранное и корзина-калькулятор, которая показывает экономию с регистрацией и сколько осталось до бесплатной доставки. Похоже на витрину интернет-магазина на телефоне.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f8f9fb,#0c1828);--card:light-dark(#fff,#14253b);--ink:light-dark(#222,#e4eefa);--mut:light-dark(#777,#a3b6cf);
+--leaf:#0087b8;--fresh:#00b6f0;--sun:#f5b82e;--line:light-dark(#e6eaf0,#25405f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+button{font:inherit;cursor:pointer}
+header{position:relative;background:var(--fresh);color:#fff;padding:28px 18px 70px;overflow:hidden}
+header h1{font-size:clamp(32px,9vw,48px);line-height:1.05;margin:0 0 8px;font-weight:800;position:relative}
+header p{margin:0;max-width:30ch;color:#fff;position:relative}
+header svg{position:absolute;right:-30px;top:-10px;width:230px;opacity:.95}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.search{margin-top:-30px;position:relative}
+.search input{width:100%;font-size:16px;padding:15px 18px 15px 46px;border-radius:30px;border:2px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 6px 18px #00b6f026}
+.search input:focus{outline:3px solid var(--fresh)}
+.search span{position:absolute;left:17px;top:50%;transform:translateY(-50%);line-height:1;font-size:18px;color:var(--mut);pointer-events:none}
+.search input{padding-right:96px}
+.search button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;border-radius:24px;background:var(--fresh);color:#fff;font:800 15px inherit;font-family:inherit;padding:10px 14px;min-height:40px;cursor:pointer}
+h2{font-size:20px;margin:26px 0 12px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cat{border:0;border-radius:18px;padding:16px 14px;text-align:left;min-height:84px;color:#fff;font-weight:700;position:relative;overflow:hidden}
+.cat small{display:block;font-weight:600;opacity:.85;font-size:13px;margin-top:4px}
+.cat[aria-pressed=true]{outline:3px solid var(--sun);outline-offset:2px}
+.cat .lf{position:absolute;right:-12px;bottom:-14px;width:60px;opacity:.35}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.p{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;position:relative}
+.p img{width:100%;aspect-ratio:1;object-fit:cover;background:#fff;display:block}
+.p .b{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.p h3{font-size:15px;line-height:1.25;margin:0;flex:1}
+.pr{font-size:13px;color:var(--mut)}.pr s{opacity:.8}
+.pm{font-weight:800;color:var(--leaf);font-size:17px}
+:root:not([data-theme=light]) .pm{color:light-dark(var(--leaf),var(--fresh))}
+.note{position:absolute;left:8px;top:8px;background:var(--sun);color:#3a2a00;font-size:12px;font-weight:700;padding:3px 8px;border-radius:10px}
+.note.kr{background:#cd2e3a;color:#fff}
+.me{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px 14px;margin:-34px 0 14px;position:relative;box-shadow:0 6px 18px #00b6f026}
+.me img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--sun)}
+.me b{display:block;font-size:18px;line-height:1.2}.me small{color:var(--mut);font-size:13px}
+.me a{display:inline-block;margin-top:6px;background:#25d366;color:#06351a;font-weight:800;text-decoration:none;border-radius:12px;padding:8px 12px;font-size:14px}
+.me+.search{margin-top:0}
+.me a.of{margin-left:6px;background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:6px 12px}
+.me .ob{margin:6px 0 0 6px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;border-radius:12px;padding:6px 12px;font-size:14px;min-height:36px}
+.me .ab{display:block;font-size:14px;color:var(--mut);line-height:1.35;margin-top:2px}
+.sw{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--bg);padding:10px 0;margin-top:4px}
+.sw a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:16px;font-weight:800;text-decoration:none;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+.sw a.on{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.co{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:14px}
+.co h2{margin:0 0 4px;font-size:20px}.co>p{margin:0;color:var(--mut);font-size:15px}
+.cof{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.cof div{position:relative;overflow:hidden;border-radius:18px;padding:14px 12px 12px;color:#fff;background:linear-gradient(135deg,#00b6f0,#0087b8);box-shadow:0 6px 16px #0087b833;min-height:104px}
+.cof div:nth-child(2){background:linear-gradient(135deg,#0a9fd6,#0b5f97)}
+.cof div:nth-child(3){background:linear-gradient(135deg,#ffcf4a,#f0a10f);color:#3a2a00;box-shadow:0 6px 16px #f0a10f40}
+.cof div:nth-child(4){background:linear-gradient(135deg,#1fc1c9,#0a87a8)}
+.cof div::after{content:"";position:absolute;right:-26px;bottom:-26px;width:84px;height:84px;border-radius:50%;background:#ffffff26}
+.cof i{position:absolute;right:10px;top:10px;font-style:normal;font-size:24px;line-height:1}
+.cof b{display:block;font-size:30px;font-weight:800;line-height:1.05;margin-top:16px;position:relative}
+.cof span{display:block;font-size:13px;line-height:1.3;opacity:.95;position:relative;font-weight:600}
+.co2{display:block;width:100%;margin-top:12px;padding:14px 14px 12px;border:0;border-radius:20px;color:#fff;text-align:left;font-family:inherit;cursor:pointer;background:linear-gradient(135deg,#00b6f0,#0a5fa8);box-shadow:0 8px 20px #0087b840}
+.co2 .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.co2 .h b{font-size:19px}.co2 .h em{font-style:normal;font-weight:800;font-size:13px;opacity:.95;white-space:nowrap}
+.co2 .s{display:block;font-size:13.5px;opacity:.92;margin-top:1px}
+.co2 .n{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.co2 .n div{background:#ffffff26;border-radius:12px;padding:6px 4px;text-align:center;line-height:1.15}
+.co2 .n i{display:block;font-style:normal;font-size:16px}.co2 .n b{display:block;font-size:15px;margin-top:2px}.co2 .n small{display:block;font-size:10.5px;opacity:.92}
+.co1{display:flex;gap:12px;align-items:center;width:100%;margin-top:12px;padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:left;font-family:inherit;cursor:pointer}
+.co1 i{font-style:normal;font-size:26px;flex:none}.co1 div{flex:1}.co1 b{display:block;font-size:16px}.co1 span{display:block;font-size:13px;color:var(--mut)}.co1 em{font-style:normal;font-weight:800;font-size:13px;color:light-dark(#0087b8,#00b6f0);white-space:nowrap}
+.cob{width:100%;min-height:48px;border:2px solid #00b6f0;background:transparent;color:light-dark(#0087b8,#00b6f0);border-radius:16px;font-weight:800;font-size:16px;font-family:inherit;cursor:pointer}
+.codlg{border:0;padding:0;width:min(760px,100%);max-width:100%;max-height:92vh;margin:auto auto 0;border-radius:24px 24px 0 0;background:var(--card);color:var(--ink)}
+.codlg::backdrop{background:#0008}
+.codlg .in{padding:18px 18px 28px;position:relative}
+.codlg h2{margin:0 40px 8px 0;font-size:22px}.codlg h3{margin:16px 0 6px;font-size:18px}
+.cox{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:24px;cursor:pointer}
+.cocmp{display:grid;gap:10px;margin:10px 0}.cocmp div{background:var(--bg);border-radius:16px;padding:12px}.cocmp p{margin:4px 0 0;font-size:14px}.cocmp .hl{background:#00b6f0;color:#fff}
+.hph{display:none;position:absolute;right:14px;top:18px;width:clamp(116px,34vw,170px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 8px 22px #0003}
+header.wp .hph{display:block}header.wp svg{display:none}
+header.wp h1,header.wp p{margin-right:clamp(126px,37vw,184px)}header.wp{min-height:220px}
+.krbox{background:light-dark(#fdecee,#3a1d24);border-radius:14px;padding:12px 14px;margin:12px 0}
+.fav{position:absolute;right:6px;top:6px;width:40px;height:40px;border-radius:50%;border:0;background:#ffffffd9;font-size:20px;color:#c2185b}
+.add{margin-top:6px;border:0;border-radius:12px;background:var(--fresh);color:#fff;font-weight:800;padding:10px;min-height:44px}
+.add.on{background:var(--leaf);color:#fff}
+.soon{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:22px;text-align:center;color:var(--mut)}
+/* 18.12: бизнес и игра Юли — только её команде (body.ybiz), остальным игра «Копилка выгоды» */
+body:not(.ybiz) .yb{display:none!important}body.ybiz .nb{display:none!important}
+/* «Советует …» — любимые товары партнёра (17.12) */
+.rec{margin:0 0 18px}.rec h2{margin:0 0 2px}
+.rec .sub{color:var(--mut);font-size:14px;margin:0 0 10px}
+.recrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 10px}
+.recrow>.p{flex:0 0 min(46%,210px);scroll-snap-align:start}
+.rq{font-size:13px;line-height:1.35;color:light-dark(#7a4b00,#f5d48a);background:light-dark(#fff8e6,#3a2e10);border-radius:10px;padding:6px 8px;margin-bottom:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--leaf);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #0003;transform:translateY(110%);transition:transform .25s}
+.bar.show{transform:none}
+.bar .in{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.bar .t{flex:1;font-size:14px;line-height:1.3}.bar b{font-size:17px}
+.bar button{border:0;border-radius:14px;background:var(--sun);color:#3a2a00;font-weight:800;padding:12px 16px;min-height:44px}
+.sheet{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:30}
+.sheet.open{display:flex}
+.sh{background:var(--card);width:100%;max-width:760px;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 18px 28px}
+.sh .x{float:right;border:0;background:var(--bg);border-radius:50%;width:44px;height:44px;font-size:20px;color:var(--ink)}
+.sh img{width:min(260px,70%);display:block;margin:6px auto 10px;border-radius:16px}
+.sh h3{font-size:22px;line-height:1.2;margin:0 0 8px}
+.sh h4{font-size:15px;margin:14px 0 2px;color:light-dark(var(--leaf),var(--fresh))}.sh p{margin:0 0 6px}
+.has{position:absolute;left:8px;bottom:8px;background:#ffffffe0;color:var(--leaf);font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px}
+.biz{display:flex;flex-direction:column;gap:4px;margin-top:14px;padding:16px 18px;border-radius:20px;background:var(--sun);color:#3a2a00;text-decoration:none}
+.biz b{font-size:20px}.biz span{font-size:14px}
+.plat{display:flex;flex-direction:column;gap:4px;margin-top:10px;padding:16px 18px;border-radius:20px;background:linear-gradient(135deg,#0a4fa3,#00b6f0);color:#fff;text-decoration:none}
+.plat b{font-size:20px}.plat span{font-size:14px;opacity:.95}
+.free0{display:flex;gap:12px;align-items:center;margin:12px 0 14px;padding:14px 16px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#12a150,#2fd27a);box-shadow:0 8px 20px #12a15045;cursor:pointer;border:0;width:100%;text-align:left;font-family:inherit}
+.free0 i{font-style:normal;font-size:30px;flex:none}.free0 b{display:block;font-size:19px;line-height:1.2}.free0 span{display:block;font-size:13.5px;opacity:.95;margin-top:2px}
+.freebadge{display:inline-block;background:#12a150;color:#fff;font-weight:800;font-size:12.5px;border-radius:20px;padding:3px 10px;margin-bottom:6px}
+.freereg{margin-top:10px;padding:16px 18px;border-radius:20px;background:var(--card);border:2px dashed var(--fresh)}
+.freereg b{font-size:18px;display:block}.freereg p{margin:4px 0 10px;font-size:14.5px}
+.freereg button{width:100%;border:0;border-radius:16px;padding:13px;font-weight:800;font-size:16px;background:var(--fresh);color:#fff;min-height:48px;font-family:inherit;cursor:pointer}
+.regf label.lb{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}.regf .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.regf .safe{margin-top:12px;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:13.5px}.regf .agree{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:14px}.regf .err{color:#b42318;font-weight:700;min-height:20px;margin-top:6px}
+.gm{display:flex;align-items:center;gap:12px;margin-top:12px;padding:14px 16px;border-radius:20px;background:linear-gradient(90deg,#2e9e6a,#00b6f0);color:#fff;text-decoration:none;font-weight:800;font-size:17px;line-height:1.25}.gm i{font-style:normal;font-size:30px}.gm span{display:block;font-weight:600;font-size:13px;opacity:.95}
+.sets{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -16px;padding-inline:16px}
+.set{flex:0 0 min(78%,300px);scroll-snap-align:start;border:0;border-radius:20px;padding:14px;text-align:left;color:#fff;display:flex;flex-direction:column;gap:8px;min-height:44px}
+.set .ph{display:flex;gap:6px}.set .ph img{width:33%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#fff}
+.set b{font-size:18px;line-height:1.2}.set .pp{font-weight:800;font-size:17px}.set small{opacity:.9;font-size:13px}
+.off{display:inline-block;background:var(--sun);color:#3a2a00;font-size:12px;font-weight:800;padding:2px 8px;border-radius:10px;align-self:flex-start}
+.it{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.it img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;background:#fff}
+.it p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.save{background:var(--bg);border-radius:14px;padding:12px 14px;margin:12px 0}
+.save b{color:var(--leaf)}
+.prog{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.prog i{display:block;height:100%;background:var(--fresh);border-radius:6px}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:14px;font-weight:800;margin-top:10px;min-height:48px;text-align:center;text-decoration:none}
+.wa{background:#25d366;color:#06351a}.reg{background:var(--sun);color:#3a2a00}
+.line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.q{display:flex;align-items:center;gap:6px}.q button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.hint{font-size:13px;color:var(--mut)}
+.pv{display:inline-block;align-self:flex-start;background:light-dark(#e5f7fd,#1d3a5c);color:light-dark(#0087b8,#8fd0ff);font-size:12px;font-weight:800;padding:2px 8px;border-radius:10px;border:0;font-family:inherit;cursor:pointer}
+.ec{align-self:flex-start;background:#12a150;color:#fff;font-size:12.5px;font-weight:800;padding:2px 8px;border-radius:10px}
+.gm{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:14px 16px;border-radius:20px;color:#fff;text-decoration:none;background:radial-gradient(1.5px 1.5px at 18% 30%,#fff,transparent),radial-gradient(1px 1px at 72% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 44% 78%,#fff,transparent),linear-gradient(135deg,#061237,#14327f 60%,#0e7490);border:2px solid #f3cd6a;box-shadow:0 8px 20px #06123755}
+.gm i{font-style:normal;font-size:32px;flex:none}.gm div{flex:1}.gm b{display:block;font-size:18px;color:#fde68a;line-height:1.2}.gm span{display:block;font-size:13px;opacity:.95;margin-top:2px}
+.gm em{font-style:normal;font-weight:800;font-size:14px;background:#f3cd6a;color:#061237;border-radius:14px;padding:7px 12px;flex:none}
+.svc{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 10px;padding:14px 16px;border-radius:20px;border:2px solid #12a150;background:light-dark(#effbf4,#123826);color:var(--ink);text-align:left;font-family:inherit;cursor:pointer}
+.svc i{font-style:normal;font-size:30px;flex:none}.svc div{flex:1}.svc b{display:block;font-size:17px;line-height:1.2}.svc span{display:block;font-size:13px;color:var(--mut);margin-top:2px}.svc em{font-style:normal;font-weight:800;font-size:20px;color:#12a150}
+.svr{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}.svr .si{font-size:22px;flex:none;width:28px;text-align:center}.svr .sn{flex:1;min-width:0}.svr .sn b{display:block;font-size:14px;line-height:1.2}.svr .sn small{font-size:12px;color:var(--mut)}
+.svr.on .sn small{color:#12a150;font-weight:800}.sq{display:flex;align-items:center;gap:4px;flex:none}.sq span{width:74px;text-align:center;font-size:12.5px;font-weight:800}.sq button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;font-weight:800;cursor:pointer}
+.svtop{position:sticky;top:-2px;z-index:2;background:#12a150;color:#fff;border-radius:14px;padding:10px 12px;font-size:15px;text-align:center;margin:8px 0;box-shadow:0 4px 12px #12a15040}.svtop b{font-size:19px}
+.svt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 8px}.svt div{background:var(--bg);border-radius:14px;padding:10px;text-align:center}.svt small{display:block;font-size:12.5px;color:var(--mut)}.svt b{font-size:18px}
+.svt .y{grid-column:1/-1;background:#12a150;color:#fff}.svt .y small{color:#fff;opacity:.9}.svt .y b{font-size:26px}
+.faq{margin-top:18px}.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.faq summary{font-weight:800;font-size:15.5px;cursor:pointer}.faq p{margin:8px 0 0;font-size:14.5px}
+footer{font-size:13px;color:var(--mut);padding:28px 16px;text-align:center}
+@media (prefers-reduced-motion:reduce){.bar{transition:none}}
+.fab{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:8;transition:bottom .25s}
+body.hb .fab{bottom:calc(84px + env(safe-area-inset-bottom))}
+.fab button{border:0;border-radius:24px;padding:11px 16px;font-weight:800;font-size:15px;box-shadow:0 6px 18px #0003;min-height:44px}
+.fab .g{background:var(--card);color:var(--ink)}.fab .c{background:#25d366;color:#06351a}
+.gd{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:12px 2px;text-decoration:none}
+.gd i{font-style:normal;font-size:24px;width:34px;text-align:center;flex:none}.gd b{display:block;font-size:16px}.gd span{font-size:13px;color:var(--mut)}
+.inp{width:100%;font:16px Manrope,sans-serif;border:2px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;background:var(--bg);color:var(--ink)}
+.opt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.opt button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:8px 12px;font-size:14px;min-height:40px}.opt button.on{border-color:var(--fresh);background:light-dark(#e5f7fd,#1d3a5c)}
+.evs{display:flex;flex-direction:column;gap:10px}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.ev b{display:block;font-size:16px;line-height:1.3}.ev .who{font-size:13px;color:var(--mut);margin-top:6px}
+.ev .go{margin-top:8px;border:2px solid var(--fresh);background:none;color:light-dark(var(--leaf),var(--fresh));font-weight:800;border-radius:14px;padding:8px 14px;min-height:40px}
+.ev .go.on{background:var(--fresh);color:#fff}
+.lnk{display:flex;gap:10px;align-items:center;margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}
+.ach{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.ach i{font-style:normal}
+.rv{background:var(--bg);border-radius:14px;padding:12px;margin-top:8px}.rv small{color:var(--mut)}
+.vd{aspect-ratio:16/9;width:100%;border:0;border-radius:14px;margin-top:8px;background:#000}
+.consult{background:light-dark(#e5f7fd,#1d3a5c);border-radius:16px;padding:14px;margin:10px 0}
+@media (prefers-reduced-motion:reduce){.fab{transition:none}}
+.rgc{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:14px;padding:8px 12px;margin-bottom:10px}.rgc small{display:block;color:var(--mut,#667);font-size:12px}
+.rgbar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.rgbar i{display:block;height:100%;background:#12a150;border-radius:8px}
+.rgstep{font-size:13px;font-weight:700;color:#12a150;margin:6px 0 2px}
+.rgcard{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card,#fff);color:var(--ink);border-radius:16px;padding:12px 14px;margin:10px 0;font:inherit;position:relative;cursor:pointer}
+.rgcard b{font-size:17px}.rgcard .z{position:absolute;right:14px;top:12px;background:#12a150;color:#fff;font-weight:800;border-radius:20px;padding:2px 10px;font-size:13px}
+.rgcard small{display:block;margin-top:2px}.rgcard ul{margin:8px 0 0;padding-left:18px;font-size:14px}.rgcard.alt{border-style:dashed}
+.rghelp{display:block;text-align:center;margin-top:14px;color:inherit;font-size:14px}.rgchk{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.5}
+</style>
+<style>#swb,.biz,#gmc,#gms{display:none!important}</style>
+<meta name="robots" content="noindex"><style>
+.rgs{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.rgs b{display:block}.rgs span{font-size:14.5px;color:var(--mut)}.rgs span b{display:inline;color:var(--ink)}
+.rgn{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--fresh);background:none;color:var(--ink);font-weight:800}.rgs.ok .rgn{background:#12a150;border-color:#12a150;color:#fff}
+.rgs.key{background:light-dark(#fff8e6,#3a2e10);border:2px solid var(--sun);border-radius:16px;padding:12px;margin:10px 0}.rgs a{color:inherit;font-weight:800}
+.rgid{font-size:18px}.rgcp{border:0;border-radius:10px;background:var(--sun);color:#3a2a00;font-weight:800;padding:8px 12px}
+</style>
+</head>
+<body>
+<header>
+ <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="140" cy="60" r="70" fill="#fff" opacity=".18"/><circle cx="170" cy="150" r="45" fill="#fff" opacity=".22"/><circle cx="80" cy="40" r="26" fill="#fff" opacity=".3"/><circle cx="105" cy="130" r="14" fill="#fff" opacity=".35"/><circle cx="60" cy="100" r="8" fill="#fff" opacity=".5"/></svg>
+ <h1>Каталог Atomy</h1>
+ <p><b>Россия · цены в рублях.</b> Корейская продукция для здоровья, красоты и дома. Посмотрите товары, посчитайте выгоду и зарегистрируйтесь на официальном сайте.</p>
+</header>
+<div class="wrap">
+ <div id="me"></div>
+ <section id="rec" class="rec" hidden></section>
+ <form class="search" id="qf" role="search" onsubmit="return false"><span>⌕</span><input id="q" type="search" enterkeyhint="search" placeholder="Найти: омега, витамин, протеин…" aria-label="Поиск по каталогу"><button type="submit" id="qgo">Найти</button></form>
+<button class="co2" type="button" onclick="document.getElementById('codlg').showModal()"><div class="h"><b>Что такое Atomy</b><em>Подробнее →</em></div><span class="s">Корейская компания с 2009 года</span><div class="n"><div><i>🌍</i><b>59</b><small>стран</small></div><div><i>👥</i><b>16+ млн</b><small>участников</small></div><div><i>🏆</i><b>№1</b><small>в Корее и Азии</small></div><div><i>📈</i><b>7-е</b><small>место в мире</small></div></div></button>
+<dialog id="codlg" class="codlg" aria-labelledby="codh" onclick="if(event.target===this)this.close()"><div class="in">
+ <button class="cox" type="button" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button>
+ <h2 id="codh">О компании Atomy</h2>
+ <p><b>Atomy — глобальный интернет-магазин</b> корейской компании. Основана в 2009 году, основатель — доктор Пак Хан Гиль.</p>
+ <p>Работает в 59 странах мира, более 16 миллионов участников. №1 в Корее и в Азии, 7-е место в мире по товарообороту.</p>
+ <h3>Абсолютное качество по абсолютной цене</h3>
+ <p>Это философия компании, на ней строится весь товарооборот. Берётся лучшее в своём сегменте — <b>премиальный класс по низкой цене</b>.</p>
+ <div class="cocmp">
+  <div><b>Обычные маркетплейсы</b><p>Много похожих товаров, качество выбираешь по отзывам и надеешься, что повезёт.</p></div>
+  <div class="hl"><b>Atomy</b><p>Товар может быть один, но лучший. Например, одна зубная щётка: с ионами золота, антибактериальная, по самой низкой цене. Поэтому покупают не глядя.</p></div>
+ </div>
+ <p>Продукция повседневного спроса: пасты, щётки, шампуни, порошки, витамины. Закончилась паста, понравилась — человек покупает снова. Поэтому повторные покупки идут сами.</p>
+</div></dialog><script>/* имя без фамилии (21.12) */function fnm(n){var w=String(n||'').trim().split(/\s+/);if(w.length<2)return w[0]||'';var S=/(ова|ева|ёва|ов|ев|ёв|ский|цкий|ская|цкая|енко|ко|ук|юк|ян|ых|их|улы|кызы|бек|баев|баева)$/i,K=/^(ким|цой|пак|ли|хан|тен|шин|тян|югай|огай|когай|пя|хегай)$/i,W=/(ина|ына|ин|ын)$/i,N=/^(марина|галина|алина|карина|полина|мадина|дина|нина|ирина|арина|регина|зарина|амина|ангелина|валентина|кристина|екатерина|василина|альбина|эльвина|элина|сабина|раушанина)$/i;return (S.test(w[0])||K.test(w[0])||(W.test(w[0])&&!N.test(w[0])))&&!S.test(w[1])&&!K.test(w[1])&&!(W.test(w[1])&&!N.test(w[1]))?w[1]:w[0]}</script>
+<script>(function(){var d=document.getElementById("codlg");if(!d||d._h)return;d._h=1;var o=d.showModal.bind(d);d.showModal=function(){o();try{history.pushState({co:1},"")}catch(e){}};d.addEventListener("close",function(){if(history.state&&history.state.co)history.back()});addEventListener("popstate",function(){if(d.open)d.close()})})();</script>
+ <button class="free0" type="button" onclick="regForm()"><i>🎉</i><div><b>Регистрация в Atomy — бесплатно</b><span>Сами, на официальном сайте atomy.ru. Подскажу каждый шаг →</span></div></button>
+ <button class="svc" type="button" data-savc><i>💰</i><div><b>Сколько вы сэкономите за год?</b><span>Отметьте, что покупаете каждый месяц, и посчитайте</span></div><em>→</em></button>
+ <a class="gm nb" id="gms" href="ekonomiya.html"><i>🏦</i><div><b>Копилка выгоды</b><span>Игра · 3 шага · 2 минуты</span></div><em>▶ Играть</em></a>
+ <a class="gm yb" id="gmc" href="platforma.html"><i>🎮</i><div><b>Построй свою платформу</b><span>Игра · 3 уровня · 3 минуты</span></div><em>▶ Играть</em></a>
+ <nav class="sw yb" aria-label="Раздел"><a class="on" aria-current="page" href="#">🛍 Товары</a><a id="swb" href="biznes.html">💼 Бизнес</a></nav>
+ <h2>Готовые наборы</h2>
+ <p class="hint" style="margin:-6px 0 10px">Не нужно разбираться во всём каталоге: выберите задачу и закажите набор целиком.</p>
+ <div class="sets" id="sets"></div>
+ <h2>Группы</h2>
+ <div class="cats" id="cats"></div>
+ <h2 id="ttl">Здоровье</h2>
+ <div id="list"></div>
+ <h2 id="evh">Акции и встречи</h2>
+ <div id="evs"></div>
+ <section class="faq" aria-labelledby="faqh"><h2 id="faqh">Частые вопросы</h2>
+  <details><summary>Можно просто покупать для себя?</summary><p>Да. Регистрация бесплатная, и вы покупаете по цене участника. Приглашать людей не обязательно.</p></details>
+  <details><summary>Нужно покупать каждый месяц?</summary><p>Нет. Обязательных планов и покупок нет: покупаете, когда вам нужно.</p></details>
+  <details><summary>Можно заказать без регистрации?</summary><p>Да, по обычной цене. С бесплатной регистрацией та же покупка дешевле: обе цены написаны на карточке.</p></details>
+  <details><summary>Что такое PV?</summary><p>Баллы за покупку, у каждого товара свои. Набрали 10 000 личных PV — вы Торговый представитель, и баллы начинают копиться в ваших двух ветках. Для покупок для себя баллы ни к чему не обязывают.</p></details>
+  <details><summary>Как проходит регистрация?</summary><p>Вы сами заполняете форму на atomy.ru, а подсказка на этой странице ведёт по шагам. Это бесплатно: нет стартовых пакетов и взносов.</p></details>
+  <details><summary>Как доставка в мой город?</summary><p>Способ и стоимость доставки покажет atomy.ru при оформлении заказа. Если не получается, напишите партнёру.</p></details>
+  <details><summary>Чем покупатель отличается от партнёра?</summary><p>Покупатель покупает для себя по цене участника. Партнёр ещё и приглашает людей в две ветки и получает вознаграждения по официальному плану Atomy. Подробнее в разделе «Бизнес» и в игре.</p></details>
+ </section>
+ <a class="biz yb" href="biznes.html"><b>💼 Хотите бизнес с Atomy?</b><span>Игра «Построй свою платформу», две ветки, уровни и поощрения →</span></a>
+</div>
+<footer id="foot">Названия, цены и баллы PV с официального сайта atomy.ru. Цены в рублях, Россия. Заказ и консультация: тел. +7 778 143 69 82.</footer>
+<p style="text-align:center;font-size:13px;margin:-14px 0 30px"><a id="help" href="../pomosh.html" style="color:#0087b8">Для партнёров: помощь и анкета</a></p>
+
+<div class="fab"><button class="c" data-guide>💬 Помощь</button></div>
+<div class="bar" id="bar"><div class="in"><div class="t" id="bt"></div><button id="openCart">Корзина</button></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="sh" id="sh"></div></div>
+
+<script>
+{
+const GROUPS={"Здоровье": [{"c": "R00121", "n": "Вайтал Колор Витамин С", "p1": 2200, "p2": 2000, "pv": 9000, "img": "", "note": "", "d": {"text": "Атоми Вайтал Колор Витамин С (новое название Атоми Разнообразие жизни Витамин С) — БАД, дополнительный источник витамина С. Входящий в состав витамин С обладает выраженным антиоксидантным действием и помогает защитить клетки от оксидативного стресса; он участвует в синтезе коллагена для поддержки и нормального функционирования соединительной ткани, способствует лучшему усвоению железа.", "use": "Взрослым принимать содержимое 1 саше-пакета в день, запивая водой. Продолжительность приема 1 месяц, при необходимости прием можно повторить. Перед применением рекомендуется проконсультироваться с врачом.", "pack": "Порошок по 2 г в саше-пакетах, 90 саше (180 г). Витамин С 500 мг / 1 саше. Противопоказания: индивидуальная непереносимость компонентов, беременность, кормление грудью. БАД. Не является лекарственным средством."}}, {"c": "R00111", "n": "Аляска Е-Омега 3", "p1": 2200, "p2": 2000, "pv": 9000, "img": "", "note": "", "d": {"text": "Атоми Аляска Е-Омега 3 — БАД, дополнительный источник полиненасыщенных жирных кислот Омега-3 (ЭПК и ДГК) и витамина Е, из экологически чистого региона Аляски (аляскинский минтай). Способствует лучшему кровообращению, нормализует уровень триглицеридов в крови, уменьшает сухость и поддерживает здоровье глаз.", "use": "Взрослым по 2 капсулы в день во время еды. Продолжительность приема 1 месяц, при необходимости прием можно повторить. Перед применением рекомендуется проконсультироваться с врачом.", "pack": "Капсулы по 550 мг, 180 капсул (99 г). ЭПК + ДГК 700 мг / 2 капсулы. Оболочка из свиного желатина; содержит сою. Противопоказания: индивидуальная непереносимость компонентов, беременность, кормление грудью. БАД. Не является лекарственным средством."}}, {"c": "R00001", "n": "ХемоХИМ", "p1": 9700, "p2": 8800, "pv": 60000, "img": "", "note": "", "d": null}, {"c": "R00178", "n": "Спирулина", "p1": 2200, "p2": 2000, "pv": 10000, "img": "", "note": "", "d": {"text": "Атоми 100% Спирулина — биологически активная добавка к пище из 100% спирулины. Имеет антиоксидантный эффект.", "use": "Взрослым и детям старше 12 лет принимать по 1 капсуле 2 раза в день, запивая достаточным количеством воды. Продолжительность приема 1 месяц, при необходимости прием можно повторить. Перед применением рекомендуется проконсультироваться с врачом.", "pack": "Капсулы по 400 мг, 120 капсул (48 г). Содержание хлорофилла 8 мг / 2 капсулы. Противопоказания: индивидуальная непереносимость компонентов БАД, беременность и кормление грудью. БАД. Не является лекарственным средством."}}, {"c": "R00164", "n": "Пробиотик 10+", "p1": 3100, "p2": 2800, "pv": 15000, "img": "", "note": "", "d": null}, {"c": "R00185", "n": "Турмацин МСМ", "p1": 3850, "p2": 3500, "pv": 21000, "img": "", "note": "", "d": null}, {"c": "R04015", "n": "Железо", "p1": 2800, "p2": 2500, "pv": 13000, "img": "", "note": "", "d": null}, {"c": "R04016", "n": "Слим Боди Эпплфенон", "p1": 2800, "p2": 2500, "pv": 15000, "img": "", "note": "", "d": null}, {"c": "R00173", "n": "Ай Лютеин", "p1": 3000, "p2": 2700, "pv": 13000, "img": "", "note": "", "d": null}, {"c": "R00002", "n": "ХемоХИМ набор (4 упаковки)", "p1": 36300, "p2": 33000, "pv": 240000, "img": "", "note": "Бесплатная доставка", "d": {"text": "Набор Атоми ХемоХИМ — укрепление иммунитета. Смесь растительных экстрактов (дудник гигантский, пион молочноцветковый, жгун-корень), формула которой разрабатывалась восемь лет учёными Корейского научно-исследовательского института атомной энергии; признана MFDS функциональным средством, которое способствует улучшению иммунитета.", "use": "Взрослым по 1 саше-пакету (20 мл) 2 раза в день во время еды, запивая водой. Продолжительность приема 1 месяц, при необходимости прием можно повторять в течение года. Перед применением рекомендуется проконсультироваться с врачом.", "pack": "В набор входит Атоми ХемоХИМ (4 шт.). В одной упаковке: жидкость в саше-пакетах по 20 мл, 60 саше (1 200 мл). Противопоказания: индивидуальная непереносимость компонентов БАД, беременность, кормление грудью. Может содержать следы меда. БАД. Не является лекарственным средством."}}, {"c": "R90111", "n": "rTG Омега-3", "p1": 4300, "p2": 3900, "pv": 22000, "img": "", "note": "", "d": null}, {"c": "R00180", "n": "Чай Пуэр", "p1": 2800, "p2": 2500, "pv": 14000, "img": "", "note": "", "d": {"text": "Атоми Чай Пуэр — порошок экстракта чая пуэр в стиках, из настоящего чая Пуэр, собранного в провинции Юньнань (Китай). Глубокий вкус и польза ферментированного чая, высокое содержание галловой кислоты (35 мг/г); прекрасное дополнение к рациону, удобно взять с собой.", "use": "Растворите 1 стик в 500 мл тёплой воды или воды комнатной температуры (плохо растворяется в холодной). Принимайте 1 раз в день. Содержит кофеин.", "pack": "30 г (1 г × 30 стиков). Состав: 100% концентрат китайского чая пуэр. 0 ккал в стике."}}, {"c": "R00187", "n": "Красный Женьшень в стик-желе", "p1": 3900, "p2": 3500, "pv": 21000, "img": "", "note": "", "d": null}, {"c": "R04029", "n": "Банаба и Красный женьшень", "p1": 2700, "p2": 2400, "pv": 17000, "img": "", "note": "", "d": null}, {"c": "R90173", "n": "Премиум Лютеин", "p1": 3500, "p2": 3200, "pv": 22000, "img": "", "note": "", "d": null}, {"c": "R04044", "n": "Трипл-ап протеин", "p1": 4300, "p2": 3900, "pv": 30000, "img": "", "note": "", "d": null}, {"c": "R00120", "n": "Ферментированный концентрат Нони", "p1": 6000, "p2": 5500, "pv": 35000, "img": "", "note": "", "d": null}, {"c": "R94085", "n": "Шиладжит", "p1": 1100, "p2": 1000, "pv": 5500, "img": "", "note": "Распродано", "d": null}], "ХемоХИМ": [{"c": "R00001", "n": "ХемоХИМ", "p1": 9700, "p2": 8800, "pv": 60000, "img": "", "note": "", "d": null}, {"c": "R00002", "n": "ХемоХИМ набор (4 упаковки)", "p1": 36300, "p2": 33000, "pv": 240000, "img": "", "note": "Бесплатная доставка", "d": {"text": "Набор Атоми ХемоХИМ — укрепление иммунитета. Смесь растительных экстрактов (дудник гигантский, пион молочноцветковый, жгун-корень), формула которой разрабатывалась восемь лет учёными Корейского научно-исследовательского института атомной энергии; признана MFDS функциональным средством, которое способствует улучшению иммунитета.", "use": "Взрослым по 1 саше-пакету (20 мл) 2 раза в день во время еды, запивая водой. Продолжительность приема 1 месяц, при необходимости прием можно повторять в течение года. Перед применением рекомендуется проконсультироваться с врачом.", "pack": "В набор входит Атоми ХемоХИМ (4 шт.). В одной упаковке: жидкость в саше-пакетах по 20 мл, 60 саше (1 200 мл). Противопоказания: индивидуальная непереносимость компонентов БАД, беременность, кормление грудью. Может содержать следы меда. БАД. Не является лекарственным средством."}}], "Красота": [{"c": "R00460", "n": "Бальзам для Губ", "p1": 450, "p2": 400, "pv": 2000, "img": "", "note": "", "d": {"text": "Атоми Бальзам для губ — спасительное решение для сухих губ: высококонцентрированная смесь различных масел для глубокого увлажнения и питания. Бальзам напитывает губы влагой, разглаживает неровности, оставляет увлажняющий финиш без липкости с лёгким естественным блеском. Твёрдая текстура не тает и не ломается, удобный стик легко носить с собой.", "use": "Нанесите необходимое количество средства на кожу и равномерно распределите; используйте каждый раз, когда необходимо увлажнить губы или сделать лёгкий макияж.", "pack": "3,9 г. Масло ши, масло розы, масло авокадо, масло оливы. Срок годности 30 месяцев."}}, {"c": "R00305", "n": "Ивнинг Кеар Пенка для умывания", "p1": 850, "p2": 750, "pv": 3000, "img": "", "note": "", "d": null}, {"c": "R00261", "n": "ББ крем", "p1": 800, "p2": 700, "pv": 3000, "img": "", "note": "", "d": null}, {"c": "R00266", "n": "Хэлси Глоу база под макияж", "p1": 1100, "p2": 1000, "pv": 5000, "img": "", "note": "", "d": null}, {"c": "R00467", "n": "Дейли Маска Питание и Упругость", "p1": 1000, "p2": 900, "pv": 4000, "img": "", "note": "", "d": null}, {"c": "R00553", "n": "Дорожный Набор 6", "p1": 1000, "p2": 900, "pv": 3000, "img": "", "note": "", "d": null}, {"c": "R00528", "n": "Шампунь и гель для душа для мужчин", "p1": 1550, "p2": 1400, "pv": 6000, "img": "", "note": "", "d": null}, {"c": "R00198", "n": "Фэйм Питательный Крем", "p1": 1750, "p2": 1600, "pv": 11700, "img": "", "note": "", "d": null}, {"c": "R00267", "n": "Абсолют СеллАктив Питательный крем", "p1": 3000, "p2": 2700, "pv": 18000, "img": "", "note": "", "d": null}, {"c": "R00464", "n": "Морские патчи для глаз", "p1": 1550, "p2": 1400, "pv": 9000, "img": "", "note": "", "d": null}, {"c": "R00355", "n": "Ивнинг Кеар Набор", "p1": 3200, "p2": 2900, "pv": 12000, "img": "", "note": "", "d": null}, {"c": "R01422", "n": "Тушь Сила Объема", "p1": 1300, "p2": 1200, "pv": 6000, "img": "", "note": "", "d": null}, {"c": "R00325", "n": "Ивнинг Кеар Очищение", "p1": 850, "p2": 750, "pv": 3000, "img": "", "note": "", "d": null}, {"c": "R00465", "n": "Дейли Маска Увлажнение", "p1": 1000, "p2": 900, "pv": 4000, "img": "", "note": "", "d": null}, {"c": "R00400", "n": "Блеск для Губ", "p1": 1000, "p2": 900, "pv": 4500, "img": "", "note": "", "d": null}, {"c": "R00471", "n": "Нежная эко-пенка для умывания", "p1": 900, "p2": 800, "pv": 4500, "img": "", "note": "", "d": null}, {"c": "R00756", "n": "Гидра Сияние Крем", "p1": 1750, "p2": 1600, "pv": 11000, "img": "", "note": "", "d": null}, {"c": "R00757", "n": "Гидра Сияние Набор", "p1": 3400, "p2": 3100, "pv": 23000, "img": "", "note": "", "d": null}, {"c": "R00779", "n": "Центелла Гель для умывания", "p1": 1300, "p2": 1200, "pv": 8000, "img": "", "note": "", "d": null}, {"c": "R00227", "n": "СеллАктив Ампула", "p1": 3400, "p2": 3100, "pv": 22000, "img": "", "note": "", "d": null}, {"c": "R00490", "n": "Крем-мист", "p1": 1450, "p2": 1300, "pv": 8000, "img": "", "note": "", "d": null}, {"c": "R00529", "n": "Очищение для мужчин", "p1": 1000, "p2": 900, "pv": 4000, "img": "", "note": "", "d": null}, {"c": "R00483", "n": "Спрей мгновенной красоты", "p1": 1300, "p2": 1200, "pv": 6000, "img": "", "note": "", "d": null}, {"c": "R00285", "n": "Солнцезащитный крем (тонирующий)", "p1": 800, "p2": 700, "pv": 3000, "img": "", "note": "", "d": null}, {"c": "R00335", "n": "Ивнинг Кеар Маска", "p1": 850, "p2": 750, "pv": 3000, "img": "", "note": "", "d": null}, {"c": "R00257", "n": "СеллАктив крем для кожи вокруг глаз", "p1": 3200, "p2": 2900, "pv": 20000, "img": "", "note": "", "d": null}, {"c": "R00776", "n": "Центелла Тонер", "p1": 1450, "p2": 1300, "pv": 10000, "img": "", "note": "", "d": null}, {"c": "R01505", "n": "Пилинг пэды", "p1": 1300, "p2": 1200, "pv": 5000, "img": "", "note": "", "d": null}, {"c": "R00289", "n": "Абсолют BB", "p1": 1550, "p2": 1400, "pv": 8000, "img": "", "note": "", "d": null}, {"c": "R00466", "n": "Дейли Маска Улучшающая цвет лица", "p1": 1000, "p2": 900, "pv": 4000, "img": "", "note": "", "d": null}, {"c": "R00192", "n": "Фэйм Крем для кожи вокруг Глаз", "p1": 1750, "p2": 1600, "pv": 11700, "img": "", "note": "", "d": null}, {"c": "R01235", "n": "Суперэнергия и Увлажнение для мужчин", "p1": 2000, "p2": 1800, "pv": 13000, "img": "", "note": "", "d": null}, {"c": "R00276", "n": "Абсолют Солнцезащитная Эссенция", "p1": 1100, "p2": 1000, "pv": 5000, "img": "", "note": "", "d": {"text": "Атоми Абсолют Солнцезащитная эссенция SPF 50+ PA++++ — защита от УФ-лучей и уход за кожей 2 в 1. Формула из смешанных фильтров защищает как от UVA-, так и от UVB-лучей; комплекс «Селлактив код «Сияние» придаёт коже сияние, экстракты портулака и центеллы успокаивают кожу. Пористый кремниевый порошок скрывает неровности и придаёт натуральный свежий тон без белых разводов; эссенция не оставляет липкого финиша, увлажняет и освежает кожу.", "use": "Нанести солнцезащитную эссенцию после уходовых средств на кожу лица и шеи.", "pack": "40 мл, SPF 50+ PA++++. Дормин (экстракт питайи), ферментированный фильтрат Йосемити, белок люпина, экстракты портулака и центеллы азиатской. Срок годности 30 месяцев."}}, {"c": "R00315", "n": "Ивнинг Кеар Пилинг Гель", "p1": 850, "p2": 750, "pv": 3000, "img": "", "note": "", "d": null}, {"c": "R00778", "n": "Центелла Крем", "p1": 1900, "p2": 1700, "pv": 12000, "img": "", "note": "", "d": null}, {"c": "R00755", "n": "Гидра Сияние Эссенция", "p1": 1900, "p2": 1700, "pv": 12000, "img": "", "note": "", "d": null}, {"c": "R04724", "n": "Аделика Цветной блеск для губ", "p1": 1100, "p2": 1000, "pv": 6000, "img": "", "note": "", "d": null}, {"c": "R00275", "n": "Солнцезащитный Крем", "p1": 800, "p2": 700, "pv": 3000, "img": "", "note": "", "d": null}, {"c": "R00486", "n": "Абсолют сыворотка-мист", "p1": 2000, "p2": 1800, "pv": 12000, "img": "", "note": "", "d": null}, {"c": "R04721", "n": "Аделика Карандаш для бровей", "p1": 800, "p2": 700, "pv": 4000, "img": "", "note": "", "d": null}, {"c": "R00217", "n": "СеллАктив Тонер", "p1": 3000, "p2": 2700, "pv": 18000, "img": "", "note": "", "d": null}, {"c": "R00485", "n": "Двухфазное средство для снятия макияжа", "p1": 1100, "p2": 1000, "pv": 4500, "img": "", "note": "", "d": null}, {"c": "R01523", "n": "Абсолют Гидра бальзам", "p1": 1750, "p2": 1600, "pv": 9000, "img": "", "note": "", "d": null}, {"c": "R01517", "n": "Абсолют силиконовая кисточка", "p1": 330, "p2": 300, "pv": 1300, "img": "", "note": "", "d": null}, {"c": "R00549", "n": "Фэйм Дорожный набор", "p1": 3500, "p2": 3200, "pv": 14000, "img": "", "note": "", "d": null}, {"c": "R00237", "n": "СеллАктив Сыворотка", "p1": 3200, "p2": 2900, "pv": 20000, "img": "", "note": "", "d": null}, {"c": "R01513", "n": "Абсолют Ночная маска 24к золото", "p1": 3500, "p2": 3200, "pv": 20000, "img": "", "note": "", "d": null}, {"c": "R70765", "n": "Акне Эксперт Пенка для Умывания", "p1": 1450, "p2": 1300, "pv": 9000, "img": "", "note": "", "d": null}, {"c": "R00481", "n": "Майлд Клензинг", "p1": 1300, "p2": 1200, "pv": 6000, "img": "", "note": "", "d": null}, {"c": "R00207", "n": "Абсолют СеллАктив Набор", "p1": 18000, "p2": 16000, "pv": 120000, "img": "", "note": "Бесплатная доставка", "d": null}, {"c": "R04744", "n": "Аделика Рассыпчатая пудра для лица", "p1": 2300, "p2": 2100, "pv": 13000, "img": "", "note": "", "d": null}, {"c": "R00759", "n": "Центелла Набор", "p1": 6200, "p2": 5600, "pv": 40000, "img": "", "note": "", "d": null}, {"c": "R01529", "n": "Абсолют Сноу Ночной крем", "p1": 3200, "p2": 2900, "pv": 19000, "img": "", "note": "", "d": null}, {"c": "R04715", "n": "Аделика Тушь для объема ресниц", "p1": 1300, "p2": 1200, "pv": 6500, "img": "", "note": "", "d": {"text": "Атоми Аделика Тушь для объёма ресниц, чёрная (Adelica Volume Mascara). Лёгкое нанесение без комочков, создающее очаровательный образ; закрученная щёточка. Ингредиенты красоты: экстракт чёрной сои, экстракт ягод ежевики.", "use": "Наносить от основания ресниц к кончикам зигзагообразными движениями. Для эффекта объёмных ресниц без комочков нанести повторно. Если выделить тушью внешние уголки глаз, взгляд будет более выразительным. Не наносить на открытые раны; при покраснении, сыпи, зуде, раздражении прекратить использование и обратиться к врачу.", "pack": "8 мл. Срок годности 30 месяцев."}}, {"c": "R00746", "n": "Тонер для Мужчин", "p1": 1550, "p2": 1400, "pv": 9000, "img": "", "note": "", "d": null}, {"c": "R01528", "n": "Абсолют Сноу Дневной крем", "p1": 3000, "p2": 2700, "pv": 18000, "img": "", "note": "", "d": null}, {"c": "R01539", "n": "Акропасс (1 набор = 5 упаковок)", "p1": 5500, "p2": 5000, "pv": 30000, "img": "", "note": "", "d": null}, {"c": "R00003", "n": "Фэйм Набор", "p1": 8800, "p2": 8000, "pv": 55000, "img": "", "note": "", "d": null}, {"c": "R00463", "n": "Морская Гидрогелевая маска (Сияние)", "p1": 3100, "p2": 2800, "pv": 18000, "img": "", "note": "", "d": null}, {"c": "R00380", "n": "Аделика Mood-on Хайлайтер", "p1": 1450, "p2": 1300, "pv": 9000, "img": "", "note": "", "d": null}, {"c": "R01440", "n": "Подводка-фломастер для глаз", "p1": 1000, "p2": 900, "pv": 4000, "img": "", "note": "", "d": null}, {"c": "R00194", "n": "Фэйм Эссенция", "p1": 1900, "p2": 1700, "pv": 12000, "img": "", "note": "", "d": null}, {"c": "R00749", "n": "Набор для мужчин", "p1": 4900, "p2": 4400, "pv": 33000, "img": "", "note": "", "d": null}, {"c": "R00482", "n": "Гидрофильное масло", "p1": 1900, "p2": 1700, "pv": 8500, "img": "", "note": "", "d": null}, {"c": "R00768", "n": "Акне Эксперт Набор", "p1": 6200, "p2": 5600, "pv": 40000, "img": "", "note": "", "d": null}, {"c": "R01515", "n": "Абсолют маска Французская роза", "p1": 2000, "p2": 1800, "pv": 10500, "img": "", "note": "", "d": null}, {"c": "R00286", "n": "Солнцезащитный Стик", "p1": 900, "p2": 800, "pv": 4000, "img": "", "note": "", "d": null}, {"c": "R00777", "n": "Центелла Ампула", "p1": 2900, "p2": 2600, "pv": 18000, "img": "", "note": "", "d": null}, {"c": "R01526", "n": "Сноу Корректор темных пятен", "p1": 2000, "p2": 1800, "pv": 12000, "img": "", "note": "", "d": null}, {"c": "R01516", "n": "Абсолют маска Мед и Женьшень", "p1": 2200, "p2": 2000, "pv": 11000, "img": "", "note": "", "d": null}, {"c": "R00376", "n": "Аделика Mood-on Тени для век", "p1": 2400, "p2": 2200, "pv": 17000, "img": "", "note": "", "d": null}, {"c": "R00766", "n": "Акне Эксперт Тонер", "p1": 1750, "p2": 1600, "pv": 11000, "img": "", "note": "", "d": null}, {"c": "R04703", "n": "Аделика Консилер", "p1": 1300, "p2": 1200, "pv": 6500, "img": "", "note": "", "d": null}, {"c": "R00769", "n": "Акне Эксперт Концентрат", "p1": 1750, "p2": 1600, "pv": 9000, "img": "", "note": "", "d": null}, {"c": "R00767", "n": "Акне Эксперт Сыворотка", "p1": 1900, "p2": 1700, "pv": 11000, "img": "", "note": "", "d": null}, {"c": "R00378", "n": "Аделика Mood-on Румяна", "p1": 1450, "p2": 1300, "pv": 9000, "img": "", "note": "", "d": null}, {"c": "R00386", "n": "Аделика Mood-on Скульптор", "p1": 1450, "p2": 1300, "pv": 9000, "img": "", "note": "", "d": null}, {"c": "R01527", "n": "Абсолют Сноу Сыворотка", "p1": 3100, "p2": 2800, "pv": 18000, "img": "", "note": "", "d": null}, {"c": "R01525", "n": "Абсолют Сноу Тонер", "p1": 2400, "p2": 2200, "pv": 14000, "img": "", "note": "", "d": null}, {"c": "R00791", "n": "Скин Бустер", "p1": 12100, "p2": 11000, "pv": 85000, "img": "", "note": "", "d": null}, {"c": "R04770", "n": "Аделика Коллаген Кушон  (кушон +  сменный блок 1 шт.)", "p1": 3300, "p2": 3000, "pv": 17000, "img": "", "note": "", "d": null}, {"c": "R00780", "n": "Успокаивающий Солнцезащитный Стик для лица", "p1": 1100, "p2": 1000, "pv": 5000, "img": "", "note": "", "d": null}, {"c": "R00279", "n": "Абсолют Солнцезащитный Кушон", "p1": 1550, "p2": 1400, "pv": 9000, "img": "", "note": "", "d": null}, {"c": "R01443", "n": "Синергия Ампул", "p1": 9900, "p2": 9000, "pv": 60000, "img": "", "note": "", "d": null}, {"c": "R04728", "n": "Аделика Набор кистей для макияжа", "p1": 4300, "p2": 3900, "pv": 25000, "img": "", "note": "", "d": null}, {"c": "R04749", "n": "Аделика Помада для губ Классик", "p1": 1650, "p2": 1500, "pv": 10000, "img": "", "note": "", "d": null}, {"c": "R01514", "n": "Абсолют маска Глина Хиноки", "p1": 1900, "p2": 1700, "pv": 10000, "img": "", "note": "", "d": null}, {"c": "R01532", "n": "Абсолют Сноу Набор", "p1": 12100, "p2": 11000, "pv": 80000, "img": "", "note": "", "d": null}], "Личная гигиена": [{"c": "R00505", "n": "Зубная Паста Набор 5 шт", "p1": 1900, "p2": 1700, "pv": 4000, "img": "", "note": "", "d": {"text": "Атоми Зубная паста — уход за полостью рта с прополисом. Бразильский прополис содержит флавоноиды с антибактериальным действием, ксилит используется для профилактики кариеса, экстракт зелёного чая устраняет неприятный запах изо рта, а настоящий пчелиный мёд смягчает вкус и даёт освежающее послевкусие. Паста с низким содержанием фтора 663 ppm.", "use": "Старайтесь не проглатывать пасту, после чистки зубов тщательно ополосните ротовую полость водой. Количество пасты для детей до 6 лет — размером с небольшую горошину.", "pack": "Набор 5 шт × 200 г. Прополис, ксилит, экстракт зелёного чая; массовая доля фторида 663 ppm. Срок годности 36 месяцев."}}, {"c": "R00523", "n": "Зубная Паста Набор 4 шт", "p1": 700, "p2": 600, "pv": 3000, "img": "", "note": "", "d": {"text": "Атоми Зубная паста — уход за полостью рта с прополисом. Бразильский прополис содержит флавоноиды с антибактериальным действием, ксилит используется для профилактики кариеса, экстракт зелёного чая устраняет неприятный запах изо рта, а настоящий пчелиный мёд смягчает вкус и даёт освежающее послевкусие. Паста с низким содержанием фтора 663 ppm подходит для использования всей семьёй.", "use": "Старайтесь не проглатывать пасту, после чистки зубов тщательно ополосните ротовую полость водой. Количество пасты для детей до 6 лет — размером с небольшую горошину.", "pack": "Набор 4 шт × 50 г. Прополис, ксилит, экстракт зелёного чая; массовая доля фторида 663 ppm. Срок годности 36 месяцев."}}, {"c": "R00510", "n": "Зубные Щетки 8 шт", "p1": 1100, "p2": 1000, "pv": 5000, "img": "", "note": "", "d": {"text": "Атоми Зубная щётка, которую покупают 1 раз в секунду (общий объём продаж 200 миллионов штук). Антибактериальные щетинки содержат 99% чистого золотого порошка, предотвращают рост бактерий и обеспечивают гигиеничное хранение; супертонкие щетинки с кончиками менее 0,03 мм тщательно очищают зубы, не повреждая дёсны, и удаляют скрытый налёт. Закруглённая головка помогает добираться до труднодоступных участков, ручка из экологичного материала PCTG удобно лежит в руке.", "use": "Щётку нужно менять каждые 2 месяца на новую. Не кипятите и не нагревайте щётку в микроволновой печи для дезинфекции.", "pack": "Набор 8 шт. Цвета: белый, жёлтый, розовый, голубой. Щетинки: золотая пудра + PBT, мягкие; ручка: PCTG. Термостойкость 60 °C."}}, {"c": "R00601", "n": "Хербал Шампунь", "p1": 1300, "p2": 1200, "pv": 5500, "img": "", "note": "", "d": null}, {"c": "R00661", "n": "Хербал Кондиционер", "p1": 1300, "p2": 1200, "pv": 5500, "img": "", "note": "", "d": null}, {"c": "R00694", "n": "Абсолют Шампунь", "p1": 1450, "p2": 1300, "pv": 6000, "img": "", "note": "", "d": {"text": "Атоми Абсолют Шампунь — уход за волосами на основе 28 видов целебных трав восточной медицины, который помогает при их выпадении. Густая пена очищает кожу головы и волосы, помогая предотвратить выпадение волос; салициловая кислота глубоко очищает, пантенол увлажняет и успокаивает кожу головы, ментол придаёт свежесть. Без силиконов, не содержит SLS и SLES (моющие компоненты — натуральные ALS и ALES).", "use": "Нанесите средство на влажные волосы, массирующими движениями взбейте пену, тщательно смойте водой.", "pack": "500 мл. Экстракты корня дудника, жгун-корня, пиона, салициловая кислота, пантенол, ментол. Срок годности 24 месяца."}}, {"c": "R00528", "n": "Шампунь и гель для душа для мужчин", "p1": 1550, "p2": 1400, "pv": 6000, "img": "", "note": "", "d": null}, {"c": "R00520", "n": "Оралкеар Набор", "p1": 1550, "p2": 1400, "pv": 7000, "img": "", "note": "", "d": null}, {"c": "R00681", "n": "Масло для Волос", "p1": 1000, "p2": 900, "pv": 4500, "img": "", "note": "", "d": null}, {"c": "R00542", "n": "Крем для рук", "p1": 1300, "p2": 1200, "pv": 5000, "img": "", "note": "", "d": null}, {"c": "R00535", "n": "Очищение Эйдэм", "p1": 550, "p2": 500, "pv": 1800, "img": "", "note": "", "d": null}, {"c": "R00645", "n": "Лосьон для тела", "p1": 1000, "p2": 900, "pv": 3500, "img": "", "note": "", "d": null}, {"c": "R00631", "n": "Хербал Гель для душа", "p1": 1000, "p2": 900, "pv": 3500, "img": "", "note": "", "d": null}, {"c": "R00545", "n": "Набор Терапия для Рук", "p1": 1300, "p2": 1200, "pv": 6000, "img": "", "note": "", "d": null}, {"c": "R00509", "n": "Паста для чувствительных зубов и десен (Набор 3шт.)", "p1": 1200, "p2": 1100, "pv": 5500, "img": "", "note": "", "d": null}, {"c": "R00620", "n": "Тоник Сэнмодан", "p1": 1300, "p2": 1200, "pv": 5000, "img": "", "note": "", "d": null}, {"c": "R00518", "n": "Освежающая паста с мятой (набор 3 шт)", "p1": 1550, "p2": 1400, "pv": 6000, "img": "", "note": "", "d": null}, {"c": "R00691", "n": "Скалпкеар Шампунь", "p1": 1300, "p2": 1200, "pv": 5000, "img": "", "note": "", "d": null}, {"c": "R00636", "n": "Рут Вайтал Шампунь", "p1": 2000, "p2": 1800, "pv": 9000, "img": "", "note": "", "d": null}, {"c": "R00690", "n": "Абсолют Пенка для интимной гигиены", "p1": 1200, "p2": 1100, "pv": 5000, "img": "", "note": "", "d": null}, {"c": "R00668", "n": "Интенсивный набор по уходу за волосами", "p1": 3200, "p2": 2900, "pv": 19000, "img": "", "note": "", "d": null}, {"c": "R04870", "n": "Ополаскиватель для полости рта (50 стиков)", "p1": 1200, "p2": 1100, "pv": 5500, "img": "", "note": "", "d": null}, {"c": "R00693", "n": "Скалпкеар Набор", "p1": 2300, "p2": 2100, "pv": 10000, "img": "", "note": "", "d": null}, {"c": "R00629", "n": "Рут Вайтал набор для ухода  за кожей головы и волосами", "p1": 4500, "p2": 4100, "pv": 25000, "img": "", "note": "", "d": null}, {"c": "R00646", "n": "Ультра Рич Бади Гель для душа", "p1": 1300, "p2": 1200, "pv": 5000, "img": "", "note": "", "d": null}, {"c": "R00517", "n": "Детские зубные щетки", "p1": 1100, "p2": 1000, "pv": 5500, "img": "", "note": "", "d": null}, {"c": "R00594", "n": "Питательный крем для ног", "p1": 1300, "p2": 1200, "pv": 6000, "img": "", "note": "", "d": null}, {"c": "R00680", "n": "Эссенция для кудрявых волос", "p1": 900, "p2": 800, "pv": 5000, "img": "", "note": "", "d": null}, {"c": "R00474", "n": "Серабэби Шампунь и Гель для душа", "p1": 1550, "p2": 1400, "pv": 6000, "img": "", "note": "", "d": null}, {"c": "R00875", "n": "Мочалка-варежка для душа (2 шт.)", "p1": 700, "p2": 600, "pv": 1500, "img": "", "note": "", "d": null}, {"c": "R00541", "n": "Мыло для Рук", "p1": 400, "p2": 350, "pv": 900, "img": "", "note": "", "d": null}, {"c": "R91819", "n": "Гигиенические прокладки из натурального хлопка (Ежедневные)", "p1": 1100, "p2": 1000, "pv": 4000, "img": "", "note": "", "d": null}, {"c": "R00666", "n": "Интенсивный Протеиновый шампунь", "p1": 2000, "p2": 1800, "pv": 8000, "img": "", "note": "", "d": null}, {"c": "R04816", "n": "Бальзам для рук", "p1": 700, "p2": 600, "pv": 2500, "img": "", "note": "", "d": null}, {"c": "R00667", "n": "Интенсивный тритмент", "p1": 1550, "p2": 1400, "pv": 8000, "img": "", "note": "", "d": null}, {"c": "R00682", "n": "Протеиновая эссенция для волос", "p1": 1550, "p2": 1400, "pv": 6000, "img": "", "note": "", "d": null}, {"c": "R00473", "n": "Серабэби Крем", "p1": 1450, "p2": 1300, "pv": 5500, "img": "", "note": "", "d": null}, {"c": "R00627", "n": "Рут Вайтал Ампула", "p1": 1300, "p2": 1200, "pv": 7500, "img": "", "note": "", "d": null}, {"c": "R00649", "n": "Ультра Рич Бади Крем для тела", "p1": 1550, "p2": 1400, "pv": 6000, "img": "", "note": "", "d": null}, {"c": "R00488", "n": "Скраб для тела", "p1": 1550, "p2": 1400, "pv": 7000, "img": "", "note": "", "d": null}, {"c": "R91816", "n": "Гигиенические прокладки из натурального хлопка (Нормал)", "p1": 1100, "p2": 1000, "pv": 4000, "img": "", "note": "", "d": null}, {"c": "R00593", "n": "Скраб для ног", "p1": 1100, "p2": 1000, "pv": 5500, "img": "", "note": "", "d": null}, {"c": "R91817", "n": "Гигиенические прокладки из натурального хлопка (Супер)", "p1": 1300, "p2": 1200, "pv": 5000, "img": "", "note": "", "d": null}, {"c": "R91818", "n": "Гигиенические прокладки из натурального хлопка (Ночные)", "p1": 1100, "p2": 1000, "pv": 4000, "img": "", "note": "", "d": null}, {"c": "R02230", "n": "Щетка Дентал Соник", "p1": 8800, "p2": 8000, "pv": 65000, "img": "", "note": "", "d": null}, {"c": "R00515", "n": "Ершики для очищения межзубного пространства", "p1": 800, "p2": 700, "pv": 2500, "img": "", "note": "", "d": null}, {"c": "R00626", "n": "Рут Вайтал Маска для кожи головы и волос", "p1": 1450, "p2": 1300, "pv": 7500, "img": "", "note": "", "d": null}, {"c": "R00692", "n": "Скалпкеар Кондиционер", "p1": 1300, "p2": 1200, "pv": 5000, "img": "", "note": "", "d": null}, {"c": "R02023", "n": "Насадки для Щетки Дентал Соник (4 шт.)", "p1": 1300, "p2": 1200, "pv": 6500, "img": "", "note": "", "d": null}], "Товары для жизни": [{"c": "R00832", "n": "Губка Хозяйственная (4 шт)", "p1": 500, "p2": 450, "pv": 1300, "img": "", "note": "", "d": {"text": "Атоми Губка Хозяйственная — антибактериальная губка с маркой SF, антибактериальный эффект до 99,9%. Три слоя для разных целей: пористый фильтр очищает, не оставляя царапин; полиуретановая губка создаёт плотную пену и износостойка; нетканый материал с абразивными частицами облегчает очищение трудных пятен. Эргономичный дизайн с выемками, закруглённые стороны удобны для очищения любых форм.", "use": "Намочите губку водой, добавьте средство для мытья посуды, используйте для очищения поверхности, посуды и т. д. После использования промыть в чистой воде и хранить высушенной; не использовать вместе с мылом, стиральным порошком и отбеливателем.", "pack": "4 шт в упаковке, размер 115 × 70 × 30 мм. Материал: нейлон-66 нетканый материал, полиуретановая губка, поролоновый фильтр, абразивные частицы. Срок годности не ограничен."}}, {"c": "R02309", "n": "Капсулы для стирки (100 шт)", "p1": 2200, "p2": 2000, "pv": 9500, "img": "", "note": "", "d": {"text": "Атоми Капсулы для стирки — высококонцентрированное нейтральное средство с семью видами энзимов и ПАВ растительного происхождения для эффективного очищения. Предотвращает более 70% случаев миграции цвета, делает ткань мягче и придаёт антистатичные свойства; без 25 видов вредных веществ и искусственных красителей, сертификаты V-label и Derma test. Безопасная упаковка: плёнка с горьким покрытием Bitrex против проглатывания детьми.", "use": "Положить капсулу на дно барабана (не в отсек для порошка), затем загрузить бельё и нажать Старт. До 3 кг — 1 капсула, до 7 кг — 2, до 14 кг — 4. Подходит для обычных и барабанных машин. При ручной стирке дождаться растворения капсулы или разрезать её.", "pack": "725 г (7,25 г × 100 шт). Срок годности 36 месяцев."}}, {"c": "R00826", "n": "Листовой порошок", "p1": 1000, "p2": 900, "pv": 4500, "img": "", "note": "", "d": null}, {"c": "R02312", "n": "Кислородный отбеливатель О2 (500г)", "p1": 700, "p2": 600, "pv": 2000, "img": "", "note": "", "d": {"text": "Атоми O2 Кислородный отбеливатель: кислород и 5 видов ферментов делают белую одежду ещё белее, а цветную — ещё ярче. Пузырьки кислорода проникают глубоко в волокна ткани и расщепляют загрязнения, которые зачастую не удалить только порошком. Не содержит флуоресцентный отбеливатель.", "use": "Сначала растворить средство в воде, затем положить бельё (не насыпать в сухом виде на одежду). 10 кг / 90 л: обычная стирка 30 г, загрязнённое бельё 50 г; 7 кг / 60 л: 20 г / 34 г; 3 кг / 30 л: 10 г / 17 г, сильные въевшиеся загрязнения 60 г. Мерная ложка 40 г. Не использовать с хлорным отбеливателем.", "pack": "500 г. Стандартная дозировка 10 г на 30 л. Срок годности 2 года."}}, {"c": "R00835", "n": "Губка из нержавеющей стали (2шт)", "p1": 330, "p2": 300, "pv": 750, "img": "", "note": "", "d": null}, {"c": "R00828", "n": "Стиральный порошок (500 г)", "p1": 700, "p2": 600, "pv": 2500, "img": "", "note": "", "d": {"text": "Атоми Стиральный порошок для хлопка, полиэстера, нейлона, акрила и льна, подходит для стирки при любой температуре и для всех типов стиральных машин. В составе органическая и пищевая сода, ПАВ растительного происхождения, энзим Импактзим (разлагает белок — причину плесневелого запаха ткани) и экстракт сосновых иголок. Прошёл тесты на антибактериальность, раздражение кожи и способность состава к биоразложению.", "use": "Рекомендуемая дозировка 12 г на 30 л воды. Ручная стирка: растворить порошок в тёплой воде и начать стирку. Машинная: загрузить вещи, добавить порошок и запустить стирку. Белья более 10 кг — 26 г (вертикальная загрузка) / 24 г (барабан); 6–9 кг — 20 / 18 г; менее 5 кг — 14 / 12 г. Мерная ложка 30 г.", "pack": "500 г. Срок годности 3 года."}}, {"c": "R00829", "n": "Средство для мытья посуды", "p1": 900, "p2": 800, "pv": 3500, "img": "", "note": "", "d": {"text": "Атоми Средство для мытья посуды с натуральными ПАВ растительного происхождения и экстрактом каламанси. Безопасный состав позволяет применять его не только для мытья посуды, но и фруктов, овощей, детских бутылочек; даже небольшая капля образует обильную пену. Получило сертификат Excellent от лаборатории Дерматест (Германия) за отсутствие раздражения кожи; свежий аромат цитрусовых, продаётся вместе с дозатором.", "use": "Нанести небольшое количество средства на губку, вспенить, обработать посуду, смыть водой. Для фруктов и овощей: на 1 литр воды 0,67 мл средства (1–2 нажатия); мыть в проточной воде не менее 30 секунд, посуду — не менее 5 секунд, обязательно ополоснуть; не замачивать овощи и фрукты дольше 5 минут.", "pack": "1 кг (950 мл), с дозатором. Тип: нейтральное. Срок годности 2 года."}}, {"c": "R00817", "n": "Многофункциональное чистящее средство для ванной комнаты (2 емкости + распылитель)", "p1": 1300, "p2": 1200, "pv": 5000, "img": "", "note": "", "d": null}, {"c": "R00833", "n": "Перчатки хозяйственные  (2 пары)", "p1": 550, "p2": 500, "pv": 1500, "img": "", "note": "", "d": null}, {"c": "R00816", "n": "Многофункциональное чистящее средство для кухни (2 емкости + распылитель)", "p1": 1300, "p2": 1200, "pv": 5000, "img": "", "note": "", "d": null}, {"c": "R01883", "n": "Губка, не оставляющая царапин (4 шт.)", "p1": 500, "p2": 450, "pv": 1300, "img": "", "note": "", "d": null}, {"c": "R02303", "n": "Пятновыводитель", "p1": 800, "p2": 700, "pv": 3000, "img": "", "note": "", "d": null}, {"c": "R02306", "n": "Таблетки для посудомоечной машины", "p1": 1900, "p2": 1700, "pv": 7500, "img": "", "note": "", "d": null}, {"c": "R00836", "n": "Губки-салфетки", "p1": 500, "p2": 450, "pv": 1300, "img": "", "note": "", "d": null}, {"c": "R01804", "n": "Эко зип-пакеты", "p1": 280, "p2": 250, "pv": 500, "img": "", "note": "", "d": null}, {"c": "R01812", "n": "Термобутылка", "p1": 1900, "p2": 1700, "pv": 5000, "img": "", "note": "", "d": null}, {"c": "R01810", "n": "Пищевая эко-пленка (20 см)", "p1": 1000, "p2": 900, "pv": 2200, "img": "", "note": "", "d": null}, {"c": "R01001", "n": "Слим Лайн Капроновые колготки (7шт.)", "p1": 1900, "p2": 1700, "pv": 4000, "img": "", "note": "", "d": null}, {"c": "R03448", "n": "Футболка", "p1": 2000, "p2": 1800, "pv": 8000, "img": "", "note": "", "d": null}, {"c": "R91014", "n": "Кепка (черная)", "p1": 2400, "p2": 2200, "pv": 10000, "img": "", "note": "", "d": null}, {"c": "R91013", "n": "Кепка (белая)", "p1": 2400, "p2": 2200, "pv": 10000, "img": "", "note": "", "d": null}, {"c": "R04877", "n": "Меди-кук сковорода с керамическим покрытием (24 см)", "p1": 4000, "p2": 3600, "pv": 21000, "img": "", "note": "Распродано", "d": null}], "Продукты питания": [{"c": "R00973", "n": "Кофе Арабика 50 шт", "p1": 1300, "p2": 1200, "pv": 2000, "img": "", "note": "", "d": {"text": "Атоми Кофе Арабика — кофейная смесь премиум класса из 100% зёрен сорта арабика, собранных вручную, и натурального казеина, с богатым и мягким вкусом. Сахар находится на дне стика и не перемешивается с кофе, поэтому уровень сахара можно регулировать, зажав стик в отмеченном месте.", "use": "Высыпать кофе в чашку, добавить 200 мл горячей или холодной воды, размешать до полного растворения.", "pack": "605 г (12,1 г × 50 стиков), 55 ккал в порции. Кофе (Бразилия) 13,22%, может содержать следы молока. Срок годности 24 месяца."}}, {"c": "R00975", "n": "Кофе Арабика Черный", "p1": 1450, "p2": 1300, "pv": 3500, "img": "", "note": "", "d": {"text": "Атоми Кофе Арабика Черный — 100% арабика из тщательно отобранных зёрен Бразилии и Колумбии с бархатным приятным вкусом. Премиальный кофе по технологии микро-измельчения (13% измельчённых кофейных зёрен в каждом пакетике) и сублимационной сушки (Freeze Dried), чтобы сохранить вкус и аромат зёрен. Индивидуальная упаковка, удобно брать с собой.", "use": "Высыпать кофе в чашку, добавить 200 мл горячей или холодной воды, размешать до полного растворения.", "pack": "128 г (1,6 г × 80 стиков), 6 ккал в порции. Состав: кофе 100% (растворимый 87% Бразилия, обжаренный 13% Колумбия)."}}, {"c": "R01933", "n": "Кофе Арабика без сахара (с добавлением стевии) 50 шт", "p1": 2100, "p2": 1900, "pv": 2500, "img": "", "note": "", "d": {"text": "Атоми Кофе Арабика без сахара — премиальный растворимый кофе сорта Колумбия Супремо (100% колумбийская арабика, кофе от компании Buencafe) с сухим молоком высшего сорта и натуральным подсластителем стевией. Без сахара, без холестерина; можно наслаждаться вкусом в любое время и в любом месте без беспокойства о своей диете.", "use": "Добавьте один пакетик в кружку, медленно налейте 100 мл горячей воды и тщательно перемешайте.", "pack": "500 г (10 г × 50 стиков, 1750 ккал). Срок годности 24 месяца."}}, {"c": "R71149", "n": "Картофельная лапша (рамен) (неострый) 4шт.", "p1": 700, "p2": 600, "pv": 1000, "img": "", "note": "", "d": {"text": "Атоми Картофельный рамен (неострый) — упругая и мягкая лапша из картофельной муки, которую могут есть все без исключения. Тонкая лапша 1,25–1,3 мм, сушёные овощи дарят натуральный вкус и аромат; рисовая мука с миксом овощей, экстракт говяжьего бульона и соевый соус из ферментированных бобов дают глубокий вкус.", "use": "В кипящую воду (550 мл) положить лапшу, приправу для супа и сухие овощи, варить примерно 3 минуты 40 секунд. В готовую лапшу можно добавить яйцо, нарезанные овощи.", "pack": "4 шт в упаковке, порция 113 г (488 ккал). Внутри: лапша, приправа для супа, сушёные овощи."}}, {"c": "R01935", "n": "Морская капуста жареная в оливковом масле (36 уп.)", "p1": 1900, "p2": 1700, "pv": 2500, "img": "", "note": "", "d": null}, {"c": "R00933", "n": "Вегетарианская Лапша в стакане (стакан 18 шт)", "p1": 2200, "p2": 2000, "pv": 3000, "img": "", "note": "", "d": null}, {"c": "R00930", "n": "Вегетарианская Лапша (брикет 24шт)", "p1": 3000, "p2": 2700, "pv": 5000, "img": "", "note": "", "d": null}], "Другое": [{"c": "R92496", "n": "Пакет (Маленький)", "p1": 17, "p2": 15, "pv": 0, "img": "", "note": "", "d": null}, {"c": "R02431", "n": "Сумка-пакет упаковочный", "p1": 45, "p2": 40, "pv": 0, "img": "", "note": "", "d": null}, {"c": "R00002", "n": "ХемоХИМ набор (4 упаковки)", "p1": 36300, "p2": 33000, "pv": 240000, "img": "", "note": "Бесплатная доставка", "d": {"text": "Набор Атоми ХемоХИМ — укрепление иммунитета. Смесь растительных экстрактов (дудник гигантский, пион молочноцветковый, жгун-корень), формула которой разрабатывалась восемь лет учёными Корейского научно-исследовательского института атомной энергии; признана MFDS функциональным средством, которое способствует улучшению иммунитета.", "use": "Взрослым по 1 саше-пакету (20 мл) 2 раза в день во время еды, запивая водой. Продолжительность приема 1 месяц, при необходимости прием можно повторять в течение года. Перед применением рекомендуется проконсультироваться с врачом.", "pack": "В набор входит Атоми ХемоХИМ (4 шт.). В одной упаковке: жидкость в саше-пакетах по 20 мл, 60 саше (1 200 мл). Противопоказания: индивидуальная непереносимость компонентов БАД, беременность, кормление грудью. Может содержать следы меда. БАД. Не является лекарственным средством."}}, {"c": "R02452", "n": "Каталог 2026 версия 11 (5 шт.)", "p1": 500, "p2": 450, "pv": 0, "img": "", "note": "", "d": null}, {"c": "R02620", "n": "Жизненный сценарий 1 шт", "p1": 110, "p2": 100, "pv": 0, "img": "", "note": "", "d": null}, {"c": "R92495", "n": "Пакет (Большой)", "p1": 22, "p2": 20, "pv": 0, "img": "", "note": "", "d": null}, {"c": "R92530", "n": "Пакет подарочный", "p1": 275, "p2": 250, "pv": 0, "img": "", "note": "", "d": null}, {"c": "R15535", "n": "Сумка из нетканого материала (10 шт)", "p1": 660, "p2": 600, "pv": 0, "img": "", "note": "", "d": null}, {"c": "R92707", "n": "Рабочая тетрадь Atomy Go Sales Master Camp", "p1": 660, "p2": 600, "pv": 0, "img": "", "note": "", "d": null}, {"c": "R03448", "n": "Футболка", "p1": 2000, "p2": 1800, "pv": 8000, "img": "", "note": "", "d": null}, {"c": "R91014", "n": "Кепка (черная)", "p1": 2400, "p2": 2200, "pv": 10000, "img": "", "note": "", "d": null}, {"c": "R91013", "n": "Кепка (белая)", "p1": 2400, "p2": 2200, "pv": 10000, "img": "", "note": "", "d": null}, {"c": "R92651", "n": "Ежедневник", "p1": 1300, "p2": 1200, "pv": 5000, "img": "", "note": "", "d": null}]};
+const DATA=[...new Map(Object.values(GROUPS).flat().map(p=>[p.c,p])).values()];
+/* Россия: корейских товаров нет */
+const KRW_USD=1270, DEL_KG=10, COEF=1.025, USD_KZT=510;
+const krP=p=>Math.round((p.w/KRW_USD+(p.kg||0)*DEL_KG)*COEF*USD_KZT/100)*100;
+const won=w=>w.toLocaleString('ru-RU').replace(/,/g,' ')+' ₩';
+GROUPS["Из Кореи"]=[];
+const CATS=[
+ ["Здоровье","#00a0d8"],["ХемоХИМ","#0087b8"],["Красота","#c2557a"],
+ ["Личная гигиена","#3d8fa8"],["Товары для жизни","#8a6d3b"],["Продукты питания","#d08a1f"],
+ ["Другое","#6f7d72"],["Все товары","#005f8a"],["Избранное","#b0305a"]];
+const SETS=[
+ {id:"vit",n:"Витамины на каждый день",s:"Витамин С, Омега-3 и Спирулина",c:"#00a0d8",codes:["R00121","R00111","R00178"]},
+ {id:"smile",n:"Улыбка всей семьи",s:"Зубная паста и щётки на всех",c:"#3d8fa8",codes:["R00505","R00510"]},
+ {id:"home",n:"Чистый дом",s:"Посуда, стирка, отбеливание",c:"#8a6d3b",codes:["R00829","R00832","R02309","R02312"]}];
+let WA_PHONE="77781436982";
+let REG_URL="";  /* партнёрская ссылка: пока регистрация через WhatsApp */
+const FREE=0;  /* Россия: порог бесплатной доставки не проверен — полоску не показываем */
+const fmt=n=>n.toLocaleString('ru-RU').replace(/,/g,' ')+' ₽';
+const pvf=n=>n.toLocaleString('ru-RU').replace(/,/g,' ')+' PV';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cat="Здоровье",cart={},fav={};
+try{cart=JSON.parse(localStorage.getItem('atru_cart')||'{}');fav=JSON.parse(localStorage.getItem('atru_fav')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('atru_cart',JSON.stringify(cart));localStorage.setItem('atru_fav',JSON.stringify(fav))}catch(e){}};
+const leaf='<svg class="lf" viewBox="0 0 60 60"><circle cx="40" cy="40" r="22" fill="#fff"/></svg>';
+const $=id=>document.getElementById(id);
+
+function renderCats(){
+ const nf=Object.keys(fav).length;
+ $('cats').innerHTML=CATS.map(([n,c])=>`<button class="cat" style="background:${c}" aria-pressed="${n===cat}" data-c="${esc(n)}">${n==='Избранное'?'♥ ':''}${esc(n)}<small>${n==='Избранное'?nf+' шт':(n==='Все товары'?DATA:(GROUPS[n]||[])).length+' товаров'}</small>${leaf}</button>`).join('');
+}
+const byC=c=>DATA.find(x=>x.c===c);
+function setItems(s){return s.codes.map(byC).filter(Boolean)}
+function setSum(s){const it=setItems(s);return{a:it.reduce((t,p)=>t+p.p1,0),b:it.reduce((t,p)=>t+p.p2,0),v:it.reduce((t,p)=>t+(p.pv||0),0)}}
+function renderSets(){
+ $('sets').innerHTML=SETS.map(s=>{const it=setItems(s),t=setSum(s);
+  return `<button class="set" style="background:${s.c}" data-s="${s.id}">${s.official?'<span class="off">Официальный набор</span>':''}
+  <span class="ph">${it.slice(0,3).map(p=>p.img?`<img src="${esc(p.img)}" alt="">`:'').join('')}</span>
+  <b>${esc(s.n)}</b><small>${esc(s.s)} · ${it.length} шт · ${pvf(t.v)}</small>
+  <span class="pp">${fmt(t.b)} <small>с регистрацией</small></span></button>`}).join('');
+}
+function first(t){const m=String(t||'').match(/^.*?[.!?](\s|$)/);return m?m[0]:String(t||'')}
+function openSet(id){
+ const s=SETS.find(x=>x.id===id);if(!s)return;const it=setItems(s),t=setSum(s);
+ const msg='Здравствуйте! Расскажите, пожалуйста, о наборе «'+s.n+'»:\n'+it.map(p=>p.n).join('\n')+'\nБез регистрации: '+fmt(t.a)+'\nС регистрацией: '+fmt(t.b);
+ open(`<h3>${esc(s.n)}</h3><p class="hint">${s.official?'Официальный набор Atomy.':'Набор собран для удобства из отдельных товаров Atomy. Цена — сумма цен товаров.'}</p>
+ ${it.map(p=>`<div class="it" data-o="${p.c}"><img src="${esc(p.img)}" alt=""><div><b>${esc(p.n)}</b><p>${esc(first(p.d&&p.d.text))}</p><p>${fmt(p.p2)} с регистрацией · ${pvf(p.pv||0)}</p></div></div>`).join('')}
+ <div class="save">Без регистрации: <b>${fmt(t.a)}</b><br>С регистрацией: <b>${fmt(t.b)}</b> <span class="freebadge" style="margin:0">бесплатно</span><br>Экономия: <b>${fmt(t.a-t.b)}</b><br>Баллы: <b>${pvf(t.v)}</b></div>
+ <a class="btn wa" href="${waLink(msg)}" target="_blank" rel="noopener">Спросить о наборе</a>
+ ${regBtn()}<p class="hint">Нажмите на товар, чтобы открыть его описание.</p>`);
+}
+function card(p){
+ const inC=cart[p.c];
+ return `<div class="p">${p.kr?'<span class="note kr">Из Кореи</span>':p.note?`<span class="note">${esc(p.note)}</span>`:''}
+ <button class="fav" data-f="${p.c}" aria-label="В избранное">${fav[p.c]?'♥':'♡'}</button>
+ ${p.img?`<img src="${esc(p.img)}" alt="${esc(p.n)}" data-o="${p.c}" loading="lazy">`:`<img alt="" data-o="${p.c}" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">`}
+ <div class="b"><h3 data-o="${p.c}">${esc(p.n)}</h3>
+ ${p.kr?`<div class="pm">${fmt(krP(p))}</div><div class="pr">с доставкой до Алматы</div>`:`<div class="pr"><s>${fmt(p.p1)}</s></div>
+ <div class="pm">${fmt(p.p2)} <span class="hint">с регистрацией</span></div>`}
+ ${!p.kr&&p.p1>p.p2?`<div class="ec">Экономия ${fmt(p.p1-p.p2)}</div>`:''}
+ ${p.pv?`<button class="pv" type="button" data-pvi aria-label="Что такое PV">${pvf(p.pv)} ⓘ</button>`:''}
+ <button class="add" data-o="${p.c}">Подробнее</button></div></div>`;
+}
+function renderList(){
+ const q=$('q').value.trim().toLowerCase();
+ const base=q||cat==='Все товары'?DATA:cat==='Избранное'?DATA.filter(p=>fav[p.c]):(GROUPS[cat]||[]);
+ const arr=base.filter(p=>!q||p.n.toLowerCase().includes(q));
+ $('ttl').textContent=q?`Найдено: ${arr.length}`:cat;
+ $('list').innerHTML=arr.length?`<div class="grid">${arr.map(card).join('')}</div>`:`<div class="soon">${cat==='Избранное'&&!q?'Пока пусто. Нажмите ♡ на товаре, чтобы сохранить его здесь.':'Ничего не нашли. Попробуйте другое слово.'}</div>`;
+}
+function totals(){let n=0,a=0,b=0,v=0,w=0,ww=0;for(const c in cart){const p=DATA.find(x=>x.c===c);if(!p)continue;n+=cart[c];v+=(p.pv||0)*cart[c];if(p.kr){w+=krP(p)*cart[c];ww+=p.w*cart[c]}else{a+=p.p1*cart[c];b+=p.p2*cart[c]}}return{n,a,b,v,w,ww}}
+function renderBar(){
+ const t=totals();return;
+ $('bt').innerHTML=t.a?`${t.n} шт · <b>${fmt(t.a)}</b>${t.w?` + Корея ${fmt(t.w)}`:''}<br>с регистрацией ${fmt(t.b)}`:`${t.n} шт · Корея <b>${fmt(t.w)}</b><br>с доставкой до Алматы`;
+}
+function freeBlock(sum){
+ const pct=Math.min(100,Math.round(sum/FREE*100));
+ return FREE?`<div class="prog"><i style="width:${pct}%"></i></div><div class="hint">${sum>=FREE?'Доставка бесплатная 🎉':'До бесплатной доставки: '+fmt(FREE-sum)}</div>`:'<div class="hint">Условия доставки уточните у партнёра.</div>';
+}
+function waLink(text){window.RU_PH=WA_PHONE;return WA_PHONE?'#send='+encodeURIComponent(text):''}
+function regBtn(){return `<button class="btn reg" data-reg>Как зарегистрироваться и покупать дешевле</button>`}
+function open(html){$('sh').innerHTML='<button class="x" data-x aria-label="Закрыть">✕</button>'+html;$('sh').scrollTop=0;if(!$('sheet').classList.contains('open')){try{history.pushState({sh:1},'')}catch(e){}}$('sheet').classList.add('open')}
+function closeSh(){if(!$('sheet').classList.contains('open'))return;if(history.state&&history.state.sh){history.back()}else{$('sheet').classList.remove('open')}}
+function hideSh(){$('sheet').classList.remove('open');if(history.state&&history.state.sh){try{history.replaceState(null,'')}catch(e){}}}
+addEventListener('popstate',()=>{$('sheet').classList.remove('open')});
+function openProduct(c){
+ const p=DATA.find(x=>x.c===c);if(!p)return;
+ const d=p.d;
+ const msg='Здравствуйте! Расскажите, пожалуйста, о товаре: '+p.n;
+ const wa=waLink(msg);
+ open(`${p.img?`<img src="${esc(p.img)}" alt="">`:''}<h3>${esc(p.n)}</h3>
+ ${p.note?`<p class="hint"><b>${esc(p.note)}</b></p>`:''}
+ ${d&&d.text?`<h4>Для чего</h4><p>${esc(d.text)}</p>`:''}
+ ${d&&d.use?`<h4>Как применять</h4><p>${esc(d.use)}</p>`:''}
+ ${d&&d.pack?`<h4>Упаковка</h4><p class="hint">${esc(d.pack)}</p>`:''}
+ ${p.kr?`<a class="hint" href="${esc(p.url)}" target="_blank" rel="noopener">Полное описание на корейском сайте Atomy ↗</a>
+ <div class="krbox">Цена с доставкой до Алматы: <b>${fmt(krP(p))}</b><br>Цена в Корее: ${won(p.w)}${p.pv?`<br>Баллы: <b>${pvf(p.pv)}</b>`:''}<br><span class="hint">Заказ через Корею. Доставка из Алматы в ваш город — отдельно, уточните у партнёра.</span></div>
+ <button class="btn add" data-a="${p.c}">В корзину</button>`:`<a class="hint" href="https://www.atomy.ru/product/${esc(p.c)}" target="_blank" rel="noopener">Полное описание, состав и заказ на atomy.ru ↗</a>
+ <div class="save">Без регистрации: <s>${fmt(p.p1)}</s><br>С регистрацией: <b>${fmt(p.p2)}</b> <span class="freebadge" style="margin:0">бесплатно</span><br>Экономия: <b>${fmt(p.p1-p.p2)}</b>${p.pv?`<br>Баллы: <b>${pvf(p.pv)}</b>`:''}</div>`}
+ ${wa?`<a class="btn wa" href="${wa}">Задать вопрос</a>`:`<button class="btn wa" data-todo="wa">Заказать в WhatsApp</button>`}
+ ${regBtn()}<p class="hint" id="todo"></p>`);
+}
+function openCart(){
+ const t=totals();
+ const keys=Object.keys(cart).filter(c=>byC(c)),kz=keys.filter(c=>!byC(c).kr),kr=keys.filter(c=>byC(c).kr);
+ const row=c=>{const p=byC(c);return `<div class="line"><span>${esc(p.n)}<br><span class="hint">${p.kr?fmt(krP(p))+' с доставкой':fmt(p.p1)}</span></span><span class="q"><button data-m="${c}" aria-label="Меньше">−</button>${cart[c]}<button data-a="${c}" aria-label="Больше">+</button></span></div>`};
+ const ls=a=>a.map(c=>`${byC(c).n} × ${cart[c]}`).join('\n');
+ let msg='Здравствуйте! Хочу заказать:';
+ if(kz.length)msg+='\n'+ls(kz)+'\nБез регистрации: '+fmt(t.a)+'\nС регистрацией: '+fmt(t.b);
+ if(kr.length)msg+='\n\nИз Кореи:\n'+ls(kr)+'\n'+fmt(t.w)+' с доставкой до Алматы ('+won(t.ww)+')';
+ msg+='\nБаллы: '+pvf(t.v);
+ const wa=waLink(msg);
+ open(`<h3>Корзина</h3>${keys.length?'':'<p>Корзина пуста. Добавьте товары из каталога, и здесь появится кнопка заказа.</p>'}${kz.map(row).join('')}
+ ${kz.length?`<div class="save">Без регистрации: <b>${fmt(t.a)}</b><br>С регистрацией: <b>${fmt(t.b)}</b> <span class="freebadge" style="margin:0">бесплатно</span><br>Вы сэкономите: <b>${fmt(t.a-t.b)}</b>${freeBlock(t.a)}</div>`:''}
+ ${kr.length?`<h4>Из Кореи</h4>${kr.map(row).join('')}<div class="krbox">Итого: <b>${fmt(t.w)}</b> с доставкой до Алматы (${won(t.ww)} в Корее)<br><span class="hint">Доставка из Алматы в ваш город — отдельно.</span></div>`:''}
+ ${keys.length?`<div class="save">Баллы за весь заказ: <b>${pvf(t.v)}</b></div>
+ ${wa?`<a class="btn wa" href="${wa}">Отправить заказ</a>`:`<button class="btn wa" data-todo="wa">Отправить заказ в WhatsApp</button>`}`:''}
+ ${regBtn()}<p class="hint" id="todo"></p>`);
+}
+/* Калькулятор экономии за год: цены из каталога (без регистрации p1 и для участника p2) */
+const SAV=[["F00505","🪥"],["F00510","🪥"],["F00601","🧴"],["F00631","🚿"],["F00828","🧺"],["F00829","🍽"],["F00973","☕"],["F00121","🍊"],["F00111","🐟"],["F00351","💄"]];
+const QS=[0,.5,1,2,3,4];let SQ=null;
+function savItems(){return SAV.map(([c,i])=>{const p=byC(c)||byC('8'+c.slice(1))||byC('R'+c.slice(1));return p&&!p.kr&&p.p1>p.p2?{p,i,k:c}:null}).filter(Boolean)}
+function qL(q){return q===0?'не беру':q===.5?'раз в 2 мес.':q+' в мес.'}
+function savCalc(){if(!SQ){try{SQ=JSON.parse(localStorage.getItem('at_sav')||'null')}catch(e){}if(!SQ)SQ={F00121:1}}
+ open(`<h3>💰 Сколько вы сэкономите за год?</h3><p class="hint">Отметьте, что вы и так покупаете. Расчёт по ценам каталога: без регистрации и для участника Atomy.</p><div id="savtop" class="svtop"></div><div id="savl"></div><div id="savr"></div>`);savDraw()}
+function savDraw(){let m=0,a=0,b=0,v=0;
+ $('savl').innerHTML=savItems().map(({p,i,k})=>{const q=SQ[k]||0;m+=(p.p1-p.p2)*q;a+=p.p1*q;b+=p.p2*q;v+=(p.pv||0)*q;
+  return `<div class="svr${q?' on':''}"><span class="si">${i}</span><div class="sn"><b>${esc(p.n)}</b><small>экономия ${fmt(p.p1-p.p2)} за шт.</small></div><div class="sq"><button data-sv="${k}" data-d="-1" aria-label="Реже">−</button><span>${qL(q)}</span><button data-sv="${k}" data-d="1" aria-label="Чаще">+</button></div></div>`}).join('');
+ const R=x=>fmt(Math.round(x));$('savtop').innerHTML=m?`За год вы сэкономите <b>${R(m*12)}</b>`:'Нажмите «+» у того, что покупаете';
+ $('savr').innerHTML=m?`<div class="svt"><div><small>За месяц</small><b>${R(m)}</b></div><div><small>За 3 месяца</small><b>${R(m*3)}</b></div><div><small>За полгода</small><b>${R(m*6)}</b></div><div class="y"><small>За год</small><b>${R(m*12)}</b></div></div>
+ <p class="hint">За год: без регистрации ${R(a*12)}, для участника ${R(b*12)}. Баллы: ${pvf(Math.round(v*12))} в год.</p>
+ <button class="btn reg" data-reg>🎁 Хочу покупать по цене участника</button>
+ <p class="hint">Расчёт при сегодняшних ценах каталога и выбранной частоте покупок. Регистрация в Atomy бесплатная.</p>`:'<p class="hint">Нажмите «+» у товаров, которые вы покупаете.</p>'}
+function pvInfo(){open(`<h3>Что такое PV</h3>
+ <p><b>PV — это баллы за покупку.</b> У каждого товара Atomy свои баллы, они написаны на карточке.</p>
+ <p>Покупать можно просто для себя: баллы ни к чему не обязывают, планов и обязательных покупок нет.</p>
+ <p>Набрали <b>10 000 личных PV</b> — вы Торговый представитель, и баллы начинают копиться в ваших двух ветках.</p>`)}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-c],[data-a],[data-m],[data-f],[data-o],[data-x],[data-todo],[data-s],[data-sa],[data-reg],[data-guide],[data-ct],[data-gk],[data-go],[data-save],[data-pvi],[data-savc],[data-sv],#openCart');if(!t)return;
+ if(t.dataset.savc!==undefined){savCalc();return}
+ if(t.dataset.sv){const k=t.dataset.sv,i=QS.indexOf(SQ[k]||0)+ +t.dataset.d;SQ[k]=QS[Math.max(0,Math.min(QS.length-1,i))];if(!SQ[k])delete SQ[k];try{localStorage.setItem('at_sav',JSON.stringify(SQ))}catch(e){}savDraw();return}
+ if(t.dataset.pvi!==undefined){pvInfo();return}
+ if(t.dataset.reg!==undefined){openReg();return}
+ if(t.dataset.guide!==undefined){guide();return}
+ if(t.dataset.ct!==undefined){contact(t.dataset.ct);return}
+ if(t.dataset.gk){guideGo(t.dataset.gk);return}
+ if(t.dataset.go){goEv(+t.dataset.go);return}
+ if(t.dataset.save!==undefined){saveHelp();return}
+ if(t.dataset.s){openSet(t.dataset.s);return}
+ if(t.dataset.sa){const s=SETS.find(x=>x.id===t.dataset.sa);if(s){for(const c of s.codes){if(byC(c))cart[c]=(cart[c]||0)+1}save();renderList();renderBar();openCart()}return}
+ if(t.dataset.c!==undefined){cat=t.dataset.c;$('q').value='';renderCats();renderList();$('ttl').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+ if(t.id==='openCart'){openCart();return}
+ if(t.dataset.x!==undefined){closeSh();return}
+ if(t.dataset.todo){const h=$('todo');if(h)h.textContent=t.dataset.todo==='wa'?'Номер WhatsApp для заказов добавим на следующем шаге.':'Партнёрскую ссылку добавим на следующем шаге.';return}
+ if(t.dataset.a){cart[t.dataset.a]=(cart[t.dataset.a]||0)+1;save();renderList();renderBar();if($('sheet').classList.contains('open')&&$('sh').querySelector('.line'))openCart();return}
+ if(t.dataset.m){const c=t.dataset.m;cart[c]--;if(cart[c]<=0)delete cart[c];save();renderList();renderBar();openCart();return}
+ if(t.dataset.f){fav[t.dataset.f]=!fav[t.dataset.f];if(!fav[t.dataset.f])delete fav[t.dataset.f];save();renderCats();renderList();return}
+ if(t.dataset.o){openProduct(t.dataset.o)}
+});
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSh()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSh()});
+$('q').addEventListener('input',renderList);
+$('qf').addEventListener('submit',e=>{e.preventDefault();renderList();$('q').blur();const go=()=>scrollTo(0,$('ttl').getBoundingClientRect().top+scrollY-12);go();setTimeout(go,350)});
+try{const st=JSON.parse(sessionStorage.getItem('at_view')||'null');if(st){if(st.cat&&(GROUPS[st.cat]||st.cat==='Все товары'||st.cat==='Избранное'||st.cat==='Из Кореи'))cat=st.cat;if(st.q)$('q').value=st.q;window.__atY=st.y||0}}catch(e){}
+addEventListener('pagehide',()=>{try{sessionStorage.setItem('at_view',JSON.stringify({cat,q:$('q').value,y:scrollY}))}catch(e){}});
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+renderSets();renderCats();renderList();renderBar();
+const IM={};
+Promise.all([1,2,3].map(i=>fetch('imgs_'+i+'.json').then(r=>r.ok?r.json():{}).then(o=>Object.assign(IM,o)).catch(()=>{}))).then(()=>{
+ for(const p of Object.values(GROUPS).flat()){if(IM[p.c])p.img=IM[p.c]}
+ renderSets();renderList();
+ if(window.__atY){const y=window.__atY;window.__atY=0;requestAnimationFrame(()=>scrollTo(0,y))}
+});
+/* ===== пункты брата (14.12): гид, связаться, регистрация с консультацией, акции и встречи с «Иду», достижения, видео ===== */
+const API='https://worker-production-f06e697d.up.railway.app', SUP='77781436982';
+let PM=null, PID='', GOING={};
+const arr=x=>Array.isArray(x)?x.filter(Boolean):String(x||'').split('\n').map(s=>s.trim()).filter(Boolean);
+const pName=()=>PM?(PM.fname||fnm(PM.name)):'';
+function openReg(){regForm()}
+const GUIDE=[
+ ['ct','💬','Написать партнёру','Задать вопрос или оставить заявку'],
+ ['sets','🎁','Готовые наборы','Набор под задачу целиком: витамины, кожа, дом'],
+ ['cats','🗂️','Группы товаров','Здоровье, красота, дом'],
+ ['q','🔎','Поиск','Найти товар по названию'],
+ ['fav','♥','Избранное','Товары, которые вы сохранили'],
+ ['reg','📝','Как зарегистрироваться','Пошаговая подсказка для atomy.ru'],
+ ['ev','📣','Акции и встречи','Акции Atomy и встречи вашего партнёра'],
+ ['me','🙋','Ваш партнёр','Кто с вами в Atomy, достижения, видео'],
+ ['save','⭐','Сохранить страницу','Значок на экране телефона, чтобы не терять'],
+ ['own','✨','Хочу такую же страницу','Для партнёров Atomy: своя страница с вашим фото']];
+function guide(){
+ open(`<h3>💬 Помощь</h3><p class="hint">Напишите нам или нажмите на раздел — сразу перейдёте туда.</p>`+GUIDE.filter(g=>(g[0]!=='me'||PM)&&(document.body.classList.contains('ybiz')?g[0]!=='eko':g[0]!=='plat'&&g[0]!=='biz')).map(g=>g[0]==='own'?`<a class="gd" href="../usluga.html${PID?'?p='+encodeURIComponent(PID):''}" target="_blank" rel="noopener"><i>${g[1]}</i><div><b>${g[2]}</b><span>${g[3]}</span></div></a>`:`<button class="gd" data-gk="${g[0]}"><i>${g[1]}</i><div><b>${g[2]}</b><span>${g[3]}</span></div></button>`).join(''));
+}
+function guideGo(k){
+ hideSh();
+ const sc=el=>el&&el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+ if(k==='sets')sc($('sets').previousElementSibling.previousElementSibling);
+ else if(k==='plat')location.href=$('gmc').href;
+ else if(k==='biz')location.href=$('swb').href;
+ else if(k==='eko')location.href=$('gms').href;
+ else if(k==='cats')sc($('cats'));
+ else if(k==='q'){sc($('q'));$('q').focus()}
+ else if(k==='fav'){cat='Избранное';renderCats();renderList();sc($('ttl'))}
+ else if(k==='reg')regForm();
+ else if(k==='ev')sc($('evh'));
+ else if(k==='me')aboutMe();
+ else if(k==='ct')contact('');
+ else if(k==='save')saveHelp();
+}
+function contact(topic){
+ const T=['Подобрать товары','Хочу зарегистрироваться','Постоянный покупатель','Хочу в команду','Другой вопрос'];
+ let sel=topic||'';
+ open(`<h3>💬 Связаться</h3>
+ <p class="hint">${PM?esc(PM.name)+' — с вами в Atomy. Всегда на связи.':'Ответим в WhatsApp или Telegram.'}</p>
+ <div style="display:flex;gap:8px"><a class="btn wa" style="flex:1" href="${waLink('Здравствуйте'+(PM?', '+pName():'')+'! Пишу из каталога Atomy.')}" target="_blank" rel="noopener">WhatsApp</a><a class="btn" style="flex:1;background:var(--bg);color:var(--ink);border:2px solid var(--line)" href="tel:+${WA_PHONE}">Позвонить</a></div>
+ <h4>Оставить заявку</h4>
+ <input class="inp" id="cName" placeholder="Ваше имя" autocomplete="name">
+ <input class="inp" id="cCity" placeholder="Ваш город">
+ <div class="opt" id="cOpt">${T.map(t=>`<button class="${t===sel?'on':''}">${t}</button>`).join('')}</div>
+ <textarea class="inp" id="cMsg" rows="2" placeholder="Комментарий (необязательно)"></textarea>
+ <button class="btn wa" id="cSend">Отправить заявку</button>
+ <p class="hint">Выберите, куда отправить: WhatsApp, Telegram или звонок.</p>
+ <p class="hint" style="margin-top:12px">Не работает страница или кнопка? <a href="https://wa.me/${SUP}?text=${encodeURIComponent('Здравствуйте! Вопрос по работе каталога Atomy.')}" target="_blank" rel="noopener" style="color:inherit">Поддержка сайта</a></p>`);
+ $('cOpt').onclick=e=>{if(e.target.tagName!=='BUTTON')return;sel=e.target.textContent;[...$('cOpt').children].forEach(b=>b.classList.toggle('on',b===e.target))};
+ $('cSend').onclick=()=>{const n=$('cName').value.trim(),c=$('cCity').value.trim(),m=$('cMsg').value.trim();
+  const t='Здравствуйте'+(PM?', '+pName():'')+'! Заявка из каталога Atomy.\n'+(n?'Имя: '+n+'\n':'')+(c?'Город: '+c+'\n':'')+(sel?'Интересует: '+sel+'\n':'')+(m?'Комментарий: '+m:'');
+  ruSend(t.trim())};
+}
+function saveHelp(){
+ open(`<h3>⭐ Сохранить страницу</h3><p>Сделайте значок на экране телефона, чтобы каталог всегда был под рукой.</p>
+ <h4>iPhone (Safari)</h4><p>Нажмите «Поделиться» ⬆️ внизу → «На экран „Домой“» → «Добавить».</p>
+ <h4>Android (Chrome)</h4><p>Нажмите ⋮ вверху справа → «Добавить на главный экран».</p>
+ <button class="btn" style="background:var(--bg);color:var(--ink);border:2px solid var(--line)" id="cpy">Скопировать ссылку</button><p class="hint" id="cpyh"></p>`);
+ $('cpy').onclick=()=>{const u=location.origin+location.pathname+(PID?'?p='+encodeURIComponent(PID):'');(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>$('cpyh').textContent='Ссылка скопирована ✓').catch(()=>$('cpyh').textContent=u)};
+}
+function vidHtml(u){
+ const y=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/))([\w-]{11})/);
+ if(y)return `<iframe class="vd" src="https://www.youtube-nocookie.com/embed/${y[1]}" title="Видео" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+ let h='Видео';try{h=new URL(u).hostname.replace(/^www\./,'')}catch(e){}
+ return `<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener">▶️ Смотреть видео <span class="hint">${esc(h.includes('instagram')?'Instagram':h.includes('tiktok')?'TikTok':h)}</span></a>`;
+}
+function aboutMe(){
+ const m=PM;if(!m)return;const ach=arr(m.ach||m.achievements),rv=m.reviews||[],vd=arr(m.vid||m.videos).filter(u=>/^https?:\/\//.test(u));
+ open(`${m.photo?`<img src="${esc(m.photo)}" alt="" style="border-radius:50%;width:min(200px,60%);aspect-ratio:1;object-fit:cover">`:''}<h3>${esc(m.name)}</h3>${m.about?`<p class="hint"><b>${esc(m.about)}</b></p>`:''}${arr(m.bio).map(x=>`<p>${esc(x)}</p>`).join('')}
+ ${ach.length?`<h4>🏆 Мои достижения</h4>${ach.map(a=>`<div class="ach"><i>⭐</i><span>${esc(a)}</span></div>`).join('')}`:''}
+ ${rv.length?`<h4>💬 Отзывы</h4>${rv.map(r=>`<div class="rv">${esc(r.text||'')}<br><small>${esc(r.name||'')}${r.p?' · '+esc(r.p):''}</small></div>`).join('')}`:''}
+ ${vd.length?`<h4>🎬 Мои видео</h4>${vd.map(vidHtml).join('')}`:''}
+ <a class="btn wa" href="${waLink('Здравствуйте, '+pName()+'! Пишу из каталога Atomy.')}" target="_blank" rel="noopener">Написать</a>`);
+}
+/* Акции и встречи: официальные акции + встречи партнёра с кнопкой «Иду» (все видят, кто идёт) */
+let EVS=[], MY={};
+try{MY=JSON.parse(localStorage.getItem('at_go')||'{}')}catch(e){}
+const evKey=t=>t.replace(/\s+/g,' ').trim().slice(0,200);
+function renderEv(){
+ const own=EVS.map((t,i)=>{const names=GOING[evKey(t)]||[],mine=MY[PID+'|'+evKey(t)];
+  return `<div class="ev"><b>📅 ${esc(t)}</b>${names.length?`<div class="who">Идут (${names.length}): ${esc(names.join(', '))}</div>`:'<div class="who">Будьте первым, кто отметится</div>'}<button class="go ${mine?'on':''}" data-go="${i+1}">${mine?'✓ Вы идёте':'➕ Иду'}</button></div>`}).join('');
+ $('evs').innerHTML=`<div class="evs">${own}
+ <a class="lnk" href="https://www.atomy.ru/" target="_blank" rel="noopener">🏷️ Акции Atomy на официальном сайте ↗</a>
+ <a class="lnk" href="${waLink('Здравствуйте'+(PM?', '+pName():'')+'! Сообщайте мне, пожалуйста, об акциях и встречах Atomy.')}" target="_blank" rel="noopener">🔔 Сообщать мне об акциях и встречах</a></div>`;
+}
+/* 22.12 счётчик заходов: один телефон — один раз в день, передаём только код партнёра */
+function hit(){try{const v=PID+' '+new Date().toDateString();if(localStorage.getItem('at_hit')===v)return;
+ fetch(API+'/ap/hit',{method:'POST',keepalive:true,body:JSON.stringify({code:PID})}).then(r=>{if(r.ok)localStorage.setItem('at_hit',v)}).catch(()=>{})}catch(e){}}
+function loadGoing(){if(!PID||!EVS.length)return;fetch(API+'/ap/going?code='+encodeURIComponent(PID)).then(r=>r.json()).then(d=>{if(d.ok){GOING=d.going||{};renderEv()}}).catch(()=>{})}
+function goEv(n){
+ const t=EVS[n-1];if(!t)return;const k=PID+'|'+evKey(t),mine=MY[k];
+ if(mine){fetch(API+'/ap/go',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:PID,ev:evKey(t),name:mine,undo:1})}).then(r=>r.json()).then(d=>{if(d.ok){GOING=d.going;delete MY[k];localStorage.setItem('at_go',JSON.stringify(MY));renderEv()}}).catch(()=>{});return}
+ open(`<h3>➕ Иду</h3><p><b>${esc(t)}</b></p><p class="hint">Ваше имя увидят все, кто открывает эту страницу.</p>
+ <input class="inp" id="gName" placeholder="Ваше имя и город, например Ольга, Москва" maxlength="40" value="${esc(localStorage.getItem('at_name')||'')}">
+ <button class="btn wa" id="gOk">Отметиться</button><p class="hint" id="gErr"></p>`);
+ $('gOk').onclick=()=>{const nm=$('gName').value.trim();if(!nm){$('gErr').textContent='Напишите имя';return}
+  $('gOk').disabled=true;
+  fetch(API+'/ap/go',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:PID,ev:evKey(t),name:nm})}).then(r=>r.json()).then(d=>{
+   if(!d.ok)throw 0;GOING=d.going;MY[k]=nm;try{localStorage.setItem('at_go',JSON.stringify(MY));localStorage.setItem('at_name',nm)}catch(e){}
+   renderEv();open(`<h3>🎉 Вы отметились!</h3><p>${esc(t)}</p><a class="btn wa" href="${waLink('Здравствуйте'+(PM?', '+pName():'')+'! Я приду: '+t+'. '+nm)}" target="_blank" rel="noopener">Сообщить ${PM?esc(pName()):'партнёру'}</a>`);
+  }).catch(()=>{$('gOk').disabled=false;$('gErr').textContent='Не получилось. Попробуйте ещё раз или напишите в WhatsApp.'})};
+}
+renderEv();
+if(location.hash==='#reg')setTimeout(()=>{if(!$('sheet').classList.contains('open'))regForm()},1800);
+/* Анкета «Хочу зарегистрироваться» (как у Coral, 15.12): данные видит только наставник на «Моей странице» (колокольчик) */
+function regForm(){
+ const S={t:'b',d:{}},sid=PM&&/^\d{5,12}$/.test(String(PM.sid||''))?String(PM.sid):'';
+ const who=PM?esc(pName()):'партнёр';
+ const ask=t=>waLink('Здравствуйте'+(PM?', '+pName():'')+'! '+t);
+ const spons=`Впишите мой ID${sid?` <b class="rgid">${sid}</b> <button type="button" class="rgcp" id="rgCp">Скопировать</button>`:`. <a href="${ask('Пришлите, пожалуйста, ваш ID спонсора: регистрируюсь в Atomy.')}">Спросить номер</a>`}<br>Это важный шаг: если поле оставить пустым, сайт сам подберёт другого спонсора.`;
+ const ST={b:[['Выберите «Покупатель»','Это первая страница регистрации.'],['Поставьте галочки','Согласие с обязательными пунктами.'],['Подтвердите почту','Понадобится ваш e-mail.'],['Телефон и пароль','Пароль придумайте сами и никому не сообщайте.'],['Спонсор',spons],['Проверьте данные','Если нашли ошибку, нажмите «Назад».'],['Готово','Вы участник Atomy и видите цены со скидкой.']],
+  d:[['Выберите «Дистрибьютор»','Это первая страница регистрации.'],['Поставьте галочки','Согласие с обязательными пунктами.'],['Подтвердите почту','Понадобится ваш e-mail.'],['Телефон и пароль','Пароль придумайте сами и никому не сообщайте.'],['ИНН и расчётный счёт','Вводите их только на atomy.ru, сюда и партнёру не присылайте.'],['Спонсор',spons],['Проверьте данные','Если нашли ошибку, нажмите «Назад».'],['Готово','Вы участник Atomy.']]};
+ open(`<h3>Регистрация на atomy.ru</h3><p><span class="freebadge">✔ Бесплатно</span><br>Вы сами заполняете форму на официальном сайте. Отмечайте шаги, чтобы не сбиться.</p>
+  <div class="opt" id="rgT"><button type="button" data-t="b">🛍️ Покупаю для себя</button><button type="button" data-t="d">🤝 Хочу ещё и советовать</button></div><p class="hint" id="rgW"></p>
+  <a class="btn reg" href="https://www.atomy.ru/join/memberGate" target="_blank" rel="noopener">Открыть регистрацию на atomy.ru ↗</a>
+  <div id="rgS"></div>
+  <a class="btn wa" href="${ask('Регистрируюсь на atomy.ru, и у меня вопрос.')}">Не получается? Напишите мне</a>
+  <p class="hint">Регистрация с 18 лет. <a href="https://www.atomy.ru/cst/userGuide/25040000002114" target="_blank" rel="noopener" style="color:inherit">Инструкция с картинками на atomy.ru ↗</a></p>`);
+ const draw=()=>{[...$('rgT').children].forEach(b=>b.classList.toggle('on',b.dataset.t===S.t));
+  $('rgW').textContent=S.t==='b'?'Покупатель покупает по цене участника и копит только свои баллы.':'Дистрибьютор копит личные и групповые баллы. Для граждан России и Беларуси, нужен ИНН или идентификационный номер. Доход зависит от ваших действий и не гарантируется.';
+  $('rgS').innerHTML=ST[S.t].map(([h,x],i)=>`<div class="rgs${S.d[S.t+i]?' ok':''}${h==='Спонсор'?' key':''}"><button type="button" class="rgn" data-n="${i}" aria-label="Отметить шаг ${i+1}">${S.d[S.t+i]?'✓':i+1}</button><div><b>${h}</b><span>${x}</span></div></div>`).join('');
+  const c=$('rgCp');if(c)c.onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(sid):Promise.reject()).then(()=>c.textContent='Скопировано ✓').catch(()=>c.textContent='Выделите номер вручную')}};
+ $('rgT').onclick=e=>{const b=e.target.closest('[data-t]');if(b){S.t=b.dataset.t;draw()}};
+ $('rgS').onclick=e=>{const b=e.target.closest('[data-n]');if(b){const k=S.t+b.dataset.n;S.d[k]=!S.d[k];draw()}};
+ draw();
+}
+/* «Советует …»: до 8 любимых товаров партнёра с его словами («Моя страница» → бот) */
+let REC=[];
+function renderRec(){
+ const el=$('rec');if(!el)return;const it=REC.map(x=>[byC(x.c),x.t]).filter(x=>x[0]);
+ if(!it.length||!PM){el.hidden=true;el.innerHTML='';return}
+ el.hidden=false;
+ el.innerHTML=`<h2>⭐ Советует ${esc(PM.name)}</h2><p class="sub">То, что я выбираю для себя и близких</p><div class="recrow">${it.map(([p,t])=>t?card(p).replace('<div class="b">',`<div class="b"><div class="rq">«${esc(t)}»</div>`):card(p)).join('')}</div>`;
+}
+{const rl0=renderList;renderList=function(){rl0();renderRec()}}
+/* личная ссылка партнёра: ?p=id (запоминается на этом телефоне) */
+{let pid=new URLSearchParams(location.search).get('p');
+ try{if(pid)localStorage.setItem('at_p',pid);else pid=localStorage.getItem('at_p')}catch(e){}
+ if(pid&&/^[a-z0-9_-]{1,40}$/i.test(pid))fetch('../partners.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(all=>{const api=fetch('https://worker-production-f06e697d.up.railway.app/ap/p/'+pid.toLowerCase()).then(r=>r.ok?r.json():null).catch(()=>null);if(!all[pid])return api;/* партнёр из partners.json: то, что он сам добавил в «Моя страница», показываем поверх */return api.then(a=>{const m=Object.assign({},all[pid]);if(a&&a.ok)for(const k of ['about','bio','ach','vid','ev','rec','biz','fname','office']){const v=a[k];if(Array.isArray(v)?v.length:v)m[k]=v}return m})}).then(m=>{if(!m)return;
+  if(m.photo&&!/^(https?:|data:|\/)/.test(m.photo))m.photo='../'+m.photo;
+  WA_PHONE=m.phone;if(m.reg)REG_URL=m.reg;PM=m;PID=pid.toLowerCase();EVS=arr(m.ev);renderEv();loadGoing();hit();REC=Array.isArray(m.rec)?m.rec:[];renderRec();
+  const me=$('me');me.className='me';
+  if(m.photo){const h=document.querySelector('header');h.classList.add('wp');const im=document.createElement('img');im.className='hph';im.src=m.photo;im.alt=m.name;h.appendChild(im)}
+  me.innerHTML=`<div><small>С вами в Atomy</small><b>${esc(m.name)}</b>${m.about?`<span class="ab">${esc(m.about)}</span>`:''}<a href="${waLink('Здравствуйте, '+(m.fname||fnm(m.name))+'! Пишу из каталога Atomy.')}" target="_blank" rel="noopener">Написать</a>${m.office&&/^https:\/\/([a-z0-9-]+\.)*2gis\.[a-z]{2,4}\//i.test(m.office)?`<a class="of" href="${esc(m.office)}" target="_blank" rel="noopener">📍 Мой офис на карте</a>`:''}${(arr(m.bio).length||arr(m.ach||m.achievements).length||arr(m.vid||m.videos).length)?`<button class="ob" id="obme">Обо мне${arr(m.ach||m.achievements).length?' · достижения':''}</button>`:''}</div>`;
+  if($('obme'))$('obme').onclick=aboutMe;
+  if(location.hash==='#obo')aboutMe();
+  if(location.hash==='#reg')regForm();
+  document.querySelector('.biz').href='biznes.html?p='+encodeURIComponent(pid);$('swb').href='biznes.html?p='+encodeURIComponent(pid);$('gmc').href='platforma.html?p='+encodeURIComponent(pid);$('gms').href='ekonomiya.html?p='+encodeURIComponent(pid);if(m.biz)document.body.classList.add('ybiz');document.getElementById('help').href='../pomosh.html?p='+encodeURIComponent(pid);
+  $('foot').textContent='Названия, цены и баллы PV с официального сайта atomy.ru. Цены в рублях, Россия. С вами: '+m.name+', тел. +'+m.phone;
+ }).catch(()=>{});}
+}
+</script>
+<style>
+#rusend{position:fixed;inset:0;background:rgba(10,20,35,.55);display:none;align-items:flex-end;justify-content:center;z-index:9999}
+#rusend.on{display:flex}
+#rusend .bx{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 16px 22px;font-family:inherit}
+#rusend h4{margin:0 0 4px;font-size:18px}#rusend p{margin:0 0 12px;font-size:14px;color:#5b6676}
+#rusend a,#rusend button{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;margin-top:8px;text-decoration:none;cursor:pointer}
+#rusend .w{background:#25d366;color:#fff}#rusend .t{background:#2aabee;color:#fff}#rusend .c{background:#eef3f9;color:#0b4f8a}#rusend .x{background:none;color:#5b6676;font-weight:500}
+</style>
+<div id="rusend"><div class="bx"><h4>Как отправить?</h4><p>Выберите, где вам удобнее написать партнёру.</p>
+<a class="w" id="rsW" target="_blank" rel="noopener">WhatsApp</a>
+<a class="t" id="rsT" target="_blank" rel="noopener">Telegram</a>
+<a class="c" id="rsC">Позвонить</a>
+<button class="x" type="button" id="rsX">Отмена</button><p id="rsN" style="margin-top:8px;font-size:12px"></p></div></div>
+<script>
+function ruSend(text){
+ const WA_PHONE=window.RU_PH;if(!WA_PHONE)return;
+ const box=document.getElementById('rusend');
+ document.getElementById('rsW').href='https://wa.me/'+WA_PHONE+'?text='+encodeURIComponent(text);
+ const t=document.getElementById('rsT');t.href='https://t.me/+'+WA_PHONE;
+ t.onclick=()=>{try{navigator.clipboard.writeText(text)}catch(e){}document.getElementById('rsN').textContent='Текст скопирован — вставьте его в чат Telegram.'};
+ document.getElementById('rsC').href='tel:+'+WA_PHONE;
+ document.getElementById('rsN').textContent='Telegram: текст заказа скопируется, вставьте его в чат.';
+ box.classList.add('on');
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#send="]');
+ if(a){e.preventDefault();e.stopPropagation();ruSend(decodeURIComponent(a.getAttribute('href').slice(6)));return}
+ if(e.target.id==='rsX'||e.target.id==='rusend')document.getElementById('rusend').classList.remove('on');
+},true);
+</script>
+</body>
+</html>
