@@ -77,6 +77,14 @@ body.ringing header{padding-top:68px}
 .hn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.hn b{display:block;font-size:30px;line-height:1.2}.hn span{font-size:14px}
 .hb{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;margin-top:14px;text-align:center;font-size:12px}
 .hb i{display:block;background:#00a0d8;border-radius:6px 6px 2px 2px;margin:3px 0}
+/* Всё в одном месте (22.12) */
+.nv{display:flex;gap:12px;align-items:center;width:100%;min-height:64px;padding:12px 14px;margin-top:10px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;text-align:left;font:16px/1.3 Manrope,sans-serif}
+.nv>i{font-style:normal;font-size:28px;flex:none}.nv span{flex:1}.nv b{display:block;font-size:17px}.nv small{color:var(--mut);font-size:14px}
+.nv.sun{background:#ffc93c;border-color:#ffc93c}.nv.sun small{color:#4d3d00}
+.nv.off{background:var(--bg)}
+.nc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px}.nc .nv{border:0;padding:0;margin:0;min-height:44px}
+.nc .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.nc .two>*{display:grid;place-items:center;min-height:48px;border:0;border-radius:12px;padding:6px;font:800 15px/1.2 Manrope,sans-serif;text-decoration:none;text-align:center;cursor:pointer;background:#e6f3f9;color:#0b4a63}
 </style>
 </head>
 <body>
@@ -87,6 +95,13 @@ body.ringing header{padding-top:68px}
 <main>
 <div id="bad" class="hide"><section><h2>Ссылка не подходит</h2><p>Откройте «Моя страница» по своей ссылке из WhatsApp. Если ссылка потерялась, напишите в поддержку, вам пришлют новую.</p><a id="sup1" target="_blank" rel="noopener">Написать в поддержку</a></section></div>
 <div id="app" class="hide">
+<section id="navBox" class="hide">
+ <h2>Всё ваше в одном месте</h2>
+ <div class="nc"><div class="nv"><i>🛍</i><span><b>Каталог для клиентов</b><small>Эту ссылку отправляйте всем</small></span></div>
+  <div class="two"><a id="nOpen" target="_blank" rel="noopener">Открыть</a><button id="nCopy" type="button">Скопировать ссылку</button></div></div>
+ <div id="nList"></div>
+ <p class="hint" style="margin:12px 0 0">Ниже видно, сколько людей заходило, и всё, что вы можете изменить. Саму «Мою страницу» никому не пересылайте.</p>
+</section>
 <section id="hitBox" class="hide">
  <h2>👀 Заходы на мою страницу</h2>
  <div class="hn"><div><b id="h1"></b><span>сегодня</span></div><div><b id="h7"></b><span>за 7 дней</span></div><div><b id="h30"></b><span>за 30 дней</span></div></div>
@@ -309,8 +324,22 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-rcadd]'),d
  if(a&&REC.length<((MAX&&MAX.rec)||8)){REC.push({c:a.dataset.rcadd,t:''});$('recQ').value='';mark();drawRec();const ins=document.querySelectorAll('[data-rct]');ins.length&&ins[ins.length-1].focus()}
  if(d){REC.splice(+d.dataset.rcdel,1);mark();drawRec()}});
 document.addEventListener('input',e=>{const t=e.target.closest('[data-rct]');if(!t)return;REC[+t.dataset.rct].t=t.value;mark()});
+/* ---- кнопки наверху: каталог, обучение, клиенты, инструктаж (только Atomy) ---- */
+function drawNav(d){
+ const on=d.co==='atomy';$('navBox').classList.toggle('hide',!on);if(!on)return;
+ const e=encodeURIComponent,c=d.uz?'&c=uz':d.ru?'&c=ru':'',kurs='kurs' in d?d.kurs:d.active;
+ const row=(u,i,t,s,k)=>`<a class="nv ${k||''}" href="${esc(u)}" target="_blank" rel="noopener"><i>${i}</i><span><b>${t}</b><small>${s}</small></span></a>`;
+ $('nOpen').href=d.page;
+ $('nList').innerHTML=(kurs?row(`../atomy/kurs/?p=${e(P)}${c}#k=${e(K)}`,'🎓','Обучение','5 коротких уроков, по одному в день','sun')
+   :'<div class="nv off"><i>🎓</i><span><b>Обучение</b><small>Откроется сразу после оплаты</small></span></div>')
+  +row('../atomy/klienty/?p='+e(P),'📲','Мои клиенты','Кому написать сегодня')
+  +(d.uz?row('../atomy/uz/biznes.html?p='+e(P),'💼','Бизнес с Atomy','Уровни и шаги в сумах')+row('../atomy/uz/platforma.html?p='+e(P),'🎮','Игра «Построй свою платформу»','Для новых людей, в сумах'):'')
+  +row('../instrukciya/atomy/','📘','Инструктаж','Что делает каждая кнопка');
+}
+$('nCopy').onclick=()=>{const b=$('nCopy'),u=D.page,done=t=>{b.textContent=t;setTimeout(()=>b.textContent='Скопировать ссылку',1800)};
+ (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>done('Скопировано ✓')).catch(()=>prompt('Скопируйте ссылку:',u))};
 function load(d){
- D=d;MAX=d.max||MAX;document.body.className=d.co;
+ D=d;MAX=d.max||MAX;document.body.className=d.co;drawNav(d);
  G=d.reg||[];drawReg();
  {const h=d.hits;$('hitBox').classList.toggle('hide',!h);if(h){$('h1').textContent=h.today;$('h7').textContent=h.d7;$('h30').textContent=h.d30;
   const mx=Math.max(1,...h.days.map(x=>x[1]));$('hDays').innerHTML=h.days.map(([t,n])=>`<div>${+n}<i style="height:${4+Math.round(n/mx*60)}px"></i>${esc(t)}</div>`).join('')}}
