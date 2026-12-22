@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Первые шаги · мини-курс партнёра</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef8fc;--ink:#12242e;--mut:#4b626e;--sky:#00aee8;--deep:#00587d;--sun:#ffc93c;--line:#cfe3ec;--ok:#15803d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--deep);color:#fff;padding:26px 18px 30px}header>div,main{max-width:640px;margin:auto}
+h1{font-size:38px;line-height:1.05;margin:0 0 10px;font-weight:800}header p{margin:0 0 18px}
+.bar{height:12px;border-radius:6px;background:#ffffff33;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
+#cnt{font-weight:600;margin:8px 0 0}
+main{padding:14px 16px 50px}
+.les{background:#fff;border:1px solid var(--line);border-radius:20px;margin-top:12px;overflow:hidden}
+.les>button{width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:16px;display:flex;gap:14px;align-items:center;cursor:pointer}
+.n{flex:none;width:46px;height:46px;border-radius:50%;background:var(--sky);color:#04222f;display:grid;place-items:center;font-weight:800;font-size:20px}.ok .n{background:var(--ok);color:#fff}
+.les b{display:block;font-size:19px;line-height:1.25}.les small{color:var(--mut);font-size:15px}
+.in{padding:0 16px 18px}.in[hidden]{display:none}.in p{margin:0 0 12px}ol{margin:0 0 12px;padding-left:24px}li{padding:4px 0}
+.ex{background:#e6f9dc;border-radius:4px 16px 16px 16px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 8px}
+.tip{background:#fff6dc;border-radius:14px;padding:12px;margin:12px 0}
+.btn{display:grid;place-items:center;width:100%;min-height:52px;border:0;border-radius:16px;padding:10px;font:800 17px Manrope,sans-serif;cursor:pointer;text-align:center;text-decoration:none;margin-top:8px}
+.cp{background:#fff;border:2px solid var(--line);color:var(--ink)}.do{background:var(--sun);color:#2b2000}.ok .do{background:#dff3e5;color:#14532d}
+#fin{background:var(--deep);color:#fff;border-radius:20px;padding:20px;margin-top:14px}#fin h2{margin:0 0 6px}#fin p{margin:0}
+:focus-visible{outline:3px solid #0083b5;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div><h1>Первые шаги</h1><p>Пять коротких уроков, по одному в день. Прочитали, сделали одно дело, нажали «Сделано».</p><div class="bar"><i id="bar"></i></div><p id="cnt"></p></div></header>
+<main><div id="list"></div><div id="fin" hidden><h2>Вы прошли первые шаги 🌿</h2><p>Профиль оформлен, ссылка стоит, первый пост вышел. Теперь держите простой ритм: один пост или статус в день и пять минут в «Моих клиентах».</p></div></main>
+<script>
+{
+const q=(new URLSearchParams(location.search).get('p')||'').toLowerCase(),P=/^[a-z0-9_-]{1,40}$/.test(q)?q:'';
+const cc=new URLSearchParams(location.search).get('c'),dir=cc==='ru'||cc==='uz'?cc+'/':'';
+const LINK='https://moypartner.com/atomy/'+dir+(P?'?p='+P:''),L=P?LINK:'ваша ссылка на каталог';
+const X=t=>({x:t});
+const LES=[
+{h:'Оформите профиль',s:'Чтобы человек сразу понял, чем вы полезны',b:[
+ '<p>Человек заходит в профиль на несколько секунд. За это время он должен увидеть три вещи: кто вы, чем можете помочь и куда нажать.</p><ol><li>Поставьте фото, где хорошо видно лицо. Лучше то же, что на вашей странице.</li><li>В поле «Имя» напишите имя и чем вы занимаетесь.</li><li>В описании оставьте три короткие строки.</li></ol><p>Возьмите этот пример и поменяйте под себя:</p>',
+ X('Анна | корейские товары для дома\nПодскажу, что подойдёт вам и семье\nКаталог с ценами по ссылке 👇'),
+ '<div class="tip">Не обещайте доход и не пишите, что товары лечат. Простые честные слова вызывают больше доверия.</div>']},
+{h:'Поставьте ссылку',s:'Instagram, TikTok, WhatsApp',b:[
+ '<p>Это адрес вашего каталога. Скопируйте его:</p>',X(L),
+ '<ol><li><b>Instagram:</b> «Редактировать профиль», затем «Ссылки», затем «Добавить внешнюю ссылку».</li><li><b>TikTok:</b> «Изменить профиль», поле «Сайт». Если такого поля у вас нет, напишите в описании: «Ссылку пришлю в сообщения».</li><li><b>WhatsApp:</b> поставьте ссылку в статус с одной строкой от себя.</li></ol><p>Строка для статуса:</p>',
+ X('Собрала все товары с ценами на одной странице. Смотрите спокойно, вопросы пишите мне 🌿\n'+L),
+ '<div class="tip">Откройте свою ссылку сами с телефона. Проверьте, что видно ваше фото и что кнопка WhatsApp ведёт к вам.</div>']},
+{h:'Выложите первый пост',s:'Один товар, одна мысль, один вопрос',b:[
+ '<p>Не рассказывайте обо всём сразу. Возьмите один товар, который нужен в каждом доме.</p><ol><li>Сфотографируйте товар или сделайте снимок карточки из каталога.</li><li>Напишите два или три предложения.</li><li>В конце задайте вопрос, на который легко ответить.</li></ol><p>Пример:</p>',
+ X('Когда вы последний раз меняли зубную щётку? 🙂\n\nЩётки обычно меняют раз в два-три месяца. В каталоге есть набор сразу на 8 штук, хватит на всю семью.\n\nНапишите «щётки», пришлю цену и ссылку.'),
+ '<div class="tip">Этот же текст поставьте в статус WhatsApp. Один материал работает в двух местах.</div>']},
+{h:'Помогите человеку с регистрацией',s:'Спокойно и по шагам',b:[
+ '<p>Сначала ответьте на вопросы. Регистрация бесплатная, обязательных покупок нет.</p>'+(cc==='ru'?'<ol><li>Человек сам открывает atomy.ru и нажимает «Регистрация».</li><li>Выбирает «Покупатель» или «Дистрибьютор» и подтверждает почту.</li><li>В шаге «Спонсор» вписывает ваш ID. Пришлите ему номер заранее.</li><li>Если поле оставить пустым, сайт сам подберёт другого спонсора.</li></ol>':'<ol><li>Человек нажимает в каталоге «Регистрация в Atomy — бесплатно» и оставляет анкету.</li><li>Анкета приходит вам на «Мою страницу», загорается колокольчик 🔔.</li><li>Вы созваниваетесь и проходите регистрацию вместе на официальном сайте Atomy.</li><li>Код из СМС человек вводит сам.</li><li>После регистрации нажмите «✅ Зарегистрировал(а)».</li></ol>')+'<p>Первое сообщение человеку:</p>',
+ X(cc==='ru'?'Здравствуйте! Регистрация на atomy.ru бесплатная, вы проходите её сами. Я пришлю свой ID, его нужно вписать в поле «Спонсор». Если на каком-то шаге возникнет вопрос, сразу пишите мне.':'Здравствуйте! Вы оставили анкету на регистрацию в Atomy. Это бесплатно, пройдём вместе за один звонок. Когда вам удобно созвониться?'),
+ '<div class="tip">Пароли и данные карты ни у кого не просите. Их человек вводит только сам и только на официальном сайте.</div>']},
+{h:'Проведите первый заказ',s:'И не потеряйте человека после него',b:[
+ cc==='ru'?'<ol><li>Спросите, что человеку нужно дома прямо сейчас.</li><li>Пришлите ссылку на каталог или готовый набор.</li><li>После регистрации человек заказывает сам на atomy.ru.</li><li>Запишите его в «Мои клиенты» и укажите, на сколько дней хватит покупки.</li></ol>':'<ol><li>Спросите, что человеку нужно дома прямо сейчас.</li><li>Пришлите ссылку. Он сам сложит товары в корзину.</li><li>Готовый заказ придёт вам в WhatsApp с двумя суммами: без регистрации и с регистрацией.</li><li>Запишите человека в «Мои клиенты» и укажите, на сколько дней хватит покупки.</li></ol>',
+ '<p>Через несколько дней после получения напишите:</p>',X('Здравствуйте! Как вам покупка, всё ли понравилось? Если есть вопросы, как пользоваться, спрашивайте 🌿'),
+ '<div class="tip">Когда покупка будет заканчиваться, «Мои клиенты» подскажут вам, кому написать.</div>']}
+];
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D=[];try{D=JSON.parse(localStorage.getItem('at_kurs')||'[]').filter(i=>i>=0&&i<LES.length)}catch(e){}
+let O=LES.findIndex((_,i)=>!D.includes(i));
+const draw=()=>{
+ $('list').innerHTML=LES.map((l,i)=>`<section class="les${D.includes(i)?' ok':''}"><button type="button" data-o="${i}" aria-expanded="${O===i}"><span class="n">${D.includes(i)?'✓':i+1}</span><span><b>${l.h}</b><small>${l.s}</small></span></button><div class="in"${O===i?'':' hidden'}>${l.b.map((x,k)=>typeof x==='string'?x:`<div class="ex">${esc(x.x)}</div><button type="button" class="btn cp" data-c="${i},${k}">Скопировать</button>`).join('')}<button type="button" class="btn do" data-d="${i}">${D.includes(i)?'Сделано ✓':'Сделано'}</button></div></section>`).join('');
+ $('bar').style.width=D.length/LES.length*100+'%';$('cnt').textContent='Сделано '+D.length+' из '+LES.length;$('fin').hidden=D.length<LES.length};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+ if(s.o!==undefined){O=O===+s.o?-1:+s.o;draw()}
+ else if(s.c){const[i,k]=s.c.split(',');navigator.clipboard.writeText(LES[i].b[k].x).then(()=>{b.textContent='Скопировано ✓';setTimeout(()=>b.textContent='Скопировать',1600)}).catch(()=>b.textContent='Выделите текст и скопируйте')}
+ else if(s.d!==undefined){const i=+s.d;D=D.includes(i)?D.filter(x=>x!==i):[...D,i];try{localStorage.setItem('at_kurs',JSON.stringify(D))}catch(x){}
+  if(D.includes(i))O=LES.findIndex((_,j)=>!D.includes(j));draw();const t=O>=0?$('list').children[O]:$('fin');if(t)t.scrollIntoView({block:'start'})}};
+draw();
+}
+</script>
+</body>
+</html>
