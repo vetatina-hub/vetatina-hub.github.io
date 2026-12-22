@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="claude:search" content="Новогодняя открытка 2027 с фото партнёра: выбрать фон, добавить своё фото, поставить имя и сохранить картинку. Ниже 4 готовые открытки с товарами Atomy на 30 и 31 декабря, 1 и 2 января, с текстом. Фото остаётся на телефоне.">
+<title>Новогодняя открытка</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2b2320;--mut:#6d5f58;--g:#0b5a3e;--line:#e3dccf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--g);color:#fff;padding:22px 18px}
+.in{max-width:960px;margin:0 auto}
+h1{font-size:clamp(28px,7.5vw,40px);line-height:1.1;margin:0 0 6px;font-weight:800}header p{margin:0;max-width:46ch}
+main{padding:18px 14px 50px}
+.two{display:grid;gap:20px}@media(min-width:800px){.two{grid-template-columns:1fr 1fr;align-items:start}}
+.st{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:#eee}
+canvas{display:block;width:100%;height:100%}
+#hit{position:absolute;left:26.9%;top:29.1%;width:46.2%;height:37%;border-radius:50%;touch-action:none;cursor:grab;border:0;background:transparent;padding:0;font:800 16px/1.25 Manrope,sans-serif;color:var(--g)}
+#hit:focus-visible,button:focus-visible,input:focus-visible,.pick:focus-within{outline:3px solid #e0a72e;outline-offset:2px}
+h2{font-size:20px;line-height:1.25;margin:0 0 8px;font-weight:800}.stp{margin:22px 0}.how{margin:14px 0 0;padding-left:24px;font-size:17px}.how li{margin:4px 0}.pick.l{background:#eaf3ee;color:var(--g)}
+.bg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.bg button{padding:0;border:3px solid transparent;border-radius:12px;overflow:hidden;background:none;cursor:pointer;aspect-ratio:4/5}.bg button[aria-pressed=true]{border-color:#e0a72e}.bg img{display:block;width:100%;height:100%;object-fit:cover;border-radius:8px}
+.pick,.b{display:grid;place-items:center;width:100%;min-height:54px;border:0;border-radius:14px;font:800 17px/1.2 Manrope,sans-serif;padding:10px 14px;cursor:pointer;text-align:center;background:var(--g);color:#fff}
+.pick{position:relative}.pick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.b.l{background:#eaf3ee;color:var(--g)}.b:disabled{opacity:.5;cursor:default}
+label.r{display:block;font-weight:700;margin-top:12px}input[type=range]{width:100%;height:36px;accent-color:var(--g);margin:0}
+input[type=text]{width:100%;font:16px Manrope,sans-serif;border:2px solid var(--line);border-radius:12px;padding:12px;background:#fff;color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px;margin-top:8px}.chk input{width:24px;height:24px;accent-color:var(--g);flex:none}
+.h{font-size:14px;color:var(--mut);margin:8px 0 0}.go{display:grid;gap:8px}.msg{font-weight:700;margin:8px 0 0}.msg:empty{display:none}
+#res{margin-top:12px}#res img{display:block;width:100%;border-radius:14px}
+.rd{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:20px}.rd img{display:block;width:100%;aspect-ratio:4/5;border-radius:14px}.rd p{white-space:pre-line;font-size:15px;margin:6px 0 10px}.rd h3{font-size:17px;margin:10px 0 0}
+.sec{border-top:1px solid var(--line);margin-top:34px;padding-top:26px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>Новогодняя открытка</h1><p>Ваше фото, ваше имя и поздравление. Отправьте друзьям или поставьте в статус.</p></div></header>
+<main class="in">
+<div class="two">
+ <div><div class="st"><canvas id="c" width="1080" height="1350" role="img" aria-label="Ваша открытка"></canvas><button id="hit" type="button">Добавить<br>моё фото</button></div></div>
+ <div>
+  <div class="go">
+   <label class="pick" id="pk"><span id="pt">Добавить моё фото</span><input id="f" type="file" accept="image/*"></label>
+   <button class="b" id="sh" type="button" hidden>Отправить в WhatsApp</button>
+   <button class="b" id="sv" type="button" hidden>Сохранить в телефон</button>
+  </div>
+  <ol class="how" id="how"><li>Нажмите зелёную кнопку.</li><li>Выберите фото, где хорошо видно ваше лицо.</li><li>Открытка готова. Отправляйте.</li></ol>
+  <p class="msg" id="fm" role="status"></p><p class="msg" id="m" role="status"></p><div id="res"></div>
+  <div class="stp"><h2>Поменять фон</h2><div class="bg" id="bg"></div></div>
+  <div class="stp"><h2><label for="n">Поменять подпись</label></h2><input id="n" type="text" maxlength="34" autocomplete="off"></div>
+  <div id="zb" hidden><h2><label for="z">Фото ближе или дальше</label></h2><input id="z" type="range" min="1" max="3" step="0.01" value="1"><p class="h" style="margin:0">Чтобы подвинуть фото, ведите по нему пальцем.</p></div>
+  <label class="chk"><input type="checkbox" id="it" checked> Показать товары Atomy</label>
+  <p class="h">Новое фото остаётся на вашем телефоне, мы его не получаем.</p>
+ </div>
+</div>
+<section class="sec"><h2>Готовые открытки с товарами</h2><p class="h" style="margin:0 0 14px">По одной на каждый день. Фото добавлять не нужно.</p><div class="rd" id="rd"></div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const B=[['izumrud','Изумрудный','#fff6dc',1],['barhat','Красный бархат','#fff6dc',1],['les','Зимний лес','#8a1230',0],['okno','Вечернее окно','#fff6dc',1]];
+const READY=[["30 декабря", "Дом готов к Новому году 🎄\n\nПосуда блестит, на кухне пахнет мандаринами, а кто-то уже тайком пробует салат 😄\n\nПусть последние дни года будут спокойными, а рядом будут самые близкие.\n\nС наступающим вас! 🤍"], ["31 декабря", "С Новым 2027 годом! 🎄✨\n\nПусть в вашем доме будет тепло, за столом шумно и весело, а рядом будут те, кого вы любите.\n\nСпасибо, что были со мной в этом году 🤍"], ["1 января", "С первым утром нового года! ☕❄️\n\nСегодня можно никуда не спешить: налить большую чашку кофе, надеть тёплые носки и просто смотреть в окно.\n\nПусть весь год будет таким же спокойным и добрым 🤍"], ["2 января", "Тёплых и вкусных выходных! 🍜\n\nСалаты уже доели? 😄 Тогда самое время для чашки кофе, сладкого и долгих разговоров.\n\nОтдыхайте, обнимайте своих и берегите себя. С Новым годом! 🎄"]];
+const X=540,Y=642,R=251,c=$('c'),g=c.getContext('2d');
+let bi=0,ph=null,z=1,dx=0,dy=0,dl=null,seq=0;const cache={};
+const hs=new URLSearchParams(location.hash.slice(1)),PC=(hs.get('p')||'').toLowerCase(),nm=(hs.get('n')||'').replace(/\s+/g,' ').trim().slice(0,20);
+$('n').value=nm?'С любовью, '+nm:'С любовью, ';
+/* картинку берём через fetch, чтобы холст можно было сохранить */
+async function pic(u){if(cache[u])return cache[u];const im=new Image();try{im.src=URL.createObjectURL(await(await fetch(u)).blob())}catch(e){im.src=u}await im.decode();return cache[u]=im}
+function clamp(){const s=2*R/Math.min(ph.naturalWidth,ph.naturalHeight)*z,w=ph.naturalWidth*s,h=ph.naturalHeight*s,mx=(w-2*R)/2,my=(h-2*R)/2;dx=Math.max(-mx,Math.min(mx,dx));dy=Math.max(-my,Math.min(my,dy));return[w,h]}
+async function draw(){
+ const me=++seq,b=B[bi];let im;try{im=await pic('img/'+b[0]+($('it').checked?1:0)+'.webp')}catch(e){$('m').textContent='Фон не загрузился. Проверьте интернет и обновите страницу.';return}
+ try{await document.fonts.load('80px "Marck Script"','Яя')}catch(e){}
+ if(me!==seq)return;
+ g.drawImage(im,0,0,1080,1350);
+ if(ph){const[w,h]=clamp();g.save();g.beginPath();g.arc(X,Y,R,0,7);g.clip();g.fillStyle='#fff';g.fill();g.drawImage(ph,X-w/2+dx,Y-h/2+dy,w,h);g.restore()}
+ const t=$('n').value.trim().replace(/,$/,'');if(t){let s=82;g.textAlign='center';g.textBaseline='middle';do{g.font=s+'px "Marck Script",cursive';s-=2}while(g.measureText(t).width>940&&s>36);g.fillStyle=b[2];if(b[3]){g.shadowColor='#000c';g.shadowBlur=14;g.shadowOffsetY=3}g.fillText(t,X,1240);g.shadowColor='transparent';g.shadowBlur=g.shadowOffsetY=0}
+}
+function bgs(){$('bg').replaceChildren(...B.map((b,i)=>{const e=el('button'),p=el('img');e.type='button';e.setAttribute('aria-label',b[1]);e.setAttribute('aria-pressed',i===bi);p.src='img/'+b[0]+'0.webp';p.alt='';e.append(p);e.onclick=()=>{bi=i;[...$('bg').children].forEach((x,j)=>x.setAttribute('aria-pressed',j===i));draw()};return e}))}
+$('it').onchange=draw;$('n').oninput=draw;$('z').oninput=()=>{const o=z;z=+$('z').value;dx*=z/o;dy*=z/o;draw()};
+const can=!!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'a.jpg',{type:'image/jpeg'})]}));
+async function setPhoto(src){const im=new Image(),u=URL.createObjectURL(src);im.src=u;
+ try{await im.decode()}catch(e){URL.revokeObjectURL(u);return false}
+ if(ph)URL.revokeObjectURL(ph.src);ph=im;z=1;$('z').value=1;dx=0;dy=im.naturalHeight>im.naturalWidth?1e5:0;/* вертикальное фото: показываем верх, где лицо */
+ $('zb').hidden=$('sv').hidden=false;$('sh').hidden=!can;$('sv').className=can?'b l':'b';$('how').hidden=true;$('pt').textContent='Поставить другое фото';$('pk').classList.add('l');$('sv').after($('pk'));$('res').replaceChildren();$('m').textContent='';
+ $('hit').textContent='';$('hit').setAttribute('aria-label','Подвинуть фото: ведите пальцем или нажимайте стрелки');draw();return true}
+$('f').onchange=async()=>{const f=$('f').files[0];if(!f)return;$('fm').textContent=await setPhoto(f)?'':'Это фото не открылось. Выберите другое.'};
+/* фото из каталога подставляется само; если не вышло, человек выбирает фото кнопкой */
+if(/^[a-z0-9][a-z0-9-]{2,29}$/.test(PC))fetch(PC==='venera'?'../p/venera.jpg':'https://worker-production-f06e697d.up.railway.app/ap/photo/'+PC).then(r=>r.ok?r.blob():Promise.reject()).then(b=>ph||setPhoto(b)).catch(()=>{});
+const H=$('hit');let last=null;
+H.onclick=()=>{if(!ph)$('f').click()};
+H.onpointerdown=e=>{if(!ph)return;last=[e.clientX,e.clientY];H.setPointerCapture(e.pointerId)};
+H.onpointermove=e=>{if(!last)return;const k=1080/c.clientWidth;dx+=(e.clientX-last[0])*k;dy+=(e.clientY-last[1])*k;last=[e.clientX,e.clientY];draw()};
+H.onpointerup=H.onpointercancel=()=>{last=null};
+H.onkeydown=e=>{const v={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];if(v&&ph){e.preventDefault();dx+=v[0];dy+=v[1];draw()}};
+/* сохранение: в приложении Claude через downloads, на сайте обычной загрузкой */
+async function save(bl,fn){if(dl){await dl.save({filename:fn,data:bl});return}const a=el('a'),u=URL.createObjectURL(bl);a.href=u;a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+const blob=()=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(),'image/jpeg',.92)),FN='otkrytka-2027.jpg';
+$('sv').onclick=async()=>{$('m').textContent='';try{await draw();const b=await blob(),i=el('img');i.src=URL.createObjectURL(b);i.alt='Готовая открытка';$('res').replaceChildren(i);let t='Готово. Если открытки нет в телефоне, зажмите картинку ниже пальцем и сохраните.';try{await save(b,FN)}catch(e){t='Зажмите картинку ниже пальцем и сохраните.'}$('m').textContent=t}catch(e){$('m').textContent='Не получилось сохранить. Сделайте снимок экрана или откройте страницу в Chrome.'}};
+$('sh').onclick=async()=>{try{await navigator.share({files:[new File([await blob()],FN,{type:'image/jpeg'})]})}catch(e){if(e&&e.name!=='AbortError')$('m').textContent='Не открылось. Нажмите «Сохранить в телефон».'}};
+$('rd').append(...READY.map((r,i)=>{const a=el('article'),im=el('img'),p=el('p','',r[1]),go=el('div','go'),s=el('button','b','Сохранить'),t=el('button','b l','Скопировать текст');im.src='img/g'+(i+1)+'.jpg';im.alt='Открытка, '+r[0];im.loading='lazy';s.type=t.type='button';
+ const fl=(b,x,o)=>{b.textContent=x;setTimeout(()=>b.textContent=o,2200)};
+ s.onclick=async()=>{try{await save(await(await fetch(im.src)).blob(),'otkrytka-'+(i+1)+'.jpg');fl(s,'Готово','Сохранить')}catch(e){fl(s,'Зажмите картинку','Сохранить')}};
+ t.onclick=async()=>{try{await navigator.clipboard.writeText(r[1]);fl(t,'Скопировано','Скопировать текст')}catch(e){const q=getSelection(),v=document.createRange();v.selectNodeContents(p);q.removeAllRanges();q.addRange(v);fl(t,'Текст выделен','Скопировать текст')}};
+ go.append(s,t);a.append(im,el('h3','',r[0]),p,go);return a}));
+bgs();draw();
+if(window.claude&&claude.use)claude.use('downloads').then(v=>{dl=v||null}).catch(()=>{});
+}
+</script>
+</body>
+</html>
