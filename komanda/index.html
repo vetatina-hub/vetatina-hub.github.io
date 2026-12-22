@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Анкета в команду Венеры Татиной · Atomy</title>
 <meta property="og:title" content="Анкета в команду Венеры Татиной · Atomy">
-<meta property="og:description" content="Регистрация в Atomy и личная страница с каталогом. Для моей команды бесплатно.">
+<meta property="og:description" content="Личная страница с каталогом для моей команды. Бесплатно.">
 <meta property="og:image" content="https://moypartner.com/atomy/p/venera.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -27,9 +27,6 @@ label small{display:block;font-weight:400;color:var(--mut);font-size:14px}
 input,textarea,select{width:100%;font:17px Manrope,sans-serif;border:2px solid var(--line);border-radius:12px;padding:12px;margin-top:6px;background:#fff;color:var(--ink)}
 textarea{min-height:120px;resize:vertical}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fresh)}
-.opt{display:grid;gap:8px;margin-top:8px}.opt.two{grid-template-columns:1fr 1fr}
-.opt button{border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:700 16px Manrope,sans-serif;padding:12px;min-height:48px;text-align:left;cursor:pointer}
-.opt button[aria-pressed="true"]{border-color:var(--fresh);background:#e8f6fc}
 .note{background:#fff8e6;border:1px solid #f0d9a0;border-radius:14px;padding:12px;margin-top:12px;font-size:15px}
 .hint{font-size:14px;color:var(--mut);margin:6px 0 0}
 .code{display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;margin-top:6px;overflow:hidden}
@@ -47,15 +44,14 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fresh)}
 </head>
 <body>
 <header>
- <div class="who"><img src="https://moypartner.com/atomy/p/venera.jpg" alt="Венера Татина"><h1>Анкета в мою команду Atomy</h1></div>
- <p>Здравствуйте! Я Венера Татина. Заполните анкету, и я помогу вам с регистрацией и подключу вашу личную страницу. Для моей команды это бесплатно.</p>
+ <div class="who"><img src="https://moypartner.com/atomy/p/venera.jpg" alt="Венера Татина"><h1>Личная страница для моей команды</h1></div>
+ <p>Здравствуйте! Я Венера Татина. Вы уже в моей команде Atomy, поэтому для вас личная страница бесплатно. Заполните анкету, и я её подключу.</p>
 </header>
 <main>
 <form id="f" novalidate>
 <section>
  <h2>Что вы получите</h2>
  <ul>
-  <li>Регистрацию в Atomy: без взносов и обязательных покупок</li>
   <li>Свой каталог с вашим фото, именем и ценами</li>
   <li>Заказы и вопросы клиентов сразу в ваш WhatsApp</li>
   <li>«Моя страница»: видео, встречи, заходы на каталог</li>
@@ -65,29 +61,13 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fresh)}
 </section>
 
 <section>
- <h2>У вас уже есть ID Atomy?</h2>
- <div class="opt two" id="has"><button type="button" data-v="no" aria-pressed="false">Нет, я новенький</button><button type="button" data-v="yes" aria-pressed="false">Да, уже есть</button></div>
- <div class="note" id="hasNote" hidden>Второй раз регистрироваться не нужно. Личный каталог можно подключить по обычной анкете партнёра.<a class="cta" href="https://moypartner.com/anketa/?co=atomy&p=venera">Открыть анкету партнёра</a><a class="cta wa" id="hasWa" target="_blank" rel="noopener">Спросить у Венеры</a></div>
-</section>
-
-<div id="rest" hidden>
-<section>
- <h2>Для регистрации</h2>
- <label for="country">Страна</label>
- <select id="country"><option>Казахстан</option><option>Узбекистан</option><option>Киргизия</option><option>Россия</option><option>Другая страна</option></select>
- <div class="note" id="ruNote" hidden>В России каждый регистрируется сам на atomy.ru. Я пришлю вам свой ID и подскажу каждый шаг.</div>
- <label for="lname">Фамилия<small>Как в документе</small></label><input id="lname" autocomplete="family-name">
+ <h2>О вас</h2>
  <label for="fname">Имя</label><input id="fname" autocomplete="given-name">
- <div id="kz">
-  <label for="mname">Отчество<small>Если есть</small></label><input id="mname" autocomplete="additional-name">
-  <label for="bd">Дата рождения<small>Регистрация с 18 лет</small></label><input id="bd" type="date" autocomplete="bday">
- </div>
- <label for="phone">Номер WhatsApp<small>С кодом страны</small></label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 777 123 45 67">
+ <label for="lname">Фамилия</label><input id="lname" autocomplete="family-name">
+ <label for="phone">Номер WhatsApp<small>Сюда будут приходить заказы. Пишите с кодом страны</small></label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 777 123 45 67">
  <p class="hint good" id="phoneOk"></p>
  <label for="city">Город</label><input id="city" autocomplete="address-level2">
- <label for="email">Электронная почта<small>Если есть</small></label><input id="email" type="email" autocomplete="email">
- <label>Чего вы хотите?</label>
- <div class="opt" id="want"><button type="button" data-v="Покупать для себя и советовать другим" aria-pressed="false">🤝 Покупать для себя и советовать другим</button><button type="button" data-v="Строить команду" aria-pressed="false">🌿 Строить команду</button><button type="button" data-v="Пока посмотреть" aria-pressed="false">👀 Пока посмотреть</button></div>
+ <label for="aid">Ваш ID в Atomy<small>Если помните. На странице он не виден, придёт только мне</small></label><input id="aid" inputmode="numeric" autocomplete="off" maxlength="20">
 </section>
 
 <section>
@@ -97,39 +77,36 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fresh)}
  <p class="hint" id="phs" role="status"></p>
  <label for="bio">О себе<small>Можно оставить так или написать своими словами. Потом легко поменять</small></label>
  <textarea id="bio" maxlength="2000"></textarea>
+ <label for="reg">Ваша ссылка для регистрации новых людей<small>Если есть. Её даёт приложение Atomy, она начинается с https://. Можно добавить потом</small></label>
+ <input id="reg" inputmode="url" autocapitalize="off" maxlength="300">
  <label for="code">Адрес страницы<small>Подберётся сам из имени и фамилии</small></label>
  <div class="code"><span style="flex:none">…/atomy/?p=</span><input id="code" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="30"></div>
  <p class="hint" id="codeh"></p>
 </section>
 
 <section>
- <label class="chk" style="margin:0"><input type="checkbox" id="agree"><span>Согласен(на), чтобы Венера Татина использовала эти данные для моей регистрации в Atomy и создания моей страницы. Фото, имя, город и номер WhatsApp будут видны на странице. По моей просьбе данные удалят.</span></label>
+ <label class="chk" style="margin:0"><input type="checkbox" id="agree"><span>Согласен(на), чтобы Венера Татина использовала эти данные, чтобы создать и вести мою страницу. Фото, имя, город и номер WhatsApp будут видны на странице. По моей просьбе данные удалят.</span></label>
  <p class="hint">🔒 ИИН, номер карты и пароли здесь не нужны. Никому их не присылайте.</p>
  <div class="err" id="err" role="alert"></div>
  <button class="cta" type="submit" id="go">Отправить анкету</button>
+ <p class="hint">Ещё не зарегистрированы в Atomy? <a id="newWa" target="_blank" rel="noopener">Напишите мне</a>, я подскажу.</p>
 </section>
-</div>
 </form>
 
 <section id="done" hidden>
- <h2>Анкета для страницы получена 🌿</h2>
- <p><b>Остался один шаг:</b> нажмите кнопку и отправьте мне сообщение. В нём данные для регистрации.</p>
+ <h2>Анкета получена 🌿</h2>
+ <p><b>Остался один шаг:</b> нажмите кнопку и отправьте мне сообщение, чтобы я знала, что вы готовы.</p>
  <a class="cta wa" id="wa" target="_blank" rel="noopener">Отправить Венере в WhatsApp</a>
  <div id="tgbox" hidden><p>Подключите Telegram, туда придут ссылки на вашу страницу.</p><a class="cta tg" id="tg" target="_blank" rel="noopener">Подключить Telegram</a></div>
- <p class="hint">Я напишу вам, помогу с регистрацией и включу страницу.</p>
+ <p class="hint">Я включу вашу страницу и пришлю ссылки.</p>
 </section>
 </main>
 <script>
 {
 const API='https://worker-production-f06e697d.up.railway.app',WA='77781436982';
 const $=id=>document.getElementById(id),v=id=>$(id).value.trim(),wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
-const S={has:'',want:'',photo:'',codeOk:false,own:false};
-$('hasWa').href=wa('Здравствуйте, Венера! У меня уже есть ID Atomy, хочу узнать про личный каталог.');
-const choose=(box,cb)=>$(box).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$(box).children].forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v)});
-choose('has',x=>{S.has=x;$('hasNote').hidden=x!=='yes';$('rest').hidden=x!=='no'});
-choose('want',x=>S.want=x);
-const ru=()=>v('country')==='Россия';
-$('country').onchange=()=>{$('ruNote').hidden=!ru();$('kz').hidden=ru()};
+const S={photo:'',codeOk:false,own:false};
+$('newWa').href=wa('Здравствуйте, Венера! Хочу зарегистрироваться в Atomy в вашу команду.');
 const norm=x=>{let d=x.replace(/\D/g,'');if(d.length===11&&d[0]==='8')d='7'+d.slice(1);if(d.length===10)d='7'+d;if(d.length===9)d='998'+d;return d};
 $('phone').oninput=()=>{$('phoneOk').textContent=v('phone').replace(/\D/g,'').length<9?'':'Номер запишется так: +'+norm(v('phone'))};
 /* текст о себе: подставляется, пока человек не написал свой */
@@ -159,21 +136,20 @@ $('photo').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('phs').te
  try{await new Promise((ok,no)=>{const i=new Image();i.onload=()=>{try{draw(i,i.naturalWidth,i.naturalHeight);ok()}catch(x){no(x)}};i.onerror=no;i.src=u})}
  catch(x){try{const b=await createImageBitmap(f);draw(b,b.width,b.height)}catch(y){S.photo='';$('phs').textContent='Это фото не открылось. Сделайте его скриншот и выберите скриншот.'}}
  URL.revokeObjectURL(u)};
-/* отправка: в бот уходит только то, что нужно для страницы; отчество, дата рождения и почта идут в WhatsApp Венере и на сайте не хранятся */
-const letter=()=>['Здравствуйте, Венера! Хочу в вашу команду Atomy.','Страна: '+v('country'),'ФИО: '+[v('lname'),v('fname'),ru()?'':v('mname')].filter(Boolean).join(' '),ru()?'':'Дата рождения: '+v('bd').split('-').reverse().join('.'),'Телефон: +'+norm(v('phone')),'Город: '+v('city'),v('email')?'Почта: '+v('email'):'','Хочу: '+S.want,'Адрес страницы: '+v('code'),ru()?'Регистрируюсь сам(а) на atomy.ru, пришлите, пожалуйста, ваш ID.':''].filter(Boolean).join('\n');
+/* отправка: в бот уходит только то, что нужно для страницы; ID идёт только в WhatsApp Венере и на сайте не хранится */
+const letter=()=>['Здравствуйте, Венера! Я из вашей команды, заполнил(а) анкету на личную страницу.','Имя: '+v('fname')+' '+v('lname'),v('aid')?'ID Atomy: '+v('aid'):'','Телефон: +'+norm(v('phone')),'Город: '+v('city'),'Адрес страницы: '+v('code')].filter(Boolean).join('\n');
 $('f').onsubmit=async e=>{
  e.preventDefault();const bad=(t,id)=>{$('err').textContent=t;if(id)$(id).focus()};
- for(const[id,t]of[['lname','фамилию'],['fname','имя'],['phone','номер WhatsApp'],['city','город']])if(!v(id))return bad('Впишите '+t,id);
- if(!ru()){if(!v('bd'))return bad('Укажите дату рождения','bd');const b=new Date(v('bd')),n=new Date();if(new Date(b.getFullYear()+18,b.getMonth(),b.getDate())>n)return bad('Регистрация в Atomy с 18 лет','bd')}
+ for(const[id,t]of[['fname','имя'],['lname','фамилию'],['phone','номер WhatsApp'],['city','город']])if(!v(id))return bad('Впишите '+t,id);
  if(norm(v('phone')).length<11)return bad('Проверьте номер WhatsApp','phone');
- if(!S.want)return bad('Выберите, чего вы хотите');
  if(!S.photo)return bad('Добавьте фото');
  if(!v('bio'))return bad('Напишите пару слов о себе','bio');
+ if(v('reg')&&!/^https?:\/\/\S+\.\S+/i.test(v('reg')))return bad('Вставьте ссылку полностью, она начинается с https://, или оставьте поле пустым','reg');
  if(!S.codeOk)return bad('Проверьте адрес страницы','code');
  if(!$('agree').checked)return bad('Отметьте согласие');
  bad('');$('go').disabled=true;$('go').textContent='Отправляю…';
  try{
-  const r=await fetch(API+'/ap/anketa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({co:'atomy',team:'venera',sp:'venera',code:v('code'),name:v('fname')+' '+v('lname'),fname:v('fname'),phone:v('phone'),city:v('city'),about:'Партнёр Atomy',bio:v('bio'),rshow:'no',photo:S.photo})});
+  const r=await fetch(API+'/ap/anketa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({co:'atomy',team:'venera',sp:'venera',code:v('code'),name:v('fname')+' '+v('lname'),fname:v('fname'),phone:v('phone'),city:v('city'),about:'Партнёр Atomy',bio:v('bio'),reg:v('reg'),rshow:'yes',photo:S.photo})});
   const d=await r.json();
   if(!d.ok){const w={code_taken:'Этот адрес уже занят, впишите другой',code_bad:'Адрес страницы: только латинские буквы и цифры',phone:'Проверьте номер WhatsApp, напишите его с кодом страны',photo:'Добавьте фото ещё раз',photo_big:'Фото слишком большое, выберите другое',often:'Слишком много попыток, попробуйте через час'};throw new Error(w[d.reason]||'')}
   $('wa').href=wa(letter());if(d.tg){$('tg').href=d.tg;$('tgbox').hidden=false}
