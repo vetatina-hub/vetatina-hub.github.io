@@ -335,7 +335,7 @@ function drawNav(d){
    :'<div class="nv off"><i>🎓</i><span><b>Обучение</b><small>Откроется сразу после оплаты</small></span></div>')
   +row('../atomy/klienty/?p='+e(P),'📲','Мои клиенты','Кому написать сегодня')
   +(d.uz?row('../atomy/uz/biznes.html?p='+e(P),'💼','Бизнес с Atomy','Уровни и шаги в сумах')+row('../atomy/uz/platforma.html?p='+e(P),'🎮','Игра «Построй свою платформу»','Для новых людей, в сумах'):'')
-  +row('../instrukciya/atomy/','📘','Инструктаж','Что делает каждая кнопка')
+  +row('../instrukciya/atomy/?p='+e(P),'📘','Инструктаж','Что делает каждая кнопка')
   +row('../atomy/pomosh.html?p='+e(P),'🛟','Помощь и поддержка','Ответы на вопросы и кнопка «Написать в поддержку»');
 }
 $('nCopy').onclick=()=>{const b=$('nCopy'),u=D.page,done=t=>{b.textContent=t;setTimeout(()=>b.textContent='Скопировать ссылку',1800)};
