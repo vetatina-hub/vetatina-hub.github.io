@@ -444,7 +444,7 @@ const GUIDE=[
  ['save','⭐','Сохранить страницу','Значок на экране телефона, чтобы не терять'],
  ['own','✨','Хочу такую же страницу','Для партнёров Atomy: своя страница с вашим фото']];
 function guide(){
- open(`<h3>💬 Помощь</h3><p class="hint">Напишите нам или нажмите на раздел — сразу перейдёте туда.</p>`+GUIDE.filter(g=>(g[0]!=='me'||PM)&&(document.body.classList.contains('ybiz')?g[0]!=='eko':g[0]!=='plat'&&g[0]!=='biz')).map(g=>g[0]==='own'?`<a class="gd" href="../usluga.html${PID?'?p='+encodeURIComponent(PID):''}" target="_blank" rel="noopener"><i>${g[1]}</i><div><b>${g[2]}</b><span>${g[3]}</span></div></a>`:`<button class="gd" data-gk="${g[0]}"><i>${g[1]}</i><div><b>${g[2]}</b><span>${g[3]}</span></div></button>`).join(''));
+ open(`<h3>💬 Помощь</h3><p class="hint">Напишите нам или нажмите на раздел — сразу перейдёте туда.</p>`+GUIDE.filter(g=>(g[0]!=='me'||PM)&&(g[0]!=='own'||!PM||PID==='venera')&&(document.body.classList.contains('ybiz')?g[0]!=='eko':g[0]!=='plat'&&g[0]!=='biz')).map(g=>g[0]==='own'?`<a class="gd" href="../usluga.html${PID?'?p='+encodeURIComponent(PID):''}" target="_blank" rel="noopener"><i>${g[1]}</i><div><b>${g[2]}</b><span>${g[3]}</span></div></a>`:`<button class="gd" data-gk="${g[0]}"><i>${g[1]}</i><div><b>${g[2]}</b><span>${g[3]}</span></div></button>`).join(''));
 }
 function guideGo(k){
  hideSh();
