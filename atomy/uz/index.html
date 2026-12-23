@@ -238,7 +238,7 @@ body.hb .fab{bottom:calc(84px + env(safe-area-inset-bottom))}
  <a class="biz yb" href="biznes.html"><b>💼 Хотите бизнес с Atomy?</b><span>Игра «Построй свою платформу», две ветки, уровни и поощрения →</span></a>
 </div>
 <footer id="foot">Названия, цены и баллы PV с официального сайта atomy.uz. Цены в сумах, Узбекистан. Заказ и консультация: WhatsApp +7 778 143 69 82.</footer>
-<p style="text-align:center;font-size:13px;margin:-14px 0 30px"><a id="help" href="../pomosh.html" style="color:#0087b8">Для партнёров: помощь и анкета</a></p>
+<p hidden style="text-align:center;font-size:13px;margin:-14px 0 30px"><a id="help" href="../pomosh.html" style="color:#0087b8">Для партнёров: помощь и анкета</a></p>
 
 <div class="fab"><button class="c" data-guide>💬 Помощь</button></div>
 <div class="bar" id="bar"><div class="in"><div class="t" id="bt"></div><button id="openCart">Корзина</button></div></div>
@@ -481,7 +481,7 @@ function contact(topic){
  <textarea class="inp" id="cMsg" rows="2" placeholder="Комментарий (необязательно)"></textarea>
  <button class="btn wa" id="cSend">Отправить заявку в WhatsApp</button>
  <p class="hint">Заявка откроется в WhatsApp — останется нажать «Отправить».</p>
- <p class="hint" style="margin-top:12px">Не работает страница или кнопка? <a href="https://wa.me/${SUP}?text=${encodeURIComponent('Здравствуйте! Вопрос по работе каталога Atomy.')}" target="_blank" rel="noopener" style="color:inherit">Поддержка сайта</a></p>`);
+ <p hidden class="hint" style="margin-top:12px">Не работает страница или кнопка? <a href="https://wa.me/${SUP}?text=${encodeURIComponent('Здравствуйте! Вопрос по работе каталога Atomy.')}" target="_blank" rel="noopener" style="color:inherit">Поддержка сайта</a></p>`);
  $('cOpt').onclick=e=>{if(e.target.tagName!=='BUTTON')return;sel=e.target.textContent;[...$('cOpt').children].forEach(b=>b.classList.toggle('on',b===e.target))};
  $('cSend').onclick=()=>{const n=$('cName').value.trim(),c=$('cCity').value.trim(),m=$('cMsg').value.trim();
   const t='Здравствуйте'+(PM?', '+pName():'')+'! Заявка из каталога Atomy.\n'+(n?'Имя: '+n+'\n':'')+(c?'Город: '+c+'\n':'')+(sel?'Интересует: '+sel+'\n':'')+(m?'Комментарий: '+m:'');
