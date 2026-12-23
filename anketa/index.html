@@ -264,7 +264,7 @@ $('f').addEventListener('submit',e=>{
   sent=body.code;$('price').textContent=CO[co].price;$('priceh').innerHTML=CO[co].priceh;$('trialbox').classList.remove('hide');
   fetch(API+'/ap/price?co='+co+'&sp='+encodeURIComponent(body.sp||'')).then(r=>r.json()).then(x=>{if(!x||!x.team||sent!==body.code)return;
    const fm=n=>Number(n).toLocaleString('ru-RU')+' ₸';$('price').textContent=fm(x.price);$('trialbox').classList.add('hide');
-   $('priceh').innerHTML='<b style="color:var(--ink)">🎁 Привилегия вашей команды'+(x.until?' — до '+x.until:'')+'.</b> '+(x.until?'Потом подключение '+CO[co].price+'. ':'')+'Дальше 2 990 ₸ в месяц.'}).catch(()=>{});
+   $('priceh').innerHTML=CO[co].priceh}).catch(()=>{});
   $('f').classList.add('hide');$('pay').classList.remove('hide');$('s1').className='st ok';$('s2').className='st on';scrollTo({top:0,behavior:'smooth'});
  }).catch(err=>{
   $('go').disabled=false;$('go').textContent='Отправить анкету';
