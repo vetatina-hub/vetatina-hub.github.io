@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Обучение новичка с первого дня. Образец первого урока">
+<meta property="og:title" content="Атоми Старт 🎉 Первый урок">
+<meta property="og:description" content="Обучение новичка с первого дня. Нажмите и пройдите первый урок">
+<title>Атоми Старт · образец обучения</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4fafc;--ink:#17324a;--mut:#4d6779;--sea:#0b7e9e;--deep:#0a6f91;--pink:#d81b60;--line:#d8e8ee;--ok:#15803d}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+.demo{background:#fff3cf;color:#4b3a00;text-align:center;font-size:14px;padding:8px 14px}
+header{background:linear-gradient(160deg,#0a6f91,#0f8ea6);color:#fff;padding:24px 18px 26px}
+header>div,main,nav>div{max-width:620px;margin:auto}
+h1{font-weight:900;font-size:40px;line-height:1.02;letter-spacing:-.02em;margin:0 0 8px}header p{margin:0 0 16px}
+.bar{height:12px;border-radius:6px;background:#ffffff40;overflow:hidden}.bar i{display:block;height:100%;background:#ffd84d;transition:width .4s}
+.cnt{font-weight:700;margin-top:8px;font-size:15px}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}nav>div{display:flex}
+nav button{flex:1;min-height:52px;border:0;background:none;font:700 16px Montserrat,sans-serif;color:var(--mut);border-bottom:4px solid transparent;cursor:pointer}nav button[aria-pressed=true]{color:var(--deep);border-color:var(--pink)}
+main{padding:18px 16px 60px}
+.mod{display:flex;gap:12px;align-items:center;margin:26px 0 6px}.mod span{font-size:32px}.mod b{font-weight:900;font-size:22px;line-height:1.15}.mod small{display:block;color:var(--mut);font-size:14px;font-weight:700}
+.path{position:relative;padding:4px 0}
+.nd{position:relative;display:flex;align-items:center;gap:14px;width:86%;border:0;background:none;font:inherit;color:inherit;text-align:left;padding:9px 0;cursor:pointer}
+.nd:nth-child(even){margin-left:14%}
+.nd i{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:21px;background:#e3eef2;color:#5b7484}
+.nd.cur i{background:var(--pink);color:#fff;box-shadow:0 0 0 7px #d81b6026}.nd.done i{background:var(--ok);color:#fff}
+.nd span{font-weight:700;line-height:1.3}.nd.lock span{color:var(--mut);font-weight:500}.nd em{display:block;font-style:normal;color:var(--pink);font-weight:800;font-size:14px}
+.c{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:14px}
+h2{font-weight:900;font-size:28px;line-height:1.12;letter-spacing:-.01em;margin:6px 0 4px}h3{font-weight:800;font-size:20px;line-height:1.25;margin:0 0 8px}.c p{margin:0 0 10px}.c p:last-child{margin:0}
+.back{border:0;background:none;font:700 16px Montserrat,sans-serif;color:var(--deep);padding:10px 0;min-height:44px;cursor:pointer}
+.vid{aspect-ratio:16/9;border-radius:18px;background:linear-gradient(150deg,#0a6f91,#3cb8bd);color:#fff;display:grid;place-content:center;text-align:center;padding:16px;margin-top:14px}.vid b{font-size:46px;line-height:1}
+.num{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:12px 0}.num div{background:#eaf6f8;border-radius:16px;padding:12px 4px;font-size:14px;line-height:1.3}.num b{display:block;font-weight:900;font-size:min(22px,5.4vw);white-space:nowrap;color:var(--deep)}
+.big{font-weight:900;font-size:23px;line-height:1.2;color:var(--pink)}
+input{width:100%;min-height:50px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;font:500 17px Montserrat,sans-serif;color:var(--ink);margin-top:8px;background:#fff}
+.btn{display:grid;place-items:center;width:100%;min-height:54px;border:0;border-radius:18px;background:var(--pink);color:#fff;font:800 17px Montserrat,sans-serif;padding:10px;text-decoration:none;text-align:center;cursor:pointer;margin-top:12px}.btn.l{background:#e4f2f5;color:#0a5a76}
+.q{margin-top:16px;border:0;padding:0}.q legend{font-weight:800;padding:0;margin-bottom:4px}
+.a{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;min-height:50px;font:500 16px/1.35 Montserrat,sans-serif;color:var(--ink);margin-top:8px;cursor:pointer}.a.y{border-color:var(--ok);background:#e6f6eb}.a.n{border-color:#d08a00;background:#fff5dd}
+.hint{margin:8px 0 0;font-size:15px}.need{color:#9b1546;font-weight:700;margin-top:12px}
+.fin{background:linear-gradient(150deg,#0a6f91,#0f8ea6);color:#fff;border:0}.fin h2{margin:0 0 8px}
+.p{display:flex;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.p>i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--ok)}.p>i.w{background:#d9720b}.p>span{flex:1;line-height:1.3}.p small{display:block;color:var(--mut);font-size:14px}.tag{background:#1b7f45;color:#fff;font-weight:700;font-size:14px;border-radius:12px;padding:9px 12px}
+.mut{color:var(--mut);font-size:14px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+.hi{position:fixed;inset:0;z-index:5;overflow:auto;background:radial-gradient(circle at 50% 22%,#17a7bd,#0a6f91 55%,#073f5c);color:#fff;display:grid;place-items:center;padding:26px 20px;text-align:center}.hi>div{width:100%;max-width:440px}
+.hi h1{font-size:44px;margin:14px 0 12px;overflow-wrap:anywhere}.hi p{margin:0 0 14px;font-size:18px}.hi .big2{font-size:84px;line-height:1;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
+.hi input{text-align:center;font-size:20px;border-color:#fff}.hi .btn{background:#ffd84d;color:#3b2b00}
+.men{display:flex;gap:14px;align-items:center;text-align:left;background:#ffffff1f;border-radius:22px;padding:14px;margin:18px 0}.men i{flex:none;width:66px;height:66px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:34px;font-style:normal}.men span{line-height:1.35;font-size:16px}
+@keyframes pop{from{transform:scale(0) rotate(-25deg)}to{transform:none}}@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.step{animation:up .4s ease both}.dots{display:flex;gap:6px;margin:4px 0 14px}.dots i{flex:1;height:7px;border-radius:4px;background:#dbe8ed}.dots i.on{background:var(--pink)}
+.flip{display:block;width:100%;min-height:104px;border:0;border-radius:20px;background:linear-gradient(140deg,#0a6f91,#12a3b8);color:#fff;font:800 19px/1.3 Montserrat,sans-serif;padding:18px;margin-top:12px;text-align:left;cursor:pointer}.flip small{display:block;font-size:14px;font-weight:700;margin-top:6px}.flip.o{background:#fff;color:var(--ink);border:2px solid #12a3b8;font-weight:500;font-size:17px;line-height:1.5;animation:up .35s ease both}
+.gd{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.it{border:2px solid var(--line);background:#fff;border-radius:18px;padding:12px 6px;min-height:104px;font:700 15px/1.25 Montserrat,sans-serif;color:var(--ink);cursor:pointer}.it b{display:block;font-size:38px;line-height:1.2}.it[aria-pressed=true]{border-color:var(--pink);background:#fdebf2;transform:scale(.97)}
+.bas{display:flex;align-items:center;gap:10px;background:#eaf6f8;border-radius:18px;padding:12px 16px;margin-top:14px;font-size:30px;min-height:66px}.bas span{animation:pop .4s ease both}.bas em{font-style:normal;font-size:15px;font-weight:700;margin-left:auto;color:var(--mut)}
+body.L header,body.L .demo,body.L nav{display:none}
+.star{font-size:92px;line-height:1;animation:pop .8s cubic-bezier(.2,1.6,.4,1) both}.btn:disabled{background:#c9d8de;color:#4d6779;cursor:default}
+:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Образец: открыт первый урок. Ответы сохраняются только на этом телефоне</div>
+<header><div><h1>Атоми Старт</h1><p>30 уроков от регистрации до подготовки к Мастеру продаж</p><div class="bar"><i id="bar"></i></div><div class="cnt" id="cnt"></div></div></header>
+<nav><div><button type="button" data-v="map">Обучение</button><button type="button" data-v="men">Страница наставника</button></div></nav>
+<main id="m"></main>
+<div id="hi" class="hi" hidden></div><canvas id="fx" aria-hidden="true"></canvas>
+<script>
+{
+const M=[
+['🌱','Знакомство с Атоми',['Добро пожаловать в Атоми','Философия компании','Возможности для вас','Как устроен интернет-магазин']],
+['🛍️','Продукция',['Основные категории','Товары для дома','Уход и красота','Товары для здоровья: что можно говорить','Как изучать продукт','Как оформить заказ','Где найти первых покупателей']],
+['🤝','Приглашение',['Список контактов','Первое сообщение','Как пригласить без давления','Презентация простыми словами','Ответы на вопросы','Как помочь с регистрацией','Первые дни вашего новичка']],
+['📊','Маркетинг-план',['Что такое PV','Две ветви','Как растут ветви','Какие бывают квалификации','Считаем на примере','Повторяем план вместе']],
+['👑','Путь к Мастеру продаж',['План объёмов на месяц','Работа с партнёрами','Дубликация: просто и одинаково','Встречи команды','Ваш план на 90 дней','Готовимся к квалификации']]];
+const LEADER={name:'Ваш наставник',text:'Здесь будут ваше фото и ваши слова приветствия',photo:'👩'}; // у каждого лидера своё
+const P=[['🦷','Зубная паста'],['🪥','Зубные щётки'],['🧴','Шампунь'],['🧺','Капсулы для стирки'],['🍽️','Средство для посуды'],['☕','Кофе'],['🍜','Лапша'],['🫧','Пенка для умывания']];
+const Q=[
+{q:'Когда и где появилась компания Атоми?',a:['В 2009 году в Южной Корее','В 1999 году в Японии','В 2015 году в Китае'],r:0,h:'Подсказка: компания корейская, ей больше 15 лет.'},
+{q:'Что значит «Абсолютное качество по абсолютной цене»?',a:['Чем дороже товар, тем он лучше','Хорошее качество по доступной цене','Самые дешёвые товары в мире'],r:1,h:'Подсказка: речь и о качестве, и о цене сразу.'},
+{q:'Сколько стоит регистрация?',a:['Нужно купить стартовый набор','Есть вступительный взнос','Она бесплатная, обязательных закупок нет'],r:2,h:'Подсказка: взносов и обязательных закупок нет.'}];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S={n:'',done:false,s:0,g:null,f:[],b:[],a:[null,null,null]},v='map',hi=0;
+try{const z=JSON.parse(localStorage.getItem('as_demo2')||'null');if(z&&Array.isArray(z.b)&&Array.isArray(z.a)&&Array.isArray(z.f))S={...S,...z}}catch(e){}
+const save=()=>{try{localStorage.setItem('as_demo2',JSON.stringify(S))}catch(e){}};
+const map=()=>{let n=0;return M.map(([e,h,l])=>{const f=n+1;const x=l.map(t=>{n++;const c=n===1?(S.done?'done':'cur'):n===2&&S.done?'cur':'lock';return `<button type="button" class="nd ${c}" data-n="${n}"><i>${c==='done'?'✓':n}</i><span>${c==='cur'?`<em>${n===1?'Начните здесь':'Уже открыт'}</em>`:''}${t}</span></button>`}).join('');return `<div class="mod"><span aria-hidden="true">${e}</span><b>${h}<small>Уроки ${f}–${n}</small></b></div><div class="path">${x}</div>`}).join('')+(S.n?'<button type="button" class="btn l" data-new>Пройти образец заново</button>':'')};
+const LS=[
+()=>`<h2 tabindex="-1">Рады видеть вас${S.n?', '+esc(S.n):''}! 💙</h2><div class="vid"><b aria-hidden="true">▶</b><span>Здесь будет видео о компании</span></div><div class="c"><p>Атоми — корейская компания и большой интернет-магазин товаров на каждый день. Она появилась в 2009 году, основатель — доктор Пак Хан Гиль.</p></div>`,
+()=>`<h2 tabindex="-1">Угадайте 🌍</h2><div class="c"><h3>В скольких странах работает Атоми?</h3>${[12,31,59].map(n=>`<button type="button" class="a${S.g!==null&&n===59?' y':S.g===n?' n':''}" data-g="${n}">${n===12?'12 стран':n===31?'31 страна':'59 стран'}</button>`).join('')}${S.g===null?'':`<p class="hint" role="status"><b>${S.g===59?'Вы угадали! 🎉':'Больше, чем вы думали 🙂'}</b> Атоми работает в 59 странах, в ней больше 16 миллионов участников.</p>`}</div>`,
+()=>`<h2 tabindex="-1">Откройте три карточки ✨</h2>${[['Абсолютное качество по абсолютной цене','Простыми словами: хорошие вещи должны быть по карману обычной семье.'],['Сколько стоит регистрация?','Она бесплатная. Вступительных взносов и обязательных закупок нет.'],['Обязательно ли строить бизнес?','Нет. Можно спокойно покупать для себя. А захотите команду, это обучение проведёт вас шаг за шагом.']].map((c,i)=>S.f.includes(i)?`<div class="flip o"><b>${c[0]}</b><br>${c[1]}</div>`:`<button type="button" class="flip" data-f="${i}">${c[0]}<small>Нажмите, чтобы открыть</small></button>`).join('')}`,
+()=>`<h2 tabindex="-1">Соберите свою корзину 🧺</h2><p>Что вы и так покупаете домой каждый месяц? Выберите не меньше трёх товаров.</p><div class="gd">${P.map((p,i)=>`<button type="button" class="it" data-b="${i}" aria-pressed="${S.b.includes(i)}"><b aria-hidden="true">${p[0]}</b>${p[1]}</button>`).join('')}</div><div class="bas" role="status"><span aria-hidden="true">🛒</span>${S.b.map(i=>`<span aria-hidden="true">${P[i][0]}</span>`).slice(0,5).join('')}<em>${S.b.length<3?'ещё '+(3-S.b.length):'готово ✓'}</em></div>${S.b.length>=3?'<div class="c"><p><b>Вот с этого всё и начинается.</b> Человек просто покупает для дома то, что и так ему нужно.</p><p>✅ <b>Задание:</b> найдите эти товары в магазине и посмотрите цены.</p><a class="btn l" href="https://www.atomy.kz" target="_blank" rel="noopener">Открыть магазин Атоми</a></div>':''}`,
+...Q.map((q,i)=>()=>`<h2 tabindex="-1">Вопрос ${i+1} из 3</h2><div class="c"><h3>${q.q}</h3>${q.a.map((a,k)=>`<button type="button" class="a${S.a[i]===k?(k===q.r?' y':' n'):''}" data-q="${i}" data-k="${k}" aria-pressed="${S.a[i]===k}">${a}</button>`).join('')}${S.a[i]===null?'':`<p class="hint" role="status">${S.a[i]===q.r?'<b>Верно! 🌿</b>':q.h+' Попробуйте ещё раз.'}</p>`}</div>`)];
+const can=()=>S.s===0||(S.s===1?S.g!==null:S.s===2?S.f.length===3:S.s===3?S.b.length>=3:S.a[S.s-4]===Q[S.s-4].r);
+const les=()=>`<button type="button" class="back" data-back>← ${S.s?'Назад':'Ко всем урокам'}</button><div class="dots" role="img" aria-label="Шаг ${S.s+1} из ${LS.length}">${LS.map((_,i)=>`<i class="${i<=S.s?'on':''}"></i>`).join('')}</div><div class="step">${LS[S.s]()}</div><button type="button" class="btn" data-next${can()?'':' disabled'}>${S.s===LS.length-1?'Завершить урок':'Дальше'}</button>`;
+const fin=()=>`<div class="c fin" style="text-align:center"><div class="star" aria-hidden="true">🏆</div><h2 tabindex="-1">${S.n?esc(S.n)+', поздравляем':'Поздравляем'}!</h2><p>Первый урок пройден. Вы познакомились с компанией и собрали свою первую корзину: ${S.b.map(i=>P[i][1].toLowerCase()).join(', ')}.</p><p><b>⭐ Первая звезда ваша, урок 2 уже открыт</b></p></div><button type="button" class="btn" data-n="2">Продолжить сейчас</button><button type="button" class="btn l" data-v="map">Вернусь завтра</button>`;
+const two=()=>`<button type="button" class="back" data-v="map">← Ко всем урокам</button><h2>Урок 2. Философия компании</h2><div class="c"><p>В полном обучении здесь сразу откроется второй урок. Ждать следующего дня не нужно.</p><p>Кто хочет, проходит по одному уроку в день. Кому хочется быстрее, идёт дальше в своём темпе.</p></div><button type="button" class="btn l" data-v="men">Посмотреть страницу наставника</button>`;
+const men=()=>`<h2>Моя команда</h2><p class="mut">Пример страницы, имена и цифры условные</p><div class="num"><div><b>12</b>учатся</div><div><b>7</b>прошли 7 уроков</div><div><b>3</b>прошли все 30</div></div><div class="c">${[['Алия','Урок 9, занимается каждый день',0],['Динара','Урок 15, отметила, что начала приглашать',0],['Марат','Урок 21, проходит по 2 урока в день',0],['Сауле','Урок 4, не заходила 3 дня',1]].map((p,i)=>`<div class="p"${i?'':' style="border:0"'}><i class="${p[2]?'w':''}"></i><span><b>${p[0]}</b><small>${p[1]}</small></span>${p[2]?'<span class="tag" style="flex:none">Написать</span>':''}</div>`).join('')}</div><div class="c"><h3>Что вам это даёт</h3><p>Вы сразу видите, кому сегодня нужна помощь. Кнопка «Написать» в полной версии откроет WhatsApp с этим человеком.</p></div>`;
+const draw=(top=true)=>{document.body.classList.toggle('L',v==='les'||v==='fin');$('m').innerHTML={map,les,fin,two,men}[v]();$('bar').style.width=(S.done?100/30:0)+'%';$('cnt').textContent=S.done?'Пройден 1 урок из 30':'Начните с первого урока';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='men')===(v==='men')));if(top)scrollTo(0,0)};
+const show=()=>{const h=$('hi');h.hidden=!hi;$('m').inert=!!hi;if(hi===1)h.innerHTML='<div><div class="big2" aria-hidden="true">👋</div><h1>Добро пожаловать!</h1><p>Давайте познакомимся. Как вас зовут?</p><input id="nm" maxlength="30" autocomplete="given-name" aria-label="Ваше имя" placeholder="Ваше имя"><button type="button" class="btn" data-hi>Познакомиться</button></div>';
+ if(hi===2){h.innerHTML=`<div><div class="big2" aria-hidden="true">🎉</div><h1>${S.n?esc(S.n)+', поздравляем':'Поздравляем'}!</h1><p>Вы сделали первый шаг. Дальше пойдём вместе, спокойно и в вашем темпе.</p><div class="men"><i aria-hidden="true">${LEADER.photo}</i><span><b>${esc(LEADER.name)}</b><br>${esc(LEADER.text)}</span></div><button type="button" class="btn" data-go>Начать первый урок</button></div>`;fire(4)}};
+/* салют и конфетти */
+const cv=$('fx'),cx=cv.getContext('2d'),CL=['#ffd84d','#ff5c9a','#5fe3d3','#ffffff','#ff9d3c','#8fb7ff'],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let pt=[],on=0;
+const burst=(x,y,n,p)=>{for(let i=0;i<n;i++){const a=Math.random()*6.283,s=p*(.35+Math.random()*.65);pt.push({x,y,u:Math.cos(a)*s,w:Math.sin(a)*s,l:1,d:.009+Math.random()*.011,r:3+Math.random()*5,c:CL[Math.random()*6|0],k:Math.random()<.5,a})}};
+const loop=()=>{cx.clearRect(0,0,innerWidth,innerHeight);pt=pt.filter(q=>q.l>0&&q.y<innerHeight+20);for(const q of pt){q.x+=q.u;q.y+=q.w;q.u*=.975;q.w=q.w*.975+.11;q.l-=q.d;q.a+=.14;cx.save();cx.globalAlpha=Math.min(1,q.l*1.8);cx.translate(q.x,q.y);cx.rotate(q.a);cx.fillStyle=q.c;if(q.k)cx.fillRect(-q.r,-q.r/2.4,q.r*2,q.r/1.2);else{cx.beginPath();cx.arc(0,0,q.r*.6,0,6.3);cx.fill()}cx.restore()}if(pt.length)requestAnimationFrame(loop);else{on=0;cx.clearRect(0,0,innerWidth,innerHeight)}};
+const fire=n=>{if(calm)return;const d=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0);for(let i=0;i<n;i++)setTimeout(()=>{burst(innerWidth*(n<2?.5:.15+Math.random()*.7),innerHeight*(n<2?.4:.12+Math.random()*.35),n<2?40:75,n<2?7:9);if(!on){on=1;requestAnimationFrame(loop)}},i*380)};
+const top_=()=>{const h=$('m').querySelector('h2');if(h)h.focus({preventScroll:true});scrollTo(0,0)};
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nm')document.querySelector('[data-hi]').click()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if('hi' in d){S.n=$('nm').value.trim();save();hi=2;show()}
+ else if('go' in d){hi=0;S.s=0;v='les';save();show();draw(false);top_()}
+ else if('new' in d){S={n:'',done:false,s:0,g:null,f:[],b:[],a:[null,null,null]};save();v='map';draw();hi=1;show()}
+ else if(d.v){v=d.v;draw()}
+ else if(d.n){const n=+d.n;if(n===1){if(S.done)S.s=0;v='les';draw(false);top_()}else if(n===2&&S.done){v='two';draw()}else{const s=b.querySelector('span');if(!s.querySelector('em'))s.insertAdjacentHTML('beforeend','<em>Откроется после предыдущего урока</em>')}}
+ else if('back' in d){if(S.s){S.s--;draw(false);top_()}else{v='map';draw()}}
+ else if('next' in d){if(S.s<LS.length-1){S.s++;save();draw(false);top_()}else{S.done=true;save();v='fin';draw(false);top_();fire(6)}}
+ else{if(d.g){S.g=+d.g;if(S.g===59)fire(1)}else if(d.f)S.f=[...S.f,+d.f];else if(d.b){const i=+d.b;S.b=S.b.includes(i)?S.b.filter(x=>x!==i):[...S.b,i];if(S.b.length===3&&S.b.includes(i))fire(1)}else if(d.q){S.a[+d.q]=+d.k;if(+d.k===Q[+d.q].r)fire(1)}else return;
+  save();const y=scrollY,k=Object.entries(d)[0];draw(false);const w=$('m').querySelector('.step');if(w)w.style.animation='none';scrollTo(0,y);const f=$('m').querySelector(d.q?`[data-q="${d.q}"][data-k="${d.k}"]`:`[data-${k[0]}="${k[1]}"]`)||$('m').querySelector('.flip:not(.o),[data-next]');if(f)f.focus({preventScroll:true})}});
+draw();if(!S.n&&!S.done){hi=1;show()}
+}
+</script>
+</body>
+</html>
