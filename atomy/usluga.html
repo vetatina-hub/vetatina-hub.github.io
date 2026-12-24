@@ -276,5 +276,13 @@ if(p&&/^[a-z0-9_-]{1,40}$/i.test(p))['go1','go2','go3'].forEach(id=>$(id).href='
 $('sup').href='https://wa.me/'+SUP+'?text='+encodeURIComponent('Здравствуйте! Вопрос про личный каталог Atomy.');
 }
 </script>
+<script>
+/* 24.12: люди Елены Кохановой пишут за помощью ей; у остальных номер прежний */
+(()=>{const q=new URLSearchParams(location.search);let c=q.get('p')||'';try{if(!c&&'inv'==='p')c=localStorage.getItem('at_p')||''}catch(e){}
+if(!/^[a-z0-9_-]{1,40}$/i.test(c))return;
+fetch('https://worker-production-f06e697d.up.railway.app/ap/sup?inv='+c.toLowerCase()).then(r=>r.ok?r.json():null).then(d=>{const n=d&&/^\d{10,15}$/.test(d.phone)?d.phone:'';if(!n)return;
+const f=()=>{document.querySelectorAll('a[href*="wa.me/77781436982"]').forEach(a=>{a.href=a.href.replace('77781436982',n)});const s=document.getElementById('supn');if(s&&s.textContent!=='+'+n)s.textContent='+'+n};
+f();new MutationObserver(f).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})}).catch(()=>{})})();
+</script>
 </body>
 </html>
