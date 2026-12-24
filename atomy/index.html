@@ -184,6 +184,19 @@ body.hb .fab{bottom:calc(84px + env(safe-area-inset-bottom))}
 .rgcard b{font-size:17px}.rgcard .z{position:absolute;right:14px;top:12px;background:#12a150;color:#fff;font-weight:800;border-radius:20px;padding:2px 10px;font-size:13px}
 .rgcard small{display:block;margin-top:2px}.rgcard ul{margin:8px 0 0;padding-left:18px;font-size:14px}.rgcard.alt{border-style:dashed}
 .rghelp{display:block;text-align:center;margin-top:14px;color:inherit;font-size:14px}.rgchk{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.5}
+
+/* 24.12: поиск всегда под рукой (лупа в липкой строке) */
+.sw{grid-template-columns:1fr 1fr 56px}body:not(.ybiz) .sw{grid-template-columns:1fr 1.5fr}
+.sw button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;min-height:48px;font:800 16px/1 inherit;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+body.ybiz .sw button span{display:none}.sw button i{font-style:normal;font-size:20px}
+.search{margin-top:14px}
+#fs{position:fixed;inset:0;z-index:25;background:var(--bg);display:none;flex-direction:column}#fs.on{display:flex}body.fson{overflow:hidden}body.fson .fab{display:none}body.fson .bar{z-index:26}
+#fs .top{padding:12px 16px 8px;background:var(--card);border-bottom:1px solid var(--line)}#fs .row{display:flex;gap:8px;max-width:760px;margin:0 auto}
+#fs input{flex:1;min-width:0;font-size:17px;padding:13px 16px;border-radius:26px;border:2px solid var(--fresh);background:var(--card);color:var(--ink)}
+#fsx{width:50px;height:50px;border:0;border-radius:50%;background:var(--bg);color:var(--ink);font-size:20px;flex:none;cursor:pointer}
+#fsc{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;max-width:760px;margin:0 auto;scrollbar-width:none}#fsc button{flex:none;border:0;border-radius:20px;color:#fff;font:700 14px/1 inherit;font-family:inherit;padding:11px 14px;min-height:40px;cursor:pointer}#fsc button[aria-pressed=true]{outline:3px solid var(--sun);outline-offset:1px}
+#fsl{flex:1;overflow:auto;padding:12px 16px 110px}#fsl>*{max-width:760px;margin:0 auto}#fsl .n{font-weight:800;margin:0 auto 10px}
+body.far .fab button{width:50px;height:50px;padding:0;font-size:22px}body.far .fab button span{display:none}
 </style>
 </head>
 <body>
@@ -215,7 +228,7 @@ body.hb .fab{bottom:calc(84px + env(safe-area-inset-bottom))}
  <button class="svc" type="button" data-savc><i>💰</i><div><b>Сколько вы сэкономите за год?</b><span>Отметьте, что покупаете каждый месяц, и посчитайте</span></div><em>→</em></button>
  <a class="gm nb" id="gms" href="ekonomiya.html"><i>🏦</i><div><b>Копилка выгоды</b><span>Игра · 3 шага · 2 минуты</span></div><em>▶ Играть</em></a>
  <a class="gm yb" id="gmc" href="platforma.html"><i>🎮</i><div><b>Построй свою платформу</b><span>Игра · 3 уровня · 3 минуты</span></div><em>▶ Играть</em></a>
- <nav class="sw yb" aria-label="Раздел"><a class="on" aria-current="page" href="#">🛍 Товары</a><a id="swb" href="biznes.html">💼 Бизнес</a></nav>
+ <nav class="sw" aria-label="Раздел"><a class="on" aria-current="page" href="#">🛍 Товары</a><a id="swb" class="yb" href="biznes.html">💼 Бизнес</a><button type="button" id="lup" aria-label="Найти товар"><i>🔎</i><span>Найти товар</span></button></nav>
  <h2>Готовые наборы</h2>
  <p class="hint" style="margin:-6px 0 10px">Не нужно разбираться во всём каталоге: выберите задачу и закажите набор целиком.</p>
  <div class="sets" id="sets"></div>
@@ -239,7 +252,8 @@ body.hb .fab{bottom:calc(84px + env(safe-area-inset-bottom))}
 <footer id="foot">Названия, цены и баллы PV с официальных сайтов atomy.kz и kr.atomy.com. Цены корейских товаров в тенге — с доставкой до Алматы. Заказ и консультация: WhatsApp +7 778 143 69 82.</footer>
 <p hidden style="text-align:center;font-size:13px;margin:-14px 0 30px"><a id="help" href="pomosh.html" style="color:#0087b8">Для партнёров: помощь и анкета</a></p>
 
-<div class="fab"><button class="c" data-guide>💬 Помощь</button></div>
+<div class="fab"><button class="c" data-guide aria-label="Помощь">💬<span> Помощь</span></button></div>
+<div id="fs" role="dialog" aria-modal="true" aria-label="Поиск по каталогу"><div class="top"><form class="row" id="fsf"><input id="fsq" type="search" enterkeyhint="search" autocomplete="off" placeholder="Паста, омега, шампунь…" aria-label="Название товара"><button type="button" id="fsx" aria-label="Закрыть поиск">✕</button></form><div id="fsc"></div></div><div id="fsl"></div></div>
 <div class="bar" id="bar"><div class="in"><div class="t" id="bt"></div><button id="openCart">Корзина</button></div></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="sh" id="sh"></div></div>
 
@@ -418,6 +432,21 @@ $('qf').addEventListener('submit',e=>{e.preventDefault();renderList();$('q').blu
 try{const st=JSON.parse(sessionStorage.getItem('at_view')||'null');if(st){if(st.cat&&(GROUPS[st.cat]||st.cat==='Все товары'||st.cat==='Избранное'||st.cat==='Из Кореи'))cat=st.cat;if(st.q)$('q').value=st.q;window.__atY=st.y||0}}catch(e){}
 addEventListener('pagehide',()=>{try{sessionStorage.setItem('at_view',JSON.stringify({cat,q:$('q').value,y:scrollY}))}catch(e){}});
 if('scrollRestoration' in history)history.scrollRestoration='manual';
+
+/* 24.12: поиск поверх каталога: страница под ним не двигается, после ✕ человек там же, где листал */
+{let fc='';const F=$('fs'),I=$('fsq'),G=CATS.filter(x=>x[0]!=='Избранное'&&x[0]!=='Все товары');
+const draw=()=>{const q=I.value.trim().toLowerCase(),a=q?DATA.filter(p=>p.n.toLowerCase().includes(q)):fc?(GROUPS[fc]||[]):[];
+ $('fsc').innerHTML=G.map(([n,c])=>`<button type="button" style="background:${c}" aria-pressed="${!q&&n===fc}" data-fg="${esc(n)}">${esc(n)}</button>`).join('');
+ $('fsl').innerHTML=!q&&!fc?'<p class="hint">Напишите название или нажмите на группу.</p>':a.length?`<p class="n">${q?'Найдено':esc(fc)}: ${a.length}</p><div class="grid">${a.map(card).join('')}</div>`:'<div class="soon">Ничего не нашли. Попробуйте другое слово или выберите группу.</div>'};
+const show=()=>{if(F.classList.contains('on'))return;try{history.pushState({fs:1},'')}catch(e){}F.classList.add('on');document.body.classList.add('fson');draw();I.focus()};
+const hide=()=>{F.classList.remove('on');document.body.classList.remove('fson')};
+$('lup').onclick=show;$('fsx').onclick=()=>{if(history.state&&history.state.fs)history.back();else hide()};
+I.oninput=draw;$('fsf').onsubmit=e=>{e.preventDefault();I.blur()};
+$('fsc').onclick=e=>{const b=e.target.closest('[data-fg]');if(b){fc=b.dataset.fg;I.value='';const x=$('fsc').scrollLeft;draw();$('fsc').scrollLeft=x;$('fsl').scrollTop=0}};
+addEventListener('popstate',e=>{if(!(e.state&&(e.state.fs||e.state.sh)))hide()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&F.classList.contains('on')&&!$('sheet').classList.contains('open'))$('fsx').click()});
+const r0=renderList;renderList=function(){r0();if(F.classList.contains('on')){const y=$('fsl').scrollTop;draw();$('fsl').scrollTop=y}}}
+addEventListener('scroll',()=>document.body.classList.toggle('far',scrollY>500),{passive:true});
 renderSets();renderCats();renderList();renderBar();
 const IM={};
 Promise.all([1,2,3].map(i=>fetch('imgs_'+i+'.json').then(r=>r.ok?r.json():{}).then(o=>Object.assign(IM,o)).catch(()=>{}))).then(()=>{
@@ -430,12 +459,15 @@ const API='https://worker-production-f06e697d.up.railway.app', SUP='77781436982'
 let PM=null, PID='', GOING={};
 const arr=x=>Array.isArray(x)?x.filter(Boolean):String(x||'').split('\n').map(s=>s.trim()).filter(Boolean);
 const pName=()=>PM?(PM.fname||fnm(PM.name)):'';
+/* 24.12: официальный сайт открывается в этой же вкладке, «Назад» возвращает в каталог */
+document.addEventListener('click',e=>{if(e.target.closest('[data-off]'))try{sessionStorage.setItem('at_reg','1')}catch(x){}});
+addEventListener('pageshow',()=>{let r;try{r=sessionStorage.getItem('at_reg');sessionStorage.removeItem('at_reg')}catch(e){}if(!r)return;setTimeout(()=>open(`<h3>С возвращением 💛</h3><p>Получилось зарегистрироваться в Atomy?</p><a class="btn wa" href="${waLink('Здравствуйте'+(PM?', '+pName():'')+'! Я зарегистрировалась(-ся) в Atomy по вашей ссылке. Подскажите, пожалуйста, что дальше?')}" target="_blank" rel="noopener">✅ Да, написать наставнику</a><a class="btn reg" href="${waLink('Здравствуйте'+(PM?', '+pName():'')+'! Не получилось зарегистрироваться в Atomy, помогите мне, пожалуйста.')}" target="_blank" rel="noopener">🙋 Не получилось, помогите</a><button class="btn" data-x style="background:var(--bg);color:var(--ink);border:2px solid var(--line)">Продолжить покупки</button>`),900)});
 function openReg(){
  const show=REG_URL&&(!PM||PM.rshow!=='no');
  open(`<h3>Регистрация в Atomy</h3><p><span class="freebadge">✔ Регистрация бесплатная</span><br>Нет стартовых пакетов, нет взносов, нет планов. С регистрацией вы покупаете по цене для участников и получаете баллы PV.</p>
  <div class="consult"><b>💬 Прежде чем зарегистрироваться, вы можете проконсультироваться</b><p class="hint" style="margin:6px 0 0">${PM?esc(pName())+' ответит':'Партнёр ответит'} на вопросы, поможет выбрать первый заказ и подскажет, как зарегистрироваться правильно.</p></div>
  <a class="btn wa" href="${waLink('Здравствуйте'+(PM?', '+pName():'')+'! Хочу проконсультироваться перед регистрацией в Atomy.')}" target="_blank" rel="noopener">Проконсультироваться в WhatsApp</a>
- ${show?`<a class="btn reg" href="${esc(REG_URL)}" target="_blank" rel="noopener">Перейти к регистрации</a>`:`<a class="btn reg" href="${waLink('Здравствуйте! Хочу зарегистрироваться в Atomy и покупать по цене для участников.')}" target="_blank" rel="noopener">Хочу зарегистрироваться</a>`}`);
+ ${show?`<a class="btn reg" data-off href="${esc(REG_URL)}">Перейти к регистрации</a><p class="hint">Откроется официальный сайт Atomy. Чтобы вернуться, нажмите «Назад»: корзина сохранится.</p>`:`<a class="btn reg" href="${waLink('Здравствуйте! Хочу зарегистрироваться в Atomy и покупать по цене для участников.')}" target="_blank" rel="noopener">Хочу зарегистрироваться</a>`}`);
 }
 const GUIDE=[
  ['ct','💬','Написать в WhatsApp','Задать вопрос или оставить заявку'],
