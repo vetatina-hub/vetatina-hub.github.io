@@ -369,5 +369,13 @@ if(!/^[a-z0-9][a-z0-9-]{2,29}$/.test(P)||!K){$('hp').textContent='';$('bad').cla
 else fetch(API+'/ap/me?p='+encodeURIComponent(P)+'&k='+encodeURIComponent(K)).then(r=>r.json()).then(d=>{if(!d.ok)throw 0;load(d)}).catch(()=>{$('hp').textContent='';$('bad').classList.remove('hide')});
 }
 </script>
+<script>
+/* 24.12: люди Елены Кохановой пишут за помощью ей; у остальных номер прежний */
+(()=>{const q=new URLSearchParams(location.search);let c=q.get('p')||'';try{if(!c&&'p'==='p')c=localStorage.getItem('at_p')||''}catch(e){}
+if(!/^[a-z0-9_-]{1,40}$/i.test(c))return;
+fetch('https://worker-production-f06e697d.up.railway.app/ap/sup?p='+c.toLowerCase()).then(r=>r.ok?r.json():null).then(d=>{const n=d&&/^\d{10,15}$/.test(d.phone)?d.phone:'';if(!n)return;
+const f=()=>{document.querySelectorAll('a[href*="wa.me/77781436982"]').forEach(a=>{a.href=a.href.replace('77781436982',n)});const s=document.getElementById('supn');if(s&&s.textContent!=='+'+n)s.textContent='+'+n};
+f();new MutationObserver(f).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})}).catch(()=>{})})();
+</script>
 </body>
 </html>
