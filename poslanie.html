@@ -70,16 +70,11 @@ const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){
 let cur=null, forWho="", used=[]; try{used=JSON.parse(ls.g("pos_used")||"[]")}catch(e){}
 function ev(e){if(EFIR)return;let d=ls.g("nd7_dev");if(!d){d=Date.now().toString(36)+Math.random().toString(36).slice(2,10);ls.s("nd7_dev",d)}
  try{fetch(API+"/dohod/ev",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dev:d,e}),keepalive:true}).catch(()=>{})}catch(x){}}
-function home(){
- if(EFIR)return deck();
- const last=ls.g("pos_last");
- app.innerHTML=`<div class="hero"></div><h1>${NY?"Какое денежное послание ждёт вас в 2027 году?":"Ваше денежное послание"}</h1><p>В колоде 27 карт. Одна из них сегодня ваша.</p><button class="btn" id="go">Открыть колоду</button>${last!==null&&CARDS[last]?'<button class="link" id="old">Посмотреть моё послание</button>':""}`;
- $("#go").onclick=()=>{forWho="";deck()}; if($("#old"))$("#old").onclick=()=>{forWho="";show(+last,true)};
-}
+function home(){forWho="";deck()}
 function deck(){
  let n=0; const rows=[9,9,9].map(k=>`<div class="row">${Array.from({length:k},()=>{n++;return `<button class="mini" data-n="${n}" aria-label="Карта ${n}" style="animation-delay:${n*28}ms"></button>`}).join("")}</div>`).join("");
  app.innerHTML=(EFIR?`<h1>${NAME}</h1><p class="mut">«Назовите число от 1 до 27»</p><input id="who" placeholder="Имя зрителя"><input id="num" type="number" min="1" max="27" placeholder="Число зрителя, потом Enter">`
-  :`<h1>${forWho?"Подумайте о близком человеке":"Подумайте о своих деньгах"}</h1><p>${forWho?"И выберите карту для него.":"Что первое пришло в голову? С этим и выбирайте карту."}</p>`)+`<div id="deck">${rows}</div>`;
+  :`<h1>${NY?"Какое денежное послание ждёт вас в 2027 году?":"Ваше денежное послание"}</h1><p>Подумайте о своих деньгах и выберите одну карту.</p>`)+`<div id="deck">${rows}</div>${!EFIR&&CARDS[ls.g("pos_last")]?`<button class="link" id="old">Посмотреть моё послание</button>`:""}`; if($("#old"))$("#old").onclick=()=>show(+ls.g("pos_last"),true);
  app.querySelectorAll(".mini").forEach(b=>b.onclick=()=>take(b));
  if(EFIR)$("#num").onkeydown=e=>{if(e.key==="Enter"){const b=app.querySelector(`[data-n="${+e.target.value}"]`);if(b)take(b)}};
 }
@@ -101,9 +96,9 @@ function bless(){
  const m=$("p.m"); m.textContent=c[3].replace("{Y}",Y); m.classList.remove("ap"); void m.offsetWidth; m.classList.add("ap"); sparks();
  const st=`<div class="step ap" style="animation-delay:.6s"><b>Маленький шаг на сегодня</b>${c[4]}</div>`;
  $("#more").innerHTML=EFIR?st+`<button class="btn" id="nx">Следующему зрителю</button><button class="btn sec" id="sv">Сохранить картинкой</button>`
-  :st+`<button class="btn" id="cr">Хочу подробнее: <span style="white-space:nowrap">бесплатный мини-курс</span></button><p class="mut">«Новый источник дохода за 7 дней»: найдёте свои идеи дохода и получите план по дням.</p><button class="btn sec" id="sv">Сохранить моё послание</button><button class="link" id="nx">Выбрать карту для близкого человека</button>`;
+  :st+`<button class="btn" id="cr">Хочу подробнее: <span style="white-space:nowrap">бесплатный мини-курс</span></button><p class="mut">«Новый источник дохода за 7 дней»: найдёте свои идеи дохода и получите план по дням.</p><button class="btn sec" id="sv">Сохранить моё послание</button><p style="margin:18px 0 0;font:400 23px/1.3 Georgia,serif;color:var(--gold2)">Кому вы желаете счастья${NY?" в 2027 году":""}?</p><p>Пусть этот человек тоже откроет своё послание 💛</p><button class="btn" id="fr">Отправить близкому</button>`;
  if($("#cr"))$("#cr").onclick=()=>{ev("p_go");setTimeout(()=>location.href=COURSE,120)};
- $("#sv").onclick=save; $("#nx").onclick=()=>{forWho=EFIR?"":"близкий";deck();scrollTo(0,0)};
+ $("#sv").onclick=save; if($("#nx"))$("#nx").onclick=()=>{forWho="";deck();scrollTo(0,0)}; if($("#fr"))$("#fr").onclick=send;
 }
 function sparks(){const r=$(".scene").getBoundingClientRect();for(let i=0;i<34;i++){const s=document.createElement("i");s.className="sp";s.style.left=r.left+r.width/2+"px";s.style.top=r.top+r.height*.4+"px";const a=Math.random()*6.28,d=90+Math.random()*190;s.style.setProperty("--x",Math.cos(a)*d+"px");s.style.setProperty("--y",Math.sin(a)*d+"px");document.body.append(s);setTimeout(()=>s.remove(),1700)}}
 const load=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
@@ -121,6 +116,7 @@ async function draw(){
  const b=wr(c[3].replace("{Y}",Y),F2,700),t=wr(c[1],F1,700),y0=YY+h-70-(b.length-1)*66; put(b,F2,"#ffffff",y0,66); put(t,F1,"#fff0c4",y0-96-(t.length-1)*76,76);
  put(["Вытяните своё: @venera.tatina"],"600 42px 'Segoe UI', Roboto, Arial","#ffd98a",1690,50); return cv;
 }
+function send(){const url="https://moypartner.com/poslanie.html",text="Желаю тебе счастья"+(NY?" в 2027 году":"")+"! 💛 Открой своё денежное послание, оно тебя ждёт:";ev("p_send");if(navigator.share)navigator.share({text,url}).catch(()=>{});else location.href="https://wa.me/?text="+encodeURIComponent(text+" "+url)}
 async function save(){
  const b=$("#sv");b.disabled=true;let cv;try{cv=await draw()}catch(e){b.disabled=false;return} b.disabled=false; ev("p_save");
  const blob=await new Promise(r=>cv.toBlob(r,"image/jpeg",.92)),url=URL.createObjectURL(blob),file=new File([blob],"denezhnoe-poslanie.jpg",{type:"image/jpeg"});
