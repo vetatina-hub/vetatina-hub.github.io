@@ -94,6 +94,7 @@ h2{font-size:24px;line-height:1.2;margin:0 0 6px;font-weight:800;text-wrap:balan
 footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 18px 110px}
 .float{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;max-width:616px;margin:0 auto}
 .float a{box-shadow:0 8px 22px rgba(0,120,170,.35);margin:0}
+/*sum-fix*/.price .row>div:first-child{min-width:0;flex:1}.price .row>div:last-child{flex:none}.price .sum{white-space:nowrap;font-size:22px}
 </style>
 </head>
 <body>
@@ -222,9 +223,10 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 18px 110px
   <div class="price">
     <div class="row"><div><b>Первые 3 дня</b><small>пробуете страницу с клиентами, без оплаты</small></div><div><span class="sum">0 ₸</span></div></div>
     <div class="row"><div><b>Подключение</b><small>один раз, если решили остаться; первый месяц уже включён</small></div><div><span class="sum" id="setup">9 990 ₸</span></div></div>
-    <div class="row"><div><b>Абонентская плата</b><small>каждый месяц, со второго месяца</small></div><div><span class="sum">2 990 ₸</span></div></div>
+    <div class="row"><div><b>Каталог</b><small>каждый месяц, со второго месяца</small></div><div><span class="sum">2 990 ₸</span></div></div>
+    <div class="row"><div><b>Каталог + продвижение</b><small>всё вместе, каждый месяц, со второго месяца</small></div><div><span class="sum">4 990 ₸</span></div></div>
   </div>
-  <div class="day">Это около 100 ₸ в день — меньше чашки кофе.</div>
+  <div class="day">Со второго месяца выбираете сами: только каталог или каталог с продвижением.</div>
 
   <div class="inc">
     <h3>Что входит в абонентскую плату</h3>
@@ -234,8 +236,16 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 18px 110px
       <li>Курс воны к тенге для товаров из Кореи обновляется сам каждый день</li>
       <li>Меняем по вашей просьбе: фото, текст о себе, достижения, отзывы, видео, ваши встречи</li>
       <li>Помощник «Мои клиенты» — только для вас</li>
-      <li>Новые услуги, например видео и материалы на каждый день: первый месяц без доплаты, дальше по желанию</li>
-      <li>Поддержка в WhatsApp, если что-то непонятно</li>
+            <li>Поддержка в WhatsApp, если что-то непонятно</li>
+    </ul>
+  </div>
+
+  <div class="inc">
+    <h3>Что добавляет продвижение</h3>
+    <ul>
+      <li>Готовые посты для ваших соцсетей: каждую неделю 3 карточки и 2 ролика о товарах</li>
+      <li>На них ваше фото и имя, вам остаётся только выложить</li>
+      <li>Начнётся с 4 января, в первый оплаченный месяц входит без доплаты</li>
     </ul>
   </div>
 
