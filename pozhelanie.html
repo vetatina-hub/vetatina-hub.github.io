@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ваше пожелание на 2027 год — Венера Татина</title>
+<meta property="og:title" content="Вам желают счастья в 2027 году 💛">
+<meta property="og:description" content="Откройте свою карту с пожеланием.">
+<meta property="og:image" content="https://moypartner.com/pozhelanie/og.jpg">
+<style>
+:root{--gold:#ffd98a;--gold2:#fff0c4;--txt:#f3efff;--mut:#c3cdf0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
+html,body{background:#050a24;color:var(--txt);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.45;overflow-x:hidden}
+.bg{position:fixed;inset:0;background:#050a24 url(pozhelanie/fon.webp) center bottom/cover}
+.wrap{position:relative;max-width:480px;min-height:100vh;min-height:100svh;margin:0 auto;padding:22px 18px 44px;text-align:center}
+h1{font:400 32px/1.15 Georgia,serif;color:var(--gold2);text-shadow:0 2px 24px rgba(5,10,36,.9);margin:6px 0 10px;text-wrap:balance}
+p{text-shadow:0 1px 12px rgba(5,10,36,.95);margin-bottom:12px;text-wrap:pretty}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;margin:10px 0;font-family:inherit;font-weight:600;font-size:18px;line-height:1.25;color:#2b1600;background:linear-gradient(135deg,#fff3c9,#ffcf6b 55%,#e09a3a);box-shadow:0 6px 30px rgba(255,200,100,.35);cursor:pointer}
+.btn.sec{background:rgba(8,16,54,.86);color:var(--txt);border:1px solid rgba(255,217,138,.5);box-shadow:none}
+.btn:active,.t:active{transform:scale(.98)}
+.btn:focus-visible,.t:focus-visible,.link:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.link{background:none;border:0;color:var(--gold2);font:inherit;font-size:16px;text-decoration:underline;padding:12px;cursor:pointer}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.t{position:relative;border:1.5px solid rgba(255,217,138,.7);border-radius:16px;overflow:hidden;padding:0;aspect-ratio:1/1.02;background:#081036 center top/100% auto no-repeat;cursor:pointer;font-family:inherit;box-shadow:0 6px 22px rgba(0,0,0,.45)}
+.t span{position:absolute;left:0;right:0;bottom:0;padding:34px 6px 10px;background:linear-gradient(transparent,rgba(4,8,30,.94) 55%);color:var(--gold2);font-weight:700;font-size:15px;line-height:1.15}
+.card{position:relative;max-width:400px;margin:4px auto 16px;border:2px solid var(--gold);border-radius:24px;overflow:hidden;background:#050922;box-shadow:0 0 70px rgba(255,205,110,.5);animation:in 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:perspective(1100px) rotateY(80deg) scale(.9)}}
+.pic{aspect-ratio:850/755;background:center/cover;animation:zm 9s ease-out both}
+@keyframes zm{from{transform:scale(1.14)}}
+.in{position:relative;margin-top:-92px;padding:84px 20px 24px;background:linear-gradient(transparent,#050922 82px)}
+.in small{display:block;font-size:16px;color:#fff;margin-bottom:4px}
+.in h2{font-weight:800;font-size:31px;line-height:1.1;color:#ffe08f;margin-bottom:12px}
+.in p{font:italic 400 20px/1.42 Georgia,serif;color:#fff;margin:0}
+.z{background:#6d4505;border-color:#fff0b8;box-shadow:0 0 100px rgba(255,205,90,.85)}
+.z .in{background:linear-gradient(transparent,#6d4505 82px)}
+.step{background:rgba(8,16,54,.9);border:1px solid rgba(255,217,138,.4);border-radius:18px;padding:18px;margin:14px 0;text-align:left}
+.step h3{font:400 23px/1.25 Georgia,serif;color:var(--gold2);margin-bottom:10px}
+.step ol{padding-left:22px}.step li{margin-bottom:9px}
+.c{text-align:center}
+.sp{position:fixed;z-index:8;pointer-events:none;width:7px;height:7px;border-radius:50%;background:#ffe7a8;box-shadow:0 0 12px #ffcf6b;animation:sp 1.7s ease-out forwards}
+@keyframes sp{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+.ov{position:fixed;inset:0;background:rgba(3,6,20,.97);z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:8px}
+.ov img{max-height:68svh;max-width:100%;border-radius:12px}.ov>div{width:100%;max-width:420px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="bg"></div><main class="wrap" id="app"></main>
+<script>
+const P=[["dom", "СВОЙ ДОМ", "Пусть ключи будут в руках, а в доме тепло и смех.", "Пусть в 2027 году у вас будет дом, куда хочется возвращаться. Свет в окнах, запах пирога, родные голоса. И ключи, которые греют ладонь."], ["mashina", "НОВАЯ МАШИНА", "Пусть дорога будет лёгкой, а сердце поёт за рулём.", "Пусть в 2027 году вы сядете за руль своей новой машины и улыбнётесь. Лёгких вам дорог, любимой музыки и красивых мест впереди."], ["more", "ОТДЫХ НА МОРЕ", "Пусть волны шепчут вам: «Отдыхай, всё хорошо».", "Пусть в 2027 году вас ждёт море. Тёплый песок, закат на полнеба и ни одного срочного дела. Только вы, волны и лёгкость внутри."], ["put", "ПУТЕШЕСТВИЕ", "Пусть мир откроется вам с самой красивой стороны.", "Пусть в 2027 году вы увидите места, о которых мечтали. Новые города, рассветы и встречи, которые согревают потом целый год."], ["rost", "ДОХОД РАСТЁТ", "Пусть каждый месяц приносит больше, чем прошлый.", "Пусть в 2027 году ваш доход растёт спокойно и крепко, как дерево с сильными корнями. И каждый ваш труд возвращается к вам с радостью."], ["mechta", "МЕЧТА СБЫЛАСЬ", "Пусть загаданное под бой курантов придёт к вам.", "Пусть в 2027 году сбудется та самая мечта, о которой вы говорите шёпотом. Пусть однажды вы оглянетесь и скажете: «Это правда со мной»."], ["uspeh", "УСПЕХ", "Пусть вас заметят, оценят и позовут в большие дела.", "Пусть в 2027 году ваш труд увидят и оценят. Пусть вас зовут туда, где вы сияете, и пусть рядом будут те, кто искренне рад за вас."], ["semya", "ДРУЖНАЯ СЕМЬЯ", "Пусть все будут рядом, здоровы и счастливы.", "Пусть в 2027 году за вашим столом собираются все, кого вы любите. Пусть звучит смех, пусть все будут здоровы, и пусть каждому будет тепло."], ["dengi", "БОЛЬШИЕ ДЕНЬГИ", "Пусть приходят спокойно и остаются надолго.", "Пусть в 2027 году большие деньги входят в вашу жизнь спокойно, как желанный гость. Пусть их хватает на важное, на мечты и на добрые дела."], ["lyubov", "ЛЮБОВЬ", "Пусть рядом будет тот, с кем тепло и спокойно.", "Пусть в 2027 году вас любят нежно и бережно. Пусть рядом будет человек, с которым можно молчать, смеяться и быть собой."], ["zdorovie", "ЗДОРОВЬЕ", "Пусть сил будет много, а на душе легко.", "Пусть в 2027 году тело радует вас силой, сон будет глубоким, а утро лёгким. И пусть все ваши родные тоже будут здоровы."], ["udacha", "УДАЧА", "Пусть нужные двери открываются вовремя.", "Пусть в 2027 году вы оказываетесь в нужном месте в нужный час. Пусть встречаются добрые люди, а хорошие новости приходят одна за другой."], ["podarok", "ПОДАРОК СУДЬБЫ", "Пусть случится чудо, от которого хочется танцевать.", "Пусть в 2027 году судьба приготовит вам сюрприз. Такой, что вы сначала не поверите, потом рассмеётесь, а потом обнимете всех вокруг."], ["svoboda", "НИ ОДНОГО ДОЛГА", "Пусть всё закроется, и дышать станет легко.", "Пусть в 2027 году вы закроете последний долг и вдохнёте полной грудью. Пусть на душе станет просторно, как в небе после дождя."], ["delo", "СВОЁ ДЕЛО", "Пусть оно радует вас и кормит вашу семью.", "Пусть в 2027 году ваше дело расцветёт. Пусть клиенты приходят с благодарностью, а вы каждое утро просыпаетесь с желанием творить."], ["krasota", "КРАСОТА", "Пусть каждое утро вы улыбаетесь себе в зеркале.", "Пусть в 2027 году вы чаще видите, какой вы красивый человек. Пусть глаза сияют, а в зеркале вас встречает самая тёплая улыбка."], ["izobilie", "ИЗОБИЛИЕ", "Пусть хватает на жизнь, на радость и на подарки.", "Пусть в 2027 году ваш дом будет полной чашей. Пусть хватает и себе, и детям, и родителям, и ещё остаётся на щедрость."], ["pokoy", "СПОКОЙСТВИЕ", "Пусть всё встанет на места, а сердце отдохнёт.", "Пусть в 2027 году внутри станет тихо и светло, как на озере ранним утром. Пусть тревоги отпустят, а важное сложится само собой."], ["zapas", "ЗАПАС ДЕНЕГ", "Пусть будет отложено на всё, и на душе спокойно.", "Пусть в 2027 году у вас появится запас, который греет. На мечту, на отдых, на всякий случай. И пусть он растёт с каждым месяцем."], ["klyuch", "НОВЫЙ ДОХОД", "Пусть деньги найдут к вам новую красивую дорогу.", "Пусть в 2027 году перед вами откроется новая дверь. За ней дело по душе, новые возможности и доход, который радует."]], COURSE="dohod.html?k=nd7x4q", API="https://worker-production-f06e697d.up.railway.app", BASE="https://moypartner.com/pozhelanie.html";
+const GOLD=["zoloto","ЗОЛОТУЮ КАРТУ","","Пусть в 2027 году сбудется ваше самое заветное. То, о чём вы думаете прямо сейчас. Пусть оно придёт легко, вовремя и принесёт вам радость. С любовью, Венера 💛"];
+const q=new URLSearchParams(location.search), $=s=>document.querySelector(s), app=$("#app"), src=(k,m)=>`pozhelanie/${k}${m?"-m":""}.webp`;
+const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function ev(e){let d=ls.g("nd7_dev");if(!d){d=Date.now().toString(36)+Math.random().toString(36).slice(2,10);ls.s("nd7_dev",d)}
+ try{fetch(API+"/dohod/ev",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dev:d,e}),keepalive:true}).catch(()=>{})}catch(x){}}
+function home(){
+ scrollTo(0,0);
+ app.innerHTML=`<h1>Какую карту вы поймали?</h1><p>Нажмите на неё и откройте своё пожелание на 2027 год.</p><div class="gr">${P.map((c,i)=>`<button class="t" data-i="${i}" style="background-image:url(${src(c[0],1)})"><span>${c[1]}</span></button>`).join("")}</div><p style="margin-top:20px;color:var(--gold2)">Поймали золотую карту? Напишите Венере слово ЗОЛОТО, вас ждёт подарок 🎁</p>`;
+ app.querySelectorAll(".t").forEach(b=>b.onclick=()=>show(P[b.dataset.i]));
+}
+function show(c,from){
+ const z=c===GOLD; scrollTo(0,0);
+ app.innerHTML=(from?`<p style="color:var(--gold2);font-size:20px;margin:4px 0 12px">Вам прислали это пожелание 💛</p>`:z?`<h1>Золотое послание</h1><p>Среди 21 карты она одна, и вы её поймали ✨</p>`:"")
+ +`<article class="card ${z?"z":""}"><div class="pic" style="background-image:url(${src(c[0])})"></div><div class="in"><small>${z?"Вы поймали":from?"Вам желают на 2027 год":"В 2027 году у вас"}</small><h2>${c[1]}</h2><p>${c[3]}</p></div></article>`
+ +(z?`<section class="step"><h3>Ваш подарок: денежная практика на 2 минуты</h3><ol><li>Возьмите листок и ручку. Сделайте спокойный вдох и выдох.</li><li>Напишите: «Спасибо деньгам за…» и три вещи, которые они дали вам в этом году.</li><li>Ниже напишите одно желание на 2027 год и сумму, которая для него нужна.</li><li>Рядом напишите одно маленькое дело, которое вы сделаете для этого уже завтра.</li><li>Сложите листок и уберите в кошелёк. Перечитайте в первый день нового года.</li></ol></section>`:"")
+ +`<button class="btn" id="fr">Пожелать это близкому 💛</button><button class="btn sec" id="sv">Сохранить картинкой</button>`
+ +`<section class="step c"><h3>Хотите, чтобы пожелание стало делом?</h3><p>Бесплатный мини-курс «Новый источник дохода»: 7 дней, по одному шагу. Вы найдёте свои идеи дохода и получите план.</p><button class="btn" id="cr">Начать бесплатно</button></section><button class="link" id="hm">Посмотреть все пожелания</button>`;
+ ev("p_card"); sparks(z?70:34);
+ $("#cr").onclick=()=>{ev("p_go");setTimeout(()=>location.href=COURSE,120)}; $("#hm").onclick=home; $("#sv").onclick=()=>save(c);
+ $("#fr").onclick=()=>{const s=z?"zhelanie":c[0],url=BASE+"?k="+s,text=z?"Желаю, чтобы в 2027 году сбылось твоё самое заветное! 💛 Это тебе:":`Желаю тебе на 2027 год: ${c[1].toLowerCase()}! 💛 Открой своё пожелание:`;ev("p_send");
+  if(navigator.share)navigator.share({text,url}).catch(()=>{});else location.href="https://wa.me/?text="+encodeURIComponent(text+" "+url)};
+}
+function sparks(n){for(let i=0;i<n;i++){const s=document.createElement("i");s.className="sp";s.style.left=innerWidth/2+"px";s.style.top=innerHeight*.35+"px";const a=Math.random()*6.28,d=100+Math.random()*230;s.style.setProperty("--x",Math.cos(a)*d+"px");s.style.setProperty("--y",Math.sin(a)*d+"px");document.body.append(s);setTimeout(()=>s.remove(),1800)}}
+const load=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+async function draw(c){
+ const z=c===GOLD,W=1080,H=1920,cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d"),[bg,im]=await Promise.all([load("pozhelanie/fon.webp"),load(src(c[0]))]);
+ const k=Math.max(W/bg.width,H/bg.height);g.drawImage(bg,(W-bg.width*k)/2,H-bg.height*k,bg.width*k,bg.height*k);
+ const X=110,Y=330,w=860,h=1200,col=z?"#6d4505":"#050922",box=()=>{g.beginPath();g.roundRect?g.roundRect(X,Y,w,h,48):g.rect(X,Y,w,h)};
+ g.save();box();g.shadowColor="#ffcf6b";g.shadowBlur=80;g.fillStyle=col;g.fill();g.restore();g.save();box();g.clip();const ph=w*im.height/im.width;g.drawImage(im,X,Y,w,ph);
+ const gr=g.createLinearGradient(0,Y+ph-230,0,Y+ph-60);gr.addColorStop(0,z?"rgba(109,69,5,0)":"rgba(5,9,34,0)");gr.addColorStop(1,col);g.fillStyle=gr;g.fillRect(X,Y+ph-230,w,232);g.restore();
+ box();g.strokeStyle="#ffd98a";g.lineWidth=6;g.stroke();g.textAlign="center";g.shadowColor="rgba(3,6,20,.9)";g.shadowBlur=14;
+ const T=(t,f,cl,y)=>{g.font=f;g.fillStyle=cl;g.fillText(t,W/2,y)};
+ T("Моё пожелание","400 64px Georgia, serif","#fff0c4",180);T("на 2027 год","400 64px Georgia, serif","#fff0c4",256);
+ let s=92;do{g.font=`800 ${s}px 'Segoe UI', Roboto, Arial`;s-=2}while(g.measureText(c[1]).width>780);const y0=Y+ph-10;T(c[1],g.font,"#ffe08f",y0);
+ const F="italic 400 43px Georgia, serif";g.font=F;const o=[];let l="";c[3].split(" ").forEach(v=>{const n=l?l+" "+v:v;if(l&&g.measureText(n).width>750){o.push(l);l=v}else l=n});o.push(l);o.forEach((t,i)=>T(t,F,"#fff",y0+82+i*58));
+ T("Поймайте своё: @venera.tatina","600 42px 'Segoe UI', Roboto, Arial","#ffd98a",1730);return cv;
+}
+async function save(c){
+ const b=$("#sv");b.disabled=true;let cv;try{cv=await draw(c)}catch(e){b.disabled=false;return}b.disabled=false;ev("p_save");
+ const blob=await new Promise(r=>cv.toBlob(r,"image/jpeg",.92)),file=new File([blob],"pozhelanie-2027.jpg",{type:"image/jpeg"}),url=URL.createObjectURL(blob),can=navigator.canShare&&navigator.canShare({files:[file]}),o=document.createElement("div");o.className="ov";
+ o.innerHTML=`<img alt="Моё пожелание на 2027 год" src="${cv.toDataURL("image/jpeg",.92)}"><div><p style="margin:4px 0;font-size:15px">Нажмите на картинку и держите, чтобы сохранить</p>${can?'<button class="btn" id="sh">Поделиться</button>':`<a class="btn" style="text-decoration:none" download="pozhelanie-2027.jpg" href="${url}">Скачать картинку</a>`}<button class="link" id="cl">Назад</button></div>`;
+ document.body.append(o);$("#cl").onclick=()=>o.remove();if(can)$("#sh").onclick=()=>navigator.share({files:[file]}).catch(()=>{});
+}
+ev("p_open"); const k=q.get("k"), hit=P.find(c=>c[0]===k);
+if(q.get("z")==="1")show(GOLD);else if(k==="zhelanie")show(["zoloto","САМОЕ ЗАВЕТНОЕ","","Пусть в 2027 году сбудется ваше самое заветное. То, о чём вы думаете прямо сейчас. Пусть оно придёт легко, вовремя и принесёт вам радость."],true);else if(hit)show(hit,true);else home();
+</script>
+</body>
+</html>
