@@ -95,6 +95,11 @@ body.ringing header{padding-top:68px}
 <main>
 <div id="bad" class="hide"><section><h2>Ссылка не подходит</h2><p>Откройте «Моя страница» по своей ссылке из WhatsApp. Если ссылка потерялась, напишите в поддержку, вам пришлют новую.</p><a id="sup1" target="_blank" rel="noopener">Написать в поддержку</a></section></div>
 <div id="app" class="hide">
+<section id="tarBox" class="hide" style="border:2px solid var(--fresh)">
+ <h2 id="tarT" style="margin:0"></h2>
+ <p id="tarS" style="margin:4px 0 0;font-weight:700"></p>
+ <p id="tarN" class="hint" style="margin:6px 0 0;font-size:15px"></p>
+</section>
 <section id="navBox" class="hide">
  <h2>Всё ваше в одном месте</h2>
  <div class="nc"><div class="nv"><i>🛍</i><span><b>Каталог для клиентов</b><small>Эту ссылку отправляйте всем</small></span></div>
@@ -342,6 +347,7 @@ $('nCopy').onclick=()=>{const b=$('nCopy'),u=D.page,done=t=>{b.textContent=t;set
  (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>done('Скопировано ✓')).catch(()=>prompt('Скопируйте ссылку:',u))};
 function load(d){
  D=d;MAX=d.max||MAX;document.body.className=d.co;drawNav(d);
+ {const t=d.tar;$('tarBox').classList.toggle('hide',!t);if(t){$('tarT').textContent=t.t;$('tarS').textContent=t.s;$('tarN').textContent=t.n}}
  G=d.reg||[];drawReg();
  {const h=d.hits;$('hitBox').classList.toggle('hide',!h);if(h){$('h1').textContent=h.today;$('h7').textContent=h.d7;$('h30').textContent=h.d30;
   const mx=Math.max(1,...h.days.map(x=>x[1]));$('hDays').innerHTML=h.days.map(([t,n])=>`<div>${+n}<i style="height:${4+Math.round(n/mx*60)}px"></i>${esc(t)}</div>`).join('')}}
