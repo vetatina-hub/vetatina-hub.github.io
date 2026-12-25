@@ -109,10 +109,10 @@ button.pack:hover{filter:brightness(1.12)}
   <h2>Вместо этих примеров будут ваши правила</h2>
   <ol>
     <li>Вы даёте свои стандарты визита, выкладки и заказа.</li>
-    <li>Я превращаю их в короткие тренировки и экзамен.</li>
+    <li>Мы превращаем их в короткие тренировки и экзамен.</li>
     <li>Новички проходят всё с телефона по ссылке, а вы видите результат.</li>
   </ol>
-  <button class="cta" type="button" id="wa">Написать Венере Татиной</button>
+  <button class="cta" type="button" id="wa">Написать нам в WhatsApp</button>
 </div></section>
 </main>
 
@@ -122,7 +122,7 @@ const $=q=>document.querySelector(q),el=(t,o={},...k)=>{const e=Object.assign(do
 const btn=(c,t,f)=>el("button",{className:c,type:"button",textContent:t,onclick:f});
 const act=$("#act"),msg=$("#msg"),say=(t,c="")=>{msg.textContent=t;msg.className=c};
 $("#go").onclick=()=>{$("#play").scrollIntoView();$("#ttl").focus({preventScroll:true})};
-$("#wa").onclick=()=>open("https://wa.me/77781436982?text="+encodeURIComponent("Здравствуйте, Венера! Хочу обсудить обучение торговых представителей."),"_blank","noopener");
+$("#wa").onclick=()=>open("https://wa.me/77781436982?text="+encodeURIComponent("Здравствуйте! Хотим обсудить обучение торговых представителей."),"_blank","noopener");
 
 // каждое задание получает ok(текст) и bad(текст)
 const shelf=(dates,order)=>(ok,bad)=>{let k=0;const box=el("div",{className:"shelf"}),put=el("div",{className:"shelf"});
