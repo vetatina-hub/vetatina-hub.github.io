@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Пример для кофейни. Точка в точку</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Первая смена бариста. Точка в точку">
+<meta property="og:description" content="Пример обучения для кофейни: рецепт, порядок действий, разговор с гостем.">
+<meta property="og:image" content="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=630&amp;fit=crop">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--br:#3a1c0e;--br2:#5b2e16;--cr:#f8eddf;--ink:#34180b;--soft:#7b5a46;--go:#f0b45c;--ln:rgba(248,237,223,.25)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--br);color:var(--cr);font:500 17px/1.55 Manrope,Segoe UI,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(31px,4.3vw,60px)}
+p{margin:0}
+button{font:700 16px/1.35 Manrope,sans-serif;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--go);outline-offset:3px}
+[tabindex="-1"]:focus{outline:0}
+.draft{background:#fff3c9;color:var(--ink);text-align:center;font-weight:700;font-size:14px;padding:6px 14px}
+.cta{min-height:54px;padding:14px 26px;border-radius:12px;background:var(--go);color:#2e1407;font-weight:800;box-shadow:0 12px 30px rgba(30,10,0,.35)}
+.cta:hover{background:#ffc979}
+.lnk{min-height:44px;padding:0;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.row{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin-top:26px}
+.wrap{max-width:1180px;margin:auto}
+section{padding:clamp(60px,8vw,120px) max(5vw,20px)}
+
+#hero{position:relative;min-height:100svh;display:flex;flex-direction:column;padding:0 max(5vw,20px) clamp(36px,6vw,80px);overflow:hidden;background:var(--br) url(https://images.pexels.com/photos/324028/pexels-photo-324028.jpeg?auto=compress&cs=tinysrgb&w=1400) 60% center/cover}
+#hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% center}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(52,22,8,.82),rgba(52,22,8,.25) 62%,transparent),linear-gradient(transparent 55%,rgba(58,28,14,.85))}
+#hero>*:not(video){position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 0}
+.top b{font:600 22px "Playfair Display",serif}
+.top span{font-size:15px}
+.ht{margin-top:auto;max-width:760px}
+h1{font-size:clamp(41px,6.6vw,96px);line-height:1.02}
+.ht p{margin-top:20px;font-size:clamp(17px,1.5vw,21px);max-width:31em}
+
+#bar{position:relative;background:linear-gradient(rgba(58,28,14,.72),rgba(58,28,14,.9)),url(https://images.pexels.com/photos/683039/pexels-photo-683039.jpeg?auto=compress&cs=tinysrgb&w=1400) center/cover}
+.tabs{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px}
+.tabs button{padding:10px 0;border-bottom:2px solid transparent;opacity:.8}
+.tabs button[aria-current=true]{border-color:var(--go);opacity:1}
+.tabs .ok::after{content:" ✓";color:var(--go)}
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:26px}
+.who{position:relative;max-width:430px;margin:auto;width:100%}
+#cup{display:block;width:100%;aspect-ratio:1}
+.who svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#val{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);font:600 34px "Playfair Display",serif;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+#say{position:relative;background:var(--cr);color:var(--ink);border-radius:16px;padding:16px 20px;font-weight:700;min-height:84px;display:flex;flex-direction:column;justify-content:center}
+#say small{color:#8d4a16;font-size:14px;font-weight:800}
+#say::before{content:"";position:absolute;left:-9px;top:34px;width:20px;height:20px;background:var(--cr);transform:rotate(45deg)}
+#pan{margin-top:24px}
+#pan h3{font-size:clamp(25px,2.5vw,36px)}
+#pan>p{margin-top:8px}
+.ans{display:block;width:100%;text-align:left;margin-top:10px;padding:14px 18px;border-radius:12px;background:rgba(248,237,223,.13);box-shadow:inset 0 0 0 1px rgba(248,237,223,.4)}
+.ans:hover{background:rgba(248,237,223,.22)}
+.ans.ok{background:var(--go);color:#2e1407}
+.hold{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+
+#net{background:radial-gradient(48% 60% at 66% 50%,#8a4a1f,transparent),var(--br);padding-block:clamp(50px,6vw,90px)}
+.net{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,60px);align-items:center}
+#map{display:block;width:100%;height:clamp(390px,46vw,600px)}
+#msg{margin-top:18px;font-size:18px}
+#cnt{margin-top:20px;font-weight:700}
+#cnt b{font:600 clamp(58px,6.6vw,100px)/1 "Playfair Display",serif;font-variant-numeric:lining-nums tabular-nums;color:var(--go)}
+#lig{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--ln)}
+#lig li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln);font-weight:700}
+.ex{display:block;margin-top:20px;font-size:14px;color:#e5cdb6}
+
+#calc{color:var(--ink);background:var(--cr)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,6vw,90px);align-items:center}
+.sum{font:600 clamp(42px,5.8vw,82px)/1.05 "Playfair Display",serif;font-variant-numeric:lining-nums;white-space:nowrap;margin:18px 0 10px}
+#calc .sum{color:#a3480f}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:end}
+.fields label{font-weight:700}
+.fields input{display:block;width:100%;margin-top:6px;padding:12px 15px;border:1px solid #c9a98f;border-radius:10px;background:#fff;color:var(--ink);font:800 20px Manrope,sans-serif}
+
+#cond{background:var(--br2)}
+#cond .sum{color:var(--go)}
+#cond ul{list-style:none;margin:0;padding:0}
+#cond li{padding:15px 0;border-top:1px solid var(--ln)}
+#cond li b{display:block;font-size:19px}
+#cond li span{color:#ead5c1}
+#fin{min-height:78svh;display:flex;align-items:flex-end;background:linear-gradient(rgba(58,28,14,.1),rgba(58,28,14,.88)),url(https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=1600) center 35%/cover}
+#fin .wrap{width:100%}
+#fin p{margin-top:16px;max-width:34em;font-size:18px}
+@media(max-width:820px){
+ #hero::after{background:linear-gradient(rgba(52,22,8,.5),rgba(52,22,8,.1) 38%,rgba(52,22,8,.9) 82%)}
+ #bar{padding-top:44px}
+ .tabs{gap:20px;margin-top:12px}
+ .game{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:10px}
+ .who{max-width:240px}
+ #say{min-height:76px;padding:13px 17px}
+ #say::before{left:50%;top:-8px;margin-left:-10px}
+ #pan{margin-top:16px}
+ .net,.two{grid-template-columns:minmax(0,1fr)}
+ #map{order:-1;height:370px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<section id="hero">
+  <video id="vid" muted loop playsinline autoplay aria-hidden="true"></video>
+  <div class="top"><b><a href="index.html" style="color:inherit;text-decoration:none">Точка в точку</a></b><span>Пример для кофейни</span></div>
+  <div class="ht">
+    <h1>Каждая чашка как в вашей лучшей кофейне</h1>
+    <p>Бариста учит рецепты сети в игре. Вы видите, какие кофейни готовы, а какие ошибаются.</p>
+    <div class="row"><button class="cta" type="button" data-go="#bar">Встать за стойку</button><button class="lnk" type="button" data-go="#net">Увидеть всю сеть</button></div>
+  </div>
+</section>
+
+<section id="bar"><div class="wrap">
+  <h2>Первая смена с Эспрессиком</h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="game">
+    <div class="who">
+      <canvas id="cup" aria-hidden="true"></canvas>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><path id="g0" fill="none" stroke="rgba(248,237,223,.28)" stroke-width="5" stroke-linecap="round"/><path id="g1" fill="none" stroke="#f0b45c" stroke-width="5" stroke-linecap="round"/><path id="g2" fill="none" stroke="#fff" stroke-width="9"/></svg>
+      <div id="val"></div>
+    </div>
+    <div><div id="say"><small>Эспрессик</small><span id="txt" aria-live="polite"></span></div><div id="pan"></div></div>
+  </div>
+</div></section>
+
+<section id="net"><div class="wrap net">
+  <div>
+    <h2>Новый рецепт сразу во всех кофейнях</h2>
+    <p id="msg" aria-live="polite"></p>
+    <p id="cnt"><b>0</b> из 96 кофеен готовы</p>
+    <ol id="lig" hidden></ol>
+    <div class="row" id="nrow"></div>
+    <small class="ex">Показательный пример: готовность и места в таблице придуманы, расположение огней условное.</small>
+  </div>
+  <canvas id="map" role="img" aria-label="Карта сети: Алматы в центре, вокруг остальные города"></canvas>
+</div></section>
+
+<section id="cond"><div class="wrap two">
+  <div>
+    <h2>Для всей сети сразу</h2>
+    <p style="margin-top:18px">Вместо капучино из примера будут ваши рецепты, граммы и правила. Все сотрудники заходят с телефона по ссылке.</p>
+    <div class="row"><button class="cta" type="button" data-wa>Обсудить с Венерой</button></div>
+  </div>
+  <ul>
+    <li><b>Ваши рецепты</b><span>Короткие уроки и игры: граммы, миллилитры, порядок, разговор с гостем.</span></li>
+    <li><b>Эспрессик</b><span>Помощник бариста: подсказывает на обучении и молчит на экзамене.</span></li>
+    <li><b>Экзамен с тремя попытками</b><span>Не получилось, бариста повторяет урок и сдаёт снова.</span></li>
+    <li><b>Карта сети</b><span>Какие кофейни готовы и где ошибаются.</span></li>
+    <li><b>Соревнование кофеен</b><span>Общая таблица, где команды борются за первое место.</span></li>
+    <li><b>Вход с телефона по ссылке</b><span>Ничего не нужно устанавливать.</span></li>
+  </ul>
+</div></section>
+
+<section id="fin"><div class="wrap">
+  <h2>Следующая кофейня откроется уже обученной</h2>
+  <p>Я Венера Татина. Покажу вашу первую смену онлайн за 15 минут, а вы скажете, какой напиток поставить первым.</p>
+  <div class="row"><button class="cta" type="button" data-wa>Договориться о встрече</button></div>
+</div></section>
+</main>
+
+<script>
+{
+const $=q=>document.querySelector(q),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k);return e};
+const btn=(c,t,f)=>el("button",{className:c,type:"button",textContent:t,onclick:f});
+const go=q=>$(q).scrollIntoView(),N$="\u00a0";
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+const wa=()=>open("https://wa.me/77781436982?text="+encodeURIComponent("Здравствуйте, Венера! Хочу обсудить обучение для кофейни."),"_blank","noopener");
+document.querySelectorAll("[data-wa]").forEach(b=>b.onclick=wa);
+const V=$("#vid");if(still)V.remove();else{V.src=`https://videos.pexels.com/video-files/2853788/2853788-${innerWidth>820?"hd_1920_1080":"sd_960_540"}_24fps.mp4`;V.play().catch(()=>{})}
+
+// ---------- Эспрессик: объёмная чашка, уровень кофе в ней живой ----------
+const M={fill:.35,f:.35,joy:0,j:0,nod:0,c:[.36,.15,.05],cc:[.36,.15,.05]};
+const tx=$("#txt"),talk=(s,joy=0)=>{if(tx.textContent!==s)tx.textContent=s;M.joy=joy;if(joy>0)M.nod=1};
+const cup=$("#cup"),G=cup.getContext("webgl",{alpha:true,premultipliedAlpha:true,antialias:true});
+const FS=`precision highp float;uniform float t,fl,joy,nod,px;uniform vec3 col;
+float R(float y){return .38+.27*smoothstep(-.62,.5,y);}
+mat2 rt(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+vec2 mp(vec3 p){
+ float l=length(p.xz),r=R(p.y);
+ float w=length(max(vec2(abs(l-r)-.022,abs(p.y)-.53),0.))-.022;
+ float b=length(max(vec2(l-.36,abs(p.y+.53)-.02),0.))-.02;
+ vec3 h=p-vec3(.63,.05,0.);float a=length(vec2(length(h.xy*vec2(1.,.92))-.225,h.z*.8))-.05;a=max(a,-(l-r));
+ float d=min(min(w,b),a);vec2 o=vec2(d*.8,1.);
+ float s=length(max(vec2(l-1.,abs(p.y+.66-.15*smoothstep(.45,1.05,l))-.012),0.))-.018;if(s*.8<o.x)o=vec2(s*.8,2.);
+ float y=mix(-.44,.43,fl)+.008*sin(l*16.-t*3.);float q=max(l-(r-.03),abs(p.y-y)-.012);if(q*.8<o.x)o=vec2(q*.8,3.);
+ return o;}
+vec3 env(vec3 d){float s=smoothstep(.72,.95,dot(d,normalize(vec3(-.6,.6,.5))));
+ return mix(vec3(.34,.17,.08),vec3(1.,.86,.68),smoothstep(-.3,.9,d.y))+vec3(1.,.93,.82)*s*1.5+vec3(1.,.6,.25)*smoothstep(.8,1.,dot(d,normalize(vec3(.9,.1,-.3))))*.8;}
+vec4 shot(vec2 u){
+ float an=.42+.13*sin(t*.6);vec3 ro=vec3(0.,1.95,3.55),f=normalize(vec3(0.,-.04,0.)-ro),x=normalize(cross(f,vec3(0,1,0))),y=cross(x,f),rd=normalize(f*2.75+x*u.x+y*u.y);
+ mat2 A=rt(an-.42),B=rt(nod*.16*sin(t*9.));
+ ro.yz=B*ro.yz;rd.yz=B*rd.yz;ro.xz=A*ro.xz;rd.xz=A*rd.xz;
+ float z=2.2;vec2 h=vec2(1.,0.);for(int i=0;i<90;i++){h=mp(ro+rd*z);if(h.x<.0012||z>6.)break;z+=h.x;}
+ if(z>6.)return vec4(0.);
+ vec3 p=ro+rd*z;vec2 e=vec2(.0015,0.);vec3 n=normalize(vec3(mp(p+e.xyy).x-mp(p-e.xyy).x,mp(p+e.yxy).x-mp(p-e.yxy).x,mp(p+e.yyx).x-mp(p-e.yyx).x));
+ vec3 L=normalize(vec3(-.6,.9,.65));float df=max(dot(n,L),0.),sh=1.,k=.06;for(int i=0;i<18;i++){float d=mp(p+L*k).x;sh=min(sh,9.*d/k);k+=clamp(d,.03,.14);}sh=clamp(sh,0.,1.);
+ float ao=clamp(mp(p+n*.14).x/.112,.25,1.);
+ vec3 c=vec3(.97,.92,.85);float gl=.3;
+ if(h.y>2.5){float l=length(p.xz);vec2 w=p.xz*rt(l*4.);c=mix(col,col*1.5+.06,smoothstep(.2,.8,.5+.5*sin(w.x*13.+w.y*4.)));c=mix(c,vec3(.9,.58,.28),smoothstep(R(p.y)-.12,R(p.y)-.04,l)*.8);gl=.16;}
+ else if(h.y<1.5&&p.z>0.&&length(p.xz)>R(p.y)&&p.x<.62){
+  float a=p.x/R(p.y),bl=1.-.92*smoothstep(.985,1.,sin(t*.9+1.));
+  c=mix(c,vec3(.62,.3,.1),smoothstep(.012,.0,abs(p.y-.4)));
+  for(int i=0;i<2;i++){float s=i==0?-.27:.27;vec2 q=vec2(a-s,p.y-.1);
+   float d=joy>.5?max(abs(length(q-vec2(0.,-.045))-.075)-.017,-(q.y+.02)):length(q/vec2(.062,.095*bl))-1.;
+   if(joy>.5)c=mix(c,vec3(.2,.07,.02),smoothstep(.008,-.004,d));
+   else{c=mix(c,vec3(.17,.06,.02),smoothstep(.12,-.06,d));c+=smoothstep(.024,.012,length(q-vec2(-.018,.035)))*bl;}}
+  vec2 m=vec2(a,p.y+.02);float s=max(abs(length(m)-.1)-.012,m.y+.045+(joy<0.?-.01:0.));c=mix(c,vec3(.3,.11,.04),smoothstep(.008,-.004,s));}
+ float fr=pow(1.-max(dot(n,-rd),0.),4.);
+ vec3 o=c*(vec3(.36,.26,.2)*ao+vec3(1.,.93,.83)*df*sh*.82)+env(reflect(rd,n))*(gl*.35+fr*.6)*ao;
+ return vec4(pow(clamp(o,0.,1.),vec3(.94)),1.);}
+void main(){vec4 c=vec4(0.);for(int i=0;i<4;i++){vec2 j=vec2(mod(float(i),2.),floor(float(i)/2.))*.5-.25;c+=shot(((gl_FragCoord.xy+j)/px*2.-1.));}gl_FragColor=c/4.;}`;
+let U=null;
+if(G){const p=G.createProgram();for(const[ty,s]of[[G.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"],[G.FRAGMENT_SHADER,FS]]){const x=G.createShader(ty);G.shaderSource(x,s);G.compileShader(x);if(!G.getShaderParameter(x,G.COMPILE_STATUS))console.error(G.getShaderInfoLog(x));G.attachShader(p,x)}
+ G.bindAttribLocation(p,0,"a");G.linkProgram(p);if(G.getProgramParameter(p,G.LINK_STATUS)){G.useProgram(p);G.bindBuffer(G.ARRAY_BUFFER,G.createBuffer());G.bufferData(G.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),G.STATIC_DRAW);G.enableVertexAttribArray(0);G.vertexAttribPointer(0,2,G.FLOAT,false,0,0);const c={};U=n=>c[n]??=G.getUniformLocation(p,n)}}
+const S=Math.min(520,Math.round(cup.clientWidth*Math.min(devicePixelRatio||1,1.5)));cup.width=cup.height=S;
+function drawCup(T,dt){if(!U)return;const z=1-Math.pow(.002,dt);M.f+=(M.fill-M.f)*z;M.nod=Math.max(0,M.nod-dt*1.1);M.cc=M.cc.map((v,i)=>v+(M.c[i]-v)*z);
+ G.viewport(0,0,S,S);G.uniform1f(U("t"),T);G.uniform1f(U("fl"),M.f);G.uniform1f(U("joy"),M.joy);G.uniform1f(U("nod"),M.nod);G.uniform1f(U("px"),S);G.uniform3fv(U("col"),M.cc);G.drawArrays(G.TRIANGLES,0,3)}
+// шкала вокруг чашки: снизу слева вниз справа, белая метка = норма
+const A0=140,A1=400,pt=(a,r=96)=>[100+r*Math.cos(a*Math.PI/180),100+r*Math.sin(a*Math.PI/180)].map(v=>v.toFixed(2)).join(" ");
+const arc=(a,b)=>`M${pt(a)}A96 96 0 ${b-a>180?1:0} 1 ${pt(b)}`;
+function gauge(v,mark){const on=v!==null;$("#g0").setAttribute("d",on?arc(A0,A1):"");$("#g1").setAttribute("d",on&&v>.004?arc(A0,A0+(A1-A0)*Math.min(1,v/1.5)):"");const m=A0+(A1-A0)/1.5;$("#g2").setAttribute("d",on&&mark?`M${pt(m,91)}L${pt(m,101-1)}`:"");if(!on)$("#val").textContent=""}
+
+// ---------- три задания смены ----------
+const pan=$("#pan"),done=new Set(),TABS=[["Рецепт",()=>pour()],["Порядок",()=>order()],["Гость",()=>guest()]];let cur=0;
+function tabs(){$("#tabs").replaceChildren(...TABS.map(([n],i)=>{const b=btn(done.has(i)?"ok":"",n,()=>openT(i));b.setAttribute("aria-current",i===cur);return b}))}
+function openT(i,focus=true){cur=i;tabs();const h=TABS[i][1]();if(focus)h.focus({preventScroll:true})}
+const head=t=>el("h3",{tabIndex:-1,textContent:t});
+function win(i,text,...bs){done.add(i);tabs();talk(text,1);const nx=[1,2,0].map(k=>(i+k)%3).find(k=>!done.has(k));
+ return el("div",{className:"row"},nx===undefined?btn("cta","Увидеть всю сеть",()=>go("#net")):btn("cta",["Сдать рецепт","Собрать порядок","Встретить гостя"][nx],()=>openT(nx)),...bs)}
+
+const POUR=[{t:"молотый кофе",u:"г",v:18,d:1,s:5,c:[.3,.13,.05]},{t:"эспрессо",u:"г",v:36,d:2,s:11,c:[.4,.16,.04]},{t:"молоко",u:"мл",v:200,d:8,s:52,c:[.95,.82,.66]}];
+function pour(exam=0){
+ const h=head(exam?"Экзамен: капучино по памяти":"Приготовьте капучино"),p=el("p"),b=btn("cta hold","",null),box=el("div",{className:"row"},b),num=$("#val");
+ let k=0,val=0,tm=0,t0=0,then=null;
+ const paint=()=>{const s=POUR[k];num.textContent=`${Math.round(val)} ${s.u}`;M.fill=val?Math.min(1,.42+val/s.v*.44):0;gauge(val/s.v,!exam)};
+ const step=()=>{const s=POUR[k];val=0;then=null;M.c=s.c;p.textContent=exam?`Попытка ${exam} из 3. Шаг ${k+1}: ${s.t}.`:`Шаг ${k+1} из 3: ${s.t}, ${s.v}${N$}${s.u}.`;b.textContent=k?"Держите, чтобы налить":"Держите, чтобы насыпать";
+  talk(exam?k?"Молчу и болею за вас.":"На экзамене я молчу. Вспоминайте, сколько нужно.":k===2?"Теперь молоко. Белая метка покажет норму.":k?"Пошёл эспрессо. Следите за меткой.":`Начнём с кофе. Держите кнопку и отпустите на${N$}${s.v}${N$}${s.u}.`);paint()};
+ const stop=()=>{if(!tm)return;clearInterval(tm);tm=0;const s=POUR[k],x=Math.round(val)-s.v,ok=Math.abs(x)<=s.d,vb=`${Math.round(val)}${N$}${s.u}`;
+  if(!ok){
+   if(exam===3){talk("Три попытки закончились. Ничего страшного, пройдём рецепт ещё раз вместе.",-1);b.textContent="Повторить обучение";then=()=>pour().focus({preventScroll:true});return}
+   talk(exam?`${vb}: ${x>0?"перелив":"недолив"}. Попытка не засчитана.`:x>0?`Лишние ${x}${N$}${s.u}. Вкус уже другой, и продукт ушёл зря.`:`Не хватило ${-x}${N$}${s.u}. Гость это почувствует.`,-1);
+   b.textContent=exam?`Попытка ${exam+1} из 3`:"Ещё раз";then=exam?()=>pour(exam+1).focus({preventScroll:true}):step;return}
+  if(k<2){talk(exam?"Верно!":x?`${vb}, в пределах нормы.`:`Ровно ${vb}. Чистая работа!`,1);b.textContent="Дальше";then=()=>{k++;step()};return}
+  if(exam){const r=win(0,"Экзамен сдан! Ваша кофейня загорелась на карте сети.",btn("lnk","Увидеть всю сеть",()=>go("#net")));p.textContent=`Капучино, попытка ${exam} из 3.`;h.textContent="Рецепт в руках";box.replaceWith(r);h.focus({preventScroll:true})}
+  else{talk("Капучино готов! Теперь то же самое, но без моих подсказок.",1);b.textContent="Сдать экзамен";then=()=>pour(1).focus({preventScroll:true})}};
+ const hint=()=>{const s=POUR[k],q=val/s.v;talk(exam?"Молчу и болею за вас.":Math.abs(val-s.v)<=s.d?"Отпускайте!":val>s.v?"Стоп, уже лишнее!":q>.75?"Внимание, почти норма…":q>.4?"Хорошо, продолжайте.":"Идёт. Держите ровно.")};
+ const start=()=>{if(tm)return;if(then){then();return}t0=performance.now();tm=setInterval(()=>{const n=performance.now(),s=POUR[k];val+=s.s*(n-t0)/1000;t0=n;if(!b.isConnected){clearInterval(tm);tm=0;return}if(val>=s.v*1.5){val=s.v*1.5;paint();stop()}else{paint();hint()}},33)};
+ b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch{}start()};b.onpointerup=b.onpointercancel=stop;b.oncontextmenu=e=>e.preventDefault();
+ b.onkeydown=e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();start()}};b.onkeyup=e=>{if(e.key===" "||e.key==="Enter")stop()};b.onblur=stop;
+ pan.replaceChildren(h,p,box);step();return h}
+
+const ORD=["Смолоть кофе","Разровнять и утрамбовать","Приготовить эспрессо","Взбить молоко","Влить молоко и отдать гостю"];
+function order(){gauge(null);M.fill=.2;M.c=POUR[1].c;talk("Соберите капучино по шагам. С чего начнём?");const h=head("Капучино по порядку"),list=el("div");let k=0;
+ [3,0,4,2,1].forEach(j=>{const b=btn("ans",ORD[j],()=>{if(b.dataset.n)return;if(j!==k){talk("Перед этим есть ещё шаг. Представьте, что стоите у кофемашины.",-1);return}
+  b.dataset.n=++k;b.classList.add("ok");b.textContent=`${k}. ${ORD[j]}`;M.fill=.2+k*.13;if(k<5)talk("Верно. Что дальше?");else{list.after(win(1,"Все пять шагов на месте. Так напиток готовят одинаково в каждой кофейне."));h.focus({preventScroll:true})}});list.append(b)});
+ pan.replaceChildren(h,list);return h}
+function guest(){gauge(null);M.fill=.7;M.c=POUR[2].c;talk("Гость смотрит на дверь. Что скажете?");const h=head("Гость ждёт слишком долго"),list=el("div");
+ [["«Много заказов, подождите ещё»","Гость услышал, что его время неважно. Попробуйте иначе."],["«Простите за ожидание. Сейчас узнаю точное время и вернусь к вам»",""],["Промолчу, вдруг не заметит","Он заметил. Попробуйте иначе."]].forEach(([a,r],i)=>{const b=btn("ans",a,()=>{if(done.has(2)&&b.classList.contains("ok"))return;if(r){talk(r,-1);return}b.classList.add("ok");list.querySelectorAll(".ans:not(.ok)").forEach(x=>x.remove());list.after(win(2,"Гость кивает и остаётся. Он знает, что о нём помнят."));h.focus({preventScroll:true})});list.append(b)});
+ pan.replaceChildren(h,list);return h}
+openT(0,false);
+
+// ---------- карта сети: Астана в центре, города по сторонам света ----------
+const map=$("#map"),c=map.getContext("2d"),msg=$("#msg"),nrow=$("#nrow"),lig=$("#lig"),num=$("#cnt b");
+const CITY=[["Павлодар",2],["Семей",2],["Усть-Каменогорск",2],["Талдыкорган",1],["Бишкек",2],["Ташкент",3],["Самарканд",2],["Шымкент",2],["Костанай",2],["Астана",3]],ANG=[-52,-22,8,38,72,118,148,176,206,238];
+const P=[];for(let i=0;i<75;i++)P.push({c:-1,i,q:Math.sqrt((i+.5)/75)*.5});CITY.forEach(([,n],k)=>{for(let i=0;i<n;i++)P.push({c:k,i,n,q:.8+i*.06})});P.forEach((p,i)=>p.weak=i%15===7);
+const TOT=P.length,sp=(a,b)=>{const e=document.createElement("canvas");e.width=e.height=64;const x=e.getContext("2d"),q=x.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,"#fff6e0");q.addColorStop(.18,a);q.addColorStop(.45,b);q.addColorStop(1,b.replace(/[\d.]+\)$/,"0)"));x.fillStyle=q;x.fillRect(0,0,64,64);return e};
+const GO=sp("#ffc565","rgba(255,150,40,.34)"),OFF=sp("#b98a63","rgba(190,130,80,.12)"),RED=sp("#ff6a4a","rgba(255,50,20,.5)");
+let w=0,H=0,ph=0,t1=0,t2=0,seen=false,seenC=true;
+const size=()=>{const k=Math.min(devicePixelRatio||1,1.8);w=map.clientWidth;H=map.clientHeight;map.width=w*k;map.height=H*k;c.setTransform(k,0,0,k,0,0);paint(0)};
+function pos(p){const cx=w/2,cy=H/2,rm=Math.min(w,H)*.5;if(p.c<0){const a=p.i*2.39996,r=p.q*rm;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]}
+ const a=ANG[p.c]*Math.PI/180,x=cx+Math.cos(a)*(w/2-46),y=cy+Math.sin(a)*(H/2-34);return[x+(p.i-(p.n-1)/2)*15,y]}
+function paint(dt){const n=performance.now(),wv=ph===1?still?9:(n-t1)/2800:ph>1?9:0;c.clearRect(0,0,w,H);const cx=w/2,cy=H/2;
+ c.strokeStyle="rgba(248,237,223,.2)";c.lineWidth=1;CITY.forEach((_,k)=>{const[x,y]=pos({c:k,i:0,n:1});c.beginPath();c.moveTo(cx,cy);c.lineTo(x,y);c.stroke()});
+ if(ph===1&&wv<1.1){c.strokeStyle=`rgba(255,205,120,${.9*(1-wv/1.1)})`;c.lineWidth=3;c.beginPath();c.ellipse(cx,cy,wv*w*.55,wv*H*.55,0,0,7);c.stroke()}
+ let g=0;c.globalCompositeOperation="lighter";
+ P.forEach((p,i)=>{const[x,y]=pos(p),hit=wv>p.q,ok=hit&&(!p.weak||ph===3&&(still||n-t2>p.q*1300));if(ok)g++;const s=(p.c<0?Math.min(w,H)*.05:26)*(ok?1.15+(still?0:.1*Math.sin(n/500+i)):hit?1.35:.8);c.drawImage(ok?GO:hit?RED:OFF,x-s/2,y-s/2,s,s)});
+ c.globalCompositeOperation="source-over";c.fillStyle="#f8eddf";c.font="700 14px Manrope,sans-serif";c.textAlign="center";CITY.forEach(([m],k)=>{const[x,y]=pos({c:k,i:0,n:1}),q=c.measureText(m).width/2+3;c.fillText(m,Math.max(q,Math.min(w-q,x)),y+25)});
+ c.font="600 17px 'Playfair Display',serif";c.fillText("Алматы",cx,cy+Math.min(w,H)*.25+24);
+ num.textContent=g;
+ if(ph===1&&wv>1){ph=2;msg.textContent=`${g} кофеен освоили рецепт. ${TOT-g} красных огней переливают молоко, и вы видите это сразу.`;act("Послать к ним Эспрессика",()=>{ph=3;t2=performance.now();nrow.replaceChildren();msg.textContent="Эспрессик ушёл только туда, где он нужен.";if(still)paint(0)})}
+ if(ph===3&&g===TOT&&lig.hidden){lig.hidden=false;msg.textContent="Вся сеть готовит новый рецепт одинаково. А команды уже спорят, кто первый.";lig.replaceChildren(...[["Кофейня № 12",98],["Кофейня № 87",96],["Кофейня № 40",95]].map(([a,v],i)=>el("li",{},el("span",{textContent:`${i+1}. ${a}`}),el("b",{textContent:`${v} из 100`}))));act("Хочу так для своей сети",wa,btn("lnk","Ещё раз",reset))}}
+const act=(n,f,...x)=>nrow.replaceChildren(btn("cta",n,f),...x);
+function reset(){ph=0;lig.hidden=true;msg.textContent="Каждый огонёк здесь ваша кофейня. Запустите новый напиток и посмотрите, как рецепт расходится по городам.";act("Запустить новый напиток",()=>{ph=1;t1=performance.now();nrow.replaceChildren();msg.textContent="Рецепт пошёл по сети. Бариста тренируются и сдают экзамен.";if(still)paint(0)});paint(0)}
+reset();new ResizeObserver(size).observe(map);document.fonts?.ready.then(()=>paint(0));
+new IntersectionObserver(([x])=>{seen=x.isIntersecting}).observe(map);new IntersectionObserver(([x])=>{seenC=x.isIntersecting}).observe(cup);
+let last=0;const loop=ms=>{if(!still)requestAnimationFrame(loop);else setTimeout(()=>loop(performance.now()),200);if(!still&&ms-last<30)return;const dt=Math.min(.1,(ms-last)/1000);last=ms;if(seenC)drawCup(still?1:ms/1000,dt);if(seen&&(!still||ph===3))paint(dt)};requestAnimationFrame(loop);
+
+}
+</script>
+</body>
+</html>
