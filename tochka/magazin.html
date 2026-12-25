@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Пример для торговой компании. Точка в точку</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Первый визит в магазин. Точка в точку">
+<meta property="og:description" content="Пример обучения для торговой компании: выкладка, заказ, разговор с хозяйкой магазина.">
+<meta property="og:image" content="https://images.pexels.com/photos/5380920/pexels-photo-5380920.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=630&amp;fit=crop">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--deep:#12383a;--deep2:#1b4c4d;--paper:#f3f6f2;--ink:#132f30;--soft:#4d6766;--hot:#ff9270;--hot2:#a63a1b;--ok:#1d7a55;--ln:#cbd8d3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 Onest,Segoe UI,sans-serif}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.12;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(37px,5.6vw,76px)}
+h2{font-size:clamp(29px,3.6vw,48px)}
+h3{font-size:clamp(23px,2.4vw,32px)}
+button{font:700 17px/1.35 Onest,sans-serif;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--hot2);outline-offset:3px}
+[tabindex="-1"]:focus{outline:0}
+.wrap{max-width:1120px;margin:auto}
+section{padding:clamp(52px,7vw,100px) max(5vw,20px)}
+.cta{min-height:54px;padding:14px 26px;border-radius:10px;background:var(--hot);color:#35130a}
+.cta:hover{background:#ffa88c}
+#hero{min-height:88svh;display:flex;flex-direction:column;justify-content:space-between;gap:60px;color:#fff;padding-top:22px;background:linear-gradient(90deg,rgba(14,44,46,.93),rgba(14,44,46,.55) 55%,rgba(14,44,46,.1)),url(https://images.pexels.com/photos/5380920/pexels-photo-5380920.jpeg?auto=compress&cs=tinysrgb&w=1600) 50% 62%/cover}
+.top{display:flex;justify-content:space-between;gap:16px;font-weight:700}
+.top span{font-weight:400;text-align:right}
+.ht{max-width:680px}
+.ht p{margin:20px 0 28px;font-size:clamp(17px,1.5vw,20px);max-width:32em}
+.bar{display:flex;gap:6px;margin:22px 0 30px}
+.bar i{flex:1;height:5px;border-radius:3px;background:var(--ln)}
+.bar i.on{background:var(--hot2)}
+#stage{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start;min-height:430px}
+#stage .q p{margin-top:12px;color:var(--soft)}
+#msg{margin-top:20px;padding:14px 18px;border-radius:10px;background:#fff;font-weight:600;color:var(--ink)!important;box-shadow:0 6px 24px rgba(18,56,58,.09)}
+#msg.bad{background:#ffe5dc;color:#6f210b!important}
+#msg.good{background:#d9efe3;color:#0f4a32!important}
+#msg:empty{display:none}
+.ans{display:block;width:100%;text-align:left;margin-bottom:10px;padding:16px 20px;border-radius:10px;background:#fff;font-weight:600;box-shadow:inset 0 0 0 1px var(--ln)}
+.ans:hover{box-shadow:inset 0 0 0 2px var(--deep2)}
+.ans.ok{background:var(--deep);color:#fff}
+.fridge{padding:18px;border-radius:14px;color:#fff;background:linear-gradient(#24595a,#12383a);box-shadow:0 18px 44px rgba(18,56,58,.25)}
+.fridge small{display:block;font-size:15px;margin-bottom:10px}
+.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1vw,14px);height:178px;align-items:end;border-bottom:7px solid #a9c4c0;margin-bottom:20px}
+.shelf:last-child{margin-bottom:0;background:linear-gradient(transparent,rgba(220,245,240,.2))}
+.pack{height:164px;width:100%;max-width:74px;margin:auto auto 0;padding:0 0 26px;border-radius:26px 26px 20px 20px;display:flex;align-items:flex-end;color:#3a120a;font-size:15px;line-height:1.2;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.28) 28%,transparent 55%,rgba(0,0,0,.35)),#a4442e;box-shadow:0 5px 12px rgba(0,0,0,.3)}
+.pack span{width:100%;background:#fff6ea;padding:9px 0;text-align:center}
+button.pack:hover{filter:brightness(1.12)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:26px}
+.nums div{border-top:3px solid var(--deep);padding-top:10px;font-size:15px;line-height:1.35}
+.nums b{display:block;font-size:38px;line-height:1.15}
+.step{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+.step button{width:58px;height:58px;border-radius:10px;background:var(--deep);color:#fff;font-size:26px}
+.step output{min-width:2.2em;text-align:center;font-size:52px;font-weight:800;font-variant-numeric:tabular-nums}
+#boss{background:var(--deep);color:#fff}
+.bt{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
+.bt p{margin:16px 0 24px}
+.ppl{list-style:none;margin:0;padding:0}
+.ppl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.ppl b{font-weight:700}
+.ppl span{grid-column:1;font-size:15px;color:#c9dcd8}
+.ppl em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-weight:700;color:var(--hot)}
+.ppl .r em{color:#8fe0b6}
+.ex{display:block;margin-top:18px;font-size:15px;color:#c9dcd8}
+#fin ol{margin:24px 0 30px;padding-left:1.3em;max-width:40em}
+#fin li{padding:6px 0}
+@media(max-width:800px){
+ #hero{background:linear-gradient(rgba(14,44,46,.62),rgba(14,44,46,.3) 35%,rgba(14,44,46,.94) 78%),url(https://images.pexels.com/photos/5380920/pexels-photo-5380920.jpeg?auto=compress&cs=tinysrgb&w=1000) 50% 60%/cover}
+ #stage,.bt{grid-template-columns:minmax(0,1fr)}
+ .fridge{padding:14px 10px}
+ .pack{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<section id="hero">
+  <div class="top"><a href="index.html" style="color:inherit;text-decoration:none">Точка в точку</a><span>Пример для торговой компании</span></div>
+  <div class="ht">
+    <h1>Первый визит в магазин без ошибок</h1>
+    <p>Новый торговый представитель тренируется в телефоне, а потом сдаёт экзамен. Руководитель видит, кого уже можно отпускать на маршрут.</p>
+    <button class="cta" type="button" id="go">Начать визит</button>
+  </div>
+</section>
+
+<section id="play"><div class="wrap">
+  <h2 id="mode">Тренировка</h2>
+  <div class="bar" id="bar" aria-hidden="true"></div>
+  <div id="stage"><div class="q"><h3 id="ttl" tabindex="-1"></h3><p id="txt"></p><p id="msg" aria-live="polite"></p></div><div id="act"></div></div>
+</div></section>
+
+<section id="boss"><div class="wrap bt">
+  <div>
+    <h2>Кого можно отпускать на маршрут</h2>
+    <p id="bm"></p>
+    <div id="bb"></div>
+    <small class="ex">Показательный пример: сотрудники и результаты придуманы.</small>
+  </div>
+  <ul class="ppl" id="ppl"></ul>
+</div></section>
+
+<section id="fin"><div class="wrap">
+  <h2>Вместо этих примеров будут ваши правила</h2>
+  <ol>
+    <li>Вы даёте свои стандарты визита, выкладки и заказа.</li>
+    <li>Я превращаю их в короткие тренировки и экзамен.</li>
+    <li>Новички проходят всё с телефона по ссылке, а вы видите результат.</li>
+  </ol>
+  <button class="cta" type="button" id="wa">Написать Венере Татиной</button>
+</div></section>
+</main>
+
+<script>
+{
+const $=q=>document.querySelector(q),el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k);return e};
+const btn=(c,t,f)=>el("button",{className:c,type:"button",textContent:t,onclick:f});
+const act=$("#act"),msg=$("#msg"),say=(t,c="")=>{msg.textContent=t;msg.className=c};
+$("#go").onclick=()=>{$("#play").scrollIntoView();$("#ttl").focus({preventScroll:true})};
+$("#wa").onclick=()=>open("https://wa.me/77781436982?text="+encodeURIComponent("Здравствуйте, Венера! Хочу обсудить обучение торговых представителей."),"_blank","noopener");
+
+// каждое задание получает ok(текст) и bad(текст)
+const shelf=(dates,order)=>(ok,bad)=>{let k=0;const box=el("div",{className:"shelf"}),put=el("div",{className:"shelf"});
+ dates.forEach((d,i)=>{const b=el("button",{className:"pack",type:"button",onclick(){if(i!==order[k]){bad("Есть упаковка, у которой срок заканчивается раньше. Если она уйдёт назад, её не успеют купить.");return}
+  k++;put.append(el("div",{className:"pack"},el("span",{textContent:d})));b.style.visibility="hidden";if(k===5)ok("Полка готова: первым купят то, у чего срок ближе.");else say(`На полке ${k} из 5. Какая следующая?`)}},el("span",{textContent:d}));b.setAttribute("aria-label","Срок до "+d);box.append(b)});
+ return el("div",{className:"fridge"},el("small",{textContent:"Привезли"}),box,el("small",{textContent:"Полка, слева ближе к покупателю"}),put)};
+const qty=(left,day,days)=>(ok,bad)=>{let v=10;const need=day*days-left,out=el("output",{textContent:v}),set=d=>()=>{v=Math.max(0,Math.min(40,v+d));out.textContent=v},m=btn("","−",set(-1)),p=btn("","+",set(1));m.setAttribute("aria-label","Меньше");p.setAttribute("aria-label","Больше");
+ const n=(b,t)=>el("div",{},el("b",{textContent:b}),t);
+ return el("div",{},el("div",{className:"nums"},n(left,"осталось на полке"),n(day,"продают в день"),n(days,"дней до вашего визита")),el("div",{className:"step"},m,out,p),btn("cta","Оформить заказ",()=>v===need?ok(`Верно, ${need}. Товара хватит, и он не залежится.`):bad(v<need?"Не хватит до следующего визита: полка останется пустой.":"Это больше, чем успеют продать. Лишнее вернётся просрочкой.")))};
+const talk=list=>(ok,bad)=>{const d=el("div");list.forEach(([a,r,good])=>{const b=btn("ans",a,()=>{if(good){b.classList.add("ok");ok(r)}else bad(r)});d.append(b)});return d};
+const steps=(names,mix)=>(ok,bad)=>{let k=0;const d=el("div");mix.forEach(i=>{const b=btn("ans",names[i],()=>{if(b.dataset.n)return;if(i!==k){bad("Перед этим нужен ещё один шаг.");return}b.dataset.n=++k;b.classList.add("ok");b.textContent=`${k}. ${names[i]}`;if(k===names.length)ok("Все шаги на месте. Визит прошёл как надо.");else say("Верно. Что дальше?")});d.append(b)});return d};
+
+const TRAIN=[
+ {t:"С чего начать визит",p:"Нажимайте шаги по порядку.",g:steps(["Поздороваться и представиться","Проверить остатки и сроки","Поправить выкладку","Предложить заказ","Договориться о следующем визите"],[3,1,4,0,2])},
+ {t:"Разложите новый товар",p:"Вперёд ставим то, у чего срок заканчивается раньше.",g:shelf(["28 янв","15 янв","6 фев","20 янв","10 янв"],[4,1,3,0,2])},
+ {t:"Сколько заказать",p:"Посчитайте, сколько продадут до вашего следующего визита, и вычтите остаток.",g:qty(6,4,5)},
+ {t:"«Не надо, прошлая ещё лежит»",p:"Так говорит хозяйка магазина. Что ответите?",g:talk([["«Хорошо, тогда до свидания»","Визит закончился, а причина осталась неизвестной. Попробуйте иначе."],["«Давайте вместе посмотрим, что осталось и что продаётся лучше»","Вы разобрались вместе с ней и теперь предложите только нужное.",1],["«Возьмите ещё, потом продадите»","Лишний товар вернётся просрочкой, а доверие уйдёт."]])}];
+const EXAM=[
+ {t:"Разложите товар",p:"Подсказок больше нет.",g:shelf(["3 мар","17 фев","25 фев","9 фев","12 мар"],[3,1,2,0,4])},
+ {t:"Рассчитайте заказ",p:"Подсказок больше нет.",g:qty(5,3,6)},
+ {t:"«Дайте скидку, иначе возьму у других»",p:"Что ответите хозяину магазина?",g:talk([["«Хорошо, сделаю»","Вы пообещали то, что ещё не согласовано."],["«Дешевле вы не найдёте»","Разговор стал спором."],["«Уточню у руководителя и отвечу вам сегодня»","Вы не пообещали лишнего и назвали срок.",1]])}];
+
+let exam=0,i=0;
+function show(focus=true){const L=exam?EXAM:TRAIN,s=L[i];$("#mode").textContent=exam?`Экзамен, попытка ${exam} из 3`:"Тренировка";
+ $("#bar").replaceChildren(...L.map((_,k)=>el("i",{className:k<=i?"on":""})));$("#ttl").textContent=s.t;$("#txt").textContent=s.p;say("");let shut=false;
+ const next=(t,f)=>{const b=btn("cta",t,f);b.style.marginTop="20px";act.append(b);if(innerWidth<=800)b.scrollIntoView({block:"nearest"})};
+ const lock=()=>{shut=true;act.firstChild.inert=true};
+ const ok=t=>{if(shut)return;lock();say(t,"good");if(i<L.length-1)next("Дальше",()=>{i++;show()});else if(!exam)next("Сдать экзамен",()=>{exam=1;i=0;show()});else{pass=true;people();next("Посмотреть глазами руководителя",()=>$("#boss").scrollIntoView())}};
+ const bad=t=>{if(shut)return;if(!exam){say(t,"bad");return}lock();if(exam===3){say(t+" Три попытки закончились, повторим тренировку.","bad");next("Повторить тренировку",()=>{exam=0;i=0;show()})}else{say(t+" Попытка не засчитана.","bad");next(`Попытка ${exam+1} из 3`,()=>{exam++;i=0;show()})}};
+ act.replaceChildren(s.g(ok,bad));if(focus){$("#ttl").focus({preventScroll:true});$("#play").scrollIntoView()}}
+
+let pass=false,sent=false;
+function people(){const P=[["Вы",pass?"экзамен сдан":"ещё не сдавали экзамен",pass],["Новичок, Шымкент","экзамен сдан с первой попытки",true],["Новичок, Шымкент",sent?"повторил и сдал":"путает сроки на полке",sent],["Новичок, Астана","экзамен сдан со второй попытки",true],["Новичок, Алматы",sent?"повторила и сдала":"заказывает лишнее",sent]];
+ $("#ppl").replaceChildren(...P.map(([n,t,r])=>el("li",{className:r?"r":""},el("b",{textContent:n}),el("span",{textContent:t}),el("em",{textContent:r?"готов к маршруту":"рано"}))));
+ $("#bm").textContent=sent?"Они повторили только то, в чём ошибались. Теперь их можно отпускать.":"Видно не только кто сдал, но и на чём ошибается каждый.";
+ $("#bb").replaceChildren(...(sent?[]:[btn("cta","Отправить им тренировку",()=>{sent=true;people()})]))}
+people();show(false);
+}
+</script>
+</body>
+</html>
