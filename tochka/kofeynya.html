@@ -144,7 +144,7 @@ h1{font-size:clamp(41px,6.6vw,96px);line-height:1.02}
   <div>
     <h2>Для всей сети сразу</h2>
     <p style="margin-top:18px">Вместо капучино из примера будут ваши рецепты, граммы и правила. Все сотрудники заходят с телефона по ссылке.</p>
-    <div class="row"><button class="cta" type="button" data-wa>Обсудить с Венерой</button></div>
+    <div class="row"><button class="cta" type="button" data-wa>Обсудить обучение</button></div>
   </div>
   <ul>
     <li><b>Ваши рецепты</b><span>Короткие уроки и игры: граммы, миллилитры, порядок, разговор с гостем.</span></li>
@@ -158,7 +158,7 @@ h1{font-size:clamp(41px,6.6vw,96px);line-height:1.02}
 
 <section id="fin"><div class="wrap">
   <h2>Следующая кофейня откроется уже обученной</h2>
-  <p>Я Венера Татина. Покажу вашу первую смену онлайн за 15 минут, а вы скажете, какой напиток поставить первым.</p>
+  <p>Встретимся онлайн на 15 минут: вы расскажете, какой напиток поставить первым, а мы покажем, как из него получится тренировка.</p>
   <div class="row"><button class="cta" type="button" data-wa>Договориться о встрече</button></div>
 </div></section>
 </main>
@@ -170,7 +170,7 @@ const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.ap
 const btn=(c,t,f)=>el("button",{className:c,type:"button",textContent:t,onclick:f});
 const go=q=>$(q).scrollIntoView(),N$="\u00a0";
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
-const wa=()=>open("https://wa.me/77781436982?text="+encodeURIComponent("Здравствуйте, Венера! Хочу обсудить обучение для кофейни."),"_blank","noopener");
+const wa=()=>open("https://wa.me/77781436982?text="+encodeURIComponent("Здравствуйте! Хотим обсудить обучение для кофейни."),"_blank","noopener");
 document.querySelectorAll("[data-wa]").forEach(b=>b.onclick=wa);
 const V=$("#vid");if(still)V.remove();else{V.src=`https://videos.pexels.com/video-files/2853788/2853788-${innerWidth>820?"hd_1920_1080":"sd_960_540"}_24fps.mp4`;V.play().catch(()=>{})}
 
