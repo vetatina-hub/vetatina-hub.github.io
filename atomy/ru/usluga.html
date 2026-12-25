@@ -12,7 +12,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
-<meta name="claude:search" content="Страница услуги для партнёров Atomy Россия (21.12): цены 1 990 ₽ подключение + 590 ₽/мес, 3 дня бесплатно, заявка через WhatsApp или Telegram Венере, без анкеты (каталог оформляем вручную).">
+<meta name="claude:search" content="Страница услуги для партнёров Atomy Россия (21.12): цены 1 990 ₽ подключение, дальше 590 или 990 ₽/мес, 3 дня бесплатно, заявка через WhatsApp или Telegram Венере, без анкеты (каталог оформляем вручную).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -94,6 +94,7 @@ h2{font-size:24px;line-height:1.2;margin:0 0 6px;font-weight:800;text-wrap:balan
 footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 18px 110px}
 .float{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;max-width:616px;margin:0 auto}
 .float a{box-shadow:0 8px 22px rgba(0,120,170,.35);margin:0}
+/*sum-fix*/.price .row>div:first-child{min-width:0;flex:1}.price .row>div:last-child{flex:none}.price .sum{white-space:nowrap;font-size:22px}
 </style>
 </head>
 <body>
@@ -218,11 +219,12 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 18px 110px
   <p class="sub">Без скрытых доплат.</p>
   <div class="price">
     <div class="row"><div><b>Первые 3 дня</b><small>пробуете страницу с клиентами, без оплаты</small></div><div><span class="sum">0 ₽</span></div></div>
-    <div class="row"><div><b>Подключение</b><small>один раз, если решили остаться; первый месяц уже включён</small></div><div><span class="sum" id="setup">1 990 ₽</span></div></div>
-    <div class="row"><div><b>Абонентская плата</b><small>каждый месяц, со второго месяца</small></div><div><span class="sum">590 ₽</span></div></div>
+    <div class="row"><div><b>Подключение</b><small>один раз, если решили остаться; первый месяц входит, и он полный: каталог + продвижение</small></div><div><span class="sum" id="setup">1 990 ₽</span></div></div>
+    <div class="row"><div><b>🌿 Оставить только каталог</b><small>каждый месяц, со второго месяца</small></div><div><span class="sum">590 ₽</span></div></div>
+    <div class="row"><div><b>🚀 Оставить всё</b><small>каталог + продвижение, каждый месяц, со второго месяца</small></div><div><span class="sum">990 ₽</span></div></div>
   </div>
-  <div class="day">Это меньше 20 ₽ в день.</div>
-  <div class="tryb"><b>👑 Для лидеров команд</b>Когда 20 человек из вашей команды подключатся и оплатят, ваше подключение для вас бесплатно. Ежемесячная оплата у всех одинаковая, у лидера тоже 590 ₽.</div>
+  <div class="day">Первый месяц у вас включено всё. Со второго выбираете, что оставить.</div>
+  <div class="tryb"><b>👑 Для лидеров команд</b>Когда 20 человек из вашей команды подключатся и оплатят, ваше подключение для вас бесплатно. Ежемесячная оплата у всех одинаковая, у лидера тоже: 590 или 990 ₽ на выбор.</div>
 
   <div class="inc">
     <h3>Что входит в абонентскую плату</h3>
@@ -231,8 +233,16 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 18px 110px
       <li>Цены и новинки обновляются с официального сайта atomy.ru, вам ничего делать не нужно</li>
       <li>Меняем по вашей просьбе: фото, текст о себе, достижения, отзывы, видео, ваши встречи</li>
       <li>Помощник «Мои клиенты» — только для вас</li>
-      <li>Новые услуги, например видео и материалы на каждый день: первый месяц без доплаты, дальше по желанию</li>
       <li>Поддержка в WhatsApp или Telegram, если что-то непонятно</li>
+    </ul>
+  </div>
+
+  <div class="inc">
+    <h3>Что добавляет продвижение</h3>
+    <ul>
+      <li>Готовые посты для ваших соцсетей: каждую неделю 3 карточки и 2 ролика о товарах</li>
+      <li>На них ваше фото и имя, вам остаётся только выложить</li>
+      <li>Начнётся с 4 января, в первый месяц уже входит, доплачивать не нужно</li>
     </ul>
   </div>
 
@@ -255,7 +265,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 18px 110px
   <details><summary>Видео не займут много места?</summary><p>Нет. Видео хранятся на YouTube, в Instagram или TikTok, а на странице только ссылка на них.</p></details>
   <details><summary>Кто видит заказы моих клиентов?</summary><p>Только вы. Заказ уходит из каталога прямо вам, мы его не видим.</p></details>
   <details><summary>А если я перестану платить?</summary><p>Каталог по вашей ссылке выключится. Захотите вернуться — включим снова, ссылка останется прежней.</p></details>
-  <details><summary>А для лидеров цена другая?</summary><p>Цена одна для всех: 1 990 ₽ подключение и 590 ₽ в месяц. А у лидера, когда 20 человек из команды подключились и оплатили, своё подключение бесплатно.</p></details>
+  <details><summary>А для лидеров цена другая?</summary><p>Цена одна для всех: 1 990 ₽ подключение, дальше 590 ₽ в месяц за каталог или 990 ₽ за каталог с продвижением. А у лидера, когда 20 человек из команды подключились и оплатили, своё подключение бесплатно.</p></details>
   <details><summary>Где хранятся мои клиенты в «Мои клиенты»?</summary><p>Только на вашем телефоне. Мы их не видим. Раз в неделю можно сохранить копию — на случай смены телефона.</p></details>
 </section>
 
