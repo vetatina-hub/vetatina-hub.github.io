@@ -8,7 +8,7 @@
 (function () {
   var p = decodeURIComponent(location.pathname).toLowerCase();
   var tail = location.search + location.hash;
-  var go = "/denezhny-vzlet.html";                    // по умолчанию — «Денежный Взлёт»
+  var go = "/zarplata.html";                          // по умолчанию — гайд «Зарплату видели здесь»
   if (p.indexOf("tochka") > -1) go = "/tochka/";
   else if (p.indexOf("kvant") > -1) go = "/kvantoviy-vzlet/kurs/";
   else if (p.indexOf("denezh") > -1 || p.indexOf("dengi") > -1) go = "/denezhny-vzlet.html";
@@ -20,7 +20,7 @@
 </head>
 <body>
 <p>Открываю страницу…</p>
-<p><a id="go" href="/denezhny-vzlet.html">Нажмите, если не открылось</a></p>
+<p><a id="go" href="/zarplata.html">Нажмите, если не открылось</a></p>
 <script>if (location.pathname.toLowerCase().indexOf("tochka") > -1) document.getElementById("go").href = "/tochka/";</script>
 </body>
 </html>
