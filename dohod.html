@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Новый источник дохода за 7 дней — мини-курс Венеры Татиной</title>
+<title>Новый источник дохода за 7 дней — бесплатный курс Венеры Татиной</title>
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Новый источник дохода за 7 дней">
-<meta property="og:description" content="Мини-курс Венеры Татиной: 4 шага, и у вас свой план дохода на 7 дней">
+<meta property="og:description" content="Бесплатный курс Венеры Татиной: 4 шага, и у вас свой план дохода на 7 дней">
 <meta property="og:image" content="https://moypartner.com/dohod-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -159,7 +159,7 @@ const CONFIG = {
   GREETING_URL: "dohod_hi.mp3",   // голос Венеры: приветствие (mp3). Пусто — блок не показывается
   MUSIC_URL: "music.mp3",    // тихая музыка фоном (mp3). Пусто — кнопки музыки нет
   KEYS: ["nd7x4q"],   // ключ в ссылке ?k=… (её присылает ChatPlace). Если ссылка «загуляла» — поменять ключ здесь и в ChatPlace
-  ACCESS_HOURS: 72,   // сколько часов работает мини-курс с первого открытия на телефоне
+  ACCESS_HOURS: 72,   // сколько часов работает курс с первого открытия на телефоне
   INSTAGRAM: "venera.tatina",
   API: "https://worker-production-f06e697d.up.railway.app"   // сервер бота: подбор идей нейросетью (/dohod/ideas)
 };
@@ -307,13 +307,13 @@ function LOCKED(){ return `
 <h1>Новый источник<br>дохода за 7 дней</h1>
 <div class="card center">
 <p style="font-size:30px;margin:0">🎁</p>
-<p>Этот мини-курс — подарок. Его получают по личной ссылке.</p>
+<p>Этот курс — подарок. Его получают по личной ссылке.</p>
 <p style="color:var(--gold2)">Напишите <b>ДОХОД</b> в директ — я пришлю вам доступ.</p>
 </div>
 <a class="btn" href="https://ig.me/m/${CONFIG.INSTAGRAM}" target="_blank" rel="noopener">Написать ДОХОД в Instagram</a>
 <p class="center mut" style="font-size:13px">@${CONFIG.INSTAGRAM}</p>`; }
 function EXPIRED(){ const has=S.plans.some(p=>p.t||p.days.some(Boolean)); return `
-<h2 class="center" style="margin-top:10px">Время мини-курса закончилось</h2>
+<h2 class="center" style="margin-top:10px">Время курса закончилось</h2>
 ${has||S.first?`<div class="card"><h3>Ваш результат</h3>
 ${S.plans.map((p,k)=>p.t?`<p style="margin:8px 0 2px">💡 Идея ${k+1}: <b style="color:var(--gold2)">${esc(p.t)}</b>${p.price?` <span class="mut" style="font-size:13px">· ${esc(p.price)}</span>`:""} <span style="color:var(--gold)">${"★".repeat(p.done.filter(Boolean).length)}</span></p>${p.days.some(Boolean)?`<ol style="padding-left:20px;margin:2px 0;font-size:14px">${p.days.map((d,i)=>d?`<li value="${i+1}" style="${p.done[i]?"color:var(--ok)":""}">${esc(d)}</li>`:"").join("")}</ol>`:""}`:"").join("")}
 ${S.first?`<p>👣 Первый шаг: ${esc(S.first)}</p>`:""}
@@ -326,7 +326,7 @@ const R = {
 <div class="center">
   <div class="orbit"><div class="ring r2"><i></i></div><div class="ring"><i></i></div><div class="photo" style="background-image:url('${CONFIG.PHOTO}')"></div></div>
   <p style="color:var(--gold2);font-family:Georgia,serif;font-size:18px;margin:8px 0 4px">Венера Татина</p>
-  <span class="tag">мини-курс</span> <span class="tag">4 шага</span> <span class="tag">10 минут</span>
+  <span class="tag">бесплатный курс</span> <span class="tag">4 шага</span> <span class="tag">10 минут</span>
 </div>
 <h1>Новый источник<br>дохода за 7 дней</h1>
 ${CONFIG.GREETING_URL?`<div class="voice" onclick="playVoice(this)"><div class="pl">▶</div><div><div style="font-size:15px;color:var(--gold2)">Послушайте Венеру</div><div class="mut" style="font-size:13px">приветствие</div></div><div class="bars">${"<i></i>".repeat(14).replace(/<i><\/i>/g,(m,i)=>`<i style="animation-delay:${(Math.random()).toFixed(2)}s"></i>`)}</div></div>`:""}
@@ -426,7 +426,7 @@ ${S.promised?`<p style="color:var(--ok);margin:14px 0 0">✓ Вы дали се�
  [22,"Квантовое поле и деньги",""],
  [23,"Квантовый Взлёт",""]
 ];
-const wa = "https://wa.me/"+CONFIG.WHATSAPP+"?text="+encodeURIComponent("Здравствуйте, Венера! Я прошла мини-курс «Новый источник дохода за 7 дней». Хочу весь курс «Денежный Взлёт» за 9 990 ₸");
+const wa = "https://wa.me/"+CONFIG.WHATSAPP+"?text="+encodeURIComponent("Здравствуйте, Венера! Я прошла бесплатный курс «Новый источник дохода за 7 дней». Хочу весь курс «Денежный Взлёт» за 9 990 ₸");
 return `${prog(4)}
 <div class="orbit" style="width:120px;height:120px"><div class="ring"><i></i></div><div class="photo" style="background-image:url('${CONFIG.PHOTO}')"></div></div>
 <p class="big-note">Это была только часть одного урока.<br>Даже не полный урок.</p>
