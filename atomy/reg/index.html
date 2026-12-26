@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Моя регистрация в Atomy</title><meta property="og:title" content="Ваша личная страница регистрации"><meta property="og:description" content="Всё по шагам, ничего искать не нужно">
+<style>
+*{box-sizing:border-box;margin:0}:root{--ink:#06305a;--blue:#0a5f9e;--wine:#8e1c3f;color-scheme:light}
+body{font:18px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);min-height:100vh;background:radial-gradient(circle at 15% 0,#8fdcff 0,transparent 45%),linear-gradient(170deg,#38bdf2,#0f86cf) fixed;overflow-x:hidden;padding:0 14px 40px}
+main{max-width:480px;margin:auto}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #06305a;outline-offset:3px}
+h1{font-size:clamp(38px,12vw,60px);line-height:.98;font-weight:900;letter-spacing:-.03em;color:#fff;text-shadow:0 5px 0 #0a5f9e;text-align:center;padding:24px 0 6px;overflow-wrap:anywhere}
+.sub{text-align:center;font-weight:700}
+.road{position:relative;margin:58px 6px 18px;display:flex;justify-content:space-between}
+.road:before{content:"";position:absolute;left:30px;right:30px;top:17px;height:10px;border-radius:9px;background:#0a5f9e}
+.st{position:relative;width:72px;text-align:center;font-size:14px;font-weight:700}
+.st i{display:block;width:44px;height:44px;margin:0 auto 5px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff,#cfeaf8 55%,#8fc4e2);box-shadow:0 5px 9px #06305a55;font:800 18px/44px "Segoe UI",sans-serif;color:var(--blue)}
+.st.ok i{background:radial-gradient(circle at 35% 28%,#c8f8d6,#2fb866 55%,#157a3f);color:#fff}
+#ball{position:absolute;top:-42px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 33% 26%,#fff 0 6%,#ff9db9 16%,#c12a59 55%,#6d1230);box-shadow:0 10px 12px #06305a55;animation:hop 2.4s infinite}
+@keyframes hop{0%,55%,100%{transform:none}62%{transform:scale(1.12,.84)}78%{transform:translateY(-20px) scale(.95,1.06)}94%{transform:scale(1.12,.86)}}
+.card{background:#fff;border-radius:26px;padding:18px;margin-top:14px;box-shadow:0 12px 26px #06305a33}
+.card p+p,.card p+ol{margin-top:10px}h2{font-size:25px;line-height:1.12;font-weight:900;letter-spacing:-.02em;margin-bottom:10px}
+ol{padding-left:26px}li{margin:9px 0;padding-left:4px}li::marker{font-weight:900;color:var(--wine)}
+.go{display:block;width:100%;margin-top:14px;padding:17px 12px;border-radius:19px;background:linear-gradient(#ab2850,#7d1535);color:#fff;font-weight:800;font-size:19px;text-align:center;text-decoration:none;box-shadow:0 6px 0 #570b22}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #570b22}.go:disabled{opacity:.7}
+.sec{display:block;width:100%;margin-top:14px;padding:14px;border-radius:17px;background:#d3edfa;color:var(--ink);font-weight:800;text-align:center;text-decoration:none}
+.id{font-size:34px;font-weight:900;letter-spacing:.04em}
+input{width:100%;padding:15px;border-radius:16px;border:2px solid #7cc4e8;background:#fff;font-size:24px;font-weight:800;letter-spacing:.06em;margin-top:8px}label{font-weight:800}
+.err{color:#8e1c3f;font-weight:800;margin-top:8px}.who{display:flex;gap:12px;align-items:center}.who img{width:62px;height:62px;border-radius:50%;object-fit:cover;flex:none}.who b{display:block;font-size:20px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main id="m"><h1>МИНУТКУ</h1><p class="sub" role="status">Открываю вашу страницу…</p></main>
+<script>
+{
+const API='https://worker-production-f06e697d.up.railway.app',T=location.hash.slice(1),m=document.getElementById('m');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let D=null,went=false,fix=false;try{went=localStorage.getItem('ar_'+T)==='1'}catch(e){}
+window.ph=e=>{e.onerror=()=>e.remove();fetch('../partners.json').then(r=>r.json()).then(a=>{const u=(a[D.code]||{}).photo;u?e.src=new URL(u,new URL('../',location.href)).href:e.remove()}).catch(()=>e.remove())};
+const wa=t=>`https://wa.me/${String(D.p.phone).replace(/\D/g,'')}?text=${encodeURIComponent(t)}`;
+const who=()=>`<div class="card"><div class="who"><img src="${esc(D.p.photo)}" alt="" onerror="ph(this)"><div>С вами рядом<b>${esc(D.p.name)}</b></div></div><a class="sec" href="${esc(wa(`Здравствуйте, ${D.p.fname}! Это ${D.name}. Помогите мне, пожалуйста, с регистрацией в Atomy.`))}" target="_blank" rel="noopener">Спросить в WhatsApp</a></div>`;
+const road=k=>`<div class="road">${['Страница','Atomy','Готово'].map((x,i)=>`<div class="st ${i<k?'ok':''}"><i>${i<k?'✓':i+1}</i>${x}</div>`).join('')}<div id="ball" style="left:calc(${[0,50,100][Math.min(k,2)]}% + ${[13,-23,-59][Math.min(k,2)]}px)"></div></div>`;
+const idForm=()=>`<div class="card" id="idc"><h2>${fix?'Исправить ID':'Впишите свой ID'}</h2><p>Atomy показывает его в конце регистрации. Это 8 цифр.</p><p><label for="aid">Мой ID Atomy</label><input id="aid" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="00000000"></p><p class="err" id="er" role="alert"></p><button class="go" id="ok">Готово</button><a class="sec" href="https://m.atomy.kz/memfind/find/id" target="_blank" rel="noopener">Не вижу свой ID, найти его в Atomy</a></div>`;
+function gone(h,t){m.innerHTML=`<h1>${h}</h1><div class="card"><p>${t}</p></div>`}
+function draw(){
+ const n=esc(D.name),f=esc(D.p.fname);
+ if(D.st!=='link'&&!fix){m.innerHTML=`<h1>ПОЛУЧИЛОСЬ</h1><p class="sub">${n}, вы зарегистрированы</p>${road(3)}<div class="card"><p>Ваш ID в Atomy</p><p class="id">${esc(D.aid)}</p><p>${f} уже видит ваш ID и подскажет, что дальше.</p><p><b>Пока не делайте первый заказ:</b> сначала ${f} проверит, что всё оформлено верно.</p>${D.st==='id'?'<button class="sec" id="fx">Исправить ID</button>':''}</div><div class="card"><h2>Забыли пароль?</h2><p>Откройте вход в Atomy и нажмите «Восстановить пароль».</p><a class="sec" href="https://m.atomy.kz/login" target="_blank" rel="noopener">Открыть вход в Atomy</a></div>${who()}<p class="sub" style="margin-top:16px">Сохраните ссылку на эту страницу. Здесь ваш ID всегда под рукой.</p>`;
+  if(D.st==='place'||D.st==='order')m.querySelector('.card').querySelectorAll('p')[3].remove();
+  const b=document.getElementById('fx');if(b)b.onclick=()=>{fix=true;draw()};return}
+ const sp=D.link?'<li>Спонсор уже указан в ссылке, менять его не нужно.</li>':`<li>На вопрос про спонсора ответьте «Да» и введите его ID: <b>${esc(D.sid)}</b></li>`;
+ const go=`<div class="card"><h2>${went?'Не закончили? Вернитесь в Atomy':'Регистрация на сайте Atomy'}</h2><p>Это бесплатно и занимает несколько минут.</p><ol><li>Выберите «Дистрибьютор» или «Покупатель», как вы договорились.</li><li>Впишите свои данные и придумайте пароль. Сохраните его у себя и никому не отправляйте.</li>${sp}<li>В конце Atomy покажет ваш ID. Вернитесь с ним сюда.</li></ol>${D.link?'':`<p>ID спонсора</p><p class="id" id="sid">${esc(D.sid)}</p><button class="sec" id="cp">Скопировать ID спонсора</button>`}<a class="go" id="go" href="${esc(D.link||'https://m.atomy.kz/join/memberGate')}" target="_blank" rel="noopener">Перейти в Atomy</a></div>`;
+ const back='<button class="sec" id="al" style="background:#fff">Я уже зарегистрировалась или зарегистрировался</button>';
+ m.innerHTML=fix?`<h1>ИСПРАВИМ</h1>${idForm()}${who()}`:went?`<h1>С ВОЗВРА&shy;ЩЕНИЕМ</h1><p class="sub">${n}, остался последний шаг</p>${road(1)}${idForm()}${go}${who()}`:`<h1>${n.toUpperCase()}</h1><p class="sub">Эту страницу ${f} открывает лично для вас</p>${road(1)}${go}${back}${who()}`;
+ const mark=()=>{went=true;try{localStorage.setItem('ar_'+T,'1')}catch(e){}},$=i=>document.getElementById(i);
+ if($('go'))$('go').addEventListener('click',()=>{mark();setTimeout(draw,900)});
+ if($('al'))$('al').onclick=()=>{mark();draw();scrollTo(0,0)};
+ if($('cp'))$('cp').onclick=()=>{const b=$('cp');navigator.clipboard.writeText(D.sid).then(()=>{b.textContent='Скопировано ✓'}).catch(()=>{getSelection().selectAllChildren($('sid'));b.textContent='Номер выделен, скопируйте его'})};
+ if($('ok'))$('ok').onclick=()=>{const v=$('aid').value.replace(/\s/g,''),er=x=>$('er').textContent=x;
+  if(!/^\d{8}$/.test(v))return er('ID состоит из 8 цифр. Проверьте, пожалуйста.');
+  $('ok').disabled=true;fetch(API+'/ap/reg/t/'+T,{method:'POST',body:JSON.stringify({aid:v})}).then(r=>r.json()).then(d=>{
+   if(!d.ok){$('ok').disabled=false;return er({sponsor:'Это ID спонсора. Впишите, пожалуйста, свой.',used:`Этот ID уже записан у другого человека. Проверьте цифры или спросите у ${D.p.name}.`,aid:'ID состоит из 8 цифр. Проверьте, пожалуйста.',often:'Слишком много попыток. Попробуйте чуть позже.',done:'Этот ID уже проверен. Если есть ошибка, напишите в WhatsApp.'}[d.reason]||'Не получилось. Попробуйте ещё раз.')}
+   D=d;fix=false;draw();scrollTo(0,0)}).catch(()=>{$('ok').disabled=false;er('Нет связи. Проверьте интернет и нажмите ещё раз.')})};
+}
+const load=()=>fetch(API+'/ap/reg/t/'+T,{cache:'no-store'}).then(r=>r.json());
+if(!/^[\w-]{16,40}$/.test(T))gone('ССЫЛКА НЕ&nbsp;ТА','Откройте, пожалуйста, ссылку целиком из сообщения вашего партнёра.');
+else load().then(d=>{if(d.ok){D=d;draw()}else if(d.reason==='gone')gone('СТРАНИЦА ЗАКРЫТА','Напишите, пожалуйста, вашему партнёру: он откроет её снова.');else gone('ЧУТЬ ПОЗЖЕ','Обновите страницу через несколько минут.')}).catch(()=>gone('НЕТ СВЯЗИ','Проверьте интернет и обновите страницу.'));
+}
+</script></body></html>
