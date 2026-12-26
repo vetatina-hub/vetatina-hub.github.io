@@ -58,6 +58,7 @@ h2{font-size:clamp(24px,2vw,30px);line-height:1.15;letter-spacing:-.025em;font-w
  body.fin #stage{height:26svh}body.fin #pan{inset:26svh 0 0 0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.rule{margin:0 0 22px;padding:14px 18px;border-radius:14px;background:#e3f1ea;font-weight:600;font-size:17px;line-height:1.35}.rule b{display:block;font-size:14px;color:#17624a;margin-bottom:3px}
 </style>
 </head>
 <body>
@@ -132,7 +133,7 @@ function notes(){const o=new T.Group,a=note(false),b=note(true);a.position.y=.8;
 
 const G=16700; // тенге за грамм, учебная цена
 const K=[
- {k:'Золото',who:'Клиент 1 из 5',say:'Кольцо, пятьсот восемьдесят пятая. Подарок. Сколько дадите?',mk:()=>ring(1,0),rot:[.35,.5],z:1,
+ {k:'Золото',r:'Проба это надпись. Металл проверяем реактивом.',who:'Клиент 1 из 5',say:'Кольцо, пятьсот восемьдесят пятая. Подарок. Сколько дадите?',mk:()=>ring(1,0),rot:[.35,.5],z:1,
   tools:[['loupe','Лупа'],['mag','Магнит'],['acid','Реактив'],['w','Весы']],w:'6,20 г',mag:'Не притянулось',
   q:'Что решите?',o:[
    {t:`Принять как 585, ${m(6.2*G)}`,l:6.2*G},
@@ -140,12 +141,12 @@ const K=[
    {t:'Отказать: покрытие стёрлось, под ним другой металл',ok:1},
    {t:'Отказать: на кольце нет пробы',half:1}],
   why:'На ребре стёрлось покрытие, под ним серый металл, и реактив там почернел. Проба на месте, но оттиск можно поставить на что угодно. И магнит не доказательство: серебро и многие сплавы он тоже не притягивает.',need:['loupe','acid']},
- {k:'Расчёт',who:'Клиент 2 из 5',say:'Это бабушкино, с сапфиром. Мне нужна честная цена.',mk:()=>ring(0,1),rot:[-.35,.35],z:.86,
+ {k:'Расчёт',r:'Вес без камня умножаем на цену грамма.',who:'Клиент 2 из 5',say:'Это бабушкино, с сапфиром. Мне нужна честная цена.',mk:()=>ring(0,1),rot:[-.35,.35],z:.86,
   tools:[['loupe','Лупа'],['mag','Магнит'],['w','Весы'],['tag','Бирка']],w:'8,40 г вместе с камнем',mag:'Не притянулось',tag:'Проба 585. Камень 0,90 г',
   q:'Какую сумму назовёте?',hint:`Сегодня грамм золота 585 пробы принимаем по ${m(G)}. Камни не оцениваем.`,o:[
    {t:m(8.4*G),l:.9*G},{t:m(7.5*G),ok:1},{t:m(6*G),half:1},{t:'Отказать: камень мешает оценке',half:1}],
   why:`Платим только за металл: 8,40 − 0,90 = 7,50 г. Умножаем на ${m(G)} и получаем ${m(7.5*G)}. Если заплатить за камень как за золото, ломбард теряет. Если занизить, клиент уйдёт к соседям.`,need:['w','tag']},
- {k:'Техника',who:'Клиент 3 из 5',say:'Телефон мой, вот коробка. Только давайте быстрее, такси ждёт.',mk:phone,rot:[0,.12],z:.98,spin:1,
+ {k:'Техника',r:'IMEI в телефоне и на коробке должен совпасть.',who:'Клиент 3 из 5',say:'Телефон мой, вот коробка. Только давайте быстрее, такси ждёт.',mk:phone,rot:[0,.12],z:.98,spin:1,
   tools:[['loupe','Лупа'],['about','Настройки'],['acc','Аккаунт'],['turn','Сзади']],
   q:'Что решите?',o:[
    {t:'Принять, 380 000 ₸: коробка есть',l:380000},
@@ -153,7 +154,7 @@ const K=[
    {t:'Попросить выйти из аккаунта и принять',l:380000},
    {t:'Отказать: IMEI в телефоне и на коробке разные',ok:1}],
   why:'В телефоне номер заканчивается на 4471, на коробке на 4417. Коробка от другого аппарата, а в аккаунте чужое имя. Трещина влияет только на цену. Спешка клиента повод проверить ещё раз.',need:['about','acc']},
- {k:'Документ',who:'Клиент 4 из 5',say:'Вот удостоверение. Ноутбук вы уже посмотрели, оформляйте.',mk:idcard,rot:[-.08,.18],z:.92,
+ {k:'Документ',r:'Первые шесть цифр ИИН это дата рождения.',who:'Клиент 4 из 5',say:'Вот удостоверение. Ноутбук вы уже посмотрели, оформляйте.',mk:idcard,rot:[-.08,.18],z:.92,
   tools:[['loupe','Лупа'],['light','Наклонить']],
   q:'Оформляете договор?',hint:'Сегодня 26 декабря 2026 года.',o:[
    {t:'Да, документ действует до 2031 года',l:150000},
@@ -161,13 +162,13 @@ const K=[
    {t:'Нет, ИИН не сходится с датой рождения',ok:1},
    {t:'Да, но сфотографирую документ',l:150000}],
   why:'Первые шесть цифр ИИН повторяют дату рождения: год, месяц, день. Для 14.03.1998 должно быть 980314, а здесь 890314. Договор на такой документ ломбард потом не защитит.',need:['loupe']},
- {k:'Купюры',who:'Клиент 5 из 5',say:'Выкупаю своё. Пересчитайте, всё точно.',mk:notes,rot:[0,0],z:.9,spin:1,
+ {k:'Купюры',r:'На просвет, на ощупь, под наклоном.',who:'Клиент 5 из 5',say:'Выкупаю своё. Пересчитайте, всё точно.',mk:notes,rot:[0,0],z:.9,spin:1,
   tools:[['through','На просвет'],['feel','На ощупь'],['loupe','Лупа']],
   q:'Одна купюра поддельная. Какая?',hint:'Поверните купюры пальцем и посмотрите, как они ведут себя на свету.',o:[
    {t:'Верхняя',l:10000},{t:'Нижняя',ok:1},{t:'Обе настоящие',l:10000}],
   why:'У нижней метка слева не меняет цвет при наклоне, а знак птицы виден и без просвета: он просто напечатан. У настоящей на просвет проступает водяной знак, а нить становится сплошной.',need:['through']}];
 
-let i=-1,cur=null,cs=null,used=new Set,log=[],t0=0,rx=0,ry=0,vx=0,vy=0,zoom=1,zt=1,magA=-1,thr=0,tht=0,flip=0;
+let rep=0,again=[],i=-1,cur=null,cs=null,used=new Set,log=[],t0=0,rx=0,ry=0,vx=0,vy=0,zoom=1,zt=1,magA=-1,thr=0,tht=0,flip=0;
 const magnet=(()=>{const g=new T.Group,a=new T.Mesh(new T.TorusGeometry(.42,.15,20,48,Math.PI),new T.MeshPhysicalMaterial({color:'#d32f2a',roughness:.25,clearcoat:1}));g.add(a);for(const x of[-.42,.42]){const r=new T.Mesh(new T.CylinderGeometry(.15,.15,.35,24),a.material);r.position.set(x,-.17,0);const e=new T.Mesh(new T.CylinderGeometry(.152,.152,.2,24),new T.MeshStandardMaterial({color:'#dfe5e8',metalness:1,roughness:.25}));e.position.set(x,-.44,0);g.add(r,e)}g.rotation.z=-Math.PI/2;g.visible=false;S.add(g);return g})();
 function size(){const w=st.clientWidth,h=st.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
 new ResizeObserver(()=>size()).observe(st);
@@ -203,21 +204,21 @@ R.setAnimationLoop(()=>{const d=Math.min(ck.getDelta(),.05);tt+=d;if(!cur)return
 
 function put(h){$('#in').innerHTML=h;$('#pan').scrollTop=0}
 function start(){document.body.className='';i=-1;cs=null;log=[];setObj(ring(0,1),[-.35,.5],.86);$('#who p').textContent='';$('#who b').textContent='';$('#tools').innerHTML='';$('#res').classList.remove('on');
- put(`<h1>Смена приёмщика</h1><p class="lead">К вам подойдут пять клиентов: золото, телефон, документ и деньги. Кто-то ошибается, кто-то обманывает. Каждую вещь можно повернуть, рассмотреть и проверить. В конце увидите, во что смена обошлась ломбарду.</p><button class="go" id="go">Открыть смену</button><p class="note">Для ломбардов и скупок. Учит новичка принимать залог и не терять деньги. Около четырёх минут.</p>`);$('#go').onclick=()=>{log=[];t0=Date.now();open_(0)}}
-function open_(n){i=n;cs=K[n];used=new Set;document.body.className='';setObj(cs.mk(),cs.rot,cs.z);$('#who b').textContent=cs.who;$('#who p').textContent=cs.say;$('#res').classList.remove('on');
+ put(`<h1>Смена приёмщика</h1><p class="lead">К вам подойдут пять клиентов: золото, телефон, документ и деньги. Кто-то ошибается, кто-то обманывает. Каждую вещь можно повернуть, рассмотреть и проверить. В конце увидите, во что смена обошлась ломбарду.</p><button class="go" id="go">Открыть смену</button><p class="note">Для ломбардов и скупок. Учит новичка принимать залог и не терять деньги. Около четырёх минут.</p>`);$('#go').onclick=()=>{log=[];rep=0;t0=Date.now();open_(0)}}
+function open_(n,g){i=n;cs=K[n];if(g)cs.o.push(cs.o.shift());used=new Set;document.body.className='';setObj(cs.mk(),cs.rot,cs.z);$('#who b').textContent=g?'Вернулись к трудному':cs.who;$('#who p').textContent=cs.say;$('#res').classList.remove('on');
  $('#tools').innerHTML=cs.tools.map(([k,t])=>`<button data-t="${k}">${t}</button>`).join('');document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>use(b.dataset.t,b));
  put(`<h2>${cs.q}</h2><p class="sub">${cs.hint||'Сначала проверьте вещь слева. Поворачивайте её пальцем.'}</p><div id="list"></div>`);if(innerWidth<861&&!cs.hint)$('.sub').textContent='Сначала проверьте вещь. Поворачивайте её пальцем.';
  cs.o.forEach(x=>{const b=document.createElement('button');b.className='o';b.textContent=x.t;b.onclick=()=>ans(x);$('#list').append(b)})}
-function ans(x){loupe(false);const skip=cs.need.filter(k=>!used.has(k)).map(k=>cs.tools.find(t=>t[0]===k)[1].toLowerCase());log[i]={k:cs.k,ok:!!x.ok,l:x.l||0,skip,t:x.t};
- put(`<p class="v ${x.ok?'y':'x'}">${x.ok?'Верно':x.l?'Убыток '+m(x.l):cs.k==='Расчёт'?'Клиент ушёл':'Отказали верно, причина другая'}</p><p class="lead" style="margin-top:12px">${cs.why}</p>${x.ok&&skip.length?`<p class="tag">Угадали, но не проверили: ${skip.join(', ')}. На смене так везёт не всегда.</p>`:''}<button class="go" id="nx">${i<4?'Следующий клиент':'Закрыть смену'}</button>`);
- $('#nx').onclick=()=>{const f=log.findIndex((l,n)=>!l&&n<5),e=[0,1,2,3,4].find(n=>!log[n]);e==null?end():open_(e)}}
+function ans(x){loupe(false);const skip=cs.need.filter(k=>!used.has(k)).map(k=>cs.tools.find(t=>t[0]===k)[1].toLowerCase());const old=log[i];if(old)old.fix=!!x.ok;else log[i]={k:cs.k,ok:!!x.ok,l:x.l||0,skip,t:x.t};
+ put(`<p class="v ${x.ok?'y':'x'}">${x.ok?'Верно':x.l?'Убыток '+m(x.l):cs.k==='Расчёт'?'Клиент ушёл':'Отказали верно, причина другая'}</p><p class="lead" style="margin-top:12px">${cs.why}</p><div class="rule"><b>Запомнить</b>${cs.r}</div>${x.ok&&skip.length?`<p class="tag">Угадали, но не проверили: ${skip.join(', ')}. На смене так везёт не всегда.</p>`:''}<button class="go" id="nx"></button>`);
+ const e=[0,1,2,3,4].find(n=>!log[n]);if(e==null&&!rep){rep=1;again=log.map((l,n)=>l.ok?-1:n).filter(n=>n>=0)}$('#nx').textContent=e!=null?'Следующий клиент':again.length?'Вернуться к трудному':'Закрыть смену';$('#nx').onclick=()=>e!=null?open_(e):again.length?open_(again.shift(),1):end()}
 function end(){document.body.className='fin';cs=null;const L=log.reduce((a,b)=>a+b.l,0),ok=log.filter(l=>l.ok).length,s=Math.round((Date.now()-t0)/1000);setObj(ring(0,1),[-.35,.5],.8);$('#who b').textContent='';$('#who p').textContent='';$('#tools').innerHTML='';$('#res').classList.remove('on');
  const bad=log.filter(l=>!l.ok||l.skip.length).map(l=>l.k.toLowerCase());
- put(`<h1>${L?'Смена обошлась в '+m(L):ok===5?'Смена без убытка':'Денег не потеряли'}</h1><p class="sub">Верных решений ${ok} из 5. Время ${Math.floor(s/60)} мин ${s%60} с.</p>
- <ul class="sk">${log.map((l,n)=>`<li><span>${l.k}${l.ok&&!l.skip.length?'':`<br><button class="lk" data-r="${n}">Проверить ещё раз</button>`}</span><span class="${l.ok?'y':'x'}">${l.ok?(l.skip.length?'угадано':'верно'):l.l?'−'+m(l.l):'ошибка'}</span></li>`).join('')}</ul>
- <div class="boss"><b>Что увидит руководитель:</b> ${bad.length?'повторить: '+bad.join(', ')+'. До этого на приём одного не ставить.':'готов работать на приёме.'}</div>
+ put(`<h1>${L?'Смена обошлась в '+m(L):ok===5?'Смена без убытка':'Денег не потеряли'}</h1><p class="sub">С первого раза верно ${ok} из 5${log.some(l=>l.fix)?`, со второго ещё ${log.filter(l=>l.fix).length}`:''}. Время ${Math.floor(s/60)} мин ${s%60} с.</p>
+ <ul class="sk">${log.map((l,n)=>`<li><span>${l.k}${l.ok&&!l.skip.length?'':`<br><button class="lk" data-r="${n}">Проверить ещё раз</button>`}</span><span class="${l.ok?'y':'x'}">${l.ok?(l.skip.length?'угадано':'верно'):l.fix?'со второго раза':l.l?'−'+m(l.l):'ошибка'}</span></li>`).join('')}</ul>
+ <div class="boss"><b>Что увидит руководитель:</b> ${bad.length?'повторить завтра и ещё раз через неделю: '+bad.join(', ')+'. До этого на приём одного не ставить.':'готов работать на приёме.'}</div>
  <div class="row"><button class="go" id="re">Новая смена</button><a href="https://wa.me/77781436982">Хочу такой для своей компании</a></div><p class="note">Цены, документ и купюры здесь учебные. В вашем тренажёре будут ваши правила приёма и ваши случаи.</p>`);
- $('#re').onclick=()=>{log=[];t0=Date.now();open_(0)};document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{log[+b.dataset.r]=undefined;open_(+b.dataset.r)})}
+ $('#re').onclick=()=>{log=[];rep=0;t0=Date.now();open_(0)};document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{log[+b.dataset.r]=undefined;open_(+b.dataset.r)})}
 window.__s={ax:a=>{cur.userData.ax.rotation.y=a},rot:(a,b)=>{rx=a;ry=b;vx=vy=0},pan:(a,b)=>{panX=a;panY=b}};
 size();document.fonts.load('600 40px "Golos Text"').finally(start);
 </script>
