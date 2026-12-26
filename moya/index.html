@@ -95,6 +95,90 @@ body.ringing header{padding-top:68px}
 <main>
 <div id="bad" class="hide"><section><h2>Ссылка не подходит</h2><p>Откройте «Моя страница» по своей ссылке из WhatsApp. Если ссылка потерялась, напишите в поддержку, вам пришлют новую.</p><a id="sup1" target="_blank" rel="noopener">Написать в поддержку</a></section></div>
 <div id="app" class="hide">
+<!-- Мой день: план утром, отчёт вечером (26.12). Хранится только на телефоне партнёра -->
+<style>
+#dayBox{background:#0a7fc4;color:#fff;border:0;padding:20px 16px;overflow:hidden}
+body:not(.atomy) #dayBox{display:none}
+#dayBox .dt{display:flex;align-items:center;gap:12px}
+#dayBox .dt div{flex:1}
+#dayBox h2{font-size:clamp(34px,11vw,54px);line-height:.95;font-weight:800;letter-spacing:-.02em;margin:0}
+#dayBox .dt p{margin:8px 0 0;font-size:16px}
+#dayBox .rg0{width:92px;height:92px;flex:none;position:relative}
+#dayBox .rg0 svg{width:100%;height:100%;transform:rotate(-90deg)}
+#dayBox .rg0 circle{fill:none;stroke-width:10}
+#dayBox .rg0 .a{stroke:#075a94}#dayBox .rg0 .b{stroke:#ffc93c;stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset .6s cubic-bezier(.2,.9,.3,1)}
+#dayBox .rg0 b{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;font-weight:800}
+#dayBox.full .rg0{animation:dayPop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes dayPop{0%{transform:scale(1)}45%{transform:scale(1.22) rotate(8deg)}100%{transform:scale(1)}}
+#dayBox .tb{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#075a94;border-radius:16px;padding:5px;margin:16px 0 14px}
+#dayBox .tb button{border:0;border-radius:12px;min-height:48px;background:none;color:#fff;font:800 17px Manrope,sans-serif;cursor:pointer}
+#dayBox .tb button[aria-pressed=true]{background:#fff;color:#075a94}
+#dayBox .ro{display:flex;gap:10px;align-items:center;margin-top:8px}
+#dayBox .ro>i{font:800 26px Manrope,sans-serif;width:26px;flex:none;text-align:center}
+#dayBox input{margin:0;border:0;min-height:52px;color:#12324a}
+#dayBox input:focus-visible,#dayBox button:focus-visible{outline:3px solid #ffc93c;outline-offset:2px}
+#dayBox .ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#dayBox .ch button{border:0;border-radius:22px;background:#075a94;color:#fff;min-height:44px;padding:8px 14px;font:700 15px/1.2 Manrope,sans-serif;cursor:pointer;text-align:left}
+#dayBox .ch button:disabled{background:#2a8dcb;cursor:default}
+#dayBox .ta{background:#fff;color:#12324a;border-radius:16px;padding:12px;margin-top:10px}
+#dayBox .ta b{display:block;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+#dayBox .ta .yn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#dayBox .ta .yn button{border:0;border-radius:12px;min-height:48px;background:#e3eef6;color:#12324a;font:800 16px Manrope,sans-serif;cursor:pointer}
+#dayBox .ta .yn .y[aria-pressed=true]{background:#157a3b;color:#fff}#dayBox .ta .yn .n[aria-pressed=true]{background:#8c1d40;color:#fff}
+#dayBox .ta input{margin-top:8px;background:#eef5fa}
+#dayBox .se{display:block;width:100%;border:0;border-radius:16px;background:#ffc93c;color:#2b2200;min-height:58px;margin-top:16px;font:800 18px Manrope,sans-serif;cursor:pointer}
+#dayBox .se:disabled{background:#d5dfe6;color:#4c5a66;cursor:default}
+#dayBox .no{margin:12px 0 0;font-size:15px}
+body.atomy .save.ok{animation:saveOut .3s 2s forwards}@keyframes saveOut{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#dayBox *{animation:none!important;transition:none!important}}
+</style>
+<section id="dayBox" aria-label="Мой день">
+ <div class="dt"><div><h2>МОЙ<br>ДЕНЬ</h2><p id="dayD"></p></div><div class="rg0" style="flex:none"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="a" cx="50" cy="50" r="42"/><circle class="b" id="dayR" cx="50" cy="50" r="42"/></svg><b id="dayN"></b></div></div>
+ <div class="tb"><button type="button" id="dayM">План на день</button><button type="button" id="dayE">Отчёт вечером</button></div>
+ <div id="dayC"></div>
+</section>
+<script>
+{
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KEY='at_day_'+((new URLSearchParams(location.search).get('p')||'').toLowerCase()||'x');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const ru=d=>d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+const IDEAS=['Написать новым людям','Позвонить клиенту','Рассказать о товаре','Выложить пост или сторис','Помочь человеку зарегистрироваться','Встретиться в офисе'];
+let A={},day,evening=new Date().getHours()>=18;
+try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{for(const k of Object.keys(A).sort().slice(0,-14))delete A[k];try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
+const cur=()=>A[day]||(A[day]={t:['','','','',''],s:[0,0,0,0,0],w:['','','','',''],z:''});
+const list=()=>cur().t.map((t,i)=>[t.trim(),i]).filter(x=>x[0]);
+function ring(){const L=list(),n=L.filter(([,i])=>cur().s[i]===1).length;$('dayR').style.strokeDashoffset=264-(L.length?n/L.length*264:0);$('dayN').textContent=n+'/'+L.length;$('dayBox').classList.toggle('full',L.length>0&&n===L.length)}
+function send(t){const u='https://wa.me/?text='+encodeURIComponent(t);if(!window.open(u,'_blank'))location.href=u}
+function planText(){return 'План на '+ru(new Date())+'\n'+list().map(([t],k)=>(k+1)+'. '+t).join('\n')}
+function repText(){const c=cur(),L=list();return 'Отчёт за '+ru(new Date())+'\n'+L.map(([t,i])=>(c.s[i]===1?'✅ ':'⏳ ')+t+(c.s[i]===2&&c.w[i].trim()?'\n   Помешало: '+c.w[i].trim():'')).join('\n')+'\nСделано '+L.filter(([,i])=>c.s[i]===1).length+' из '+L.length+(c.z.trim()?'\n'+c.z.trim():'')}
+function left(){const k=Object.keys(A).filter(x=>x<day).sort().pop();return k?A[k].t.filter((t,i)=>t.trim()&&A[k].s[i]!==1&&!cur().t.includes(t)):[]}
+function add(t){const i=cur().t.findIndex(x=>!x.trim());if(i<0)return;cur().t[i]=t;cur().s[i]=0;cur().w[i]='';save();draw()}
+function draw(){
+ day=iso(new Date());const c=cur();$('dayD').textContent=ru(new Date());$('dayM').setAttribute('aria-pressed',!evening);$('dayE').setAttribute('aria-pressed',evening);ring();const C=$('dayC');
+ if(!evening){
+  const l=left(),full=c.t.every(x=>x.trim());
+  C.innerHTML=c.t.map((t,i)=>`<div class="ro"><i>${i+1}</i><input data-dt="${i}" maxlength="120" value="${esc(t)}" aria-label="Дело ${i+1}" placeholder="${i?'':'Что сделаю первым'}"></div>`).join('')
+   +`<div class="ch">${l.map(t=>`<button type="button" data-da="${esc(t)}" ${full?'disabled':''}>Вчерашнее: ${esc(t)}</button>`).join('')}${IDEAS.filter(t=>!c.t.includes(t)).map(t=>`<button type="button" data-da="${esc(t)}" ${full?'disabled':''}>${esc(t)}</button>`).join('')}</div>
+   <button type="button" class="se" id="daySend">Отправить план наставнику</button><p class="no">План сохраняется на этом телефоне сам.</p>`;
+  $('daySend').disabled=!list().length;$('daySend').onclick=()=>send(planText());
+ }else{
+  const L=list();
+  C.innerHTML=L.length?L.map(([t,i])=>`<div class="ta"><b>${esc(t)}</b><div class="yn"><button type="button" class="y" data-ds="${i}" data-v="1" aria-pressed="${c.s[i]===1}">Сделано</button><button type="button" class="n" data-ds="${i}" data-v="2" aria-pressed="${c.s[i]===2}">Не сделано</button></div>${c.s[i]===2?`<input data-dw="${i}" maxlength="160" value="${esc(c.w[i])}" aria-label="Что помешало" placeholder="Что помешало?">`:''}</div>`).join('')
+   +`<div class="ta"><b>Что обсудить с наставником</b><input id="dayZ" maxlength="300" value="${esc(c.z)}" aria-label="Что обсудить с наставником" placeholder="Можно оставить пустым"></div><button type="button" class="se" id="daySend">Отправить отчёт наставнику</button>`
+   :'<p style="font-size:18px;margin:6px 0 0">На сегодня план пока пустой.</p><button type="button" class="se" id="dayGo">Написать план</button>';
+  if(L.length){const b=$('daySend'),r=L.filter(([,i])=>!c.s[i]).length;b.disabled=r>0;if(r)b.textContent='Осталось отметить: '+r;b.onclick=()=>send(repText());$('dayZ').oninput=e=>{c.z=e.target.value;save()}}
+  else $('dayGo').onclick=()=>{evening=false;draw()};
+ }
+}
+$('dayM').onclick=()=>{evening=false;draw()};$('dayE').onclick=()=>{evening=true;draw()};
+$('dayBox').addEventListener('input',e=>{const t=e.target,c=cur();if(t.dataset.dt){const i=+t.dataset.dt;c.t[i]=t.value;c.s[i]=0;c.w[i]='';$('daySend').disabled=!list().length;ring();save()}if(t.dataset.dw){c.w[+t.dataset.dw]=t.value;save()}});
+$('dayBox').addEventListener('click',e=>{const a=e.target.closest('[data-da]'),s=e.target.closest('[data-ds]');if(a)add(a.dataset.da);if(s){cur().s[+s.dataset.ds]=+s.dataset.v;save();draw()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day!==iso(new Date())){evening=new Date().getHours()>=18;draw()}});
+draw();
+}
+</script>
 <section id="tarBox" class="hide" style="border:2px solid var(--fresh)">
  <h2 id="tarT" style="margin:0"></h2>
  <p id="tarS" style="margin:4px 0 0;font-weight:700"></p>
