@@ -59,6 +59,11 @@ h2{font-size:clamp(24px,2vw,30px);line-height:1.15;letter-spacing:-.025em;font-w
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .rule{margin:0 0 22px;padding:14px 18px;border-radius:14px;background:#e3f1ea;font-weight:600;font-size:17px;line-height:1.35}.rule b{display:block;font-size:14px;color:#17624a;margin-bottom:3px}
+.cost{margin:0 0 18px;font-size:16px;color:var(--mut)}.cost b{color:var(--ink)}
+.std{list-style:none;margin:0 0 24px}.std li{padding:9px 0;border-top:1px solid var(--line);font-weight:600;font-size:16px}
+.pr{width:100%;border-collapse:collapse;margin:20px 0 16px;font-size:16px;font-weight:600}.pr th{text-align:left;font-weight:500;font-size:14px;color:var(--mut);padding:0 8px 7px 0}.pr td{border-top:1px solid var(--line);padding:10px 8px 10px 0}.pr .x{color:var(--bad)}.pr .y{color:#0a6b3f}
+.men{margin-top:12px;padding:15px 18px;border-radius:14px;border:1.5px solid var(--line);font-size:16px}.men ul{list-style:none;margin-top:6px}.men li{padding:5px 0 5px 28px;position:relative}.men li::before{content:'';position:absolute;left:0;top:9px;width:15px;height:15px;border:1.5px solid var(--mut);border-radius:4px}
+.own{margin:0 0 22px;padding:15px 18px;border-radius:14px;background:#ffe45c;color:#15181a;font-size:16px;line-height:1.4}.own b{display:block;font-size:18px;line-height:1.25;margin-bottom:4px}.men+.own,.boss+.own{margin:12px 0 0}
 </style>
 </head>
 <body>
@@ -144,8 +149,8 @@ const K=[
  {k:'Расчёт',r:'Вес без камня умножаем на цену грамма.',who:'Клиент 2 из 5',say:'Это бабушкино, с сапфиром. Мне нужна честная цена.',mk:()=>ring(0,1),rot:[-.35,.35],z:.86,
   tools:[['loupe','Лупа'],['mag','Магнит'],['w','Весы'],['tag','Бирка']],w:'8,40 г вместе с камнем',mag:'Не притянулось',tag:'Проба 585. Камень 0,90 г',
   q:'Какую сумму назовёте?',hint:`Сегодня грамм золота 585 пробы принимаем по ${m(G)}. Камни не оцениваем.`,o:[
-   {t:m(8.4*G),l:.9*G},{t:m(7.5*G),ok:1},{t:m(6*G),half:1},{t:'Отказать: камень мешает оценке',half:1}],
-  why:`Платим только за металл: 8,40 − 0,90 = 7,50 г. Умножаем на ${m(G)} и получаем ${m(7.5*G)}. Если заплатить за камень как за золото, ломбард теряет. Если занизить, клиент уйдёт к соседям.`,need:['w','tag']},
+   {t:m(8.4*G),l:.9*G},{t:m(7.5*G),ok:1},{t:m(6*G),half:1},{t:'Отказать: изделия с камнями не принимаем',half:1}],
+  why:`Платим только за металл: 8,40 − 0,90 = 7,50 г. Умножаем на ${m(G)} и получаем ${m(7.5*G)}. Если заплатить за камень как за золото, ломбард теряет. Если занизить, клиент получит меньше, чем положено.`,need:['w','tag']},
  {k:'Техника',r:'IMEI в телефоне и на коробке должен совпасть.',who:'Клиент 3 из 5',say:'Телефон мой, вот коробка. Только давайте быстрее, такси ждёт.',mk:phone,rot:[0,.12],z:.98,spin:1,
   tools:[['loupe','Лупа'],['about','Настройки'],['acc','Аккаунт'],['turn','Сзади']],
   q:'Что решите?',o:[
@@ -160,7 +165,7 @@ const K=[
    {t:'Да, документ действует до 2031 года',l:150000},
    {t:'Нет, срок документа истёк',half:1},
    {t:'Нет, ИИН не сходится с датой рождения',ok:1},
-   {t:'Да, но сфотографирую документ',l:150000}],
+   {t:'Да, и приложу копию документа к договору',l:150000}],
   why:'Первые шесть цифр ИИН повторяют дату рождения: год, месяц, день. Для 14.03.1998 должно быть 980314, а здесь 890314. Договор на такой документ ломбард потом не защитит.',need:['loupe']},
  {k:'Купюры',r:'На просвет, на ощупь, под наклоном.',who:'Клиент 5 из 5',say:'Выкупаю своё. Пересчитайте, всё точно.',mk:notes,rot:[0,0],z:.9,spin:1,
   tools:[['through','На просвет'],['feel','На ощупь'],['loupe','Лупа']],
@@ -204,20 +209,18 @@ R.setAnimationLoop(()=>{const d=Math.min(ck.getDelta(),.05);tt+=d;if(!cur)return
 
 function put(h){$('#in').innerHTML=h;$('#pan').scrollTop=0}
 function start(){document.body.className='';i=-1;cs=null;log=[];setObj(ring(0,1),[-.35,.5],.86);$('#who p').textContent='';$('#who b').textContent='';$('#tools').innerHTML='';$('#res').classList.remove('on');
- put(`<h1>Смена приёмщика</h1><p class="lead">К вам подойдут пять клиентов: золото, телефон, документ и деньги. Кто-то ошибается, кто-то обманывает. Каждую вещь можно повернуть, рассмотреть и проверить. В конце увидите, во что смена обошлась ломбарду.</p><button class="go" id="go">Открыть смену</button><p class="note">Для ломбардов и скупок. Учит новичка принимать залог и не терять деньги. Около четырёх минут.</p>`);$('#go').onclick=()=>{log=[];rep=0;t0=Date.now();open_(0)}}
+ put(`<h1>Смена приёмщика</h1><p class="lead">Пять решений приёмщика. Каждую вещь можно повернуть, рассмотреть и проверить, как на рабочем месте.</p><div class="own"><b>Это пример подачи, а не готовый курс</b>В вашем обучении будет ваша методология: ваши регламенты, товары, цены и ошибки ваших новичков.</div><ul class="std"><li>Металл под покрытием</li><li>Расчёт без камня</li><li>IMEI и аккаунт</li><li>Документ и ИИН</li><li>Проверка купюр</li></ul><button class="go" id="go">Начать проверку</button><p class="note">Около четырёх минут. В конце протокол: что верно, где нужен повтор и что проверить наставнику.</p>`);$('#go').onclick=()=>{log=[];rep=0;t0=Date.now();open_(0)}}
 function open_(n,g){i=n;cs=K[n];if(g)cs.o.push(cs.o.shift());used=new Set;document.body.className='';setObj(cs.mk(),cs.rot,cs.z);$('#who b').textContent=g?'Вернулись к трудному':cs.who;$('#who p').textContent=cs.say;$('#res').classList.remove('on');
  $('#tools').innerHTML=cs.tools.map(([k,t])=>`<button data-t="${k}">${t}</button>`).join('');document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>use(b.dataset.t,b));
  put(`<h2>${cs.q}</h2><p class="sub">${cs.hint||'Сначала проверьте вещь слева. Поворачивайте её пальцем.'}</p><div id="list"></div>`);if(innerWidth<861&&!cs.hint)$('.sub').textContent='Сначала проверьте вещь. Поворачивайте её пальцем.';
  cs.o.forEach(x=>{const b=document.createElement('button');b.className='o';b.textContent=x.t;b.onclick=()=>ans(x);$('#list').append(b)})}
 function ans(x){loupe(false);const skip=cs.need.filter(k=>!used.has(k)).map(k=>cs.tools.find(t=>t[0]===k)[1].toLowerCase());const old=log[i];if(old)old.fix=!!x.ok;else log[i]={k:cs.k,ok:!!x.ok,l:x.l||0,skip,t:x.t};
- put(`<p class="v ${x.ok?'y':'x'}">${x.ok?'Верно':x.l?'Убыток '+m(x.l):cs.k==='Расчёт'?'Клиент ушёл':'Отказали верно, причина другая'}</p><p class="lead" style="margin-top:12px">${cs.why}</p><div class="rule"><b>Запомнить</b>${cs.r}</div>${x.ok&&skip.length?`<p class="tag">Угадали, но не проверили: ${skip.join(', ')}. На смене так везёт не всегда.</p>`:''}<button class="go" id="nx"></button>`);
- const e=[0,1,2,3,4].find(n=>!log[n]);if(e==null&&!rep){rep=1;again=log.map((l,n)=>l.ok?-1:n).filter(n=>n>=0)}$('#nx').textContent=e!=null?'Следующий клиент':again.length?'Вернуться к трудному':'Закрыть смену';$('#nx').onclick=()=>e!=null?open_(e):again.length?open_(again.shift(),1):end()}
+ put(`<p class="v ${x.ok?'y':'x'}">${x.ok?'Верно':x.l||cs.k==='Расчёт'?'Неверно':'Отказ верный, причина другая'}</p><p class="lead" style="margin-top:12px">${cs.why}</p><div class="rule"><b>Запомнить</b>${cs.r}</div>${!x.ok&&x.l?`<p class="cost">Цена такой ошибки в учебном примере: <b>${m(x.l)}</b></p>`:''}${x.ok&&skip.length?`<p class="tag">Ответ верный, но без проверки: ${skip.join(', ')}. В протоколе это отмечено.</p>`:''}<button class="go" id="nx"></button>`);
+ const e=[0,1,2,3,4].find(n=>!log[n]);if(e==null&&!rep){rep=1;again=log.map((l,n)=>l.ok?-1:n).filter(n=>n>=0)}$('#nx').textContent=e!=null?'Следующий клиент':again.length?'Вернуться к трудному':'Открыть протокол';$('#nx').onclick=()=>e!=null?open_(e):again.length?open_(again.shift(),1):end()}
 function end(){document.body.className='fin';cs=null;const L=log.reduce((a,b)=>a+b.l,0),ok=log.filter(l=>l.ok).length,s=Math.round((Date.now()-t0)/1000);setObj(ring(0,1),[-.35,.5],.8);$('#who b').textContent='';$('#who p').textContent='';$('#tools').innerHTML='';$('#res').classList.remove('on');
  const bad=log.filter(l=>!l.ok||l.skip.length).map(l=>l.k.toLowerCase());
- put(`<h1>${L?'Смена обошлась в '+m(L):ok===5?'Смена без убытка':'Денег не потеряли'}</h1><p class="sub">С первого раза верно ${ok} из 5${log.some(l=>l.fix)?`, со второго ещё ${log.filter(l=>l.fix).length}`:''}. Время ${Math.floor(s/60)} мин ${s%60} с.</p>
- <ul class="sk">${log.map((l,n)=>`<li><span>${l.k}${l.ok&&!l.skip.length?'':`<br><button class="lk" data-r="${n}">Проверить ещё раз</button>`}</span><span class="${l.ok?'y':'x'}">${l.ok?(l.skip.length?'угадано':'верно'):l.fix?'со второго раза':l.l?'−'+m(l.l):'ошибка'}</span></li>`).join('')}</ul>
- <div class="boss"><b>Что увидит руководитель:</b> ${bad.length?'повторить завтра и ещё раз через неделю: '+bad.join(', ')+'. До этого на приём одного не ставить.':'готов работать на приёме.'}</div>
- <div class="row"><button class="go" id="re">Новая смена</button><a href="https://wa.me/77781436982">Хочу такой для своей компании</a></div><p class="note">Цены, документ и купюры здесь учебные. В вашем тренажёре будут ваши правила приёма и ваши случаи.</p>`);
+ const clean=log.every(l=>l.ok&&!l.skip.length),fin=log.every(l=>l.ok||l.fix),fx=log.filter(l=>l.fix).length,hd=clean?'Готов к смене с наставником':fin?'Нужен повтор':'Пока не готов';
+ put(`<p class="sub" style="margin:0">Протокол проверки</p><h1>${hd}</h1><p class="sub">С первого раза верно ${ok} из 5${fx?`, после повтора ещё ${fx}`:''}. Время ${Math.floor(s/60)} мин ${s%60} с.</p><table class="pr"><tr><th>Что проверяли</th><th>Первый ответ</th><th>Сверка</th></tr>${log.map((l,n)=>`<tr><td>${l.k}</td><td class="${l.ok?'y':'x'}">${l.ok?'верно':l.fix?'исправил':'неверно'}</td><td>${l.skip.length?'<span class="x">нет</span>':'да'}</td></tr>`).join('')}</table>${L?`<p class="cost">Цена ошибок в этих учебных случаях: <b>${m(L)}</b></p>`:''}<div class="boss"><b>Руководителю.</b> ${bad.length?'Повторить завтра и ещё раз через неделю: '+bad.join(', ')+'.':'Повторения не нужны, можно ставить на приём, наставник рядом.'}</div><div class="men"><b>Наставник подтверждает на смене</b><ul><li>Проверил металл реактивом, а не только пробу</li><li>Вычел камень и назвал верную сумму</li><li>Сверил IMEI в телефоне и на коробке</li><li>Сверил ИИН с датой рождения</li></ul></div><div class="own"><b>Так это выглядит. Содержание будет вашим</b>Ситуации, правильные ответы и список для наставника составим по вашим регламентам, а утвердите их вы.</div><div class="row"><button class="go" id="re">Пройти заново</button><a href="dlya-rukovoditelya.html">Как внедряем у вас</a></div><p class="note">Цены, документ и купюры здесь учебные. В вашем обучении будут ваши правила приёма и ваши случаи.</p>`);
  $('#re').onclick=()=>{log=[];rep=0;t0=Date.now();open_(0)};document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{log[+b.dataset.r]=undefined;open_(+b.dataset.r)})}
 window.__s={ax:a=>{cur.userData.ax.rotation.y=a},rot:(a,b)=>{rx=a;ry=b;vx=vy=0},pan:(a,b)=>{panX=a;panY=b}};
 size();document.fonts.load('600 40px "Golos Text"').finally(start);
