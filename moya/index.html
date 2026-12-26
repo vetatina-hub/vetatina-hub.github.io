@@ -105,6 +105,15 @@ body.ringing header{padding-top:68px}
 <main>
 <div id="bad" class="hide"><section><h2>Ссылка не подходит</h2><p>Откройте «Моя страница» по своей ссылке из WhatsApp. Если ссылка потерялась, напишите в поддержку, вам пришлют новую.</p><a id="sup1" target="_blank" rel="noopener">Написать в поддержку</a></section></div>
 <div id="app" class="hide">
+<section id="flowBox" class="hide">
+ <h2>Мои новые люди</h2>
+ <button class="fb go" type="button" id="fnGo" aria-expanded="false" aria-controls="fnBox" style="margin:0 0 14px;font-size:20px;padding:18px 10px">➕ Зарегистрировать человека</button>
+ <div class="fp hide" id="fnBox" style="margin:0 0 14px"><label for="fnN">Имя</label><input id="fnN" maxlength="40" autocomplete="off"><label for="fnP">Его телефон<span class="hint" style="display:block;font-weight:400">Можно не заполнять</span></label><input id="fnP" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="+7"><p><b>Куда поставить?</b></p><div class="f2"><button class="fb" type="button" data-fns="L">⬅ Влево</button><button class="fb" type="button" data-fns="R">Вправо ➡</button></div><label for="fnS">Под кем в Atomy<span class="hint" style="display:block;font-weight:400">ID последнего человека в этой ветке, 8 цифр</span></label><input id="fnS" autocomplete="off" placeholder="00000000"><button class="fb go" type="button" id="fnOk">Начать регистрацию</button></div>
+ <div class="fc" id="flowN"></div>
+ <div class="msg err" id="fMsg" role="alert" style="background:#fff;border-radius:12px;padding:0 12px"></div>
+ <div id="flow"></div>
+ <details class="fa"><summary>+ Человек зарегистрировался сам, добавить</summary><label for="faN">Имя</label><input id="faN" maxlength="40" autocomplete="off"><label for="faI">Его ID в Atomy</label><input id="faI" inputmode="numeric" maxlength="8" autocomplete="off"><div class="f2"><button class="fb" type="button" data-fas="L">⬅ Слева</button><button class="fb" type="button" data-fas="R">Справа ➡</button></div><button class="fb go" type="button" id="faOk">Добавить</button></details>
+</section>
 <!-- Мой день: план утром, отчёт вечером (26.12). Хранится только на телефоне партнёра -->
 <style>
 #dayBox{background:#0a7fc4;color:#fff;border:0;padding:20px 16px;overflow:hidden}
@@ -193,13 +202,6 @@ draw();
  <h2 id="tarT" style="margin:0"></h2>
  <p id="tarS" style="margin:4px 0 0;font-weight:700"></p>
  <p id="tarN" class="hint" style="margin:6px 0 0;font-size:15px"></p>
-</section>
-<section id="flowBox" class="hide">
- <h2>Мои новые люди</h2>
- <div class="fc" id="flowN"></div>
- <div class="msg err" id="fMsg" role="alert" style="background:#fff;border-radius:12px;padding:0 12px"></div>
- <div id="flow"></div>
- <details class="fa"><summary>+ Человек зарегистрировался сам, добавить</summary><label for="faN">Имя</label><input id="faN" maxlength="40" autocomplete="off"><label for="faI">Его ID в Atomy</label><input id="faI" inputmode="numeric" maxlength="8" autocomplete="off"><div class="f2"><button class="fb" type="button" data-fas="L">⬅ Слева</button><button class="fb" type="button" data-fas="R">Справа ➡</button></div><button class="fb go" type="button" id="faOk">Добавить</button></details>
 </section>
 <section id="navBox" class="hide">
  <h2>Всё ваше в одном месте</h2>
@@ -413,24 +415,32 @@ function drawFlow(){
     <label for="fs${i}">Под кем в Atomy<span class="hint" style="display:block;font-weight:400">ID последнего человека в этой ветке, 8 цифр. Или ссылка из «Мой Атоми» → «Пригласить»</span></label><input id="fs${i}" autocomplete="off" value="${esc(s.sid??g.sid??'')}" placeholder="00000000">
     <button class="fb go" data-fact="open" data-i="${i}">${g.status==='wait'?'3. Открыть регистрацию':'Сохранить'}</button>`}
   else if(g.status==='link'){const u=FP+g.token;
-   h=`<p>Ставим ${sideT(g.side)}. ${L?`Прошло дней: ${g.days}. Напомните, пожалуйста.`:'Отправьте человеку его страницу.'}</p>`
+   const own=/^\d{8}$/.test(g.sid||'');
+   h=`<p>Ставим ${sideT(g.side)}${own?`, под ${esc(g.sid)}`:''}.</p><p><b>Оформляем сейчас вместе</b></p>`
+    +(own?`<button class="fb" data-fcopy="${esc(g.sid)}">1. Скопировать ID спонсора</button>`:'')+`<a class="fb go" href="${esc(own?'https://m.atomy.kz/join/memberGate':g.sid)}" target="_blank" rel="noopener">${own?'2':'1'}. Открыть форму регистрации</a><label for="fi${i}">${own?'3':'2'}. Вернитесь сюда и впишите новый ID</label><input id="fi${i}" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="00000000"><button class="fb go" data-fact="setid" data-i="${i}">Готово, записать ID</button>`
+    +`<p style="margin-top:20px"><b>Или человек сделает сам</b></p><p>${L?`Прошло дней: ${g.days}. Напомните, пожалуйста.`:'Отправьте ему личную страницу, там всё по шагам.'}</p>`
     +w(L?`${nm}, здравствуйте! Это ${me} 🌷 Ваша страница регистрации ждёт вас, осталось немного: ${u} Помочь вам?`:`${nm}, открываю для вас личную страницу регистрации в Atomy 🌷 Там всё по шагам: ${u} В конце впишите там свой ID, и я сразу его увижу. Если что-то непонятно, пишите, помогу.`)+(ph?(L?'Напомнить в WhatsApp':'Отправить страницу в WhatsApp')+'</a>':'')
-    +`<button class="fb" data-fcopy="${esc(u)}">Скопировать ссылку</button><details><summary>Человек прислал ID вам</summary><input id="fi${i}" inputmode="numeric" maxlength="8" placeholder="00000000" aria-label="ID человека"><button class="fb" data-fact="setid" data-i="${i}">Записать ID</button></details><button class="fb" data-fedit="${i}">Изменить сторону или спонсора</button>`}
+    +`<button class="fb" data-fcopy="${esc(u)}">Скопировать ссылку на его страницу</button><button class="fb" data-fedit="${i}">Изменить сторону или спонсора</button>`}
   else if(g.status==='id')h=`<p>ID: <b>${esc(g.aid)}</b></p>`+(g.bad?`<p style="color:#8e1c3f;font-weight:700">Место можно изменить в течение 10 дней после регистрации, пока нет покупок и под человеком никого нет.</p><p>Заявку подают на сайте поддержки Atomy, её рассматривают 3–5 дней. Первый заказ пока не делаем.</p><a class="fb" href="https://helpdesk.atomydoc.kz/ru/knowledge_base/article/41/category/-2/" target="_blank" rel="noopener">Как подать заявку</a><button class="fb go" data-fact="place" data-i="${i}">Место исправлено</button>`
     :`<p>Откройте «Структуру» в Atomy и найдите этот ID. ${g.side?`Человек стоит <b>${sideT(g.side)}</b>${/^\d{8}$/.test(g.sid||'')?`, под ${esc(g.sid)}`:''}?`:'Человек стоит там, где нужно?'}</p><button class="fb go" data-fact="place" data-i="${i}">Да, всё верно</button><button class="fb" data-fact="bad" data-i="${i}">Нет, стоит не там</button>`)
     +`<details><summary>Исправить ID</summary><input id="fi${i}" inputmode="numeric" maxlength="8" placeholder="00000000" aria-label="Верный ID"><button class="fb" data-fact="setid" data-i="${i}">Сохранить ID</button></details>`;
   else if(g.status==='place')h=`<p>ID: <b>${esc(g.aid)}</b></p>`+w(`${nm}, у вас всё оформлено верно 🌷 Можно делать первый заказ. Подсказать, с чего удобно начать?`)+(ph?'Предложить помощь с заказом</a>':'')+`<button class="fb go" data-fact="order" data-i="${i}">Первый заказ сделан</button>`;
   else h=`<p>ID: <b>${esc(g.aid)}</b></p><p>Весь путь пройден 🎉</p>`;
-  return `<div class="fp"><b>${esc((nm+' '+(g.surname||'')).trim())}</b><br><span class="pl ${L&&g.status!=='id'?'late':g.status}">${L&&g.status==='link'?'🟠 Остановка на регистрации':FT[g.status]||''}</span>${ph?`<div class="ln"><a href="tel:+${ph}" style="color:inherit">+${ph}</a>${g.city?', '+esc(g.city):''}</div>`:''}${h}<button class="fb x" data-gdel="${i}">Убрать из списка</button></div>`}).join('')||'<div class="fp"><p style="margin:0">Пока никого нет. Когда человек оставит заявку в вашем каталоге, он появится здесь, и в Telegram придёт сообщение.</p></div>';
+  return `<div class="fp" data-card="${i}"><b>${esc((nm+' '+(g.surname||'')).trim())}</b><br><span class="pl ${L&&g.status!=='id'?'late':g.status}">${L&&g.status==='link'?'🟠 Остановка на регистрации':FT[g.status]||''}</span>${ph?`<div class="ln"><a href="tel:+${ph}" style="color:inherit">+${ph}</a>${g.city?', '+esc(g.city):''}</div>`:''}${h}<button class="fb x" data-gdel="${i}">Убрать из списка</button></div>`}).join('')||'<div class="fp"><p style="margin:0">Пока никого нет. Нажмите «Зарегистрировать человека» вверху. Ещё сюда попадают заявки из вашего каталога, о них придёт сообщение в Telegram.</p></div>';
  for(const x in keep)if($(x)&&keep[x])$(x).value=keep[x];
 }
-const FE={side:'Сначала выберите: влево или вправо.',sid:'Впишите ID спонсора, 8 цифр, или ссылку из Atomy целиком.',aid:'ID состоит из 8 цифр.',sponsor:'Это ID спонсора, а нужен ID нового человека.',used:'Этот ID уже есть в вашем списке.',empty:'Впишите имя.',gone:'Здесь уже всё изменилось. Обновите страницу.',often:'Слишком часто. Попробуйте через несколько минут.'};
+const FE={phone:'Проверьте телефон. Можно оставить поле пустым.',dup:'Человек с этим телефоном уже есть в вашем списке ниже.',side:'Сначала выберите: влево или вправо.',sid:'Впишите ID спонсора, 8 цифр, или ссылку из Atomy целиком.',aid:'ID состоит из 8 цифр.',sponsor:'Это ID спонсора, а нужен ID нового человека.',used:'Этот ID уже есть в вашем списке.',empty:'Впишите имя.',gone:'Здесь уже всё изменилось. Обновите страницу.',often:'Слишком часто. Попробуйте через несколько минут.'};
 function fErr(t){$('fMsg').textContent=t||'';$('fMsg').style.padding=t?'10px 12px':'0 12px';if(t)$('fMsg').scrollIntoView({behavior:'smooth',block:'center'})}
 function fStep(body,b){fErr();if(b)b.disabled=true;return fetch(API+'/ap/reg/step',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({p:P,k:K},body))}).then(r=>r.json()).then(d=>{
   if(!d.ok){fErr(FE[d.reason]||'Не получилось. Попробуйте ещё раз.');return false}
   G=d.reg||[];if(FS[body.id])FS[body.id].edit=false;document.querySelectorAll('#flow input').forEach(e=>e.value='');drawReg();return true})
  .catch(()=>{fErr('Нет связи. Проверьте интернет и нажмите ещё раз.');return false}).finally(()=>{if(b)b.disabled=false})}
-let faSide='';
+let faSide='',fnSide='';
+$('fnGo').onclick=()=>{const h=$('fnBox').classList.toggle('hide');$('fnGo').setAttribute('aria-expanded',!h);if(!h)$('fnN').focus()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fns]');if(!b)return;const el=$('fnS'),old=fHint(fnSide);fnSide=b.dataset.fns;if(!el.value||el.value===old)el.value=fHint(fnSide);document.querySelectorAll('[data-fns]').forEach(x=>x.classList.toggle('on',x===b))});
+$('fnOk').onclick=()=>{const had=new Set(G.map(g=>g.id));fStep({act:'new',name:$('fnN').value.trim(),phone:$('fnP').value.trim(),side:fnSide,sid:$('fnS').value.trim()},$('fnOk')).then(ok=>{if(!ok)return;
+ $('fnN').value=$('fnP').value=$('fnS').value='';fnSide='';document.querySelectorAll('[data-fns]').forEach(x=>x.classList.remove('on'));$('fnBox').classList.add('hide');$('fnGo').setAttribute('aria-expanded','false');
+ const n=G.find(g=>!had.has(g.id)),c=n&&document.querySelector(`[data-card="${n.id}"]`);if(c)c.scrollIntoView({behavior:'smooth',block:'start'})})};
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s),s=q('[data-fside]'),a=q('[data-fact]'),c=q('[data-fcopy]'),x=q('[data-fedit]'),f=q('[data-fas]');
  if(s){const i=+s.dataset.i,o=FS[i],el=$('fs'+i),old=fHint(o.side);o.side=s.dataset.fside;const h=fHint(o.side);if(!el.value||el.value===old)el.value=h;o.sid=el.value;drawFlow()}
  if(a){const i=+a.dataset.i,t=a.dataset.fact,b={id:i,act:t};if(t==='open'){b.side=FS[i].side;b.sid=$('fs'+i).value.trim();FS[i].sid=b.sid}if(t==='setid')b.aid=$('fi'+i).value.trim();fStep(b,a)}
