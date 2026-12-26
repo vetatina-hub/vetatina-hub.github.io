@@ -462,7 +462,23 @@ const pName=()=>PM?(PM.fname||fnm(PM.name)):'';
 /* 24.12: официальный сайт открывается в этой же вкладке, «Назад» возвращает в каталог */
 document.addEventListener('click',e=>{if(e.target.closest('[data-off]'))try{sessionStorage.setItem('at_reg','1')}catch(x){}});
 addEventListener('pageshow',()=>{let r;try{r=sessionStorage.getItem('at_reg');sessionStorage.removeItem('at_reg')}catch(e){}if(!r)return;setTimeout(()=>open(`<h3>С возвращением 💛</h3><p>Получилось зарегистрироваться в Atomy?</p><a class="btn wa" href="${waLink('Здравствуйте'+(PM?', '+pName():'')+'! Я зарегистрировалась(-ся) в Atomy по вашей ссылке. Подскажите, пожалуйста, что дальше?')}" target="_blank" rel="noopener">✅ Да, написать наставнику</a><a class="btn reg" href="${waLink('Здравствуйте'+(PM?', '+pName():'')+'! Не получилось зарегистрироваться в Atomy, помогите мне, пожалуйста.')}" target="_blank" rel="noopener">🙋 Не получилось, помогите</a><button class="btn" data-x style="background:var(--bg);color:var(--ink);border:2px solid var(--line)">Продолжить покупки</button>`),900)});
+/* 26.12 «Никто не потеряется»: заявка → партнёр сам открывает человеку личную страницу регистрации */
+function flowForm(){
+ const f=(id,lb,ex)=>`<label class="lb" for="${id}">${lb}</label><input class="inp" id="${id}" ${ex}>`,nm=esc(pName());
+ open(`<h3>Хочу зарегистрироваться</h3><p><span class="freebadge">✔ Регистрация бесплатная</span></p><p>Оставьте заявку. ${nm} напишет вам, ответит на вопросы и откроет вашу личную страницу, где всё по шагам.</p><div class="regf">
+  ${f('fwN','Имя','autocomplete="given-name" maxlength="40"')}${f('fwP','Телефон с WhatsApp','type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __"')}${f('fwC','Город','autocomplete="off" maxlength="60"')}
+  <div class="safe">🔒 Ваши данные видит только ${nm}. Они нужны, чтобы помочь вам с регистрацией и первым заказом, и хранятся не дольше года. Попросите, и их удалят раньше. Паспорт, ИИН и пароли мы не просим.</div>
+  <label class="agree"><input type="checkbox" id="fwO"> Согласие на передачу этих данных: ${esc(PM.name)}</label><div class="err" id="fwE" role="alert"></div><button class="btn reg" id="fwS">Отправить заявку</button></div>
+  <a class="btn wa" href="${waLink('Здравствуйте, '+pName()+'! Хочу спросить о регистрации в Atomy.')}" target="_blank" rel="noopener">Сначала спросить в WhatsApp</a>`);
+ $('fwO').onchange=()=>{$('fwE').textContent=''};
+ $('fwS').onclick=()=>{const n=$('fwN').value.trim(),p=$('fwP').value.trim(),g=$('fwC').value.trim(),er=x=>$('fwE').textContent=x;
+  if(!n)return er('Впишите имя');if(p.replace(/\D/g,'').length<10)return er('Проверьте номер телефона');if(!g)return er('Впишите город');if(!$('fwO').checked)return er('Отметьте галочку согласия');
+  $('fwS').disabled=true;fetch(API+'/ap/reg',{method:'POST',body:JSON.stringify({code:PID,name:n,surname:'',phone:p,city:g,email:'',tm:'',fam:'',consent:true,hp:''})}).then(r=>r.json()).then(d=>{if(!d.ok)throw 0;
+   open(`<h3>Заявка принята 🎉</h3><p><b>${esc(n)}, ${nm} скоро напишет вам в WhatsApp.</b></p><p>После знакомства вы получите ссылку на свою страницу регистрации. Самим искать ничего не нужно.</p><button class="btn reg" data-x>Продолжить покупки</button>`)
+  }).catch(()=>{$('fwS').disabled=false;er('Заявка не отправилась. Попробуйте ещё раз или напишите в WhatsApp.')})};
+}
 function openReg(){
+ if(PM&&PM.flow&&!/\/(uz|ru|kg|id)\//.test(location.pathname))return flowForm();
  const show=REG_URL&&(!PM||PM.rshow!=='no');
  open(`<h3>Регистрация в Atomy</h3><p><span class="freebadge">✔ Регистрация бесплатная</span><br>Нет стартовых пакетов, нет взносов, нет планов. С регистрацией вы покупаете по цене для участников и получаете баллы PV.</p>
  <div class="consult"><b>💬 Прежде чем зарегистрироваться, вы можете проконсультироваться</b><p class="hint" style="margin:6px 0 0">${PM?esc(pName())+' ответит':'Партнёр ответит'} на вопросы, поможет выбрать первый заказ и подскажет, как зарегистрироваться правильно.</p></div>
@@ -577,6 +593,7 @@ renderEv();
 if(location.hash==='#reg')setTimeout(()=>{if(!$('sheet').classList.contains('open'))regForm()},1800);
 /* Анкета «Хочу зарегистрироваться» (как у Coral, 15.12): данные видит только наставник на «Моей странице» (колокольчик) */
 function regForm(){
+ if(PM&&PM.flow&&!/\/(uz|ru|kg|id)\//.test(location.pathname))return flowForm();
  const nm=PM?pName():'Наставник', ph=PM&&PM.photo?`<img src="${esc(PM.photo)}" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover">`:'<i style="font-size:30px;font-style:normal">🙋</i>';
  const S={who:'',v:{}};
  const help=`<a class="rghelp" href="${waLink('Здравствуйте'+(PM?', '+pName():'')+'! Хочу зарегистрироваться в Atomy, помогите мне, пожалуйста.')}" target="_blank" rel="noopener">Сложно заполнить? <b>Помогите мне</b></a>`;
@@ -635,7 +652,7 @@ function renderRec(){
 /* личная ссылка партнёра: ?p=id (запоминается на этом телефоне) */
 {let pid=new URLSearchParams(location.search).get('p');
  try{if(pid)localStorage.setItem('at_p',pid);else pid=localStorage.getItem('at_p')}catch(e){}
- if(pid&&/^[a-z0-9_-]{1,40}$/i.test(pid))fetch('partners.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(all=>{const api=fetch('https://worker-production-f06e697d.up.railway.app/ap/p/'+pid.toLowerCase()).then(r=>r.ok?r.json():null).catch(()=>null);if(!all[pid])return api;/* партнёр из partners.json: то, что он сам добавил в «Моя страница», показываем поверх */return api.then(a=>{const m=Object.assign({},all[pid]);if(a&&a.ok)for(const k of ['about','bio','ach','vid','ev','rec','biz','fname','office']){const v=a[k];if(Array.isArray(v)?v.length:v)m[k]=v}return m})}).then(m=>{if(!m)return;
+ if(pid&&/^[a-z0-9_-]{1,40}$/i.test(pid))fetch('partners.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(all=>{const api=fetch('https://worker-production-f06e697d.up.railway.app/ap/p/'+pid.toLowerCase()).then(r=>r.ok?r.json():null).catch(()=>null);if(!all[pid])return api;/* партнёр из partners.json: то, что он сам добавил в «Моя страница», показываем поверх */return api.then(a=>{const m=Object.assign({},all[pid]);if(a&&a.ok)for(const k of ['about','bio','ach','vid','ev','rec','biz','fname','office','flow']){const v=a[k];if(Array.isArray(v)?v.length:v)m[k]=v}return m})}).then(m=>{if(!m)return;
   WA_PHONE=m.phone;if(m.reg)REG_URL=m.reg;PM=m;PID=pid.toLowerCase();EVS=arr(m.ev);renderEv();loadGoing();hit();REC=Array.isArray(m.rec)?m.rec:[];renderRec();
   const me=$('me');me.className='me';
   if(m.photo){const h=document.querySelector('header');h.classList.add('wp');const im=document.createElement('img');im.className='hph';im.src=m.photo;im.alt=m.name;h.appendChild(im)}
