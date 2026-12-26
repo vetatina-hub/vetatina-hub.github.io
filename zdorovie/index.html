@@ -321,6 +321,13 @@ body .btn.reg{background:linear-gradient(135deg,#ff6f61,#ff9466)!important;color
 .strip .sp{flex:none;width:132px;background:#fff;border:1px solid #d6e6ee;border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 2px 8px rgba(15,53,84,.06)}
 .strip .sp .im{height:110px;background:#fff center/contain no-repeat;margin:6px}
 .strip .sp b{display:block;font-size:12.5px;padding:0 8px 10px;color:var(--navy);line-height:1.25}
+.mkt{position:relative;display:flex;flex-direction:column;justify-content:flex-end;max-width:640px;margin:12px auto;width:calc(100% - 28px);aspect-ratio:16/11;border-radius:20px;overflow:hidden;text-decoration:none;color:#fff;box-shadow:0 12px 26px rgba(120,40,30,.35)}
+.mkt img{position:absolute;left:0;top:0;width:100%;height:auto;transform-origin:60% 30%;animation:mkt 7s ease-in-out infinite alternate}
+@keyframes mkt{from{transform:scale(1)}to{transform:scale(1.12)}}
+.mkt div{position:relative;padding:54px 16px 14px;background:linear-gradient(rgba(110,20,24,0),rgba(110,20,24,.9) 62%)}
+.mkt b{display:block;font-size:clamp(34px,10.5vw,52px);line-height:1;font-weight:800;letter-spacing:-.02em}
+.mkt small{display:block;font-size:15px;line-height:1.35;margin-top:4px}
+@media(prefers-reduced-motion:reduce){.mkt img{animation:none}}
 .game{display:flex;align-items:center;gap:12px;text-decoration:none;background:linear-gradient(135deg,#a8741a,#e9c46a 45%,#c9952f 60%,#a06c16);color:#fff;border-radius:14px;padding:14px;margin:6px 0 12px;box-shadow:0 6px 16px rgba(184,134,43,.3);text-shadow:0 1px 2px rgba(0,0,0,.25)}
 .game span{font-size:30px}.game b{display:block;font-size:16px}.game small{font-size:13px;opacity:.95}.game i{margin-left:auto;font-style:normal;font-size:22px;font-weight:800}
 /* «Старт за 7 дней» в «Первых шагах» */
@@ -820,7 +827,10 @@ function saveHelp(){
   $('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(link);$('#copyBtn').textContent='Скопировано ✓'}catch(e){prompt('Скопируйте ссылку:',link)}};
 }
 
-head();if(!restore()){const s=history.state,r=new URLSearchParams(location.search).get('r');
+/* 26.12: маркетинг виден только по ссылке для руководителя: ?p=rizagul&m=1 */
+function mktBanner(){const u=new URLSearchParams(location.search);if(u.get('p')!=='rizagul'||!u.has('m')||$('.mkt'))return;
+  $('#head').insertAdjacentHTML('afterend',`<a class="mkt" href="/palec/"><img src="/lider/2.jpg" alt=""><div><b>Маркетинг</b><small>Весь план одним пальцем за пару минут. Нажмите, чтобы пройти →</small></div></a>`)}
+head();mktBanner();if(!restore()){const s=history.state,r=new URLSearchParams(location.search).get('r');
   if(r==='biznes')go('how',null,'replace');else if(r==='produkt')go('goal',null,'replace');
   else if(s&&s.tab){GOAL=s.goal||'';go(s.tab,s.opt,'replace')}else go(SECS[SEC]?SECS[SEC].tabs[0]:'home',null,'replace')}
 /* из игры «Путь в клубе»: ...#reg сразу открывает анкету */
