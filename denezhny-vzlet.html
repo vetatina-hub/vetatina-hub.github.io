@@ -648,7 +648,7 @@ function left(){if(S.admin)return Infinity;if(!S.startedAt)return CONFIG.ACCESS_
 function leftTxt(){const ms=left();if(!isFinite(ms))return"без ограничений";if(ms<=0)return"доступ закончился";const h=Math.floor(ms/3600e3),m=Math.floor(ms%3600e3/60e3),d=Math.ceil(ms/864e5);return"Доступ: осталось "+(h>=24?d+" "+pl(d,"день","дня","дней"):h+" ч "+m+" мин")}
 const real=()=>L.filter(l=>!l.soon&&!l.gift);
 const isDone=l=>l.soon||l.gift||S.done[l.n];
-function unlocked(l){if(S.admin)return true;if(l.gift)return S.gift;const i=L.indexOf(l);return L.slice(0,i).every(isDone)}
+function unlocked(l){if(S.admin)return true;if(l.gift)return true;const i=L.indexOf(l);return L.slice(0,i).every(isDone)}
 function topbar(){return `<div class="topbar"><span>${S.admin?`👑 Режим Венеры <button class="btn sm ghost" style="padding:3px 8px;font-size:12px" onclick="adminReset()">сброс</button>`:"✦ "+esc(S.name||"")}</span><span>⏳ <span class="timer" id="tm">${leftTxt()}</span></span></div>`}
 
 function adminNav(l){const vis=L.filter(x=>!x.soon),i=vis.indexOf(l),p=vis[i-1],n=vis[i+1];return `<div class="row" style="margin:8px 0"><button class="btn sm ghost" ${p?`onclick="view={s:'lesson',n:${p.n}};window.scrollTo(0,0);render()"`:"disabled"}>← Пред.</button><button class="btn sm ghost" onclick="view={s:'overview'};render()">📋 Обзор</button><button class="btn sm ghost" ${n?`onclick="view={s:'lesson',n:${n.n}};window.scrollTo(0,0);render()"`:"disabled"}>След. →</button></div>`}
@@ -681,12 +681,12 @@ function render(){const app=$("#app");
  (daysTo(CONFIG.KV_DATE)>=0?`<div class="card center" style="padding:10px;margin:6px 0"><span class="small">🚀 До старта Квантового Взлёта <b style="color:var(--gold)">17 декабря</b> — ${daysTo(CONFIG.KV_DATE)} ${pl(daysTo(CONFIG.KV_DATE),"день","дня","дней")}</span></div>`:"")+
  (S.admin?`<div class="row" style="margin:6px 0"><button class="btn sm" onclick="view={s:'overview'};render()">📋 Обзор курса</button><button class="btn sm ghost" onclick="demoFill()">🧪 Заполнить примером</button></div>`:"")+
  (S.done[1]&&!S.noDebts?`<button class="btn sm ghost w" style="margin:6px 0" onclick="go(1)">＋ Вспомнила ещё долг — добавить</button>`:"")+
- L.filter(l=>l.gift).map(l=>`<div class="node ${S.gift||S.admin?"done":"lock"}" onclick="go(${l.n})"><div class="planet">🎁</div><div class="t"><b>Подарок: ${esc(l.t)}</b><span>${S.gift||S.admin?"Откройте, когда будет 15 минут тишины":"Откройте кодом подарка от Венеры"}</span></div></div><div class="trail"></div>`).join("")+
+ L.filter(l=>l.gift).map(l=>`<div class="node done" onclick="go(${l.n})"><div class="planet">🎁</div><div class="t"><b>Подарок: ${esc(l.t)}</b><span>Откройте, когда будет 15 минут тишины</span></div></div><div class="trail"></div>`).join("")+
  L.filter(l=>!l.gift).map((l,i)=>{const st=l.soon?"soon":S.done[l.n]?"done":unlocked(l)?"cur":"lock";return (i?`<div class="trail"></div>`:"")+`<div class="node ${st} ${i%2?"r":""}" onclick="go(${l.n})"><div class="planet">${l.soon?"скоро":st=="lock"?"🔒":st=="done"?"✓":l.bridge?"✦":l.n}</div><div class="t"><b>${l.bridge?"✦ ":"Урок "+l.n+". "}${esc(l.soon?"Готовится":l.t)}</b><span>${esc(l.s)}</span></div></div>`}).join("")+
  `</div>${real().every(l=>S.done[l.n])?`<button class="btn w" onclick="view={s:'final'};render()">✨ Мой итог</button>`:""}`;
  const cur=document.querySelector(".node.cur");if(cur&&!render._scrolled){render._scrolled=1;setTimeout(()=>cur.scrollIntoView({behavior:"smooth",block:"center"}),300)}
 }
-function go(n){const l=L.find(x=>x.n==n);if(l.soon)return toast("Этот урок скоро появится");if(l.gift&&!S.gift&&!S.admin){const c=prompt("Введите код подарка от Венеры");if(c&&hash(c)===CONFIG.GIFT_HASH){S.gift=true;save();burst(120,["🎁","✦"]);toast("Подарок открыт!")}else{if(c)toast("Код не подошёл");return}}if(!unlocked(l))return toast("Сначала пройдите предыдущий урок");view={s:"lesson",n};window.scrollTo(0,0);render();track("open",{lesson:n})}
+function go(n){const l=L.find(x=>x.n==n);if(l.soon)return toast("Этот урок скоро появится");if(!unlocked(l))return toast("Сначала пройдите предыдущий урок");view={s:"lesson",n};window.scrollTo(0,0);render();track("open",{lesson:n})}
 function rer(){const y=scrollY;renderLesson();window.scrollTo(0,y)}
 function renderLesson(){const l=L.find(x=>x.n==view.n),r=l.ok(),src=(window.LESSON_AUDIO||{})[l.n];
  $("#app").innerHTML=topbar()+`<button class="btn sm ghost" onclick="view={s:'map'};render()">← Карта</button>
