@@ -58,6 +58,16 @@ input:focus,textarea:focus{outline:none;border-color:var(--fresh)}
 body.ringing header{padding-top:68px}
 #regdBox{border:2px solid #e0a43a;background:#fffaf0}
 #regdBox h2{color:#8a5a00}
+/* «Никто не потеряется» (26.12) */
+#flowBox{background:linear-gradient(165deg,#4cc4f3,#0f86cf);border:0;color:#06305a;box-shadow:0 12px 28px #06305a33;scroll-margin-top:72px}
+#fMsg:empty{display:none}
+#flowBox h2{font-size:32px;line-height:1.02;font-weight:800;color:#fff;letter-spacing:-.02em;text-shadow:0 3px 0 #0a5f9e;margin-bottom:12px}
+.fc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fc div{background:#fff;border-radius:16px;padding:9px 4px;text-align:center;font-size:13px;font-weight:700}.fc b{display:block;font-size:30px;line-height:1.1;color:#8e1c3f}
+.fp{background:#fff;border-radius:20px;padding:14px;margin-top:12px;box-shadow:0 7px 16px #06305a22}.fp>b{font-size:20px;overflow-wrap:anywhere}.fp p{margin:8px 0 0}.fp .ln{font-size:15px}
+.pl{display:inline-block;margin:7px 0 2px;padding:5px 12px;border-radius:99px;font-weight:800;font-size:14px}.pl.wait{background:#ffe08a}.pl.link{background:#b9e2ff}.pl.id{background:#b8f0c9}.pl.place{background:#7be09b}.pl.order{background:#ffd3e0}.pl.late{background:#ffc9a8}
+.fb{display:block;width:100%;margin-top:10px;border:0;border-radius:15px;padding:13px 10px;font:800 16px Manrope,sans-serif;text-align:center;text-decoration:none;cursor:pointer;background:#d3edfa;color:#06305a}
+.fb.go{background:linear-gradient(#ab2850,#7d1535);color:#fff;box-shadow:0 5px 0 #570b22}.fb.w{background:#25d366;color:#06351a}.fb.on{background:#0a5f9e;color:#fff}.fb.x{background:none;color:#b42318;padding:8px}.fb:disabled{opacity:.6}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fp details{margin-top:10px}.fp summary,.fa summary{font-weight:800;cursor:pointer;padding:8px 0}.fa{background:#fff;border-radius:20px;padding:8px 14px 14px;margin-top:12px}
 .rg.y{border-color:#f0d9a8}
 .left{display:inline-block;border-radius:20px;padding:3px 10px;font-weight:800;font-size:13px;margin-top:6px;background:#fdf3e1;color:#8a5a00}
 .left.hot{background:#d92d20;color:#fff}
@@ -183,6 +193,13 @@ draw();
  <h2 id="tarT" style="margin:0"></h2>
  <p id="tarS" style="margin:4px 0 0;font-weight:700"></p>
  <p id="tarN" class="hint" style="margin:6px 0 0;font-size:15px"></p>
+</section>
+<section id="flowBox" class="hide">
+ <h2>Мои новые люди</h2>
+ <div class="fc" id="flowN"></div>
+ <div class="msg err" id="fMsg" role="alert" style="background:#fff;border-radius:12px;padding:0 12px"></div>
+ <div id="flow"></div>
+ <details class="fa"><summary>+ Человек зарегистрировался сам, добавить</summary><label for="faN">Имя</label><input id="faN" maxlength="40" autocomplete="off"><label for="faI">Его ID в Atomy</label><input id="faI" inputmode="numeric" maxlength="8" autocomplete="off"><div class="f2"><button class="fb" type="button" data-fas="L">⬅ Слева</button><button class="fb" type="button" data-fas="R">Справа ➡</button></div><button class="fb go" type="button" id="faOk">Добавить</button></details>
 </section>
 <section id="navBox" class="hide">
  <h2>Всё ваше в одном месте</h2>
@@ -350,6 +367,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rdel]');if
 let G=[];
 function plural(n){return n%10===1&&n%100!==11?'человек':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'человека':'человек'}
 function drawReg(){
+ $('flowBox').classList.toggle('hide',!(D&&D.flow));
+ if(D&&D.flow){drawFlow();$('regBox').classList.add('hide');$('regdBox').classList.add('hide');return}
  const W=G.filter(g=>g.status!=='reg'),Y=G.filter(g=>g.status==='reg'),hot=Y.filter(g=>g.left<=7).length;
  const n=W.length,bell=n||hot;$('regHow').textContent=D&&D.co==='atomy'?'под вашим номером':'по вашей реферальной ссылке';
  $('regBox').classList.toggle('hide',!n);$('regdBox').classList.toggle('hide',!Y.length);
@@ -374,6 +393,51 @@ function drawReg(){
   <div class="bt"><a class="wa" href="https://wa.me/${ph}?text=${encodeURIComponent(wt)}" target="_blank" rel="noopener">WhatsApp</a><a class="call" href="tel:+${ph}">Позвонить</a>
   <button class="done" data-gdone="${g.id}">✅ Зарегистрировал(а)</button><button class="del" data-gdel="${g.id}">🗑 Удалить</button></div></div>`}).join('');
 }
+/* ---- «Никто не потеряется»: заявка → личная страница → ID → место → первый заказ ---- */
+const FP='https://moypartner.com/atomy/reg/#',FS={},FT={wait:'🟡 Ждёт вашего сообщения',link:'🔵 Страница открыта, ждём ID',id:'🟢 Есть ID, проверьте место',place:'✅ Место проверено',order:'🛍 Первый заказ сделан'};
+const sideT=s=>s==='L'?'слева':s==='R'?'справа':'';
+function fHint(side){const g=G.filter(x=>(x.status==='place'||x.status==='order')&&x.side===side&&x.aid).sort((a,b)=>b.id-a.id)[0];return g?g.aid:''}
+function drawFlow(){
+ const me=D.fname||D.fname_auto||D.name,keep={};document.querySelectorAll('#flow input').forEach(e=>keep[e.id]=e.value);
+ const late=g=>(g.status==='wait'||g.status==='link'||g.status==='id')&&g.days>=1,k=s=>G.filter(g=>s.includes(g.status)).length;
+ const n=k(['wait','id'])+G.filter(g=>g.status==='link'&&late(g)).length;
+ $('flowN').innerHTML=[[G.length,'всего'],[k(['id','place','order']),'с ID'],[n,'ждут вас']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
+ $('bell').classList.toggle('hide',!n);document.body.classList.toggle('ringing',!!n);$('bellN').textContent=`Новые люди: ${n}`;document.title=(n?`(${n}) 🔔 `:'')+'Моя страница';$('bell').onclick=()=>$('flowBox').scrollIntoView({behavior:'smooth',block:'start'});
+ const ord={id:0,wait:1,link:2,place:3,order:4},sum=g=>ord[g.status]-(g.status==='link'&&late(g)?2.5:0);
+ $('flow').innerHTML=[...G].sort((a,b)=>sum(a)-sum(b)||b.id-a.id).map(g=>{
+  const ph=String(g.phone||'').replace(/\D/g,''),nm=g.name||'',w=t=>ph?`<a class="fb w" href="https://wa.me/${ph}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">`:'',i=g.id,L=late(g),s=FS[i]||(FS[i]={side:g.side||''});
+  let h='';
+  if(g.status==='wait'||s.edit){
+   h=(g.status==='wait'&&ph?w(`Здравствуйте, ${nm}! Это ${me}. Вижу вашу заявку на регистрацию в Atomy, спасибо 🌷 Когда вам удобно поговорить пару минут? Расскажу, как всё устроено, и открою вам личную страницу регистрации.`)+'1. Познакомиться в WhatsApp</a>':'')
+    +`<p><b>${g.status==='wait'?'2. ':''}Куда поставить?</b></p><div class="f2"><button class="fb ${s.side==='L'?'on':''}" data-fside="L" data-i="${i}">⬅ Влево</button><button class="fb ${s.side==='R'?'on':''}" data-fside="R" data-i="${i}">Вправо ➡</button></div>
+    <label for="fs${i}">Под кем в Atomy<span class="hint" style="display:block;font-weight:400">ID последнего человека в этой ветке, 8 цифр. Или ссылка из «Мой Атоми» → «Пригласить»</span></label><input id="fs${i}" autocomplete="off" value="${esc(s.sid??g.sid??'')}" placeholder="00000000">
+    <button class="fb go" data-fact="open" data-i="${i}">${g.status==='wait'?'3. Открыть регистрацию':'Сохранить'}</button>`}
+  else if(g.status==='link'){const u=FP+g.token;
+   h=`<p>Ставим ${sideT(g.side)}. ${L?`Прошло дней: ${g.days}. Напомните, пожалуйста.`:'Отправьте человеку его страницу.'}</p>`
+    +w(L?`${nm}, здравствуйте! Это ${me} 🌷 Ваша страница регистрации ждёт вас, осталось немного: ${u} Помочь вам?`:`${nm}, открываю для вас личную страницу регистрации в Atomy 🌷 Там всё по шагам: ${u} В конце впишите там свой ID, и я сразу его увижу. Если что-то непонятно, пишите, помогу.`)+(ph?(L?'Напомнить в WhatsApp':'Отправить страницу в WhatsApp')+'</a>':'')
+    +`<button class="fb" data-fcopy="${esc(u)}">Скопировать ссылку</button><details><summary>Человек прислал ID вам</summary><input id="fi${i}" inputmode="numeric" maxlength="8" placeholder="00000000" aria-label="ID человека"><button class="fb" data-fact="setid" data-i="${i}">Записать ID</button></details><button class="fb" data-fedit="${i}">Изменить сторону или спонсора</button>`}
+  else if(g.status==='id')h=`<p>ID: <b>${esc(g.aid)}</b></p>`+(g.bad?`<p style="color:#8e1c3f;font-weight:700">Место можно изменить в течение 10 дней после регистрации, пока нет покупок и под человеком никого нет.</p><p>Заявку подают на сайте поддержки Atomy, её рассматривают 3–5 дней. Первый заказ пока не делаем.</p><a class="fb" href="https://helpdesk.atomydoc.kz/ru/knowledge_base/article/41/category/-2/" target="_blank" rel="noopener">Как подать заявку</a><button class="fb go" data-fact="place" data-i="${i}">Место исправлено</button>`
+    :`<p>Откройте «Структуру» в Atomy и найдите этот ID. ${g.side?`Человек стоит <b>${sideT(g.side)}</b>${/^\d{8}$/.test(g.sid||'')?`, под ${esc(g.sid)}`:''}?`:'Человек стоит там, где нужно?'}</p><button class="fb go" data-fact="place" data-i="${i}">Да, всё верно</button><button class="fb" data-fact="bad" data-i="${i}">Нет, стоит не там</button>`)
+    +`<details><summary>Исправить ID</summary><input id="fi${i}" inputmode="numeric" maxlength="8" placeholder="00000000" aria-label="Верный ID"><button class="fb" data-fact="setid" data-i="${i}">Сохранить ID</button></details>`;
+  else if(g.status==='place')h=`<p>ID: <b>${esc(g.aid)}</b></p>`+w(`${nm}, у вас всё оформлено верно 🌷 Можно делать первый заказ. Подсказать, с чего удобно начать?`)+(ph?'Предложить помощь с заказом</a>':'')+`<button class="fb go" data-fact="order" data-i="${i}">Первый заказ сделан</button>`;
+  else h=`<p>ID: <b>${esc(g.aid)}</b></p><p>Весь путь пройден 🎉</p>`;
+  return `<div class="fp"><b>${esc((nm+' '+(g.surname||'')).trim())}</b><br><span class="pl ${L&&g.status!=='id'?'late':g.status}">${L&&g.status==='link'?'🟠 Остановка на регистрации':FT[g.status]||''}</span>${ph?`<div class="ln"><a href="tel:+${ph}" style="color:inherit">+${ph}</a>${g.city?', '+esc(g.city):''}</div>`:''}${h}<button class="fb x" data-gdel="${i}">Убрать из списка</button></div>`}).join('')||'<div class="fp"><p style="margin:0">Пока никого нет. Когда человек оставит заявку в вашем каталоге, он появится здесь, и в Telegram придёт сообщение.</p></div>';
+ for(const x in keep)if($(x)&&keep[x])$(x).value=keep[x];
+}
+const FE={side:'Сначала выберите: влево или вправо.',sid:'Впишите ID спонсора, 8 цифр, или ссылку из Atomy целиком.',aid:'ID состоит из 8 цифр.',sponsor:'Это ID спонсора, а нужен ID нового человека.',used:'Этот ID уже есть в вашем списке.',empty:'Впишите имя.',gone:'Здесь уже всё изменилось. Обновите страницу.',often:'Слишком часто. Попробуйте через несколько минут.'};
+function fErr(t){$('fMsg').textContent=t||'';$('fMsg').style.padding=t?'10px 12px':'0 12px';if(t)$('fMsg').scrollIntoView({behavior:'smooth',block:'center'})}
+function fStep(body,b){fErr();if(b)b.disabled=true;return fetch(API+'/ap/reg/step',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({p:P,k:K},body))}).then(r=>r.json()).then(d=>{
+  if(!d.ok){fErr(FE[d.reason]||'Не получилось. Попробуйте ещё раз.');return false}
+  G=d.reg||[];if(FS[body.id])FS[body.id].edit=false;document.querySelectorAll('#flow input').forEach(e=>e.value='');drawReg();return true})
+ .catch(()=>{fErr('Нет связи. Проверьте интернет и нажмите ещё раз.');return false}).finally(()=>{if(b)b.disabled=false})}
+let faSide='';
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s),s=q('[data-fside]'),a=q('[data-fact]'),c=q('[data-fcopy]'),x=q('[data-fedit]'),f=q('[data-fas]');
+ if(s){const i=+s.dataset.i,o=FS[i],el=$('fs'+i),old=fHint(o.side);o.side=s.dataset.fside;const h=fHint(o.side);if(!el.value||el.value===old)el.value=h;o.sid=el.value;drawFlow()}
+ if(a){const i=+a.dataset.i,t=a.dataset.fact,b={id:i,act:t};if(t==='open'){b.side=FS[i].side;b.sid=$('fs'+i).value.trim();FS[i].sid=b.sid}if(t==='setid')b.aid=$('fi'+i).value.trim();fStep(b,a)}
+ if(x){FS[+x.dataset.fedit].edit=true;drawFlow()}
+ if(c)(navigator.clipboard?navigator.clipboard.writeText(c.dataset.fcopy):Promise.reject()).then(()=>{c.textContent='Скопировано ✓'}).catch(()=>prompt('Скопируйте ссылку:',c.dataset.fcopy));
+ if(f){faSide=f.dataset.fas;document.querySelectorAll('[data-fas]').forEach(b=>b.classList.toggle('on',b===f))}});
+$('faOk').onclick=()=>fStep({act:'add',name:$('faN').value.trim(),aid:$('faI').value.trim(),side:faSide},$('faOk')).then(ok=>{if(ok){$('faN').value=$('faI').value='';faSide='';document.querySelectorAll('[data-fas]').forEach(b=>b.classList.remove('on'))}});
 function regDone(id,act){
  $('gMsg').textContent='';
  return fetch(API+'/ap/reg/done',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p:P,k:K,id,act})})
@@ -432,7 +496,7 @@ $('nCopy').onclick=()=>{const b=$('nCopy'),u=D.page,done=t=>{b.textContent=t;set
 function load(d){
  D=d;MAX=d.max||MAX;document.body.className=d.co;drawNav(d);
  {const t=d.tar;$('tarBox').classList.toggle('hide',!t);if(t){$('tarT').textContent=t.t;$('tarS').textContent=t.s;$('tarN').textContent=t.n}}
- G=d.reg||[];drawReg();
+ G=d.reg||[];drawReg();if(d.flow&&location.hash==='#regBox')setTimeout(()=>$('flowBox').scrollIntoView(),300);
  {const h=d.hits;$('hitBox').classList.toggle('hide',!h);if(h){$('h1').textContent=h.today;$('h7').textContent=h.d7;$('h30').textContent=h.d30;
   const mx=Math.max(1,...h.days.map(x=>x[1]));$('hDays').innerHTML=h.days.map(([t,n])=>`<div>${+n}<i style="height:${4+Math.round(n/mx*60)}px"></i>${esc(t)}</div>`).join('')}}
  R=d.rev||[];$('revBox').classList.toggle('hide',d.co!=='coral');drawRev();
