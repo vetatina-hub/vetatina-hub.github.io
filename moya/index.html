@@ -194,7 +194,7 @@ $('postBox').addEventListener('click',async e=>{const q=s=>e.target.closest(s),d
    catch(er){if(er&&er.name==='AbortError'){g.textContent='📤 Выложить';return}g.classList.add('rd');g.textContent='Нажмите ещё раз 👆';say(x.t?'Файл готов, текст скопирован. Нажмите ещё раз и выберите, куда выложить.':'Файл готов. Нажмите ещё раз и выберите, куда выложить.')}
   }else{save(f,n);g.textContent='Скачано ✓';say(x.t?'Файл скачан, текст скопирован. Откройте Instagram или WhatsApp и выложите.'+mz:'Файл скачан. Откройте Instagram или WhatsApp и выложите.')}}
 });
-window.postsLoad=d=>{D=d;if(d.co!=='atomy'){$('postBox').classList.add('hide');return}if(P)return draw();fetch('/posty/list.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{P=j;draw()}).catch(()=>{})};
+window.postsLoad=d=>{D=d;if(d.co!=='atomy'){$('postBox').classList.add('hide');return}if(P)return draw();fetch('/posty/list.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{P=j;draw();if(location.hash==='#posty')setTimeout(()=>$('postBox').scrollIntoView({behavior:'smooth'}),300)}).catch(()=>{})};
 }
 </script>
 <!-- Мой день: план утром, отчёт вечером (26.12). Хранится только на телефоне партнёра -->
