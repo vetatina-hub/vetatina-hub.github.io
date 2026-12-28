@@ -164,7 +164,7 @@ $('f').onsubmit=async e=>{
  if(!$('agree').checked)return bad('Отметьте согласие');
  bad('');$('go').disabled=true;$('go').textContent='Отправляю…';
  try{
-  const r=await fetch(API+'/ap/anketa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({co:'atomy',team:'venera',sp:'venera',code:v('code'),name:v('fname')+' '+v('lname'),fname:v('fname'),phone:v('phone'),city:v('city'),about:'Партнёр Atomy',bio:v('bio'),reg:v('reg'),rshow:'yes',photo:S.photo})});
+  const r=await fetch(API+'/ap/anketa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({co:'atomy',team:'venera',sp:'venera',via:((new URLSearchParams(location.search).get('p')||'').match(/^[a-z0-9-]{3,30}$/i)||[''])[0].replace(/^venera$/i,''),code:v('code'),name:v('fname')+' '+v('lname'),fname:v('fname'),phone:v('phone'),city:v('city'),about:'Партнёр Atomy',bio:v('bio'),reg:v('reg'),rshow:'yes',photo:S.photo})});
   const d=await r.json();
   if(!d.ok){const w={code_taken:'Этот адрес уже занят, впишите другой',code_bad:'Адрес страницы: только латинские буквы и цифры',phone:'Проверьте номер WhatsApp, напишите его с кодом страны',photo:'Добавьте фото ещё раз',photo_big:'Фото слишком большое, выберите другое',often:'Слишком много попыток, попробуйте через час'};throw new Error(w[d.reason]||'')}
   $('wa').href=wa(letter());if(d.tg){$('tg').href=d.tg;$('tgbox').hidden=false}
