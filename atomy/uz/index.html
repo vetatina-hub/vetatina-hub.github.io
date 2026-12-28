@@ -53,6 +53,7 @@ h2{font-size:20px;margin:26px 0 12px}
 .me b{display:block;font-size:18px;line-height:1.2}.me small{color:var(--mut);font-size:13px}
 .me a{display:inline-block;margin-top:6px;background:#25d366;color:#06351a;font-weight:800;text-decoration:none;border-radius:12px;padding:8px 12px;font-size:14px}
 .me+.search{margin-top:0}
+.tgb,.me a.tgb{background:#0b7dba;color:#fff}.me a.tgb{margin-left:0}.me a:has(+a.tgb){margin-right:6px}
 .me a.of{margin-left:6px;background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:6px 12px}
 .me .ob{margin:6px 0 0 6px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;border-radius:12px;padding:6px 12px;font-size:14px;min-height:36px}
 .me .ab{display:block;font-size:14px;color:var(--mut);line-height:1.35;margin-top:2px}
@@ -650,7 +651,7 @@ function renderRec(){
 /* личная ссылка партнёра: ?p=id (запоминается на этом телефоне) */
 {let pid=new URLSearchParams(location.search).get('p');
  try{if(pid)localStorage.setItem('at_p',pid);else pid=localStorage.getItem('at_p')}catch(e){}
- if(pid&&/^[a-z0-9_-]{1,40}$/i.test(pid))fetch('../partners.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(all=>{const api=fetch('https://worker-production-f06e697d.up.railway.app/ap/p/'+pid.toLowerCase()).then(r=>r.ok?r.json():null).catch(()=>null);if(!all[pid])return api;/* партнёр из partners.json: то, что он сам добавил в «Моя страница», показываем поверх */return api.then(a=>{const m=Object.assign({},all[pid]);if(a&&a.ok)for(const k of ['about','bio','ach','vid','ev','rec','biz','fname','office','flow']){const v=a[k];if(Array.isArray(v)?v.length:v)m[k]=v}return m})}).then(m=>{if(!m)return;
+ if(pid&&/^[a-z0-9_-]{1,40}$/i.test(pid))fetch('../partners.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(all=>{const api=fetch('https://worker-production-f06e697d.up.railway.app/ap/p/'+pid.toLowerCase()).then(r=>r.ok?r.json():null).catch(()=>null);if(!all[pid])return api;/* партнёр из partners.json: то, что он сам добавил в «Моя страница», показываем поверх */return api.then(a=>{const m=Object.assign({},all[pid]);if(a&&a.ok)for(const k of ['about','bio','ach','vid','ev','rec','biz','fname','office','flow','tg']){const v=a[k];if(Array.isArray(v)?v.length:v)m[k]=v}return m})}).then(m=>{if(!m)return;
   if(m.photo&&!/^(https?:|data:|\/)/.test(m.photo))m.photo='../'+m.photo;
   WA_PHONE=m.phone;if(m.reg)REG_URL=m.reg;PM=m;PID=pid.toLowerCase();EVS=arr(m.ev);renderEv();loadGoing();hit();REC=Array.isArray(m.rec)?m.rec:[];renderRec();
   const me=$('me');me.className='me';
@@ -660,8 +661,16 @@ function renderRec(){
   if(location.hash==='#obo')aboutMe();
   if(location.hash==='#reg')regForm();
   document.querySelector('.biz').href='biznes.html?p='+encodeURIComponent(pid);$('swb').href='biznes.html?p='+encodeURIComponent(pid);$('gmc').href='platforma.html?p='+encodeURIComponent(pid);$('gms').href='ekonomiya.html?p='+encodeURIComponent(pid);if(m.biz)document.body.classList.add('ybiz');document.getElementById('help').href='../pomosh.html?p='+encodeURIComponent(pid);
-  $('foot').textContent='Названия, цены и баллы PV с официального сайта atomy.uz. Цены в сумах, Узбекистан. С вами: '+m.name+', WhatsApp +'+m.phone;
+  $('foot').textContent='Названия, цены и баллы PV с официального сайта atomy.uz. Цены в сумах, Узбекистан. С вами: '+m.name+', WhatsApp +'+m.phone+(m.tg?', Telegram @'+m.tg:'');
  }).catch(()=>{});}
+/* 28.12 Узбекистан: рядом с каждой кнопкой WhatsApp партнёра — такая же кнопка Telegram, если он вписал своё имя */
+{let viaTg=false;const tn=()=>PM&&/^[a-z]\w{3,31}$/i.test(PM.tg||'')?PM.tg:'',tl=u=>{const q=new URL(u).searchParams.get('text')||'';return 'https://t.me/'+tn()+(q?'?text='+encodeURIComponent(q):'')};
+ const add=()=>{if(!tn())return;document.querySelectorAll('a[href^="https://wa.me/'+WA_PHONE+'"]:not([data-tg])').forEach(a=>{a.dataset.tg=1;if(a.closest('[hidden]'))return;
+   const b=a.cloneNode(true),x=a.textContent.trim();b.removeAttribute('id');b.classList.add('tgb');b.target='_blank';b.rel='noopener';b.href=tl(a.href);b.addEventListener('click',()=>{b.href=tl(a.href)});b.textContent=/WhatsApp/.test(x)?x.replace('WhatsApp','Telegram'):x+' · Telegram';a.after(b)});
+  const c=$('cSend');if(c&&!c.dataset.tg){c.dataset.tg=1;const b=document.createElement('button');b.className='btn tgb';b.type='button';b.textContent='Отправить заявку в Telegram';b.onclick=()=>{viaTg=true;try{c.click()}finally{viaTg=false}};c.after(b);const h=b.nextElementSibling;if(h&&/WhatsApp/.test(h.textContent))h.textContent='Заявка откроется в WhatsApp или Telegram, останется нажать «Отправить».'}};
+ const g0=goWa;goWa=function(u,s){if(!viaTg||!u)return g0(u,s);const t=tl(u),a=document.createElement('a');a.href=t;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();
+  open(`<h3>✅ ${s} готова</h3><p>Открылся Telegram с готовым сообщением. Нажмите в нём «Отправить».</p><p class="hint">Не открылся? Нажмите сюда:</p><a class="btn tgb" href="${esc(t)}" target="_blank" rel="noopener">Открыть Telegram</a>`)};
+ new MutationObserver(add).observe(document.body,{childList:true,subtree:true})}
 }
 </script>
 </body>
