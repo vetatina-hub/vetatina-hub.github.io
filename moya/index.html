@@ -155,13 +155,12 @@ let P,D,cur,F={};
 const iso=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const ru=s=>new Date(s+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
 const copy=t=>navigator.clipboard?navigator.clipboard.writeText(t).then(()=>true,()=>false):Promise.resolve(false);
-/* 28.12: цепочка из 100 номеров. У каждого своё место старта (d.pn от бота), каждый день или неделю шаг на 5 номеров дальше.
+/* 28.12: цепочка из 100 номеров. У каждого своё место старта (d.pn от бота), каждый понедельник шаг на 5 номеров дальше.
    Цены на картинках в тенге: Узбекистану и России такие не показываем, у них своя короткая цепочка. */
 const add=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const nm=()=>(D.fname||D.fname_auto||'').trim();
 const txt=x=>x.t.replace('Я {n}, ',()=>nm()?'Я '+nm()+', ':'Я ');
 function steps(){const L=[],t=iso();let n=0;
- for(let d=P.from;d<=P.till;d=add(d,1),n++)if(d<=t&&t<=P.till)L.push({k:d,n,l:d===t?'Сегодня':ru(d)});
  for(let d=P.back;d<=t;d=add(d,7),n++)L.push({k:d,n,l:add(d,7)>t?'Эта неделя':'С '+ru(d)});
  return L.slice(-3)}
 const chain=()=>P.items.map((x,i)=>({...x,no:i+1})).filter(x=>!x.kz||!(D.uz||D.ru));
@@ -175,7 +174,7 @@ function draw(){
  $('poD').innerHTML=L.length>1?L.slice().reverse().map(x=>`<button type="button" data-pd="${x.k}" aria-pressed="${x===cur}">${x.l}</button>`).join(''):'';
  $('poR').innerHTML=I.map((x,i)=>`<div class="pc" style="animation-delay:${Math.min(i,4)*90}ms"><div class="md"><img src="${Q+x.i}" alt="" ${i>2?'loading="lazy"':''}><span>№ ${x.no} · ${esc(x.k)}</span>${/mp4$/.test(x.f)?`<button type="button" data-pv="${esc(x.f)}" aria-label="Смотреть ролик">▶</button>`:''}</div><p class="tx">${esc(x.t||'Для сторис и статуса WhatsApp. Текст не нужен.')}</p><button type="button" class="go" data-pg="${i}">📤 Выложить</button><div class="sm">${x.t?`<button type="button" data-pt="${i}">Скопировать текст</button>`:''}<a href="${Q+x.f}" download="atomy-${x.no}.${x.f.split('.')[1]}">Скачать</a></div></div>`).join('');
  $('poR').scrollLeft=0;
- $('poN').textContent=iso()<=P.till?'Сейчас каждый день по '+ru(P.till)+' включительно, открыто всем. Продолжим '+ru(P.back)+'.':'';
+ $('poN').textContent='Каждый понедельник 5 новых. Следующие откроются '+ru(add(L[L.length-1].k,7))+'.';
 }
 $('postBox').addEventListener('click',async e=>{const q=s=>e.target.closest(s),d=q('[data-pd]'),v=q('[data-pv]'),t=q('[data-pt]'),g=q('[data-pg]');
  if(d){cur=steps().find(x=>x.k===d.dataset.pd);draw()}
