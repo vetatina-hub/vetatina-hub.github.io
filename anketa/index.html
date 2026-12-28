@@ -131,6 +131,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fresh)}
  <label for="sp">Кто рассказал вам об этом каталоге<small>Имя и фамилия партнёра, от которого вы узнали о личном каталоге. Здесь не нужно писать, как вы пришли в компанию.</small></label>
  <input id="sp" placeholder="Например: Юлия Ким">
  <div class="hint" id="spOk" style="color:#16794a;font-weight:700"></div>
+ <div id="viaBox" class="hide"><label for="via">Кто прислал вам эту ссылку?<small id="viaH"></small></label><input id="via" maxlength="80" autocomplete="off" placeholder="Имя и фамилия"></div>
 </section>
 <section class="c-coral">
  <label class="chk"><input type="checkbox" id="dist"> Я в статусе Дистрибьютор Coral Club</label>
@@ -285,7 +286,7 @@ $('f').addEventListener('submit',e=>{
  if(!codeOk){$('err').textContent='Выберите свободный адрес страницы';stop('code');return}
  $('err').textContent='';$('go').disabled=true;$('go').textContent='Отправляю…';
  const body={co,photo};['code','name','fname','phone','about','bio','reg','city','ev','sp','ach','vid','rshow'].forEach(k=>body[k]=v(k).trim());
- if(badReg)body.reg='';
+ if(badReg)body.reg='';if(co==='atomy'&&v('via').trim())body.via=v('via').trim();
  if(!body.about)body.about=co==='atomy'?'Независимый партнёр Atomy':'Независимый Дистрибьютор Coral Club';
  if(!body.bio)body.bio='Здравствуйте! Напишите мне в WhatsApp: отвечу на вопросы и помогу выбрать.';
  if(co==='atomy'){body.lvl=v('lvl');body.office=v('office').trim()}else{body.email=v('email');body.soc=v('soc')}
@@ -324,7 +325,9 @@ $('paid').addEventListener('click',()=>{
  if(q&&/^[a-z0-9_-]{1,40}$/i.test(q)){i.value=q;i.style.display='none';document.querySelector('label[for="sp"]').style.display='none'}
  if(q&&/^[a-z0-9_-]{1,40}$/i.test(q))fetch('https://worker-production-f06e697d.up.railway.app/ap/p/'+q.toLowerCase()).then(r=>r.ok?r.json():null).then(d=>{
   if(!d||!d.ok||!d.name)return;i.value=q;i.readOnly=true;i.style.background='#f1f5f9';
-  ok.textContent='✓ Вас пригласил(а): '+d.name}).catch(()=>{});}
+  ok.textContent='✓ Вас пригласил(а): '+d.name;
+  /* 28.12: общую ссылку лидера пересылают дальше, поэтому спрашиваем, от кого она пришла */
+  if(/^(atomy2019|marina)$/i.test(q)){document.getElementById('viaH').textContent='Если сам(а) '+d.name+', оставьте пустым. Если другой партнёр, напишите его имя и фамилию';document.getElementById('viaBox').classList.remove('hide');ok.textContent='✓ Команда: '+d.name}}).catch(()=>{});}
 
 // 19.12: показываем, как запишется номер (как в боте), чтобы не потерять код страны
 (function(){const i=document.getElementById('phone'),o=document.getElementById('phonev');if(!i||!o)return;
