@@ -442,6 +442,11 @@ return `${prog(4)}
 <div class="orbit" style="width:120px;height:120px"><div class="ring"><i></i></div><div class="photo" style="background-image:url('${CONFIG.PHOTO}')"></div></div>
 <p class="big-note">Вы нашли свои идеи.<br>Вот что дальше.</p>
 <div class="card">
+<p>Новые деньги придут. А останутся ли? Вспомните прошлый месяц: про какую часть денег вы точно знаете, куда они ушли?</p>
+<input type="range" min="0" max="100" value="60" aria-label="Какая часть денег ушла на то, что вы помните" style="width:100%;height:44px;padding:0;accent-color:#e8c56a" oninput="kuda(this.value)">
+<p id="kudat" class="center" style="color:var(--gold2);font-size:20px;margin:4px 0 12px">Из каждых 100 000 ₸ мимо глаз ушли 40 000 ₸</p>
+<p>Вины здесь нет, их просто никто не записал. Если добавить новый доход, он может уйти туда же. Поэтому рядом с планом дохода нужен порядок в деньгах, и он есть в курсе «Денежный Взлёт».</p>
+</div><div class="card">
 <p>Сначала сделайте первый шаг по своему плану. А если захотите идти глубже, эта тема продолжается в уроке 13 курса <b style="color:var(--gold2)">«Денежный Взлёт»</b>. В полном уроке — 20 идей, где найти первых клиентов и готовый текст первого сообщения.</p>
 <p>А в курсе таких уроков 23. От долгов и расходов — к доходу и движению.</p>
 </div>
@@ -519,6 +524,7 @@ after[3]=function(){ loadPlan(S.cur); const h=$("#hold"); if(!h) return; const c
   const done=()=>{ S.promised=1; save(); buzz([40,60,40]); confetti(); sparks(h,24); toast("Слово дано! Завтра — первый шаг ✨"); setTimeout(render,1400); };
   h.addEventListener("pointerdown",start); ["pointerup","pointerleave","pointercancel"].forEach(ev=>h.addEventListener(ev,stop)); };
 after[4]=function(){ setTimeout(()=>{ const b=$("#partbar"); if(b) b.style.width="3%"; },300); };
+function kuda(v){ const x=Math.round((100-v))*1000; $("#kudat").textContent=x?"Из каждых 100 000 ₸ мимо глаз ушли "+x.toLocaleString("ru-RU")+" ₸":"Вы видите все свои деньги, это сильная опора"; }
 function lessonTap(el,n){ if(n===13){ sparks(el,10); toast("Эту тему вы уже начали"); return; }
   el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); buzz(30); toast("🔒 Откроется в полном курсе «Денежный Взлёт»"); }
 
