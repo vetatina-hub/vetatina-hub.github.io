@@ -207,6 +207,9 @@ draw();
  <h2>Всё ваше в одном месте</h2>
  <div class="nc"><div class="nv"><i>🛍</i><span><b>Каталог для клиентов</b><small>Эту ссылку отправляйте всем</small></span></div>
   <div class="two"><a id="nOpen" target="_blank" rel="noopener">Открыть</a><button id="nCopy" type="button">Скопировать ссылку</button></div></div>
+ <div class="nc hide" id="invBox"><div class="nv"><i>➕</i><span><b>Анкета для новых партнёров</b><small>Кто заполнит по этой ссылке, запишется за вами</small></span></div>
+  <div class="two"><a id="iWa" target="_blank" rel="noopener">Отправить в WhatsApp</a><button id="iCopy" type="button">Скопировать ссылку</button></div>
+  <div id="iList" style="margin-top:10px"></div></div>
  <div id="nList"></div>
  <p class="hint" style="margin:12px 0 0">Ниже видно, сколько людей заходило, и всё, что вы можете изменить. Саму «Мою страницу» никому не пересылайте.</p>
 </section>
@@ -501,10 +504,16 @@ function drawNav(d){
   +row('../instrukciya/atomy/?p='+e(P),'📘','Инструктаж','Что делает каждая кнопка')
   +row('../atomy/pomosh.html?p='+e(P),'🛟','Помощь и поддержка','Ответы на вопросы и кнопка «Написать в поддержку»');
 }
+/* 28.12: личная ссылка на анкету и кто по ней пришёл */
+function drawInv(d){const v=d.inv;$('invBox').classList.toggle('hide',!v||!v.link);if(!v||!v.link)return;
+ $('iWa').href='https://wa.me/?text='+encodeURIComponent('Здравствуйте! 🌷 Вот анкета, чтобы получить свою личную страницу с каталогом Atomy. Заполняется с телефона, около 5 минут:\n'+v.link);
+ const n=v.list||[],on=n.filter(x=>x.on).length;
+ $('iList').innerHTML=n.length?`<b>От вас пришли: ${n.length}, страниц работает: ${on}</b>`+n.slice(0,30).map(x=>`<div style="padding:8px 0;border-top:1px solid var(--line)">${x.on?'✅':'🕓'} ${esc(x.n)}<small style="color:var(--mut)"> · ${x.on?'страница работает':'пока не подключена'}</small></div>`).join(''):'<small class="hint">Здесь появятся люди, которые придут от вас.</small>';
+ $('iCopy').onclick=()=>{const b=$('iCopy'),done=t=>{b.textContent=t;setTimeout(()=>b.textContent='Скопировать ссылку',1800)};(navigator.clipboard?navigator.clipboard.writeText(v.link):Promise.reject()).then(()=>done('Скопировано ✓')).catch(()=>prompt('Скопируйте ссылку:',v.link))}}
 $('nCopy').onclick=()=>{const b=$('nCopy'),u=D.page,done=t=>{b.textContent=t;setTimeout(()=>b.textContent='Скопировать ссылку',1800)};
  (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>done('Скопировано ✓')).catch(()=>prompt('Скопируйте ссылку:',u))};
 function load(d){
- D=d;MAX=d.max||MAX;document.body.className=d.co;drawNav(d);
+ D=d;MAX=d.max||MAX;document.body.className=d.co;drawNav(d);drawInv(d);
  {const t=d.tar;$('tarBox').classList.toggle('hide',!t);if(t){$('tarT').textContent=t.t;$('tarS').textContent=t.s;$('tarN').textContent=t.n}}
  G=d.reg||[];drawReg();if(d.flow&&location.hash==='#regBox')setTimeout(()=>$('flowBox').scrollIntoView(),300);
  {const h=d.hits;$('hitBox').classList.toggle('hide',!h);if(h){$('h1').textContent=h.today;$('h7').textContent=h.d7;$('h30').textContent=h.d30;
