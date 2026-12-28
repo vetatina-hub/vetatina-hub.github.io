@@ -163,8 +163,9 @@ const txt=x=>x.t.replace('Я {n}, ',()=>nm()?'Я '+nm()+', ':'Я ');
 function steps(){const L=[],t=iso();let n=0;
  for(let d=P.back;d<=t;d=add(d,7),n++)L.push({k:d,n,l:add(d,7)>t?'Эта неделя':'С '+ru(d)});
  return L.slice(-3)}
-const chain=()=>P.items.map((x,i)=>({...x,no:i+1})).filter(x=>!x.kz||!(D.uz||D.ru));
-const items=s=>{const A=chain(),B=Math.floor(A.length/5),b=(((D.pn|0)+s.n)%B)*5;return A.slice(b,b+5).map(x=>({...x,t:txt(x),f:x.i+(x.k==='Ролик'?'.mp4':'.jpg'),i:x.i+'.jpg'}))};
+/* nx: с P.nxd на этом номере стоит новый материал (28.12: вместо повторов одной и той же фотографии) */
+const chain=k=>P.items.map((x,i)=>({...(x.nx&&k>=P.nxd?x.nx:x),no:i+1})).filter(x=>(!x.nf||k>=P.nxd)&&(!x.kz||!(D.uz||D.ru)));
+const items=s=>{const A=chain(s.k),B=Math.floor(A.length/5),b=(((D.pn|0)+s.n+((D.uz||D.ru)&&P.nxd&&s.k>=P.nxd?4:0))%B)*5;return A.slice(b,b+5).map(x=>({...x,t:txt(x),f:x.i+(x.k==='Ролик'?'.mp4':'.jpg'),i:x.i+'.jpg'}))};
 function save(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
 function draw(){
  const L=steps();$('postBox').classList.remove('hide');$('poH').classList.toggle('hide',!L.length);
