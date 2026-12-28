@@ -114,6 +114,89 @@ body.ringing header{padding-top:68px}
  <div id="flow"></div>
  <details class="fa"><summary>+ Человек зарегистрировался сам, добавить</summary><label for="faN">Имя</label><input id="faN" maxlength="40" autocomplete="off"><label for="faI">Его ID в Atomy</label><input id="faI" inputmode="numeric" maxlength="8" autocomplete="off"><div class="f2"><button class="fb" type="button" data-fas="L">⬅ Слева</button><button class="fb" type="button" data-fas="R">Справа ➡</button></div><button class="fb go" type="button" id="faOk">Добавить</button></details>
 </section>
+<!-- Посты и видео: готовая порция на день (28.12, Венера: показать всем до 30.12, дальше с 4 января) -->
+<style>
+#postBox{background:#8c1d40;color:#fff;border:0;padding:20px 0 18px;overflow:hidden}
+#postBox .in{padding:0 16px}
+#postBox h2{font-size:clamp(34px,11vw,54px);line-height:.95;font-weight:800;letter-spacing:-.02em;margin:0}
+#postBox p{margin:10px 0 0;font-size:16px}
+#postBox .dd{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+#postBox .dd button{border:0;border-radius:22px;min-height:44px;padding:8px 16px;background:#6d1230;color:#fff;font:800 15px Manrope,sans-serif;cursor:pointer}
+#postBox .dd button[aria-pressed=true]{background:#ffc93c;color:#2b2200}
+#postBox .rw{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 16px 6px;scrollbar-width:none}
+#postBox .rw::-webkit-scrollbar{display:none}
+#postBox .pc{flex:0 0 min(270px,74vw);scroll-snap-align:center;background:#fff;color:#1f2933;border-radius:20px;padding:10px;display:flex;flex-direction:column;animation:pIn .5s both}
+@keyframes pIn{from{opacity:0;transform:translateX(40px)}}
+#postBox .md{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:9/14;background:#eef2f6}
+#postBox .md img,#postBox .md video{width:100%;height:100%;object-fit:contain;display:block}
+#postBox .md video{background:#000}
+#postBox .md span{position:absolute;left:8px;top:8px;background:#0a6cab;color:#fff;border-radius:20px;padding:4px 12px;font-weight:800;font-size:14px}
+#postBox .md button{position:absolute;inset:0;margin:auto;width:74px;height:74px;border-radius:50%;border:0;background:#ffc93c;color:#2b2200;font-size:28px;padding-left:8px;cursor:pointer;animation:pBeat 1.6s infinite}
+@keyframes pBeat{0%{box-shadow:0 0 0 0 #ffc93caa}70%{box-shadow:0 0 0 20px #ffc93c00}100%{box-shadow:0 0 0 0 #ffc93c00}}
+#postBox .tx{font-size:14px;line-height:1.4;margin:8px 2px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+#postBox .go{border:0;border-radius:14px;min-height:54px;margin-top:10px;background:#8c1d40;color:#fff;font:800 17px Manrope,sans-serif;cursor:pointer}
+#postBox .go.rd{background:#157a3b}
+#postBox .sm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#postBox .sm>*{border:0;border-radius:12px;min-height:46px;display:grid;place-items:center;text-align:center;background:#eef2f6;color:#12324a;font:800 14px Manrope,sans-serif;text-decoration:none;cursor:pointer}
+#postBox .sm>:only-child{grid-column:1/-1}
+#postBox .st{background:#6d1230;border-radius:16px;padding:12px 14px;margin-top:12px;font-size:15px}
+#postBox .st button{display:block;width:100%;border:0;border-radius:12px;min-height:48px;margin-top:10px;background:#ffc93c;color:#2b2200;font:800 16px Manrope,sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#postBox *{animation:none!important}}
+</style>
+<section id="postBox" class="hide" aria-label="Посты и видео">
+ <div class="in"><h2>ПОСТЫ<br>И ВИДЕО</h2><p id="poS"></p><div class="dd" id="poD"></div></div>
+ <div class="rw" id="poR"></div>
+ <div class="in"><div class="st" id="poH"><b>Вам написали «СТАРТ»?</b> Отправьте человеку ссылку на свой каталог.<button type="button" id="poL">Скопировать мою ссылку</button></div><p id="poN" style="font-size:15px"></p></div>
+</section>
+<script>
+{
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),Q='/posty/m/';
+let P,D,cur,F={};
+const iso=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ru=s=>new Date(s+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+const copy=t=>navigator.clipboard?navigator.clipboard.writeText(t).then(()=>true,()=>false):Promise.resolve(false);
+/* 28.12: цепочка из 100 номеров. У каждого своё место старта (d.pn от бота), каждый день или неделю шаг на 5 номеров дальше.
+   Цены на картинках в тенге: Узбекистану и России такие не показываем, у них своя короткая цепочка. */
+const add=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const nm=()=>(D.fname||D.fname_auto||'').trim();
+const txt=x=>x.t.replace('Я {n}, ',()=>nm()?'Я '+nm()+', ':'Я ');
+function steps(){const L=[],t=iso();let n=0;
+ for(let d=P.from;d<=P.till;d=add(d,1),n++)if(d<=t&&t<=P.till)L.push({k:d,n,l:d===t?'Сегодня':ru(d)});
+ for(let d=P.back;d<=t;d=add(d,7),n++)L.push({k:d,n,l:add(d,7)>t?'Эта неделя':'С '+ru(d)});
+ return L.slice(-3)}
+const chain=()=>P.items.map((x,i)=>({...x,no:i+1})).filter(x=>!x.kz||!(D.uz||D.ru));
+const items=s=>{const A=chain(),B=Math.floor(A.length/5),b=(((D.pn|0)+s.n)%B)*5;return A.slice(b,b+5).map(x=>({...x,t:txt(x),f:x.i+(x.k==='Ролик'?'.mp4':'.jpg'),i:x.i+'.jpg'}))};
+function save(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+function draw(){
+ const L=steps();$('postBox').classList.remove('hide');$('poH').classList.toggle('hide',!L.length);
+ if(!L.length){$('poS').textContent='Новые посты и ролики придут сюда '+ru(P.back)+'.';$('poD').innerHTML=$('poR').innerHTML=$('poN').textContent='';return}
+ cur=cur&&L.find(x=>x.k===cur.k)||L[L.length-1];const I=items(cur);
+ $('poS').innerHTML='Всё уже готово. Листайте и нажимайте <b>«Выложить»</b>.<br>Ваши номера: <b>'+(D.uz||D.ru?I.map(x=>x.no).join(', '):I[0].no+'–'+I[4].no)+'</b>. У каждого партнёра своя очередь.';
+ $('poD').innerHTML=L.length>1?L.slice().reverse().map(x=>`<button type="button" data-pd="${x.k}" aria-pressed="${x===cur}">${x.l}</button>`).join(''):'';
+ $('poR').innerHTML=I.map((x,i)=>`<div class="pc" style="animation-delay:${Math.min(i,4)*90}ms"><div class="md"><img src="${Q+x.i}" alt="" ${i>2?'loading="lazy"':''}><span>№ ${x.no} · ${esc(x.k)}</span>${/mp4$/.test(x.f)?`<button type="button" data-pv="${esc(x.f)}" aria-label="Смотреть ролик">▶</button>`:''}</div><p class="tx">${esc(x.t||'Для сторис и статуса WhatsApp. Текст не нужен.')}</p><button type="button" class="go" data-pg="${i}">📤 Выложить</button><div class="sm">${x.t?`<button type="button" data-pt="${i}">Скопировать текст</button>`:''}<a href="${Q+x.f}" download="atomy-${x.no}.${x.f.split('.')[1]}">Скачать</a></div></div>`).join('');
+ $('poR').scrollLeft=0;
+ $('poN').textContent=iso()<=P.till?'Сейчас каждый день по '+ru(P.till)+' включительно, открыто всем. Продолжим '+ru(P.back)+'.':'';
+}
+$('postBox').addEventListener('click',async e=>{const q=s=>e.target.closest(s),d=q('[data-pd]'),v=q('[data-pv]'),t=q('[data-pt]'),g=q('[data-pg]');
+ if(d){cur=steps().find(x=>x.k===d.dataset.pd);draw()}
+ if(v){const m=v.parentNode,w=document.createElement('video');w.src=Q+v.dataset.pv;w.controls=true;w.playsInline=true;m.querySelector('img').replaceWith(w);v.remove();w.play().catch(()=>{})}
+ if(t){const x=items(cur)[+t.dataset.pt];if(await copy(x.t))t.textContent='Скопирован ✓';else prompt('Скопируйте текст:',x.t)}
+ if(q('#poL')){if(await copy(D.page))$('poL').textContent='Скопирована ✓';else prompt('Скопируйте ссылку:',D.page)}
+ if(g){const x=items(cur)[+g.dataset.pg],u=Q+x.f,n='atomy-'+x.no+'.'+x.f.split('.')[1],mz=x.m?' Музыку выберите прямо в Instagram.':'';
+  const say=s=>{const p=g.parentNode.querySelector('.tx');p.textContent=s;p.style.webkitLineClamp='unset'};
+  if(x.t)copy(x.t);
+  if(!F[u]){g.disabled=true;g.textContent='Готовлю…';
+   try{const r=await fetch(u);if(!r.ok)throw 0;const b=await r.blob();F[u]=new File([b],n,{type:/mp4$/.test(n)?'video/mp4':'image/jpeg'})}catch(_){g.disabled=false;g.textContent='Не загрузилось, ещё раз';return}
+   g.disabled=false}
+  const f=F[u];
+  if(navigator.canShare&&navigator.canShare({files:[f]})){
+   try{await navigator.share({files:[f]});g.classList.remove('rd');g.textContent='Готово ✓';say(x.t?'Текст уже скопирован. Вставьте его в подпись.'+mz:'Отлично!')}
+   catch(er){if(er&&er.name==='AbortError'){g.textContent='📤 Выложить';return}g.classList.add('rd');g.textContent='Нажмите ещё раз 👆';say(x.t?'Файл готов, текст скопирован. Нажмите ещё раз и выберите, куда выложить.':'Файл готов. Нажмите ещё раз и выберите, куда выложить.')}
+  }else{save(f,n);g.textContent='Скачано ✓';say(x.t?'Файл скачан, текст скопирован. Откройте Instagram или WhatsApp и выложите.'+mz:'Файл скачан. Откройте Instagram или WhatsApp и выложите.')}}
+});
+window.postsLoad=d=>{D=d;if(d.co!=='atomy'){$('postBox').classList.add('hide');return}if(P)return draw();fetch('/posty/list.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{P=j;draw()}).catch(()=>{})};
+}
+</script>
 <!-- Мой день: план утром, отчёт вечером (26.12). Хранится только на телефоне партнёра -->
 <style>
 #dayBox{background:#0a7fc4;color:#fff;border:0;padding:20px 16px;overflow:hidden}
@@ -514,6 +597,7 @@ $('nCopy').onclick=()=>{const b=$('nCopy'),u=D.page,done=t=>{b.textContent=t;set
  (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>done('Скопировано ✓')).catch(()=>prompt('Скопируйте ссылку:',u))};
 function load(d){
  D=d;MAX=d.max||MAX;document.body.className=d.co;drawNav(d);drawInv(d);
+ if(window.postsLoad)postsLoad(d);
  {const t=d.tar;$('tarBox').classList.toggle('hide',!t);if(t){$('tarT').textContent=t.t;$('tarS').textContent=t.s;$('tarN').textContent=t.n}}
  G=d.reg||[];drawReg();if(d.flow&&location.hash==='#regBox')setTimeout(()=>$('flowBox').scrollIntoView(),300);
  {const h=d.hits;$('hitBox').classList.toggle('hide',!h);if(h){$('h1').textContent=h.today;$('h7').textContent=h.d7;$('h30').textContent=h.d30;
