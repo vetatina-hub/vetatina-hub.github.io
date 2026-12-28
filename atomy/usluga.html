@@ -283,6 +283,24 @@ const SUP='77781436982';
 const $=id=>document.getElementById(id);
 const p=new URLSearchParams(location.search).get('p');
 if(p&&/^[a-z0-9_-]{1,40}$/i.test(p))['go1','go2','go3'].forEach(id=>$(id).href='../anketa/?co=atomy&p='+encodeURIComponent(p));
+/* 28.12 (Венера): команде Юлии 3 дня бесплатно не предлагаем, сразу анкета и оплата */
+const q1=(s,f)=>document.querySelectorAll(s).forEach(f);
+function noTrial(){
+ q1('.trial,.tryb',e=>e.remove());
+ ['go1','go2','go3'].forEach(id=>$(id).textContent='Заполнить анкету →');
+ q1('#cena .row',e=>{if(/Первые 3 дня/.test(e.textContent))e.remove()});
+ q1('#cena .row small',e=>{e.textContent=e.textContent.replace('один раз, если решили остаться;','один раз;')});
+ q1('.st',e=>{const n=e.querySelector('.n').textContent.trim(),b=e.querySelector('b'),s=e.querySelector('span');
+  if(n==='2'){b.textContent='Оплатите подключение через Kaspi';s.textContent='Кнопка оплаты появится сразу после анкеты. Первый месяц уже входит.'}
+  if(n==='3'){b.textContent='Получите свою страницу';s.textContent='Ссылки придут в WhatsApp: каталог для клиентов и «Моя страница» только для вас.'}});
+ q1('.faq details',e=>{if(/Можно сначала попробовать/.test(e.textContent))e.remove()});
+}
+if(p&&/^[a-z0-9_-]{1,40}$/i.test(p)){
+ const own=/^(atomy2019|marina)$/i.test(p);if(own)noTrial();
+ fetch('https://worker-production-f06e697d.up.railway.app/ap/price?co=atomy&sp='+encodeURIComponent(p.toLowerCase())).then(r=>r.ok?r.json():null).then(x=>{if(!x||!x.ok)return;
+  if(!own&&x.trial===false)noTrial();
+  if(x.team&&x.price>0)$('setup').textContent=Number(x.price).toLocaleString('ru-RU')+' ₸';}).catch(()=>{});
+}
 $('sup').href='https://wa.me/'+SUP+'?text='+encodeURIComponent('Здравствуйте! Вопрос про личный каталог Atomy.');
 }
 </script>
