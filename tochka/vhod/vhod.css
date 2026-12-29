@@ -20,3 +20,15 @@ nav{position:fixed;left:0;right:0;bottom:0;padding:0 clamp(16px,3vw,44px) 22px;d
 @media(max-width:860px){#txt .go2{display:block;text-align:center;margin:12px 0 0;font-size:16px}.w div{margin-bottom:-.14em}}
 #txt .ex{display:inline-block;background:#fff;color:#121316;font-weight:700;font-size:17px;line-height:1.2;padding:9px 14px;border-radius:10px;margin-bottom:12px;white-space:nowrap}
 @media(max-width:860px){#txt .ex{font-size:14.5px;padding:7px 11px;margin-bottom:8px}}
+/* телефон: слово, предмет, текст, все кнопки сразу */
+@media(max-width:860px){nav{flex-wrap:wrap;gap:6px;overflow:visible;padding:0 12px calc(12px + env(safe-area-inset-bottom))}nav a{flex:1 1 auto;font-size:13.5px;padding:11px 9px;border-radius:11px}
+main{bottom:calc(var(--nav,170px) + 12px);gap:8px}h1,h2{font-size:21px}#txt .p{font-size:15.5px;line-height:1.3;margin-top:6px}#txt .go{margin-top:10px;padding:16px;font-size:17px}#txt .go2{margin-top:9px;font-size:15.5px}#txt .ex{font-size:13.5px;padding:5px 10px;margin-bottom:6px}#txt small{font-size:11.5px;line-height:1.25;margin-top:7px}
+#loss{font-size:20px;padding:.4em .6em .45em;border-radius:12px;display:flex;align-items:center;gap:9px}#loss span{margin:0;font-size:12.5px}}
+@media(max-width:860px) and (max-height:620px){#txt .p{display:none}nav a{padding:9px 8px;font-size:13px}#txt .go{padding:13px}}
+@media(max-width:350px){nav a{font-size:12.5px;padding:10px 7px}}
+@media(max-width:860px){#txt.two{display:flex;flex-wrap:wrap;gap:0 8px}#txt.two h2,#txt.two .p{flex:0 0 100%}#txt.two .go,#txt.two .go2{flex:1 1 0;width:auto;margin:10px 0 0;padding:16px 6px;font-size:16px;line-height:1;white-space:nowrap;border-radius:99px;text-align:center}#txt.two .go2{text-decoration:none;box-shadow:inset 0 0 0 2px currentColor}}
+@media(max-width:860px){nav{gap:5px;padding-left:10px;padding-right:10px}nav a{font-size:13px;padding:11px 6px}#txt .ex.pr{display:none}#loss{align-self:stretch;justify-content:space-between;font-size:19px}}
+@media(max-width:350px){nav a{font-size:12px;padding:10px 5px}#loss{font-size:17px}#loss span{font-size:11px}}
+@media(max-width:380px){#loss span{font-size:11.5px}#loss{font-size:18px}}
+@media(max-width:350px){header{gap:8px;padding:12px 10px}header b{font-size:14px}header button{font-size:12px}header a{padding:10px 11px;font-size:13px}#loss{font-size:16px}#loss span{font-size:10.5px}#txt.two .go,#txt.two .go2{font-size:14.5px}}
+#loss:empty{display:none}
