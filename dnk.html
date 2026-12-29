@@ -368,6 +368,23 @@ input,textarea{font-size:18px;color:#2a171e;background:#efe4d2}
 .cc.end .hx{flex:1;width:100%;min-height:0;margin-bottom:10px}
 .cc.end h2{color:#ecd3a0;font:650 27px/1.3 var(--read);margin:0 0 6px}
 .cc.end .btn{margin:8px 0 0}
+
+/* ФИНАЛ */
+.fin{position:fixed;inset:0;z-index:63;background:#12070b;color:#f3e6d0;animation:rodin .8s;overflow:auto}
+.fin>canvas{position:fixed;inset:0;width:100%;height:100%}
+.fx{position:relative;min-height:100vh;min-height:100dvh;max-width:620px;margin:0 auto;padding:max(40px,6vh) 22px max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;opacity:0;transition:opacity .4s}
+.fx.on{opacity:1}
+.fx h2{font:650 26px/1.3 var(--read);text-align:center;margin:0;color:#ecd3a0}
+.fx .btn{margin:26px 0 0;animation:late .8s both}
+@keyframes late{0%{opacity:0}}
+.fx.r1{justify-content:space-between}
+.fx .rg{position:absolute;left:50%;top:44%;width:min(62vw,50vh,420px);aspect-ratio:1;transform:translate(-50%,-50%)}
+.fx .rg span{position:absolute;transform:translate(-50%,-50%);width:max-content;max-width:min(33vw,190px);padding:8px 11px;border-radius:14px;background:#efe4d2;color:#2a171e;font:600 15px/1.3 var(--read);text-align:center;animation:late .7s both}
+.fx.go .rg span,.fx.go h2,.fx.go .btn{opacity:0;transition:opacity .7s;animation:none}
+.fx .kk{text-align:center;font:650 23px/1.3 var(--read);color:#ecd3a0;margin-bottom:20px}
+.fx .bx{background:#efe4d2;color:#2a171e;border-radius:24px;padding:24px 22px}
+.fx .bx p{font:500 var(--fs)/1.62 var(--read);margin:0}
+.fx.r3 h3{font:650 27px/1.4 var(--read);color:#fff1d8;text-align:center;margin:0 0 26px;animation:late 1s both}
 </style>
 </head>
 <body>
@@ -787,9 +804,9 @@ function praise(){
    ${m.length?`<div class="card center"><p class="mut small" style="margin:0">Сила этих программ в среднем</p><p class="serif" style="font-size:40px;margin:4px 0 0">${String(av("p")).replace(".",",")} → <span style="color:var(--gold3)">${String(av("a")).replace(".",",")}</span></p></div>`:""}
    <div class="card"><p class="eyebrow" style="text-align:left">Вот что ты прошла</p>${outList()}</div>
    <p class="center mut small">Каждую проработку найдёшь в своём итоге, во вкладке «Отработки». Загляни туда через месяц.</p>
-   <button class="btn big" id="pr">Открыть письмо</button>`);
+   <button class="btn big" id="pr">Увидеть, что меня держало</button>`);
   let i=0; const e=$("#num"), st=Math.max(1,Math.ceil(n/40)), iv=setInterval(()=>{ i=Math.min(n,i+st); if(!e.isConnected||i>=n) clearInterval(iv); e.textContent=i; },45);
-  $("#pr").onclick=()=>{ S.praised=true; save(); envelope(); };
+  $("#pr").onclick=()=>{ S.praised=true; save(); reveal(); };
 }
 
 function envelope(){
@@ -1145,6 +1162,24 @@ function clouds(){
   cardR(); o._t={st:()=>({st,u,i:S.pk&&S.pk.i})}; return o;
 }
 
+/* ===== ФИНАЛ: круг, в котором жил человек → разорвать → что держало деньги → кто я теперь → письмо ===== */
+function reveal(){
+  const R=S.result||{}, sc=(R.scenario||[]).slice(0,6), mo=String(R.money||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).flatMap(p=>chunk([p])), nw=(R.revised||[]).map(x=>x.new).filter(Boolean).slice(0,3), he=S.g==="m";
+  if(sc.length<3||!mo.length){ S.revealed=true; save(); return envelope(); }
+  const o=document.createElement("div"); o.className="fin"; o.innerHTML=`<canvas></canvas><div class="fx"></div>`; document.body.appendChild(o); ac(); const cv=o.querySelector("canvas"), x=cv.getContext("2d"), D=Math.min(1.6,devicePixelRatio||1), fx=o.querySelector(".fx");
+  let W,H,live=true,brk=0,dawn=0,t0=performance.now(),P=[]; const fit=()=>{ W=cv.clientWidth; H=cv.clientHeight; cv.width=W*D; cv.height=H*D; }; fit(); addEventListener("resize",fit); const RR=()=>Math.min(W*.31,H*.25,210), CY=()=>H*.44; let ring=false;
+  function frame(now){ if(!live) return; const t=(now-t0)/1000; x.setTransform(D,0,0,D,0,0); x.fillStyle="#12070b"; x.fillRect(0,0,W,H);
+    if(dawn>0){ dawn=Math.min(1,dawn+.006); const q=x.createRadialGradient(W/2,H*1.05,0,W/2,H*1.05,H*(.4+.55*dawn)); q.addColorStop(0,`rgba(214,142,88,${.62*dawn})`); q.addColorStop(.5,`rgba(138,52,62,${.4*dawn})`); q.addColorStop(1,"transparent"); x.fillStyle=q; x.fillRect(0,0,W,H); }
+    if(ring){ if(brk) brk=Math.min(1,brk+.016); const a=1-brk; if(a>0){ x.save(); x.translate(W/2,CY()); x.rotate(t*.16); x.lineWidth=2.4; x.strokeStyle=`rgba(217,174,98,${.75*a})`; const n=sc.length, r=RR()*(1+brk*.9); for(let i=0;i<n*3;i++){ const s=i/(n*3)*6.283, d=brk*(.5+.5*Math.sin(i*7.3)); x.beginPath(); x.arc(Math.cos(s)*d*60,Math.sin(s)*d*60,r,s+.03,s+6.283/(n*3)-.03-brk*.05); x.stroke(); } x.restore(); } }
+    x.globalCompositeOperation="screen"; P=P.filter(p=>p.l>0); P.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy-=.012; p.vx*=.985; p.l-=.009; const q=x.createRadialGradient(p.x,p.y,0,p.x,p.y,7); q.addColorStop(0,"rgba(255,220,160,1)"); q.addColorStop(1,"transparent"); x.globalAlpha=p.l*.75; x.fillStyle=q; x.fillRect(p.x-7,p.y-7,14,14); }); x.globalAlpha=1; x.globalCompositeOperation="source-over"; requestAnimationFrame(frame); }
+  requestAnimationFrame(frame);
+  let ver=0; const put=(html,cls)=>{ const v=++ver; fx.className="fx"; setTimeout(()=>{ fx.className="fx "+(cls||""); fx.innerHTML=html; void fx.offsetWidth; fx.classList.add("on"); fx.dataset.v=v; o.scrollTop=0; },fx.innerHTML?420:20); }, on=(id,f)=>{ const v=ver, iv=setInterval(()=>{ const b=o.querySelector(id); if(b&&fx.dataset.v===String(v)){ clearInterval(iv); b.onclick=f; } },60); };
+  function one(){ ring=true; put(`<h2>${he?"Столько лет ты жил":"Столько лет ты жила"} по этому кругу</h2><div class="rg">${sc.map((s,i)=>{ const a=i/sc.length*6.283-1.571; return `<span style="left:${50+Math.cos(a)*50}%;top:${50+Math.sin(a)*50}%;animation-delay:${.5+i*.75}s">${esc(s)}</span>`; }).join("")}</div><button class="btn" id="bk1" style="animation-delay:${1+sc.length*.75}s">Разорвать круг</button>`,"r1"); on("#bk1",()=>{ brk=.01; for(let i=0;i<70;i++){ const a=Math.random()*6.283; P.push({x:W/2+Math.cos(a)*RR(),y:CY()+Math.sin(a)*RR(),vx:Math.cos(a)*(1+Math.random()*2.4),vy:Math.sin(a)*(1+Math.random()*2.4),l:1}); } chord(3,true); if(navigator.vibrate) try{ navigator.vibrate([40,60,140]); }catch(e){} fx.classList.add("go"); setTimeout(()=>two(0),1500); }); }
+  function two(i){ put(`<div class="kk">Вот что держало твои деньги</div><div class="bx"><p>${esc(mo[i])}</p></div><button class="btn" id="bk2">${i<mo.length-1?"Дальше":"А теперь"}</button>`,"r2"); on("#bk2",()=>i<mo.length-1?two(i+1):three()); }
+  function three(){ dawn=.01; chord(1,true); put(`<div class="kk">Кто ты теперь</div>${nw.map((s,i)=>`<h3 style="animation-delay:${.4+i*1.3}s">${esc(s)}</h3>`).join("")||`<h3>${he?"Ты цельный":"Ты цельная"}</h3>`}<button class="btn" id="bk3" style="animation-delay:${1+nw.length*1.3}s">${S.name?esc(S.name)+", т":"Т"}ебе письмо</button>`,"r3"); on("#bk3",()=>{ S.revealed=true; save(); o.style.transition="opacity .7s"; o.style.opacity=0; envelope(); setTimeout(()=>{ live=false; removeEventListener("resize",fit); o.remove(); },700); }); }
+  one(); return o;
+}
+
 /* ===== БЫСТРЫЙ ПРОСМОТР для Венеры: только на её компьютере, ?show=1 ===== */
 async function showAll(){
   const j=await (await fetch("show.json")).json(); save=()=>{}; api=async()=>({ok:false,reason:"off"}); S={name:"Айгуль",g:"f",code:"X",ok:true,started:true,layer:1,found:j.found,checked:[],msgs:[],result:Object.assign(j.result,{at:new Date().toISOString().slice(0,10)}),days:{}};
@@ -1153,7 +1188,7 @@ async function showAll(){
   const hall=l=>{ S.layer=l; S.msgs=j.halls[l-1].map(m=>({r:m.r,t:m.t})); chat(); $("#chat").dataset.open="1"; document.querySelector(".dock").style.display="none"; document.querySelector(".top").style.top="52px"; $("#app").style.paddingTop="60px"; veil(l,l>=9); setTimeout(()=>window.scrollTo(0,0),80);
     const n=document.createElement("button"); n.className="btn"; n.textContent=l<12?"Следующий зал: "+L[l+1].h:"Смотреть итог"; n.onclick=()=>nav.children[l].click(); $("#chat").appendChild(n); };
   const first=add("1 зал",()=>hall(1)); for(let l=2;l<=12;l++) add(l+" зал",()=>hall(l));
-  add("Итог",()=>{ $("#app").style.paddingTop="60px"; result("letter"); }); add("✨ Победа",()=>{ const k=S.found; S.found=k.map((x,i)=>Object.assign({},x,i>4?{st:"open"}:{})); victory([Object.assign({},k[4],{p:8,a:1})]).then(()=>{ S.found=k; }); }); add("✨ Луч",()=>heartRay()); add("✨ Род",()=>rod()); first.click();
+  add("Итог",()=>{ $("#app").style.paddingTop="60px"; result("letter"); }); add("✨ Победа",()=>{ const k=S.found; S.found=k.map((x,i)=>Object.assign({},x,i>4?{st:"open"}:{})); victory([Object.assign({},k[4],{p:8,a:1})]).then(()=>{ S.found=k; }); }); add("✨ Финал",()=>reveal()); add("✨ Луч",()=>heartRay()); add("✨ Род",()=>rod()); first.click();
 }
 if(LOCAL&&QS.get("show")==="1"){ start=()=>{ musicInit(); const m=$("#mus"); m.style.top="auto"; m.style.bottom="16px"; m.style.zIndex=56; showAll(); }; }
 start();
