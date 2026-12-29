@@ -346,6 +346,7 @@ async function mock(path, b){   // только на localhost с ?mock=1 — п
     chains:[{event:"Мама отказывала себе во всём",decision:"Хорошая женщина жертвует собой",belief:"Сначала всем, потом себе",feeling:"Вина при тратах на себя",behavior:"Помогаю другим в ущерб своим целям",result:"Деньги приходят, но не остаются"}],
     beliefs:["Деньги достаются тяжело","Богатые нечестные","Мне уже поздно"],fears:[{name:"Страх нищеты",power:"8",after:"4"},{name:"Страх называть цену",power:"7",after:"3"}],
     feelings:[{kind:"Вина",text:"Не могу отдыхать, пока мама работает"}],loyalties:["Не буду жить лучше мамы","Все женщины рода тянули сами"],hidden:"Придётся самой принимать решения.",
+    programs:[{what:"Страх нищеты",was:"Внутри звучало: «Всё потеряем, надо беречь».",why:"Берёг от повторения голода, который пережила бабушка.",how:"Через сжатие в груди перед каждой покупкой и привычку откладывать радость.",influence:"Отдыхала с чувством вины, деньги копила и отдавала другим.",gone:"Страх возвращён бабушке с уважением, осталась её выносливость. Было 8, стало 3."}],money:"(проверка) Деньги держались на трёх решениях.\n\nПервое: никогда не просить.",
     released:[{what:"Страх нищеты (бабушка пережила голод)",minus:"Всю жизнь боялась тратить, держала деньги «на чёрный день» и не давала себе ничего.",plus:"Умею считать и планировать, бережливость, выносливость, умею начинать с нуля",decision:"Я умею беречь деньги — значит, могу позволить себе и тратить на себя спокойно.",action:"Когда захочу купить себе нужную вещь, куплю её без оправданий в тот же день.",score:"8 → 3",words:"Бабушка, я вижу, как тебе было страшно и голодно. Твой страх я с уважением оставляю тебе. Я беру твою силу — выносливость."},{what:"Решение «никогда ничего не просить»",minus:"Не прошу оплату вовремя, не беру предоплату.",plus:"Самостоятельность, надёжность, умею справляться",decision:"Просить — нормально. Я прошу оплату за свой труд спокойно.",action:"Со следующим клиентом беру предоплату 50%.",score:"7 → 2",words:""}],
     revised:[{old:"Деньги достаются тяжело",new:"Я могу искать более лёгкие способы заработка",proof:"Заказ пришёл сам"}],
     then_now:[{then:"Денег всегда не хватало",now:"Я сама решаю, сколько зарабатываю"}],
@@ -641,6 +642,7 @@ function letterHtml(t){
 }
 function dayToday(){ const a=new Date(S.result.at+"T00:00:00"), n=new Date(); return Math.min(21,Math.max(1,Math.floor((n-a)/864e5)+1)); }
 function doneCount(){ return Object.values(S.days||{}).filter(Boolean).length; }
+const PR=[["was","Что это было"],["why","Зачем появилось"],["how","Каким образом проходило"],["influence","Как влияло"],["gone","Что ушло"]];
 const RES=[["strengths","Мои сильные качества"],["knowledge","Мои знания"],["experience","Мой опыт"],["abilities","Что мне даётся легко"],["hidden","Мои недооценённые ресурсы"],["ways","Мои возможности дохода"]];
 const CH=[["event","Событие"],["decision","Личное решение"],["belief","Установка"],["feeling","Чувство"],["behavior","Поведение"],["result","Сегодняшний результат"]];
 function counts(R){ return [["Установки",(R.beliefs||[]).length],["Страхи",(R.fears||[]).length],["Семейные правила",(R.loyalties||[]).length],
@@ -664,6 +666,8 @@ function allText(){
   X.push("\n## Мои отработки: минус + плюс = новое решение → новое действие\n"); (R.released||[]).forEach(r=>X.push("### "+r.what+(r.score?" ("+r.score+")":"")+"\n\n- Минус: "+r.minus+"\n- Плюс: "+r.plus+"\n- Новое решение: "+r.decision+"\n- Новое действие: "+r.action+(r.words?"\n\n"+r.words:"")+"\n"));
   X.push("## Моя сумма\n\n- В начале: "+C.before+"\n- В конце: "+C.after+"\n- Реалистично сейчас: "+C.real+"\n- Чему научиться: "+C.learn+"\n- Первый шаг: "+C.step+"\n");
   X.push("## Мой договор с собой о деньгах\n\n"+R.contract+"\n");
+  if((R.programs||[]).length){ X.push("## Выводы: что вышло\n"); R.programs.forEach(r=>X.push("### "+r.what+"\n\n"+PR.filter(k=>r[k[0]]).map(k=>"- "+k[1]+": "+r[k[0]]).join("\n")+"\n")); }
+  if(R.money) X.push("## Почему деньги держались и не шли\n\n"+R.money+"\n");
   X.push("## 21 день\n"); (R.route||[]).forEach((d,i)=>X.push((i+1)+". "+d));
   X.push("\n## Первый шаг сегодня\n\n"+R.first);
   return X.join("\n");
@@ -695,19 +699,22 @@ function result(tab){
     ${(R.released||[]).map(r=>`<div class="card wk"><h3>${esc(r.what)}</h3>${r.score?`<div class="sc">${esc(r.score)} из 10</div>`:""}
       <div class="ws m"><span>Минус · как было</span>${esc(r.minus)}</div><div class="la">+</div>
       <div class="ws p"><span>Плюс · что это мне дало</span>${esc(r.plus)}</div><div class="la">=</div>
-      <div class="ws d"><span>Новое решение</span>${esc(r.decision)}</div><div class="la">→</div>
-      <div class="ws a"><span>Новое действие</span>${esc(r.action)}</div>
+      <div class="ws d"><span>Новое решение</span>${esc(r.decision)}</div>${r.action?`<div class="la">→</div>`:""}
+      ${r.action?`<div class="ws a"><span>Новое действие</span>${esc(r.action)}</div>`:""}
       ${r.words?`<p class="quote" style="margin:14px 0 4px">${esc(r.words)}</p><p class="mut small" style="margin:0">Перечитывай вслух, когда снова становится тяжело.</p>`:""}</div>`).join("")}`;
   if(tab==="deal") b=`<div class="card"><h3>Моя сумма</h3>${C.before?`<div class="cnt"><span>В начале пути</span><b>${esc(C.before)}</b></div>`:""}${C.after?`<div class="cnt"><span>В конце пути</span><b>${esc(C.after)}</b></div>`:""}${C.real?`<div class="cnt"><span>Реалистично сейчас</span><b>${esc(C.real)}</b></div>`:""}
       ${C.learn?`<p style="margin-top:10px"><b>Чему научиться:</b> ${esc(C.learn)}</p>`:""}${C.step?`<p style="margin:0"><b>Первый шаг:</b> ${esc(C.step)}</p>`:""}</div>
     <div class="card"><h3>Мой договор с собой о деньгах</h3><p class="quote">${esc(R.contract)}</p></div>
     <button class="btn sec" id="cp3">Скопировать договор</button>`;
+  if(tab==="concl") b=`<p class="center mut small" style="margin-top:0">Что вышло, зачем оно было и как влияло</p>
+    ${(R.programs||[]).map(r=>`<div class="card"><h3>${esc(r.what)}</h3>${PR.filter(k=>r[k[0]]).map(k=>`<p style="margin:12px 0 0"><span class="small mut">${k[1]}</span><br>${esc(r[k[0]])}</p>`).join("")}</div>`).join("")}
+    ${R.money?`<div class="card treasure"><h3>Почему деньги держались и не шли</h3><p style="margin:0;white-space:pre-line">${esc(R.money)}</p></div>`:""}`;
   if(tab==="days"){ const td=dayToday();
     b=`<div class="card"><h3>Три медитации Венеры</h3>${CONFIG.MEDS.map(m=>`<div style="margin-top:14px"><b>${esc(m.t)}</b><p class="small mut" style="margin:4px 0 6px">${esc(m.p)}</p>${m.src?`<audio controls preload="none" style="width:100%" src="${esc(m.src)}"></audio>`:`<p class="small mut" style="margin:0">Запись скоро появится здесь.</p>`}</div>`).join("")}</div>
     <div class="card"><p class="small mut" style="margin:0">Пройдено ${done} из 21 · с каждым днём больше света</p><div class="glow"><i style="width:${Math.round(done/21*100)}%"></i></div>
       ${R.first?`<p style="margin:10px 0 0"><b>Первый шаг сегодня:</b> ${esc(R.first)}</p>`:""}</div>
     <div class="card">${(R.route||[]).map((d,i)=>`<div class="day ${S.days&&S.days[i+1]?"ok":""} ${i+1===td?"today":""}" data-d="${i+1}"><div class="n">${S.days&&S.days[i+1]?"✓":i+1}</div><div class="t">${i+1===td?"<b>Сегодня.</b> ":""}${esc(d)}</div></div>`).join("")}</div>`; }
-  const T=[["letter","💌 Письмо"],["dna","🧬 ДНК"],["hist","🌳 История"],["scen","🪞 Сценарии"],["work","🔄 Отработки"],["new","🔓 Решения"],["res","💎 Ресурсы"],["deal","📜 Договор"],["days","🚀 21 день"]];
+  const T=[["letter","💌 Письмо"],["dna","🧬 ДНК"],["hist","🌳 История"],["scen","🪞 Сценарии"],["work","🔄 Отработки"],["new","🔓 Решения"],["res","💎 Ресурсы"],["deal","📜 Договор"],...((R.programs||[]).length||R.money?[["concl","🔎 Выводы"]]:[]),["days","🚀 21 день"]];
   show(`<p class="eyebrow">Денежное ДНК PRO${S.name?" · "+esc(S.name):""}</p>
   <h1 style="font-size:34px">Моя новая денежная история</h1>
   <div class="tabs">${T.map(t=>`<button class="tab ${tab===t[0]?"on":""}" data-t="${t[0]}">${t[1]}</button>`).join("")}</div>
