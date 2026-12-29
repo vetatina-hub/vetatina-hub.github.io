@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0d4f49">
+<title>Моя страница</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script src="tovary.js"></script>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:400 16px/1.45 Onest,system-ui,"Segoe UI",sans-serif;color:#1d1a1f;background:#f6f2ea;padding-bottom:110px}
+.w{max-width:600px;margin:auto;padding:0 16px}h1,h2,h3,p{margin:0}
+.top{background:#0d4f49;color:#fff;padding:26px 0 30px}.top h1{font-weight:900;font-size:clamp(40px,12.5vw,68px);line-height:.95;letter-spacing:-.045em}.top p{margin-top:10px;font-size:17px}
+.vis{display:flex;align-items:flex-end;gap:16px;margin-top:22px}.vis>b{font-size:clamp(76px,25vw,128px);line-height:.8;font-weight:900;letter-spacing:-.05em}.vis span{font-size:17px;line-height:1.25;padding-bottom:2px}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;align-items:end;margin-top:22px;font-size:13px;text-align:center}.bars i{display:block;background:#f0a63c;border-radius:7px 7px 3px 3px;margin:4px 0 5px}
+section{background:#fff;border-radius:24px;padding:20px 16px;margin-top:14px}h2{font-size:26px;font-weight:900;letter-spacing:-.03em;line-height:1.1}.h{color:#665f69;font-size:15px;margin-top:6px}
+label{display:block;font-weight:800;margin-top:18px}label small{display:block;font-weight:400;color:#665f69;font-size:14px}
+input,textarea,select{font:inherit;width:100%;border:2px solid #a59ca8;border-radius:14px;padding:12px 14px;margin-top:6px;background:#fff;color:inherit;min-height:52px}textarea{min-height:104px;resize:vertical}:focus-visible{outline:3px solid #1f6fff;outline-offset:2px}
+button,.b{font:inherit;font-weight:800;border:0;border-radius:99px;min-height:52px;padding:10px 18px;cursor:pointer;background:#ece7ee;color:#1d1a1f;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}.g{background:#0b7a43;color:#fff}.d{background:#0d4f49;color:#fff}.f{width:100%;margin-top:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.ln{border-top:1px solid #e6e0e8;padding-top:16px;margin-top:16px}.ln b{font-size:19px;font-weight:800}.ln p{color:#665f69;font-size:15px}
+.it{display:flex;gap:10px;align-items:flex-start;border-top:1px solid #e6e0e8;padding:12px 0}.it div{flex:1;min-width:0;overflow-wrap:anywhere}.x{min-height:44px;width:44px;padding:0;flex:none;font-size:20px}.it input{min-height:46px}
+.day{background:#f0a63c}.day h2{font-size:clamp(38px,12vw,60px);line-height:.92}.day .h{color:#3a2a0a}.day .tk{display:flex;gap:8px;align-items:center;margin-top:8px}.day .tk input{margin:0;border-color:#fff}.day .tk button{width:52px;padding:0;flex:none;background:#fff;font-size:22px;color:transparent}.day .tk button[aria-pressed=true]{background:#0d4f49;color:#fff}.day .tk.ok input{text-decoration:line-through}
+.sg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.sg button{min-height:44px;font-size:15px;background:#ffdfa8;padding:8px 14px}
+.pf{display:flex;gap:14px;align-items:center;margin-top:16px}.pf i{width:96px;height:120px;border-radius:18px;background:#ecdcc6 center 20%/cover;flex:none}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(20,40,36,.12)}.bar button{width:100%;max-width:568px;margin:auto;display:flex}
+.msg{font-weight:700;margin-top:12px}.er{color:#b3200c}.ok1{color:#0b7a43}#find{max-height:380px;overflow:auto}#find small{display:block;font-weight:400;color:#665f69}#find span{flex:1}#find b{white-space:nowrap;margin-left:12px}#find s{font-weight:400;color:#665f69;margin-right:6px}#tb button[aria-pressed=true]{background:#0d4f49;color:#fff}.sale{color:#b3200c;font-weight:700;font-size:15px}#find button{width:100%;justify-content:flex-start;text-align:left;border-radius:14px;margin-top:6px;font-weight:600}
+</style></head><body>
+<div class="top"><div class="w"><h1>Моя страница</h1><p id="hi">Открываю…</p><div id="hits" hidden><div class="vis"><b id="h1"></b><span id="h1t"></span></div><div class="bars" id="bars"></div><p id="hs"></p></div></div></div>
+<div class="w" id="bad" hidden><section><h2 id="bt"></h2><p class="h" id="bp"></p><a class="b g f" href="https://wa.me/77781436982" target="_blank" rel="noopener">Написать нам</a></section></div>
+<div class="w" id="app" hidden>
+<section><h2>Всё ваше в одном месте</h2>
+<div class="ln"><b>Каталог для клиентов</b><p>Эту ссылку отправляйте всем</p><div class="two"><a class="b d" id="lo" target="_blank" rel="noopener">Открыть</a><button type="button" data-cp="page">Скопировать</button></div></div>
+<div class="ln"><b>Мои клиенты</b><p>Кому сегодня написать, кто что купил, дни рождения. Видите только вы, на своём телефоне</p><a class="b d f" id="lk">Открыть</a></div>
+<div class="ln"><b>Анкета для новых людей</b><p>Кто заполнит её по вашей ссылке, запишется за вами</p><div class="two"><a class="b g" id="iw" target="_blank" rel="noopener">В WhatsApp</a><button type="button" data-cp="inv">Скопировать</button></div><div id="il"></div></div></section>
+<section class="day"><h2>Мой день</h2><p class="h" id="dd"></p><div id="dt"></div><div class="sg" id="ds"></div><button type="button" class="d f" id="dw">Отправить план в WhatsApp</button></section>
+<form id="f">
+<section><h2>Я советую</h2><p class="h">Отметьте до 8 любимых вещей и напишите о них пару слов. Они встанут первыми в вашем каталоге.</p><div id="rec"></div><div class="two" id="tb" hidden><button type="button" data-tb="1" aria-pressed="true">По акции</button><button type="button" data-tb="0" aria-pressed="false">Все товары</button></div><input id="q" type="search" placeholder="Найти товар: чаша, бутылка…" aria-label="Найти товар"><div id="find"></div></section>
+<section><h2>Обо мне</h2><div class="pf"><i id="ph"></i><button type="button" id="phb">Поменять фото</button></div><input type="file" id="file" accept="image/*" hidden>
+<label>Как к вам обращаться<small>Только имя</small><input name="fname" maxlength="40"></label>
+<label>Название центра или Студии<small>Если есть</small><input name="center" maxlength="80"></label>
+<label>Мой офис или место встречи<small>Адрес. На странице появится кнопка с картой</small><input name="office" maxlength="160"></label>
+<label>Город<input name="city" maxlength="80"></label>
+<label>Instagram<input name="insta" maxlength="80" autocapitalize="off"></label>
+<label>Ссылка для регистрации в Tupperware<small>Начинается с tupperware.su/~…</small><input name="reg" maxlength="120" autocapitalize="off"></label>
+<label>С какого года вы в Tupperware<input name="since" inputmode="numeric" maxlength="4"></label>
+<label>Пара слов о себе<small>Видна сразу под вашим именем</small><input name="about" maxlength="110"></label>
+<label>Расскажите подробнее<textarea name="bio" maxlength="1500"></textarea></label>
+<label>Любимая вещь Tupperware<input name="fav" maxlength="120"></label></section>
+<section><h2>Мои встречи</h2><p class="h">Например: «Суббота, 16 января, 11:00, мастер-класс». Клиенты увидят и смогут нажать «Приду».</p><div id="ev"></div><button type="button" class="f" data-add="ev">Добавить встречу</button></section>
+<section><h2>Мои видео</h2><p class="h">Ссылка на ваше видео из Instagram, TikTok или YouTube: «Поделиться», потом «Копировать ссылку».</p><div id="vid"></div><button type="button" class="f" data-add="vid">Добавить видео</button></section>
+<section><h2>Мои достижения</h2><div id="ach"></div><button type="button" class="f" data-add="ach">Добавить</button></section>
+</form>
+<section><h2>Отзывы покупателей</h2><p class="h">Появляются на странице сразу. Добавляйте настоящие и только с согласия человека.</p><div id="rl"></div>
+<label>Имя и город<input id="rn" maxlength="60"></label><label>Что купили<small>Можно пропустить</small><input id="rp" maxlength="100"></label><label>Текст отзыва<textarea id="rt" maxlength="1200"></textarea></label>
+<button type="button" class="f" id="rib">Приложить скриншот</button><input type="file" id="rif" accept="image/*" hidden>
+<label style="display:flex;gap:12px;align-items:center;font-weight:600"><input type="checkbox" id="rc" style="width:26px;height:26px;min-height:0;margin:0;flex:none">Покупатель согласен, чтобы его отзыв был на странице</label>
+<button type="button" class="d f" id="ra">Добавить отзыв</button><p class="msg" id="rm" role="status"></p></section>
+<p class="h" style="margin:18px 4px">Номер WhatsApp на странице меняем мы, напишите нам. Саму «Мою страницу» никому не пересылайте: по этой ссылке можно всё изменить.</p>
+</div>
+<div class="bar" id="bar" hidden><p class="msg" id="m" role="status" style="margin:0 0 8px;text-align:center" hidden></p><button class="g" id="sv" type="button">Сохранить</button></div>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m])),AP=location.hostname==="localhost"?"http://localhost:8893":"https://worker-production-f06e697d.up.railway.app";
+const U=new URLSearchParams(location.search);let P=(U.get("p")||"").toLowerCase(),KK=U.get("k")||"",D=null,NEWPH="",RIMG="",REC=[],dirty=false,ALL=[],ACT=[],TB=1;const L={ev:[],vid:[],ach:[]},F=$("f").elements,HOLD={ev:"День, время, что будет и где",vid:"https://…",ach:"Например: 2023, Менеджер года"};
+/* ссылка запоминается на этом телефоне: открыть можно и с домашнего экрана */
+try{if(P&&KK)localStorage.setItem("tw_me",JSON.stringify([P,KK]));else[P,KK]=JSON.parse(localStorage.getItem("tw_me")||'["",""]')}catch(e){}
+const post=async(u,d)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);try{return await(await fetch(AP+u,{signal:c.signal,method:"POST",body:JSON.stringify({p:P,k:KK,...d})})).json()}finally{clearTimeout(t)}};
+const bad=(t,p)=>{$("hi").textContent="";$("bt").textContent=t;$("bp").textContent=p;$("bad").hidden=false};
+const say=(t,er)=>{const m=$("m");m.hidden=!t;m.textContent=t;m.className="msg "+(er?"er":"ok1")};
+async function shrink(b,max){const u=URL.createObjectURL(b),i=new Image();i.src=u;await i.decode();const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);return c.toDataURL("image/jpeg",.82)}
+const val=k=>((D.ach||[]).find(x=>x.startsWith(k))||"").slice(k.length).trim();
+const pl=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
+function head(){$("hi").textContent=(D.fname||D.fname_auto||D.name)+", здравствуйте! "+(D.active?D.until?"Страница оплачена до "+D.until+".":"Страница работает.":"Страница сейчас на паузе, после оплаты всё вернётся.");
+ const h=D.hits;$("hits").hidden=!h;if(h){$("h1").textContent=h.today;$("h1t").textContent=pl(h.today,"человек зашёл","человека зашли","человек зашло")+" на вашу страницу сегодня";const mx=Math.max(1,...h.days.map(x=>x[1]));$("bars").innerHTML=h.days.map(([t,n])=>`<div>${+n}<i style="height:${4+Math.round(n/mx*64)}px"></i>${esc(t)}</div>`).join("");$("hs").textContent=`За 7 дней ${h.d7}, за 30 дней ${h.d30}. Один телефон считается один раз в день.`}
+ const v=D.inv;$("lo").href=D.page;$("lk").href="klienty.html?p="+encodeURIComponent(P);$("iw").href="https://wa.me/?text="+encodeURIComponent("Здравствуйте! 🌿 Это анкета для вашей личной страницы Tupperware. Заполните, пожалуйста, она займёт около пяти минут:\n\n"+v.link);
+ $("il").innerHTML=v.list.length?`<p style="margin-top:14px">По вашей ссылке: ${v.list.length}</p>`+v.list.map(x=>`<div class="it"><div>${esc(x.n)}</div><span class="h" style="margin:0">${x.on?"страница работает":"ждёт оплаты"}</span></div>`).join(""):""}
+function revs(){$("rl").innerHTML=D.rev.map(r=>`<div class="it"><div><b>${esc(r.name)}</b>${r.p?" · "+esc(r.p):""}<br>${esc(r.text)}${r.img?`<img src="${esc(r.img)}" alt="Скриншот отзыва" style="width:120px;display:block;border-radius:10px;margin-top:6px">`:""}</div><button type="button" class="x" data-rd="${r.id}" aria-label="Убрать отзыв">×</button></div>`).join("")}
+function rows(k){$(k).innerHTML=L[k].map((x,i)=>`<div class="it"><input data-l="${k}" data-i="${i}" value="${esc(x)}" maxlength="${k==="ach"?200:300}" placeholder="${HOLD[k]}" aria-label="${HOLD[k]}"><button type="button" class="x" data-del="${k}" data-i="${i}" aria-label="Убрать">×</button></div>`).join("");document.querySelector(`[data-add=${k}]`).hidden=L[k].length>=D.max[k]}
+function recs(){$("rec").innerHTML=REC.map((r,i)=>{const x=ALL.find(a=>a[0]===r.c);return`<div class="it"><div><b>${esc(x?x[1]:"Этого товара сейчас нет в каталоге")}</b>${x&&ACT.includes(x)?`<div class="sale">По акции ${ten(x[2])}</div>`:""}<input data-rt="${i}" value="${esc(r.t)}" maxlength="140" placeholder="Почему советуете" aria-label="Почему советуете"></div><button type="button" class="x" data-rx="${i}" aria-label="Убрать">×</button></div>`}).join("")}
+function fill(){$("ph").style.backgroundImage=D.photo?`url("${D.photo}")`:P==="galina"?"url(galina.jpg)":"";const soc=(D.soc[0]||"").match(/instagram\.com\/([\w.]+)/);
+ Object.entries({fname:D.fname||D.fname_auto,center:val("Центр:"),office:D.office,city:D.city,insta:soc?soc[1]:"",reg:D.reg_url,since:D.since,about:D.about,bio:D.bio,fav:val("Любимая вещь:")}).forEach(([k,v])=>F[k].value=v||"");
+ L.ev=[...D.ev];L.vid=[...D.vid];L.ach=D.ach.filter(x=>!/^(Любимая вещь|Отзыв|Центр):/.test(x));["ev","vid","ach"].forEach(rows);
+ REC=D.rec.map(x=>({...x}));const T=window.TW||{p:[],act:{}};ACT=T.act[D.dc]||[];ALL=[...ACT,...T.p];if(!ACT.length)TB=0;$("tb").hidden=!ACT.length;recs();find()}
+$("app").addEventListener("input",e=>{const t=e.target;if(t.dataset.l)L[t.dataset.l][t.dataset.i]=t.value;if(t.dataset.rt)REC[t.dataset.rt].t=t.value;if($("f").contains(t)&&t.id!=="q"){dirty=true;say("")}});
+$("app").addEventListener("click",async e=>{const t=e.target.closest("button");if(!t)return;const s=t.dataset;
+ if(s.cp){const x=s.cp==="page"?D.page:D.inv.link;try{await navigator.clipboard.writeText(x);t.textContent="Скопировано ✓"}catch(e){prompt("Скопируйте ссылку:",x)}setTimeout(()=>t.textContent="Скопировать",2000)}
+ if(s.tb){TB=+s.tb;document.querySelectorAll("[data-tb]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.tb===TB));find()}
+ if(s.add){L[s.add].push("");rows(s.add);$(s.add).lastElementChild.querySelector("input").focus()}
+ if(s.del){L[s.del].splice(s.i,1);rows(s.del);dirty=true}
+ if(s.rx){REC.splice(s.rx,1);recs();find();dirty=true}
+ if(s.pick){if(REC.length<D.max.rec&&!REC.some(r=>r.c===s.pick))REC.push({c:s.pick,t:""});$("q").value="";recs();find();dirty=true}
+ if(s.rd&&confirm("Убрать этот отзыв?")){try{const r=await post("/ap/rev",{act:"del",id:+s.rd});if(r.ok){D=r;revs()}}catch(e){say("Не получилось, проверьте интернет.",1)}}});
+const ten=n=>String(n).replace(/\B(?=(\d{3})+$)/g," ")+" ₸";
+const nrm=s=>s.toLowerCase().replace(/ё/g,"е");
+function find(){const q=nrm($("q").value.trim()),L=(TB?ACT:ALL).filter(x=>nrm(x[1]).includes(q)&&!REC.some(r=>r.c===x[0]));$("find").innerHTML=!TB&&q.length<2?"":REC.length>=D.max.rec?'<p class="h">Уже отмечено 8 товаров. Уберите один, чтобы добавить новый.</p>':L.map(x=>`<button type="button" data-pick="${x[0]}"><span>${esc(x[1])}${ACT.includes(x)&&!TB?"<small>По акции</small>":""}</span><b>${x[3]?`<s>${ten(x[3])}</s>`:""}${ten(x[2])}</b></button>`).join("")||'<p class="h">Такого товара не нашлось.</p>'}
+$("q").oninput=find;
+$("f").onsubmit=e=>{e.preventDefault();save()};
+$("phb").onclick=()=>$("file").click();$("file").onchange=e=>{const x=e.target.files[0];if(x)shrink(x,1100).then(u=>{NEWPH=u;$("ph").style.backgroundImage=`url(${u})`;dirty=true;say("Фото готово, нажмите «Сохранить».")}).catch(()=>say("Это фото не открылось, выберите другое.",1))};
+async function save(){const b=$("sv");if(b.disabled)return;const v=n=>F[n].value.trim(),vid=L.vid.map(x=>x.trim()).filter(Boolean);
+ if(vid.some(x=>!/^https?:\/\/\S+$/.test(x)))return say("Проверьте ссылку на видео: она начинается с https://",1);
+ if(v("since")&&!/^(19|20)\d\d$/.test(v("since")))return say("Год напишите четырьмя цифрами, например 2015.",1);
+ const lk=v("reg").match(/tupperware\.su\/(~[\w-]+)/i);if(v("reg").includes("tupperware")&&!lk)return say("Проверьте ссылку регистрации: в ней должен быть знак ~ и ваш код.",1);
+ const ig=v("insta").replace(/^@/,"").replace(/^.*instagram\.com\//i,"").replace(/[/?#].*$/,"");b.disabled=true;b.textContent="Сохраняю…";
+ try{const r=await post("/ap/me",{fname:v("fname"),office:v("office"),city:v("city"),soc:ig?"https://www.instagram.com/"+ig+"/":"",reg_url:lk?"https://www.tupperware.su/"+lk[1]:v("reg"),since:v("since"),about:v("about"),bio:v("bio"),ev:L.ev,vid,rec:REC,
+  ach:[v("center")&&"Центр: "+v("center"),v("fav")&&"Любимая вещь: "+v("fav"),val("Отзыв:")&&"Отзыв: "+val("Отзыв:"),...L.ach].filter(Boolean),...(NEWPH?{photo:NEWPH}:{})});
+  if(!r.ok)throw r.reason;D=r;NEWPH="";dirty=false;head();fill();say(D.active?"Сохранено, на странице уже видно ✓":"Сохранено. Появится, когда страница включится ✓")}
+ catch(e){say(e==="key"?"Ссылка устарела, напишите нам, пришлём новую.":e==="vid_max"?"Можно не больше пяти видео.":"Не сохранилось. Проверьте интернет и нажмите ещё раз.",1)}b.disabled=false;b.textContent="Сохранить"}
+$("sv").onclick=save;addEventListener("beforeunload",e=>{if(dirty)e.preventDefault()});
+$("rib").onclick=()=>$("rif").click();$("rif").onchange=e=>{const x=e.target.files[0];if(x)shrink(x,1100).then(u=>{RIMG=u;$("rib").textContent="Скриншот приложен ✓"}).catch(()=>$("rm").textContent="Этот файл не открылся, выберите другой.")};
+$("ra").onclick=async()=>{const m=$("rm"),t=(x,er)=>{m.textContent=x;m.className="msg "+(er?"er":"ok1")};if(!$("rn").value.trim())return t("Напишите имя покупателя.",1);if(!$("rt").value.trim()&&!RIMG)return t("Напишите текст или приложите скриншот.",1);if(!$("rc").checked)return t("Отметьте, что покупатель согласен.",1);$("ra").disabled=true;
+ try{const r=await post("/ap/rev",{act:"add",name:$("rn").value,prod:$("rp").value,text:$("rt").value,consent:true,...(RIMG?{img:RIMG}:{})});if(!r.ok)t(r.reason==="rev_max"?"Уже 12 отзывов. Уберите один, чтобы добавить новый.":r.reason==="img_big"?"Скриншот слишком большой.":r.reason==="words"?"Уберите, пожалуйста, слово «"+r.word+"».":"Не получилось, попробуйте ещё раз.",1);else{D=r;revs();["rn","rp","rt"].forEach(i=>$(i).value="");$("rc").checked=false;RIMG="";$("rib").textContent="Приложить скриншот";t("Отзыв добавлен ✓")}}catch(e){t("Не получилось, проверьте интернет.",1)}$("ra").disabled=false};
+/* Мой день: хранится только на этом телефоне */
+const dk=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()},SG=["Написать трём клиентам","Показать одну вещь в сторис","Отправить каталог новому человеку","Спросить, как понравилась покупка","Позвать на мастер-класс","Приготовить рецепт и снять фото"];
+let DAY={};const DK="tw_day_"+P,ds=()=>{try{localStorage.setItem(DK,JSON.stringify(DAY))}catch(e){}};
+function day(){try{DAY=JSON.parse(localStorage.getItem(DK))||{}}catch(e){DAY={}}if(DAY.d!==dk())DAY={d:dk(),t:["","","","",""],s:[0,0,0,0,0]};dayDraw()}
+function dayHead(){const n=DAY.t.filter(x=>x.trim()).length,k=DAY.t.filter((x,i)=>x.trim()&&DAY.s[i]).length;$("dd").textContent=new Date().toLocaleDateString("ru-RU",{day:"numeric",month:"long"})+(n?k===n?". Всё сделано, вы молодец!":`. Сделано ${k} из ${n}`:". Впишите до пяти дел, вечером отметьте сделанное");$("dw").hidden=!n}
+function dayDraw(){$("dt").innerHTML=DAY.t.map((x,i)=>`<div class="tk ${DAY.s[i]?"ok":""}"><input data-dt="${i}" value="${esc(x)}" maxlength="120" aria-label="Дело ${i+1}" placeholder="Дело ${i+1}"><button type="button" data-ds="${i}" aria-pressed="${!!DAY.s[i]}" aria-label="Сделано">✓</button></div>`).join("");$("ds").innerHTML=DAY.t.some(x=>!x.trim())?SG.filter(s=>!DAY.t.includes(s)).map(s=>`<button type="button" data-sg="${s}">${s}</button>`).join(""):"";dayHead()}
+$("dt").oninput=e=>{const i=e.target.dataset.dt;DAY.t[i]=e.target.value;DAY.s[i]=0;ds();dayHead()};
+$("app").addEventListener("click",e=>{const t=e.target.closest("[data-ds],[data-sg]");if(!t)return;if(t.dataset.ds){const i=t.dataset.ds;if(!DAY.t[i].trim())return;DAY.s[i]=DAY.s[i]?0:1}else DAY.t[DAY.t.findIndex(x=>!x.trim())]=t.dataset.sg;ds();dayDraw()});
+$("dw").onclick=()=>open("https://wa.me/?text="+encodeURIComponent("Мой день, "+new Date().toLocaleDateString("ru-RU",{day:"numeric",month:"long"})+"\n\n"+DAY.t.map((x,i)=>x.trim()?(DAY.s[i]?"✅ ":"▫️ ")+x.trim():"").filter(Boolean).join("\n")),"_blank","noopener");
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&D&&DAY.d!==dk())day()});
+(async()=>{if(!P||!KK)return bad("Откройте свою ссылку","«Моя страница» открывается по личной ссылке, которую мы прислали. Если она потерялась, напишите нам.");
+ try{const r=await(await fetch(AP+"/ap/me?p="+encodeURIComponent(P)+"&k="+encodeURIComponent(KK))).json();if(!r.ok||r.co!=="tupperware")return bad("Ссылка не подошла","Возможно, она устарела. Напишите нам, пришлём новую.");D=r;try{localStorage.setItem("tw_own",P)}catch(e){}
+  head();fill();revs();day();$("app").hidden=$("bar").hidden=false}catch(e){bad("Не получилось открыть","Проверьте интернет и обновите страницу.")}})();
+</script></body></html>
