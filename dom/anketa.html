@@ -16,7 +16,7 @@ button{font:inherit;font-weight:800;border:0;border-radius:99px;min-height:56px;
 #err{color:#b3200c;font-weight:700;margin:14px 0 0}.ok{background:#e3f4ea;border-radius:20px;padding:18px;margin-top:18px}.ok b{display:block;font-size:20px;font-weight:900}.n{font-size:13px;color:#665f69;margin-top:12px}
 </style></head><body>
 <div class="top"><div class="w"><h1>Ваша страница</h1><p>Заполните анкету и сразу смотрите, как получится.</p></div></div>
-<main><div class="w"><div class="card"><div class="ph" id="ph" role="button" tabindex="0">Нажмите,<br>чтобы<br>примерить<br>фото</div><div><b id="pn">Имя и фамилия</b><span id="pc">Город</span><p id="ps">Пара слов о себе</p></div></div><p class="cap">Так вас увидят покупатели</p>
+<main><div class="w"><div class="card"><div class="ph" id="ph" role="button" tabindex="0">Нажмите,<br>чтобы<br>добавить<br>фото</div><div><b id="pn">Имя и фамилия</b><span id="pc">Город</span><p id="ps">Пара слов о себе</p></div></div><p class="cap">Так вас увидят покупатели</p>
 <input type="file" id="file" accept="image/*" hidden>
 <div class="pr"><b>Подключение 9 990 ₸</b>Дальше 2 990 ₸ в месяц, обновление цен и скидок сюда входит.</div>
 <p id="hi" hidden style="margin:16px 0 0">Мы уже вписали то, что вы нам присылали. Проверьте и дополните.</p>
@@ -24,36 +24,55 @@ button{font:inherit;font-weight:800;border:0;border-radius:99px;min-height:56px;
 <label>Имя и фамилия<input name="name" autocomplete="name"></label>
 <label>Город<input name="city" autocomplete="address-level2"></label>
 <label>Номер WhatsApp<small>Сюда будут приходить заказы и вопросы. Начните с кода страны: +7…</small><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7…"></label>
+<label id="spl">Кто вас пригласил?<small>Имя и фамилия консультанта или центра. На вашей странице появятся акции этого центра</small><input name="sp" maxlength="60"></label>
 <label>Адрес, где можно посмотреть вживую<small>Центр, Студия или место встречи. Можно пропустить</small><input name="addr" maxlength="160"></label>
 <label>Instagram<small>Можно пропустить</small><input name="insta" maxlength="80" autocapitalize="off"></label>
 <label>Ваша ссылка для регистрации в Tupperware<small>По ней новые люди запишутся именно к вам. Начинается с tupperware.su/~… Если ссылки нет, напишите свой номер консультанта</small><input name="reg" maxlength="120" autocapitalize="off"></label>
-<label>Имя для адреса вашей страницы<small>Латинскими буквами. Например, galina, тогда адрес будет moypartner.com/dom/?p=galina</small><input name="code" maxlength="30" autocapitalize="off" autocomplete="off"></label>
+<label>Имя для адреса вашей страницы<small>Латинскими буквами, например anna-kim. Можно пропустить, тогда составим из вашего имени</small><input name="code" maxlength="30" autocapitalize="off" autocomplete="off"></label>
 <label>С какого года вы в Tupperware<small>Можно пропустить</small><input name="since" inputmode="numeric" maxlength="4"></label>
 <label>Пара слов о себе<small>Одно предложение. Например: «Люблю печь, помогу собрать кухню без лишнего»</small><input name="short" maxlength="110"></label>
 <label>Расскажите подробнее<small>Как началось знакомство с Tupperware, что любите готовить, где можно встретиться</small><textarea name="about" maxlength="700"></textarea></label>
 <label>Любимая вещь Tupperware<small>Какая служит вам дольше всего? Можно пропустить</small><input name="fav" maxlength="120"></label>
 <label>Отзыв покупателя<small>Настоящий и с согласия человека. Укажите имя и город. Можно пропустить</small><textarea name="rev" maxlength="600"></textarea></label>
-<p id="err" role="alert"></p><button>Отправить в WhatsApp</button></form>
-<div id="done" hidden><div class="ok"><b>1. Отправьте анкету</b>Нажмите «отправить» в WhatsApp. <span id="pf">В том же чате пришлите своё фото, лучше как файл.</span></div>
+<p id="err" role="alert"></p><button id="go">Отправить анкету</button></form>
+<div id="done" hidden><div class="ok" id="d1"></div>
 <div class="ok"><b>2. Оплатите подключение</b>9 990 ₸ через Kaspi. Сумму впишите сами.<a class="pay" href="https://pay.kaspi.kz/pay/pyquwzeb" target="_blank" rel="noopener">Оплатить в Kaspi</a><button type="button" class="alt" id="paid" style="background:#fff">Я оплатил(а)</button></div>
+<div class="ok" id="d3" hidden><b>3. Подключите Telegram</b>Туда придут ссылка на вашу страницу и напоминания об оплате.<a class="pay" style="background:#1c7fb8" id="tg" target="_blank" rel="noopener">Открыть Telegram</a></div>
 <p style="margin:16px 0 0">Проверим оплату, включим вашу страницу и пришлём личную ссылку.</p></div>
-<p class="n">Имя, город, фото и рассказ появятся на вашей странице. Анкета никуда не уходит, пока вы сами не отправите сообщение. Фото здесь только для примерки.</p></div></main>
+<p class="n">Имя, город, фото и рассказ появятся на вашей странице. Номер нужен, чтобы покупатели писали вам в WhatsApp.</p></div></main>
 <script>
 const f=document.getElementById("f"),$=i=>document.getElementById(i),Q=new URLSearchParams(location.search).get("p")||"",
 P={galina:{name:"Галина и Игорь Пак",city:"Алматы",phone:"+7 701 555 81 11",addr:"Алматы, ул. Сатпаева, 64В",insta:"tupperware_dc_almaty",reg:"https://www.tupperware.su/~SM2Sa",code:"galina",short:"Приходите посмотреть и взять в руки: ул. Сатпаева, 64В.",about:"Наш центр находится в Алматы, на улице Сатпаева, 64В. Каждую субботу в 11:00 у нас мастер-класс и Ассамблея, прийти может любой. Показываем, как правильно готовить на изделиях Tupperware®, отвечаем на вопросы. Новых консультантов и менеджеров обучаем здесь же."}}[Q],
-K="tw_anketa"+(P?"_"+Q:""),N=["name","city","phone","addr","insta","reg","code","since","short","about","fav","rev"];
+AP=location.hostname==="localhost"?"http://localhost:8893":"https://worker-production-f06e697d.up.railway.app",SP=(new URLSearchParams(location.search).get("sp")||"").toLowerCase(),
+K="tw_anketa"+(P?"_"+Q:""),N=["name","city","phone","addr","insta","reg","code","since","short","about","fav","rev","sp"];let IMG="",SPN="",SENT="";
 const v=n=>f.elements[n].value.trim();
 function see(){$("pn").textContent=v("name")||"Имя и фамилия";$("pc").textContent=(v("city")||"Город")+(v("since")?" · в Tupperware® с "+v("since")+" года":"");$("ps").textContent=v("short")||"Пара слов о себе"}
-if(P){$("hi").hidden=false;$("pf").textContent="Ваше фото у нас уже есть. Захотите другое, пришлите его в том же чате.";Object.keys(P).forEach(n=>f.elements[n].value=P[n]);$("ph").textContent="";$("ph").style.backgroundImage="url(galina.jpg)"}
+if(P){$("hi").hidden=false;$("spl").style.display="none";fetch("galina.jpg").then(r=>r.blob()).then(shrink).catch(()=>{});Object.keys(P).forEach(n=>f.elements[n].value=P[n]);$("ph").textContent="";$("ph").style.backgroundImage="url(galina.jpg)"}
 try{const s=JSON.parse(localStorage.getItem(K)||"{}");N.forEach(n=>{if(n in s)f.elements[n].value=s[n]})}catch(e){}
 f.addEventListener("input",()=>{see();try{localStorage.setItem(K,JSON.stringify(Object.fromEntries(N.map(n=>[n,v(n)]))))}catch(e){}});see();
+if(/^[a-z0-9][a-z0-9-]{2,29}$/.test(SP)&&!P){const put=n=>{SPN=n;f.elements.sp.value=n};put(SP);SP==="galina"?put("Галина и Игорь Пак"):fetch(AP+"/ap/p/"+SP).then(r=>r.json()).then(j=>j.ok&&j.co==="tupperware"&&put(j.name)).catch(()=>{})}
+/* фото уменьшаем в телефоне, чтобы анкета ушла и на слабом интернете */
+async function shrink(b){const u=URL.createObjectURL(b),i=new Image();i.src=u;await i.decode();const k=Math.min(1,1100/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);IMG=c.toDataURL("image/jpeg",.85);URL.revokeObjectURL(u);return IMG}
 $("ph").onclick=()=>$("file").click();$("ph").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("file").click()}};
-$("file").onchange=e=>{const x=e.target.files[0];if(x){$("ph").style.backgroundImage="url("+URL.createObjectURL(x)+")";$("ph").textContent=""}};
-f.onsubmit=e=>{e.preventDefault();const d=v("phone").replace(/\D/g,"");
- const bad=!v("name")?["name","Напишите имя и фамилию"]:!v("city")?["city","Напишите город"]:d.length<11||d.length>15?["phone","Проверьте номер WhatsApp: нужен код страны, например +7"]:v("code")&&!/^[a-z0-9][a-z0-9-]{2,29}$/.test(v("code").toLowerCase())?["code","Имя для адреса: латинские буквы и цифры без пробелов, от трёх знаков"]:!v("short")?["short","Напишите пару слов о себе"]:0;
- $("err").textContent=bad?bad[1]:"";if(bad){f.elements[bad[0]].focus();return}
- const T=[["Имя","name"],["Город","city"],["WhatsApp","phone"],["Адрес","addr"],["Instagram","insta"],["Регистрация","reg"],["Адрес страницы","code"],["В Tupperware с","since"],["О себе","short"],["Подробнее","about"],["Любимая вещь","fav"],["Отзыв","rev"]];
- $("done").hidden=false;$("done").scrollIntoView({behavior:"smooth",block:"center"});
- open("https://wa.me/77781436982?text="+encodeURIComponent("Здравствуйте! Анкета для страницы Tupperware:\n\n"+T.filter(t=>v(t[1])).map(t=>t[0]+": "+v(t[1])).join("\n")+(P?"":"\n\nФото пришлю следующим сообщением.")),"_blank","noopener")};
-$("paid").onclick=()=>open("https://wa.me/77781436982?text="+encodeURIComponent("Здравствуйте! Подключение страницы Tupperware оплачено, 9 990 ₸. "+v("name")+". Чек пришлю следующим сообщением."),"_blank","noopener");
+$("file").onchange=e=>{const x=e.target.files[0];if(x)shrink(x).then(u=>{$("ph").style.backgroundImage="url("+u+")";$("ph").textContent="";$("err").textContent=""}).catch(()=>$("err").textContent="Это фото не открылось. Выберите другое, лучше обычный снимок из галереи.")};
+const TR=Object.fromEntries("а-a б-b в-v г-g д-d е-e ё-e ж-zh з-z и-i й-y к-k л-l м-m н-n о-o п-p р-r с-s т-t у-u ф-f х-h ц-c ч-ch ш-sh щ-sch ъ- ы-y ь- э-e ю-yu я-ya ә-a ғ-g қ-k ң-n ө-o ұ-u ү-u һ-h і-i".split(" ").map(x=>x.split("-"))),
+mk=s=>s.toLowerCase().replace(/[а-яёәғқңөұүһі]/g,c=>TR[c]??"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,26);
+const call=async(u,d)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);try{return await(await fetch(AP+u,{signal:c.signal,...(d?{method:"POST",body:JSON.stringify(d)}:{})})).json()}finally{clearTimeout(t)}};
+f.onsubmit=async e=>{e.preventDefault();if($("go").disabled)return;const d=v("phone").replace(/\D/g,"");
+ const bad=!v("name")?["name","Напишите имя и фамилию"]:!v("city")?["city","Напишите город"]:d.length<11||d.length>15?["phone","Проверьте номер WhatsApp: нужен код страны, например +7"]:v("code")&&!/^[a-z0-9][a-z0-9-]{2,29}$/.test(v("code").toLowerCase())?["code","Имя для адреса: латинские буквы и цифры без пробелов, от трёх знаков"]:!v("short")?["short","Напишите пару слов о себе"]:!P&&!v("sp")?["sp","Напишите, кто вас пригласил"]:!IMG?["","Добавьте своё фото: нажмите на рамку вверху"]:0;
+ $("err").textContent=bad?bad[1]:"";if(bad){bad[0]?f.elements[bad[0]].focus():$("ph").scrollIntoView({behavior:"smooth",block:"center"});return}
+ const T=[["Имя","name"],["Город","city"],["WhatsApp","phone"],["Пригласил(а)","sp"],["Адрес","addr"],["Instagram","insta"],["Регистрация","reg"],["Адрес страницы","code"],["В Tupperware с","since"],["О себе","short"],["Подробнее","about"],["Любимая вещь","fav"],["Отзыв","rev"]];
+ const wa="https://wa.me/77781436982?text="+encodeURIComponent("Здравствуйте! Анкета для страницы Tupperware:\n\n"+T.filter(t=>v(t[1])).map(t=>t[0]+": "+v(t[1])).join("\n")+(P?"":"\n\nФото пришлю следующим сообщением."));
+ const own=v("code").toLowerCase(),one=s=>s.replace(/\s+/g," "),ig=v("insta").replace(/^@/,"").replace(/^.*instagram\.com\//i,"").replace(/[/?#].*$/,""),rg=v("reg"),lk=rg.match(/tupperware\.su\/(~[\w-]+)/i);
+ let code=own||mk(v("name"))||"dom-"+d.slice(-6);if(code.length<3)code+="-"+d.slice(-4);
+ const o={co:"tupperware",name:v("name"),phone:v("phone"),city:v("city"),office:v("addr"),soc:ig?"https://www.instagram.com/"+ig+"/":"",reg:lk?"https://www.tupperware.su/"+lk[1]:rg,lvl:v("since"),about:v("short"),bio:v("about")||v("short"),sp:SPN&&v("sp")===SPN?SP:v("sp"),ach:[v("fav")&&"Любимая вещь: "+one(v("fav")),v("rev")&&"Отзыв: "+one(v("rev"))].filter(Boolean).join("\n"),photo:IMG};
+ const b=$("go"),bt=b.textContent;b.disabled=true;b.textContent="Отправляем…";let r=null;
+ try{if((await call("/ap/price?co=tupperware")).co==="tupperware"){r=await call("/ap/anketa",{...o,code});if(!r.ok&&(r.reason==="code_taken"||r.reason==="code_bad")&&!own){code=code.slice(0,24)+"-"+d.slice(-4);r=await call("/ap/anketa",{...o,code})}}}catch(x){r=null}
+ b.disabled=false;b.textContent=bt;
+ if(r&&!r.ok&&/^code/.test(r.reason)){$("err").textContent="Такой адрес страницы уже занят. Придумайте, пожалуйста, другой.";f.elements.code.focus();return}
+ if(r&&r.reason==="phone"){$("err").textContent="Проверьте номер WhatsApp.";f.elements.phone.focus();return}
+ if(r&&r.ok){SENT=code;$("d1").innerHTML="<b>1. Анкета у нас ✓</b>Спасибо, всё дошло вместе с фото.";$("d3").hidden=!r.tg;if(r.tg)$("tg").href=r.tg;f.hidden=true}
+ else{$("d1").innerHTML='<b>1. Отправьте анкету в WhatsApp</b>Откроется готовое сообщение, нажмите «отправить». '+(P?"":"В том же чате пришлите своё фото.")+'<a class="pay" style="background:#0b7a43" id="wb" target="_blank" rel="noopener">Открыть WhatsApp</a>';$("wb").href=wa}
+ $("done").hidden=false;$("done").scrollIntoView({behavior:"smooth",block:"start"})};
+$("paid").onclick=()=>{if(SENT)call("/ap/paid",{code:SENT}).catch(()=>{});$("paid").textContent="Спасибо! Проверим оплату";open("https://wa.me/77781436982?text="+encodeURIComponent("Здравствуйте! Подключение страницы Tupperware оплачено, 9 990 ₸. "+v("name")+". Чек пришлю следующим сообщением."),"_blank","noopener")};
 </script></body></html>
