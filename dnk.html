@@ -1085,46 +1085,46 @@ function chunk(P){ const o=[]; P.forEach(p=>{ if(p.length<240) return o.push(p);
 function focusLast(){ const c=$("#chat"); if(!c||c.dataset.open==="1") return; c.classList.add("focus"); const K=[...c.children].filter(x=>!x.classList.contains("past")); let i=K.length-1; while(i>0&&!(K[i].matches(".msg.a:not(.typing),.prac"))) i--; let from=i; if(K[from-1]&&K[from-1].matches(".msg.sys")) from--; K.forEach((x,k)=>x.classList.toggle("hist",k<from));
   let b=c.querySelector(".past"); if(!b){ b=document.createElement("button"); b.className="past"; b.textContent="Показать прошлые ответы"; b.onclick=()=>{ c.dataset.open="1"; c.classList.remove("focus"); b.remove(); }; } if(from>0) c.prepend(b); }
 
-/* ===== ЛУЧ ИЗ СЕРДЦА: недостающая часть заполняет пустое место, тепло идёт по телу ===== */
+/* ===== ЛУЧ ИЗ СЕРДЦА: картины Венеры. Маленький идёт по лучу, входит в пустое место, тепло идёт по телу ===== */
 const isRay=t=>/луч/i.test(t||"")&&/сердц/i.test(t||"");
+const HP={f:{im:["f1","f2","f3"],h:[[.764,.527],[.748,.545],[.725,.54]]},m:{im:["m1","m2","m3","m4"],h:[[.77,.525],[.715,.517],[.715,.517],[.725,.514]]}}, HI={};
+function heartLoad(g){ return HP[g].im.map(n=>{ if(!HI[n]){ HI[n]=new Image(); HI[n].src="dnk/serdce-"+n+".webp"; } return HI[n]; }); }
 function heartRay(after,src){
   const he=S.g==="m", kid=!src||/маленьк|ребён|мальчик|девочк|домой/i.test(src), nm=/^[а-яё -]+$/i.test(S.name||"")?" "+S.name:"", who=kid?(he?"твой маленький"+nm:"твоя маленькая"+nm):"твоя светлая сила", H1=kid&&he, o=document.createElement("div"); o.className="heart"; ac();
   const T=[
    `Посмотри: в твоём сердце есть пустое место.<br>Здесь ${H1?"должен быть":"должна быть"} ${esc(who)}.`,
    `Пока это место пустовало, ты ${he?"искал":"искала"}, чем его закрыть: ${he?"бежал, терпел, доказывал":"бежала, терпела, доказывала"}. Через него и притягивалось то, что болело.`,
-   `Из сердца открывается луч.<br>Проведи пальцем: помоги ${H1?"ему":"ей"} вернуться домой.`,
+   `Из сердца открывается луч.<br>Проведи пальцем к сердцу: помоги ${H1?"ему":"ей"} вернуться домой.`,
    `${H1?"Он входит":"Она входит"} прямо туда, где было пусто, и заполняет это место. Дырки больше нет.`,
    `Положи ладонь на грудь. Почувствуй, как тепло идёт от сердца в живот, в ноги, до кончиков пальцев и вверх, до самой макушки.`,
    `${H1?"Он дома и слился":"Она дома и слилась"} с тобой. Ты ${he?"цельный":"цельная"}. Искать это снаружи больше не нужно.`];
   o.innerHTML=`<canvas></canvas><div class="ht"></div><button class="btn"></button>`; document.body.appendChild(o);
-  const cv=o.querySelector("canvas"), x=cv.getContext("2d"), D=Math.min(1.6,devicePixelRatio||1), ht=o.querySelector(".ht"), bt=o.querySelector(".btn");
-  let W,H,live=true,drag=false,st=0,u=0,ray=0,full=0,warm=0,t0=performance.now(),P=[],tm=0; const fit=()=>{ W=cv.clientWidth; H=cv.clientHeight; cv.width=W*D; cv.height=H*D; }; fit(); addEventListener("resize",fit);
-  const bh=()=>Math.min(H*.56,W*1.35), top=()=>H*.3, C=()=>({x:W/2,y:top()+bh()*.31}), A=()=>({x:W/2+Math.min(W*.36,230),y:top()+bh()*.02});
-  const at=k=>{ const a=A(),c=C(); return {x:a.x+(c.x-a.x)*k,y:a.y+(c.y-a.y)*k-Math.sin(k*Math.PI)*bh()*.07}; };
-  const g=(px,py,r,c,a)=>{ const q=x.createRadialGradient(px,py,0,px,py,r); q.addColorStop(0,c); q.addColorStop(1,"transparent"); x.globalAlpha=a; x.fillStyle=q; x.fillRect(px-r,py-r,r*2,r*2); x.globalAlpha=1; };
-  // мягкий силуэт человека: контуром плеч, рук и ног
-  function body(){ const b=bh(), y=top(), c=W/2, p=(a,h)=>[c+a*b,y+h*b]; x.beginPath(); x.ellipse(c,y+b*.075,b*.056,b*.073,0,0,7); const side=s=>[[.028,.14],[.035,.165],[.115,.195],[.142,.25],[.158,.38],[.172,.52],[.168,.555],[.145,.55],[.132,.43],[.112,.31],[.1,.42],[.112,.53],[.108,.72],[.092,.96],[.1,.995],[.05,.995],[.052,.8],[.03,.58],[0,.56]].map(([a,h])=>p(a*s,h));
-    const R=side(1), L=side(-1).reverse(), Q=[...R,...L]; x.moveTo(Q[0][0],Q[0][1]); for(let i=0;i<Q.length;i++){ const n=Q[(i+1)%Q.length]; x.quadraticCurveTo(Q[i][0],Q[i][1],(Q[i][0]+n[0])/2,(Q[i][1]+n[1])/2); } x.closePath(); }
-  function frame(now){ if(!live) return; const t=(now-t0)/1000, c=C(), b=bh(), hr=b*.042; x.setTransform(D,0,0,D,0,0); x.globalCompositeOperation="source-over"; x.fillStyle="#12070b"; x.fillRect(0,0,W,H);
-    if(st>=2) ray=Math.min(1,ray+.01); if(st>=3) full=Math.min(1,full+.009); if(st>=4) warm=Math.min(1,warm+.0038);
-    x.save(); x.shadowColor="rgba(230,170,120,.28)"; x.shadowBlur=22; x.fillStyle="#3a1a22"; body(); x.fill(); x.restore();
-    x.save(); body(); x.clip(); const sh=x.createLinearGradient(c.x-b*.18,0,c.x+b*.18,0); sh.addColorStop(0,"rgba(0,0,0,.35)"); sh.addColorStop(.45,"rgba(255,210,170,.10)"); sh.addColorStop(1,"rgba(0,0,0,.38)"); x.fillStyle=sh; x.fillRect(0,0,W,H);
-    const beat=1+.07*Math.max(0,Math.sin(t*2.2)), w=full*b*.12+warm*b*.98; if(w>1){ const q=x.createRadialGradient(c.x,c.y,0,c.x,c.y,w); q.addColorStop(0,"rgba(255,226,180,.98)"); q.addColorStop(.55,"rgba(238,160,108,.85)"); q.addColorStop(.86,"rgba(200,92,84,.55)"); q.addColorStop(1,"rgba(160,50,70,0)"); x.fillStyle=q; x.fillRect(0,0,W,H); } x.restore();
-    if(warm>.05){ x.globalCompositeOperation="screen"; g(c.x,c.y+b*.1,b*.75,"rgba(214,128,92,.5)",warm*.45); x.globalCompositeOperation="source-over"; }
-    if(full<1){ const r=hr*1.15*(1-full); if(r>.5){ const q=x.createRadialGradient(c.x,c.y,r*.2,c.x,c.y,r*1.5); q.addColorStop(0,"#050203"); q.addColorStop(.62,"#0a0406"); q.addColorStop(1,"rgba(10,4,6,0)"); x.fillStyle=q; x.beginPath(); x.arc(c.x,c.y,r*1.5,0,7); x.fill(); x.strokeStyle=`rgba(222,120,100,${.4+.3*Math.sin(t*2.2)})`; x.lineWidth=1.6; x.beginPath(); for(let i=0;i<=40;i++){ const a=i/40*6.283, rr=r*(1.02+.1*Math.sin(a*5+1)); x[i?"lineTo":"moveTo"](c.x+Math.cos(a)*rr,c.y+Math.sin(a)*rr); } x.stroke(); } }
-    x.globalCompositeOperation="screen"; if(full>0) g(c.x,c.y,b*.17*beat,"rgba(255,232,190,1)",full*.9);
-    if(ray>0&&full<1){ const a=A(), dx=a.x-c.x, dy=a.y-c.y, l=Math.hypot(dx,dy), nx=-dy/l, ny=dx/l, e=ray*1.12, q=x.createLinearGradient(c.x,c.y,a.x,a.y); q.addColorStop(0,"rgba(255,206,140,.75)"); q.addColorStop(1,"rgba(255,206,140,.08)"); x.fillStyle=q; x.globalAlpha=1-full; x.filter="blur(9px)"; x.beginPath(); x.moveTo(c.x+nx*5,c.y+ny*5); x.lineTo(c.x-nx*5,c.y-ny*5); x.lineTo(c.x+dx*e-nx*b*.13,c.y+dy*e-ny*b*.13); x.lineTo(c.x+dx*e+nx*b*.13,c.y+dy*e+ny*b*.13); x.fill(); x.filter="none"; x.globalAlpha=1; }
-    if(!drag&&st===2&&u>0) u=Math.max(0,u-.0015); const k=Math.max(0,1-full*1.6); if(k>0){ const p=at(u), s=Math.sin(t*1.4)*2.5, f=st<2?.32:1, z=b/430; g(p.x,p.y+8,62*z,"rgba(255,214,150,.85)",.55*k*f); g(p.x+s,p.y-12*z,15*z,"rgba(255,248,228,1)",k*f); g(p.x+s*.6,p.y+13*z,20*z,"rgba(255,238,204,1)",.95*k*f); g(p.x+s*.4,p.y+27*z,16*z,"rgba(255,224,176,1)",.7*k*f); if(st>=2&&Math.random()<.35) P.push({x:p.x+(Math.random()-.5)*30,y:p.y+(Math.random()-.5)*44,l:1}); }
-    P=P.filter(q=>q.l>0); P.forEach(q=>{ q.l-=.013; q.x+=(c.x-q.x)*.014; q.y+=(c.y-q.y)*.014; g(q.x,q.y,5,"rgba(255,222,165,1)",q.l*.7); }); requestAnimationFrame(frame); }
+  const cv=o.querySelector("canvas"), x=cv.getContext("2d"), D=Math.min(2,devicePixelRatio||1), ht=o.querySelector(".ht"), bt=o.querySelector(".btn"), P0=HP[he?"m":"f"], I=heartLoad(he?"m":"f"), last=I.length-1, A=I.map(()=>0);
+  let W,H,live=true,drag=false,sx=0,su=0,st=0,u=0,su1=0,warm=0,t0=performance.now(),P=[],tm=0,LL=null,RR=null; const fit=()=>{ W=cv.clientWidth; H=cv.clientHeight; cv.width=W*D; cv.height=H*D; }; fit(); addEventListener("resize",fit);
+  const box=()=>{ const w=Math.min(W,H*.5625*1.06), h=w*1.777; return {w,h,l:(W-w)/2,t:Math.min(H-h*.93,(H-h)/2+h*.04)}; };
+  // девочка отдельно, взрослая отдельно: мягкий край посередине
+  function split(im){ const mk=(a,b)=>{ const c=document.createElement("canvas"), y=c.getContext("2d"); c.width=im.naturalWidth; c.height=im.naturalHeight; y.drawImage(im,0,0); y.globalCompositeOperation="destination-in"; const q=y.createLinearGradient(c.width*.29,0,c.width*.37,0); q.addColorStop(0,a); q.addColorStop(1,b); y.fillStyle=q; y.fillRect(0,0,c.width,c.height); if(a==="#000"){ const e=y.createLinearGradient(0,0,c.width*.07,0); e.addColorStop(0,"transparent"); e.addColorStop(1,"#000"); y.fillStyle=e; y.fillRect(0,0,c.width,c.height); } return c; }; LL=mk("#000","transparent"); RR=mk("transparent","#000"); }
+  const g=(px,py,r,c,a)=>{ const q=x.createRadialGradient(px,py,0,px,py,r); q.addColorStop(0,c); q.addColorStop(1,"transparent"); x.globalAlpha=Math.max(0,a); x.fillStyle=q; x.fillRect(px-r,py-r,r*2,r*2); x.globalAlpha=1; };
+  function frame(now){ if(!live) return; const t=(now-t0)/1000, b=box(), z=1+.008*Math.sin(t*.5), w=b.w*z, h=b.h*z, l=b.l-(w-b.w)/2, tp=b.t-(h-b.h)/2;
+    x.setTransform(D,0,0,D,0,0); x.globalCompositeOperation="source-over"; x.globalAlpha=1; x.fillStyle="#1b0008"; x.fillRect(0,0,W,H);
+    const want=kid?(st<3?0:st===3?(I.length===4&&now-(o._in||now)>2600?2:1):last):last; I.forEach((_,i)=>A[i]+=((i===want?1:0)-A[i])*(st===3?.022:.03)); su1+=(u-su1)*.14; if(st>=4) warm=Math.min(1,warm+.0045);
+    if(kid&&!LL&&I[0].complete&&I[0].naturalWidth) split(I[0]);
+    x.globalCompositeOperation="lighten";
+    if(kid&&LL&&A[0]>.01){ x.globalAlpha=A[0]; x.drawImage(RR,l,tp,w,h); const step=Math.abs(Math.sin(su1*13))*h*.006, k=st<2?.42:1; x.globalAlpha=A[0]*k*(1-Math.max(0,su1-.72)*2.2); x.drawImage(LL,l+su1*w*.335,tp-step,w,h); x.globalAlpha=1; }
+    I.forEach((im,i)=>{ if((kid&&i===0)||A[i]<.01||!im.complete||!im.naturalWidth) return; x.globalAlpha=A[i]*(kid?1:st<3?.42+.3*su1:1); x.drawImage(im,l,tp,w,h); x.globalAlpha=1; });
+    const top=A.indexOf(Math.max(...A)), hp=P0.h[top], cx=l+hp[0]*w, cy=tp+hp[1]*h, beat=1+.12*Math.max(0,Math.sin(t*2.2)); x.globalCompositeOperation="screen";
+    if(!kid&&st<3){ const px=l+(.16+su1*(hp[0]-.16))*w, py=cy; g(px,py,w*.17,"rgba(255,190,110,.9)",.6); g(px,py,w*.06,"rgba(255,240,205,1)",.9); }
+    if(st>=3) g(cx,cy,w*.15*beat,"rgba(255,206,130,1)",.42); if(warm>0) g(cx,cy+h*.09*warm,w*(.18+.55*warm),"rgba(255,170,100,1)",.3*Math.sin(Math.min(1,warm)*Math.PI*.62));
+    if(st>=2&&st<5&&Math.random()<.3){ const px=st===2?l+(.2+su1*.335)*w:cx, py=st===2?cy:cy; P.push({x:px+(Math.random()-.5)*w*.14,y:py+(Math.random()-.5)*h*.16,l:1,v:.3+Math.random()*.5}); }
+    P=P.filter(q=>q.l>0); P.forEach(q=>{ q.l-=.011; if(st===2){ q.x+=(cx-q.x)*.012; q.y+=(cy-q.y)*.012; } else q.y-=q.v; g(q.x,q.y,4.5,"rgba(255,222,165,1)",q.l*.7); }); requestAnimationFrame(frame); }
   requestAnimationFrame(frame);
-  function say(n){ st=n; clearTimeout(tm); bt.classList.remove("on"); ht.style.opacity=0; setTimeout(()=>{ ht.innerHTML=T[n]; ht.style.opacity=1; },n?450:50);
-    bt.textContent=n===5?(H1?"Он дома":"Она дома"):n===4?"Чувствую тепло":"Дальше"; if(n===2){ tm=setTimeout(()=>{ if(st===2&&u<.1){ bt.textContent="Просто смотреть"; bt.classList.add("on"); } },8000); return; } tm=setTimeout(()=>bt.classList.add("on"),n===4?5200:n===3?3200:2000); }
+  function say(n){ st=n; if(n===3) o._in=performance.now(); clearTimeout(tm); bt.classList.remove("on"); ht.style.opacity=0; setTimeout(()=>{ ht.innerHTML=T[n]; ht.style.opacity=1; },n?450:50);
+    setTimeout(()=>{ bt.textContent=n===5?(H1?"Он дома":"Она дома"):n===4?"Чувствую тепло":"Дальше"; },n?420:0); if(n===2){ tm=setTimeout(()=>{ if(st===2&&u<.1){ bt.textContent="Просто смотреть"; bt.classList.add("on"); } },8000); return; } tm=setTimeout(()=>bt.classList.add("on"),n===4?5200:n===3?(I.length===4?5600:4200):2200); }
   function arrive(){ if(st!==2) return; drag=false; u=1; [0,2,4,6].forEach((n,i)=>bell(PENTA[n],i*.28,.05)); if(navigator.vibrate) try{ navigator.vibrate([60,120,60]); }catch(e){} say(3); }
-  const mv=e=>{ if(!drag||st!==2) return; const r=cv.getBoundingClientRect(), a=A(), c=C(), dx=c.x-a.x, dy=c.y-a.y, q=((e.clientX-r.left-a.x)*dx+(e.clientY-r.top-a.y)*dy)/(dx*dx+dy*dy); if(q-u<.45) u=Math.max(u,Math.min(1,q)); if(u>=.93) arrive(); };
-  o.addEventListener("pointerdown",e=>{ if(e.target===bt) return; drag=true; mv(e); }); o.addEventListener("pointermove",mv); o.addEventListener("pointerup",()=>drag=false);
-  bt.onclick=()=>{ if(!bt.classList.contains("on")) return; if(st===2){ bt.classList.remove("on"); const iv=setInterval(()=>{ u+=.01; if(u>=1){ clearInterval(iv); arrive(); } },30); return; } if(st<5) return say(st+1);
+  o.addEventListener("pointerdown",e=>{ if(e.target===bt||st!==2) return; drag=true; sx=e.clientX; su=u; }); o.addEventListener("pointermove",e=>{ if(!drag||st!==2) return; u=Math.max(u,Math.min(1,su+(e.clientX-sx)/(box().w*.45))); if(u>=.96) arrive(); }); o.addEventListener("pointerup",()=>drag=false);
+  bt.onclick=()=>{ if(!bt.classList.contains("on")) return; if(st===2){ bt.classList.remove("on"); const iv=setInterval(()=>{ u+=.008; if(u>=1){ clearInterval(iv); arrive(); } },30); return; } if(st<5) return say(st+1);
     o.style.transition="opacity .8s"; o.style.opacity=0; setTimeout(()=>{ live=false; removeEventListener("resize",fit); o.remove(); if(after) after(); },800); };
-  say(0); o._t={st:()=>({st,u,full,warm}),say,arrive:()=>{ u=1; arrive(); }}; return o;
+  say(0); o._t={st:()=>({st,u,A:A.map(v=>+v.toFixed(2)),warm}),say,arrive:()=>{ u=1; arrive(); },mv:v=>{ u=v; }}; return o;
 }
 
 /* ===== ТОЛЬКО ГЛАВНОЕ: сегодня самые сильные, остальные ждут своего дня ===== */
@@ -1165,7 +1165,7 @@ function clouds(){
   requestAnimationFrame(frame);
   const cardR=()=>{ it=S.pk.items[S.pk.i]; st="read"; u=0; wh.textContent=""; wh.classList.remove("on"); cp.textContent=`Программа ${S.pk.i+1} из ${S.pk.items.length}`; const ch=it.mode==="child";
     cc.className="cc"; cc.innerHTML=`<div class="ct">${esc(it.title)}</div><p>${esc(it.say)}</p><button class="btn">${him(ch?"Сказала ей":"Сказала")}</button>`; void cc.offsetWidth; cc.classList.add("on"); cc.querySelector(".btn").onclick=toCloud; };
-  function toCloud(){ st="give"; cc.classList.remove("on"); wh.innerHTML=esc(it.who); wh.classList.add("on"); 
+  function toCloud(){ if(it.mode==="child"){ cc.classList.remove("on"); heartLoad(S.g==="m"?"m":"f"); return heartRay(()=>{ if(live) finishOne(); },"маленький "+it.say); } st="give"; cc.classList.remove("on"); wh.innerHTML=esc(it.who); wh.classList.add("on"); 
     setTimeout(()=>{ cc.className="cc low"; cc.innerHTML=it.mode==="child"?`<p>${S.g==="m"?"Он идёт":"Она идёт"} домой, в твоё сердце. Проведи пальцем вверх.</p><button class="btn sec">Помочь вернуться</button>`:(it.mode==="give"?`<p>Мысленно вложи всё это в красивое облачко, и давай передадим его дальше, тому, кому оно принадлежит. Проведи пальцем вверх.</p><button class="btn sec">Передать</button>`:`<p>Забери эту силу себе${it.gift?": <b>"+esc(it.gift)+"</b>":""}. Проведи пальцем вверх, пусть она войдёт в твоё сердце.</p><button class="btn sec">Принять силу</button>`); void cc.offsetWidth; cc.classList.add("on"); cc.querySelector(".btn").onclick=()=>{ if(st==="give") fly(); }; },380); }
   function fly(){ st="fly"; cc.classList.remove("on"); }
   const leaves=()=>it.mode==="release"&&["feeling","fear","hidden"].includes(((S.found||[])[it.n-1]||{}).k);
