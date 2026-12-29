@@ -368,6 +368,9 @@ input,textarea{font-size:18px;color:#2a171e;background:#efe4d2}
 .cc.end .hx{flex:1;width:100%;min-height:0;margin-bottom:10px}
 .cc.end h2{color:#ecd3a0;font:650 27px/1.3 var(--read);margin:0 0 6px}
 .cc.end .btn{margin:8px 0 0}
+.mainc{align-self:stretch;background:#efe4d2;color:#2a171e;border-radius:24px;padding:24px 22px;animation:in .6s}
+.mainc b{display:block;font:650 21px/1.35 var(--read);color:#6d1230;margin-bottom:10px}.mainc p{font:500 18px/1.55 var(--read);margin:0 0 16px}.mainc .btn{margin:0}
+.mainc .see{display:block;margin:14px auto 0;border:0;background:none;color:#7a4a22;font:500 15px var(--read);text-decoration:underline;cursor:pointer}
 
 /* ФИНАЛ */
 .fin{position:fixed;inset:0;z-index:63;background:#12070b;color:#f3e6d0;animation:rodin .8s;overflow:auto}
@@ -704,7 +707,7 @@ function progress(){
   document.querySelectorAll("#segs i").forEach((e,i)=>{ e.style.background=i+1<l?L[i+1].c:(i+1===l?"linear-gradient(90deg,"+z.c+",#e3cf9f)":""); e.style.opacity=i+1<=l?1:""; });
   $("#qn").textContent="Слой "+l+" из 12 · "+PARTN[PART(l)];
   $("#stn").textContent=S.done?"Договор сказан — можно собирать твоё ДНК":z.h+" · "+z.n;
-  const all=progs(), w=waiting().length; $("#fc").textContent=all.length?(all.length-w)+" из "+all.length:(S.found||[]).length;
+  const all=progs(), w=waiting().length; $("#fc").textContent=all.length?outs().length+" из "+act().length:(S.found||[]).length;
   $("#fin").textContent=S.done?"✦ Собрать моё ДНК — пора":"✦ Собрать моё ДНК";
 }
 
@@ -908,7 +911,7 @@ function result(tab){
     ${(R.programs||[]).map(r=>`<div class="card"><h3>${esc(r.what)}</h3>${PR.filter(k=>r[k[0]]).map(k=>`<p style="margin:12px 0 0"><span class="small mut">${k[1]}</span><br>${esc(r[k[0]])}</p>`).join("")}</div>`).join("")}
     ${R.money?`<div class="card treasure"><h3>🔑 Денежный код</h3><p class="small mut" style="margin:0 0 10px">Почему деньги держались и не шли</p><p style="margin:0;white-space:pre-line">${esc(R.money)}</p></div>`:""}`;
   if(tab==="days"){ const td=dayToday();
-    b=`<div class="card"><h3>Три медитации Венеры</h3>${CONFIG.MEDS.map(m=>`<div style="margin-top:14px"><b>${esc(m.t)}</b><p class="small mut" style="margin:4px 0 6px">${esc(m.p)}</p>${m.src?`<audio controls preload="none" style="width:100%" src="${esc(m.src)}"></audio>`:`<p class="small mut" style="margin:0">Запись скоро появится здесь.</p>`}</div>`).join("")}</div>
+    b=laterCard()+`<div class="card"><h3>Три медитации Венеры</h3>${CONFIG.MEDS.map(m=>`<div style="margin-top:14px"><b>${esc(m.t)}</b><p class="small mut" style="margin:4px 0 6px">${esc(m.p)}</p>${m.src?`<audio controls preload="none" style="width:100%" src="${esc(m.src)}"></audio>`:`<p class="small mut" style="margin:0">Запись скоро появится здесь.</p>`}</div>`).join("")}</div>
     <div class="card"><p class="small mut" style="margin:0">Пройдено ${done} из 21 · с каждым днём больше света</p><div class="glow"><i style="width:${Math.round(done/21*100)}%"></i></div>
       ${R.first?`<p style="margin:10px 0 0"><b>Первый шаг сегодня:</b> ${esc(R.first)}</p>`:""}</div>
     <div class="card">${(R.route||[]).map((d,i)=>`<div class="day ${S.days&&S.days[i+1]?"ok":""} ${i+1===td?"today":""}" data-d="${i+1}"><div class="n">${S.days&&S.days[i+1]?"✓":i+1}</div><div class="t">${i+1===td?"<b>Сегодня.</b> ":""}${esc(d)}</div></div>`).join("")}</div>`; }
@@ -924,6 +927,7 @@ function result(tab){
   if($("#cp1")) $("#cp1").onclick=e=>copy(R.future_letter,e.target);
   if($("#cp3")) $("#cp3").onclick=e=>copy(R.contract,e.target);
   document.querySelectorAll("[data-d]").forEach(el=>el.onclick=()=>{ S.days=S.days||{}; const d=el.dataset.d; S.days[d]=!S.days[d]; save(); result("days"); });
+  if($("#ltr")) $("#ltr").onclick=laterGo;
   $("#all").onclick=()=>download(allText(),"Денежное ДНК"+(S.name?" ("+S.name+")":"")+".md");
 }
 
@@ -983,7 +987,7 @@ function helix(cv,total,lit,opt){
 /* ===== ПОБЕДА ===== */
 const WON=["Вышла!","Свободна!","Отпущено!","Победа!","Ещё легче!","Ты смогла!"];
 function victory(list){ return new Promise(done=>{
-  const A=progs(), n=outs().length, tot=A.length, big=n===1||n%10===0||n===tot, f=list[0], o=document.createElement("div"); o.className="win"; const c=(K[f.k]||K.belief);
+  const A=act(), n=outs().length, tot=A.length, big=n===1||n%10===0||n===tot, f=list[0], o=document.createElement("div"); o.className="win"; const c=(K[f.k]||K.belief);
   o.innerHTML=`<canvas></canvas><div class="wc" style="--fc:${c[1]}"><small>${esc(c[0])}</small><p>${esc(f.t)}</p>${f.p>0?`<div class="ww"><b id="wn">${f.p}</b><i><u style="width:${f.p*10}%"></u></i></div>`:""}</div>
    <div class="wt"><h2>${him(/злост|злюсь|гнев|ярост|завист|завид/i.test(f.t)?"Теперь это твоя сила!":big&&n>1?n+" "+wordP(n)+"!":WON[(n-1)%WON.length])}</h2><p>${n===tot?"Вся твоя ДНК светится":"Твоя ДНК загорается: "+n+" из "+tot}</p><button class="btn">Дальше</button></div>`;
   document.body.appendChild(o); ac(); const stop=helix(o.querySelector("canvas"),tot,n,{flash:1.7,onflash:()=>{ chord(n,big); if(navigator.vibrate) navigator.vibrate(big?[60,40,120]:50); }});
@@ -1123,40 +1127,58 @@ function heartRay(after,src){
   say(0); o._t={st:()=>({st,u,full,warm}),say,arrive:()=>{ u=1; arrive(); }}; return o;
 }
 
+/* ===== ТОЛЬКО ГЛАВНОЕ: сегодня самые сильные, остальные ждут своего дня ===== */
+const later=()=>progs().filter(x=>x.lt&&x.st==="skip"), act=()=>progs().filter(x=>!(x.lt&&x.st==="skip"));
+const MAINQ=10;
+function pickMain(){ const W=waiting(), pw=x=>x.p>=0?x.p:6, top=(L,n)=>[...L].sort((a,b)=>pw(b)-pw(a)).slice(0,n), bel=W.filter(x=>x.k==="belief"), oth=W.filter(x=>x.k!=="belief"), nb=S.layer===11?MAINQ:Math.min(3,bel.length), keep=new Set([...top(oth,MAINQ-nb),...top(bel,nb)]); W.forEach(x=>{ if(!keep.has(x)){ x.st="skip"; x.lt=1; } }); S.main=1; S.pk=null; save(); }
+function mainCard(){ const old=$("#mainc"); if(old) old.remove(); if(!(S.layer===9||S.layer===11)||S.main||waiting().length<=MAINQ+4) return; const n=waiting().length, d=document.createElement("div"); d.id="mainc"; d.className="mainc";
+  d.innerHTML=him(`<b>Проходить всё за один раз не нужно</b><p>Ждут ${n}. Сегодня возьми ${MAINQ} самых сильных, и сразу пойдёшь к своему роду и финалу. Остальные сохранятся и будут ждать тебя по три в день.</p><button class="btn" id="mn1">Только главное: ${MAINQ}</button><button class="see" id="mn2">Хочу пройти все сейчас</button>`); $("#chat").appendChild(d); $("#mn1").onclick=()=>{ pickMain(); d.remove(); progress(); skyChip(); skyGo(); }; $("#mn2").onclick=()=>{ S.main=2; save(); d.remove(); }; scrollDown(); }
+function laterCard(){ const L=later(); return L.length?`<div class="card"><h3>Ждут своего дня: ${L.length}</h3><p>Каждая пройдёт отдельно, спокойно, по три за раз. Спешить некуда.</p><button class="btn" id="ltr">Пройти три сегодня</button></div>`:""; }
+function laterGo(){ const pw=x=>x.p>=0?x.p:6, L=later().sort((a,b)=>pw(b)-pw(a)), k=L[0].k==="belief", T=L.filter(x=>(x.k==="belief")===k).slice(0,3); T.forEach(x=>{ x.st="open"; delete x.lt; }); S.back=S.layer; S.layer=k?11:9; S.pk=null; save(); skyGo(); }
+
 /* ===== ОБЛАЧКА: лёгкий путь. Каждая программа отдельно, коротко, пальцем ===== */
 const skyLeft=()=>waiting().filter(x=>S.layer===11?x.k==="belief":x.k!=="belief").length;
-function skyChip(){ const c=$(".chips"); if(!c) return; let b=$("#sky"); const n=(S.layer===9||S.layer===11)?skyLeft():0; if(n<2){ if(b) b.remove(); return; } if(!b){ b=document.createElement("button"); b.id="sky"; b.className="chip gold"; b.onclick=skyGo; c.prepend(b); } b.textContent="☁️ Лёгкий путь · "+n; }
+function skyChip(){ const c=$(".chips"); if(!c) return; let b=$("#sky"); const n=(S.layer===9||S.layer===11)?skyLeft():0; if(n<1){ if(b) b.remove(); mainCard(); return; } if(!b){ b=document.createElement("button"); b.id="sky"; b.className="chip gold"; b.onclick=skyGo; c.prepend(b); } b.textContent="Дальше по одной · "+n; mainCard(); }
 async function skyGo(){
   if(busy) return; micKill(); if(S.pk&&S.pk.items&&S.pk.i<S.pk.items.length&&S.pk.l===S.layer) return clouds();
-  busy=true; const o=document.createElement("div"); o.className="cl"; o.innerHTML=`<div class="cw"><div class="loader"><i></i><i></i><i></i></div><p>Собираю для тебя облачка.<br>Каждой программе своё.</p></div>`; document.body.appendChild(o);
+  busy=true; const o=document.createElement("div"); o.className="cl"; o.innerHTML=`<div class="cw"><div class="loader"><i></i><i></i><i></i></div><p>Готовлю для тебя лёгкий путь.<br>Каждой программе свои слова.</p></div>`; document.body.appendChild(o);
   const r=await api("/dnk/pack",{code:S.code,dev:dev(),mode:"pro",name:S.name||"",g:S.g||"",msgs:apiMsgs(),found:cardF(),checked:S.checked||[],layer:S.layer||9,lt:S.lt||0},150000); busy=false; o.remove();
-  if(!r.ok||!(r.items||[]).length){ bubble("sys",r.ok?"Облачков сейчас нет, идём дальше вместе.":why(r.reason)); return; }
+  if(!r.ok||!(r.items||[]).length){ if(S.result){ S.layer=S.back||12; delete S.back; waiting().forEach(x=>{ x.st="skip"; x.lt=1; }); save(); alert(r.ok?"Сейчас всё пройдено.":why(r.reason)); return result("days"); } bubble("sys",r.ok?"Здесь всё пройдено, идём дальше вместе.":why(r.reason)); return; }
   S.pk={items:r.items,i:0,l:S.layer,sum:0}; save(); clouds();
 }
 function clouds(){
   const o=document.createElement("div"); o.className="cl"; o.innerHTML=`<canvas></canvas><div class="cp"><span></span><button aria-label="Закрыть">✕</button></div><div class="cwho"></div><div class="cc"></div>`; document.body.appendChild(o); ac();
   const cv=o.querySelector("canvas"), x=cv.getContext("2d"), D=Math.min(1.6,devicePixelRatio||1), cc=o.querySelector(".cc"), wh=o.querySelector(".cwho"), cp=o.querySelector(".cp span");
-  let W,H,live=true,st="read",u=0,grab=null,t0=performance.now(),glow=0,cl=0,gold=0,it=null; const fit=()=>{ W=cv.clientWidth; H=cv.clientHeight; cv.width=W*D; cv.height=H*D; }; fit(); addEventListener("resize",fit);
+  let W,H,live=true,st="read",u=0,grab=null,t0=performance.now(),glow=0,cl=0,gold=0,bk=0,cz=0,it=null; const fit=()=>{ W=cv.clientWidth; H=cv.clientHeight; cv.width=W*D; cv.height=H*D; }; fit(); addEventListener("resize",fit);
   const PF=[[0,0,1],[-.62,.1,.72],[.64,.08,.74],[-.32,-.3,.74],[.3,-.34,.8],[-1.02,.2,.46],[1.04,.2,.48],[0,.22,.8],[-.55,.3,.56],[.56,.3,.58]];
   const g=(px,py,r,c,a)=>{ const q=x.createRadialGradient(px,py,0,px,py,r); q.addColorStop(0,c); q.addColorStop(.45,c.replace(/[\d.]+\)$/,"0.55)")); q.addColorStop(1,"transparent"); x.globalAlpha=a; x.fillStyle=q; x.fillRect(px-r,py-r,r*2,r*2); x.globalAlpha=1; };
   const Y0=()=>H*.63, Y1=()=>H*.2;
-  function frame(now){ if(!live) return; const t=(now-t0)/1000; x.setTransform(D,0,0,D,0,0); x.fillStyle="#12070b"; x.fillRect(0,0,W,H); const k=st==="read"?0:1; cl+=(k-cl)*.06; glow+=((st==="give"?.45:st==="done"?1:0)-glow)*.05; const heart=it&&(it.mode==="keep"||it.mode==="child"); gold+=((heart?1:0)-gold)*.05;
+  function frame(now){ if(!live) return; const t=(now-t0)/1000; x.setTransform(D,0,0,D,0,0); x.fillStyle="#12070b"; x.fillRect(0,0,W,H); const k=st==="read"?0:1; cl+=(k-cl)*.06; glow+=((st==="give"?.45:st==="done"?1:0)-glow)*.05; const heart=it&&it.mode!=="give"; gold+=((heart?1:0)-gold)*.05;
     if(glow>.01){ x.globalCompositeOperation="screen"; g(W/2,Y1(),Math.min(W*.5,260)*(1+.05*Math.sin(t*1.6)),"rgba(236,176,116,1)",glow*.42); x.globalCompositeOperation="source-over"; }
     if(st==="fly"){ u=Math.min(1,u+.018); if(u>=1) land(); }
-    if(cl>.02&&st!=="done"){ const s=Math.min(W*.115,62)*(1-u*.55), px=W/2+Math.sin(t*.7)*5, py=Y0()+(Y1()-Y0())*u+Math.sin(t*1.1)*4, a=cl*(1-Math.max(0,u-.72)*3.2); if(a>0){ x.globalCompositeOperation="screen"; PF.forEach(([a1,b1,r],i)=>g(px+a1*s*1.25+Math.sin(t*.8+i)*2,py+b1*s*1.2,s*r*1.55,gold>.5?"rgba(255,214,150,1)":"rgba(226,214,226,1)",a*.42)); PF.slice(0,5).forEach(([a1,b1,r])=>g(px+a1*s*1.1-4,py+b1*s*1.1-s*.22,s*r*.95,"rgba(255,250,244,1)",a*.36)); x.globalCompositeOperation="source-over"; } }
+    if(st==="back"||st==="close"){ if(st==="back") bk=Math.min(1,bk+.0034); else cz=Math.min(1,cz+.011); const e=q=>q<=0?0:q>=1?1:q*q*(3-2*q), far=.5*e(bk/.26)+.5*e((bk-.42)/.26), gone=e((bk-.74)/.24), gy=H*.6-far*H*.2, sz=Math.min(W*.2,110)*(1-far*.62);
+      const fl=x.createLinearGradient(0,H*.36,0,H*.72); fl.addColorStop(0,"rgba(120,70,60,0)"); fl.addColorStop(1,"rgba(120,70,60,.32)"); x.fillStyle=fl; x.beginPath(); x.moveTo(W*.36,H*.38); x.lineTo(W*.64,H*.38); x.lineTo(W*1.02,H*.72); x.lineTo(-W*.02,H*.72); x.fill();
+      if(gone<1&&st==="back"){ const a=1-gone; x.globalCompositeOperation="screen"; g(W/2,gy,sz*1.5,"rgba(118,104,138,1)",.5*a); g(W/2+Math.sin(t)*3,gy-sz*.55,sz*.62,"rgba(150,136,168,1)",.6*a); g(W/2,gy+sz*.35,sz*.9,"rgba(126,112,146,1)",.55*a); x.globalCompositeOperation="source-over"; }
+      if(st==="close"){ const k=e(cz/.62), a=1-e((cz-.7)/.3)*.75, w=W*.52*k; [[0,1],[W,-1]].forEach(([sx,dir])=>{ const q=x.createLinearGradient(sx,0,sx+dir*w,0); q.addColorStop(0,`rgba(92,44,44,${.95*a})`); q.addColorStop(.82,`rgba(170,104,72,${.9*a})`); q.addColorStop(1,`rgba(255,220,160,${.95*a})`); x.fillStyle=q; x.fillRect(dir>0?0:W-w,H*.1,w,H*.62); }); if(k>.9){ x.globalCompositeOperation="screen"; g(W/2,H*.42,W*.5,"rgba(255,214,150,1)",.4*a); x.globalCompositeOperation="source-over"; } } }
+    if(cl>.02&&(st==="read"||st==="give"||st==="fly")){ const s=Math.min(W*.115,62)*(1-u*.55), px=W/2+Math.sin(t*.7)*5, py=Y0()+(Y1()-Y0())*u+Math.sin(t*1.1)*4, a=cl*(1-Math.max(0,u-.72)*3.2); if(a>0){ x.globalCompositeOperation="screen"; if(heart){ g(px,py,s*2.1,"rgba(240,176,106,1)",a*.5); g(px,py,s*1.05,"rgba(255,226,170,1)",a*.8); g(px,py,s*.5,"rgba(255,250,236,1)",a); for(let i=0;i<9;i++){ const q=t*.9+i*.698, z=s*(1.25+.25*Math.sin(t*1.7+i)); g(px+Math.cos(q)*z,py+Math.sin(q)*z*.8,6,"rgba(255,226,170,1)",a*.8); } } else { PF.forEach(([a1,b1,r],i)=>g(px+a1*s*1.25+Math.sin(t*.8+i)*2,py+b1*s*1.2,s*r*1.55,gold>.5?"rgba(255,214,150,1)":"rgba(226,214,226,1)",a*.42)); PF.slice(0,5).forEach(([a1,b1,r])=>g(px+a1*s*1.1-4,py+b1*s*1.1-s*.22,s*r*.95,"rgba(255,250,244,1)",a*.36)); } x.globalCompositeOperation="source-over"; } }
     requestAnimationFrame(frame); }
   requestAnimationFrame(frame);
-  const cardR=()=>{ it=S.pk.items[S.pk.i]; st="read"; u=0; wh.textContent=""; wh.classList.remove("on"); cp.textContent=`Облачко ${S.pk.i+1} из ${S.pk.items.length}`; const ch=it.mode==="child";
+  const cardR=()=>{ it=S.pk.items[S.pk.i]; st="read"; u=0; wh.textContent=""; wh.classList.remove("on"); cp.textContent=`Программа ${S.pk.i+1} из ${S.pk.items.length}`; const ch=it.mode==="child";
     cc.className="cc"; cc.innerHTML=`<div class="ct">${esc(it.title)}</div><p>${esc(it.say)}</p><button class="btn">${him(ch?"Сказала ей":"Сказала")}</button>`; void cc.offsetWidth; cc.classList.add("on"); cc.querySelector(".btn").onclick=toCloud; };
-  function toCloud(){ st="give"; cc.classList.remove("on"); wh.innerHTML=esc(it.who); wh.classList.add("on"); const up=it.mode==="give"?"давай передадим его дальше":it.mode==="release"?"давай отпустим его в небо":"пусть эта сила вернётся в твоё сердце";
-    setTimeout(()=>{ cc.className="cc low"; cc.innerHTML=it.mode==="child"?`<p>${S.g==="m"?"Он идёт":"Она идёт"} домой, в твоё сердце. Проведи пальцем вверх.</p><button class="btn sec">Помочь вернуться</button>`:`<p>${it.mode==="keep"?"Мысленно собери эту силу в светлое облачко, и "+up:"Мысленно вложи всё это в красивое облачко, и "+up}. Проведи пальцем вверх.</p><button class="btn sec">${it.mode==="keep"?"Принять":it.mode==="release"?"Отпустить":"Передать"}</button>`; void cc.offsetWidth; cc.classList.add("on"); cc.querySelector(".btn").onclick=()=>{ if(st==="give") fly(); }; },380); }
+  function toCloud(){ st="give"; cc.classList.remove("on"); wh.innerHTML=esc(it.who); wh.classList.add("on"); 
+    setTimeout(()=>{ cc.className="cc low"; cc.innerHTML=it.mode==="child"?`<p>${S.g==="m"?"Он идёт":"Она идёт"} домой, в твоё сердце. Проведи пальцем вверх.</p><button class="btn sec">Помочь вернуться</button>`:(it.mode==="give"?`<p>Мысленно вложи всё это в красивое облачко, и давай передадим его дальше, тому, кому оно принадлежит. Проведи пальцем вверх.</p><button class="btn sec">Передать</button>`:`<p>Забери эту силу себе${it.gift?": <b>"+esc(it.gift)+"</b>":""}. Проведи пальцем вверх, пусть она войдёт в твоё сердце.</p><button class="btn sec">Принять силу</button>`); void cc.offsetWidth; cc.classList.add("on"); cc.querySelector(".btn").onclick=()=>{ if(st==="give") fly(); }; },380); }
   function fly(){ st="fly"; cc.classList.remove("on"); }
-  function land(){ st="done"; bell(PENTA[(S.pk.i*2)%8],0,.045); bell(PENTA[(S.pk.i*2+2)%8+1],.22,.04); if(navigator.vibrate) try{ navigator.vibrate(35); }catch(e){}
+  const leaves=()=>it.mode==="release"&&["feeling","fear","hidden"].includes(((S.found||[])[it.n-1]||{}).k);
+  function field(){ st="back"; bk=0; cz=0; wh.classList.remove("on"); const nm=((S.found||[])[it.n-1]||{}).k==="fear"?"Этот страх":"Это чувство"; cc.className="cc low"; cc.innerHTML=`<p id="fl">${nm} делает шаг назад…</p><button class="btn sec" style="visibility:hidden">Закрыть поле</button>`; void cc.offsetWidth; cc.classList.add("on"); const p=cc.querySelector("#fl"), b=cc.querySelector(".btn");
+    setTimeout(()=>{ if(live) p.textContent="И ещё один шаг назад…"; },2100); setTimeout(()=>{ if(!live) return; p.textContent="И уходит с поля."; },4100); setTimeout(()=>{ if(!live) return; b.style.visibility="visible"; },5000);
+    b.onclick=()=>{ if(st!=="back") return; st="close"; b.style.visibility="hidden"; p.textContent="Поле закрыто. Перед тобой чисто и спокойно."; bell(293.66,0,.04); bell(440,.3,.035); setTimeout(()=>{ cc.classList.remove("on"); setTimeout(finishOne,420); },2300); }; }
+  function land(){ if(leaves()) return field(); finishOne(); }
+  function finishOne(){ st="done"; bell(PENTA[(S.pk.i*2)%8],0,.045); bell(PENTA[(S.pk.i*2+2)%8+1],.22,.04); if(navigator.vibrate) try{ navigator.vibrate(35); }catch(e){}
     cc.className="cc"; cc.innerHTML=`${it.bless?`<p class="bl">${it.mode==="give"?"«"+esc(it.bless.replace(/[«»]/g,""))+"»":esc(it.bless)}</p>`:""}${it.gift?`<div class="gf">С тобой остаётся: <b>${esc(it.gift)}</b></div>`:""}<div class="cq">Сколько осталось от 0 до 10?</div><div class="nums">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-n="${n}">${n}</button>`).join("")}</div>`; void cc.offsetWidth; cc.classList.add("on"); cc.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>mark(+b.dataset.n)); }
-  function mark(v){ const f=(S.found||[])[it.n-1]; if(f){ f.a=v; if(v<5||f.tr) f.st="done"; else f.tr=1; if(f.st==="done") S.pk.sum++; } S.msgs=S.msgs||[]; S.msgs.push({r:"a",t:`Облачко: ${it.title}. ${it.say} ${it.who}. ${it.bless} С тобой остаётся: ${it.gift}.`},{r:"u",t:"Сила теперь "+v}); S.pk.i++; save(); progress(); cc.classList.remove("on"); wh.classList.remove("on"); setTimeout(()=>S.pk.i<S.pk.items.length?cardR():end(),420); }
-  function end(){ const n=S.pk.sum, all=outs().length, tot=progs().length, left=skyLeft(); st="read"; it=null; const big=[...S.pk.items]; S.pk=null; save(); cp.textContent=""; wh.classList.remove("on"); cc.className="cc end"; cc.innerHTML=`<canvas class="hx"></canvas><h2>${n?n+" "+(wordP(n).replace("вышла","улетела").replace("вышли","улетели").replace("вышло","улетело")):"Ты "+him("отпустила")+" часть груза"}</h2><p>Твоя ДНК светится: ${all} из ${tot}</p>${left?`<button class="btn" id="cm">Ещё облачка · ${left}</button><button class="btn sec" id="cr">Отдохнуть, продолжу позже</button>`:`<button class="btn" id="cn">Идём дальше</button>`}`; void cc.offsetWidth; cc.classList.add("on"); const stop=helix(cc.querySelector(".hx"),tot,all,{flash:.8}); chord(all,true);
-    const bye=f=>{ stop(); close(); if(f) f(); }; if(left){ $("#cm").onclick=()=>bye(skyGo); $("#cr").onclick=()=>bye(); } else $("#cn").onclick=()=>bye(()=>send("Облачка пройдены, идём дальше")); }
-  function close(){ live=false; removeEventListener("resize",fit); o.style.transition="opacity .5s"; o.style.opacity=0; setTimeout(()=>o.remove(),500); chat(); }
+  function mark(v){ const f=(S.found||[])[it.n-1]; if(f){ f.a=v; if(v<5||f.tr) f.st="done"; else f.tr=1; if(f.st==="done") S.pk.sum++; } S.msgs=S.msgs||[]; S.msgs.push({r:"a",t:`${it.title}. ${it.say} ${it.mode==="give"?it.who+": ":""}${it.bless} С тобой остаётся: ${it.gift}.`},{r:"u",t:"Сила теперь "+v}); S.pk.i++; save(); progress(); cc.classList.remove("on"); wh.classList.remove("on"); setTimeout(()=>S.pk.i<S.pk.items.length?cardR():end(),420); }
+  function end(){ const n=S.pk.sum, all=outs().length, tot=act().length, left=skyLeft(); st="read"; it=null; const big=[...S.pk.items]; S.pk=null; save(); cp.textContent=""; wh.classList.remove("on"); cc.className="cc end"; cc.innerHTML=`<canvas class="hx"></canvas><h2>${n?n+" "+wordP(n):"Ты "+him("отпустила")+" часть груза"}</h2><p>Твоя ДНК светится: ${all} из ${tot}</p>${left?`<button class="btn" id="cm">Следующие · осталось ${left}</button><button class="btn sec" id="cr">Отдохнуть, продолжу позже</button>`:`<button class="btn" id="cn">Идём дальше</button>`}`; void cc.offsetWidth; cc.classList.add("on"); const stop=helix(cc.querySelector(".hx"),tot,all,{flash:.8}); chord(all,true);
+    const bye=f=>{ stop(); close(); if(f) f(); }; if(left){ $("#cm").onclick=()=>bye(skyGo); $("#cr").onclick=()=>bye(); } else $("#cn").onclick=()=>bye(()=>{ if(!S.result) send("Лёгкий путь пройден, идём дальше"); }); }
+  function close(){ live=false; removeEventListener("resize",fit); o.style.transition="opacity .5s"; o.style.opacity=0; setTimeout(()=>o.remove(),500); if(S.result){ if(S.back){ S.layer=S.back; delete S.back; } waiting().forEach(x=>{ x.st="skip"; x.lt=1; }); save(); result("days"); } else chat(); }
   o.querySelector(".cp button").onclick=()=>close();
   o.addEventListener("pointerdown",e=>{ if(st==="give"&&!e.target.closest("button")) grab=e.clientY; }); o.addEventListener("pointermove",e=>{ if(grab===null||st!=="give") return; u=Math.max(0,Math.min(.6,(grab-e.clientY)/(H*.5))); if(u>.32){ grab=null; fly(); } }); o.addEventListener("pointerup",()=>{ grab=null; if(st==="give") u=0; });
   cardR(); o._t={st:()=>({st,u,i:S.pk&&S.pk.i})}; return o;
