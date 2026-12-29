@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Дед Мороз поздравит по имени</title>
+<meta name="description" content="Напишите имя, и Дед Мороз поздравит лично.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a0410">
+<meta property="og:title" content="Вам письмо от Деда Мороза">
+<meta property="og:description" content="Откройте и включите звук: он поздравит по имени.">
+<meta property="og:image" content="https://moypartner.com/ded-moroz/oblozhka.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Golos+Text:wght@500;600;700&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#14060c;color:#fff;font-family:'Golos Text',system-ui,sans-serif}
+#fon{position:fixed;inset:-40px;background:url(tron.webp) center/cover;filter:blur(22px) brightness(.85)}
+/* сцена держит пропорции картинки, поэтому имя всегда лежит точно на свитке */
+#sc{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);--w:max(100vw,56.28vh);width:var(--w);height:calc(var(--w)*1.7768);overflow:hidden}
+@supports(height:1dvh){#sc{--w:max(100vw,56.28dvh)}}
+@media(min-aspect-ratio:3/4){#sc{--w:56.28vh;box-shadow:0 0 90px #000}}
+.k{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s;pointer-events:none}
+.k.on{opacity:1}
+#tron{animation:dysh 9s ease-in-out infinite alternate;transform-origin:50% 28%}
+@keyframes dysh{to{transform:scale(1.045)}}
+#vs{position:absolute;inset:44% 0 0;opacity:0;mix-blend-mode:color-dodge;background:linear-gradient(transparent,rgba(var(--c,255,190,90),.38) 42%,rgba(var(--c,255,190,90),.12));pointer-events:none}#sv.on{animation:naezd 11s ease-out both}
+@keyframes naezd{from{transform:scale(1.1)}to{transform:scale(1)}}
+#imya{position:absolute;left:20%;width:60%;top:38%;height:37%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:'Marck Script',cursive;color:#6b4312;opacity:0;transition:opacity .6s}
+#imya.on{opacity:1}
+#imya small{font-size:calc(var(--w)*.062)}
+#imya b{font-weight:400;font-size:calc(var(--w)*.17);line-height:1.2;white-space:nowrap;padding:0 .12em;color:#8a1022;text-shadow:0 0 .1em #ffd36a;clip-path:inset(-20% 100% -20% 0)}
+#imya.on b{animation:pishet 1.9s .5s ease-in-out forwards}
+@keyframes pishet{to{clip-path:inset(-20% -6% -20% 0)}}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#ten{position:fixed;inset:auto 0 0 0;height:62%;background:linear-gradient(transparent,#1d030bd9 58%,#1d030b);transition:opacity .7s;pointer-events:none}
+#ten.net{opacity:0}
+.p{position:fixed;left:50%;bottom:0;width:min(100%,520px);padding:0 22px calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,24px);text-align:center;opacity:0;visibility:hidden;transition:opacity .6s,transform .6s,visibility .6s}
+.p.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+h1{white-space:nowrap}h1,.zol{font:400 clamp(32px,10.6vw,60px)/1.05 'Marck Script',cursive;color:#fff1c4;text-shadow:0 3px 18px #2a0008,0 0 34px #ffb93c}
+.p p{font-size:18px;line-height:1.45;margin:12px 0 18px;text-shadow:0 1px 8px #1d030b}
+button,.kn{display:block;width:100%;border:0;border-radius:16px;padding:18px;font:700 19px 'Golos Text',sans-serif;color:#4a0712;background:linear-gradient(#ffeaa8,#f7bf47);cursor:pointer;text-decoration:none;box-shadow:0 8px 28px #0007}
+button:active,.kn:active{transform:translateY(1px)}
+button:focus-visible,.kn:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.vt{background:#ffffff24;color:#fff;margin-top:10px;font-size:17px;padding:15px;box-shadow:none}
+label{display:block;font-size:19px;font-weight:600;margin-bottom:12px;text-shadow:0 1px 8px #1d030b}
+input{width:100%;border:0;border-radius:16px;padding:15px 18px;margin-bottom:10px;font:400 34px 'Marck Script',cursive;text-align:center;color:#8a1022;background:#fff6dd}
+#osh{min-height:22px;margin:0 0 8px;font-size:15px;color:#ffe39a}
+#nebo{position:fixed;left:0;right:0;top:calc(4% + env(safe-area-inset-top));text-align:center;padding:0 16px;opacity:0;transform:scale(.8);transition:1s;pointer-events:none}
+#nebo.on{opacity:1;transform:none}
+#nebo b{display:block;font:400 26vw/1.05 'Marck Script',cursive;white-space:nowrap}
+.kz{font-family:Caveat,cursive!important;font-weight:700!important}#nebo span{font-size:clamp(28px,8.5vw,46px)}
+.vz{margin-top:10px;background:linear-gradient(#fff,#ffe3ea);color:#9b0f3a}#my{margin-top:14px;font-size:16px;line-height:1.45;color:#ffffffd9}
+#my a{color:#ffe39a}
+@media(max-height:620px){h1{font-size:40px}.p p{font-size:16px;margin:8px 0 12px}}
+@media(prefers-reduced-motion:reduce){#tron,#sv.on{animation:none}}
+</style></head><body>
+<div id="fon"></div>
+<div id="sc">
+<img id="tron" class="k on" src="tron.webp" alt="Дед Мороз и Снегурочка на ледяном троне">
+<video id="zh" class="k" src="zhivoy.mp4" muted loop playsinline preload="none"></video>
+<img id="sv" class="k" src="svitok.webp" alt="">
+<div id="imya" aria-live="polite"><small>Здравствуй,</small><b></b><small>тебя ждёт<br>счастливый 2027 год</small></div>
+<img id="pl" class="k" src="ploshad.webp" alt=""><canvas id="fw" class="k"></canvas><img id="pp" class="k" src="ploshad-pered.webp" alt=""><div id="vs"></div>
+</div>
+<canvas id="c"></canvas><div id="ten"></div>
+<div id="nebo"><b class="zol"></b><span class="zol">С Новым 2027 годом!</span></div>
+<section class="p on" id="p1"><h1 id="z1">С наступающим<br>Новым годом!</h1><p id="t1">Дед Мороз приготовил для вас несколько тёплых слов. Включите звук.</p><button id="b1">Послушать Деда Мороза</button></section>
+<section class="p" id="p2"><form id="f"><label for="i">Кого поздравить по имени?</label><input id="i" maxlength="16" autocomplete="off" autocapitalize="words" placeholder="Имя"><p id="osh" role="alert"></p><button>Дедушка, поздравь!</button></form></section>
+<section class="p" id="p3"><button id="po">Переслать это поздравление</button><a class="kn vz" id="posl" href="../poslanie.html" target="_blank" rel="noopener">А это послание для вас</a><button class="vt" id="es">Поздравить ещё кого-то</button><div id="my">Что вам выпало? <a href="https://ig.me/m/venera.tatina" target="_blank" rel="noopener">Напишите мне</a>, я прочитаю сама.<br>С добром, Венера Татина</div></section>
+<audio id="g" preload="auto"></audio><audio id="gr" src="golos/grom.mp3" loop preload="auto"></audio><audio id="m" src="muzyka.mp3" loop preload="none"></audio>
+<script>
+const $=s=>document.querySelector(s),zhdi=t=>new Promise(r=>setTimeout(r,t));
+let IM=[],imya='',salyut=false,hod=0;
+// сводим разные написания к одному: Әсел, Асель, Asel
+const LAT=[["o['‘’ʻ`]",'у'],["g['‘’ʻ`]",'г'],['sh','ш'],['ch','ч'],['zh','ж'],['kh','х'],['yu','ю'],['ya','я'],['yo','ё'],['a','а'],['b','б'],['c','к'],['d','д'],['e','е'],['f','ф'],['g','г'],['h','х'],['i','и'],['j','ж'],['k','к'],['l','л'],['m','м'],['n','н'],['o','о'],['p','п'],['q','к'],['r','р'],['s','с'],['t','т'],['u','у'],['v','в'],['w','в'],['x','х'],['y','й'],['z','з']];
+const kl=s=>{s=s.toLowerCase().trim();for(const[a,b]of LAT)s=s.replace(new RegExp(a,'g'),b);return s.replace(/ә/g,'а').replace(/қ/g,'к').replace(/ғ/g,'г').replace(/[үұ]/g,'у').replace(/ң/g,'н').replace(/ө/g,'о').replace(/і/g,'и').replace(/һ/g,'х').replace(/ё/g,'е').replace(/э/g,'е').replace(/ы/g,'и').replace(/й/g,'и').replace(/ь|ъ/g,'').replace(/(.)\1/g,'$1')};
+const chist=s=>s.replace(/[^\p{L}\s'‘’ʻ-]/gu,'').replace(/\s+/g,' ').trim().slice(0,16).replace(/(^|[\s-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+const spisok=fetch('golos/imena.json').then(r=>r.json()).then(l=>{IM=l.map(kl)}).catch(()=>{});
+const fail=n=>{const i=IM.indexOf(kl(n.split(' ')[0]));return i<0?'golos/drug.mp3':'golos/n'+String(i).padStart(3,'0')+'.mp3'};
+// VD: true, когда рядом со свитком и на площади уже картинки со Снегурочкой
+const VD=true,ZHIV=false; // ZHIV: true, когда готово живое видео пары
+const g=$('#g'),m=$('#m'),zh=$('#zh');
+function kadr(id){document.querySelectorAll('.k').forEach(e=>e.classList.toggle('on',e.id===id||(id==='zh'&&e.id==='tron')||(id==='pl'&&(e.id==='fw'||e.id==='pp'))))}
+function panel(id){document.querySelectorAll('.p').forEach(e=>e.classList.toggle('on',e.id===id));$('#ten').classList.toggle('net',!id)}
+function skazhi(src){return new Promise(r=>{let gotovo=false;const k=()=>{if(!gotovo){gotovo=true;clearTimeout(t);r()}};let t=setTimeout(k,40000);g.onended=k;g.onerror=()=>setTimeout(k,1500);g.src=src;g.play().catch(()=>setTimeout(k,2500))})}
+function rot(on){if(on&&!ZHIV)kadr('tron');else if(on){zh.play().catch(()=>{});kadr('zh')}else{kadr('tron');setTimeout(()=>zh.pause(),900)}}
+const kaz=(el,n)=>el.classList.toggle('kz',/[әғқңөұүһі]/i.test(n));
+function podognat(el,max){el.style.fontSize='';let z=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>max()&&z>14)el.style.fontSize=(z-=2)+'px'}
+async function vzroslym(){const h=++hod;m.play().catch(()=>{});panel('');rot(true);await skazhi('golos/vzroslym.mp3');if(h!==hod)return;rot(false);panel('p2')}
+async function rebenku(n){const h=++hod,gr=$('#gr');imya=n;gr.muted=true;gr.play().then(()=>{if(!salyut){gr.pause();gr.currentTime=0}}).catch(()=>{});await spisok;m.play().catch(()=>{});salyut=false;$('#nebo').classList.remove('on');panel('');
+ rot(true);await skazhi(fail(n));if(h!==hod)return;
+ const b=$('#imya b');b.textContent=n+'!';b.style.display='inline-block';kaz(b,n);podognat(b,()=>$('#imya').clientWidth*.98);kadr('sv');zh.pause();$('#imya').classList.add('on');if(VD){await skazhi('golos/sneg1.mp3');if(h!==hod)return;await skazhi('golos/svitok2.mp3')}else await skazhi('golos/svitok.mp3');if(h!==hod)return;await zhdi(500);
+ $('#imya').classList.remove('on');kadr('pl');const nb=$('#nebo b');nb.textContent=n;kaz(nb,n);podognat(nb,()=>innerWidth-32);razfw();sh=0;vr=0;salyut=true;gr.currentTime=0;gr.muted=false;gr.play().catch(()=>{});await zhdi(600);$('#nebo').classList.add('on');await skazhi('golos/salyut.mp3');if(h!==hod)return;if(VD){await skazhi('golos/sneg2.mp3');if(h!==hod)return}panel('p3')}
+const izh=()=>{try{return chist(decodeURIComponent(location.hash.slice(1)))}catch{return''}};
+// письма компаниям: ссылка #dlya=Компания, при пересылке остаётся ?k
+let KOMP=/[?&]k\b/.test(location.search);
+function vhod(){hod++;g.pause();let h='';try{h=decodeURIComponent(location.hash)}catch{}if(h.startsWith('#dlya=')){const k=h.slice(6).replace(/[<>]/g,'').slice(0,40);if(k)$('#t1').textContent=k+', Дед Мороз приготовил для вас несколько тёплых слов. Включите звук.';imya='';KOMP=true;return}
+ imya=izh();if(imya){const z=$('#z1');z.textContent=imya+'!';kaz(z,imya);z.style.fontSize=Math.min(84,innerWidth*1.55/(imya.length+1))+'px';$('#t1').textContent='Дед Мороз прислал тебе письмо. Включи звук и открывай.';$('#b1').textContent='Открыть письмо'}}
+vhod();if(KOMP){$('#posl').remove();$('#my').innerHTML='С добром, ИП Татина, проект <a href="../tochka/">«Точка в точку»</a>. Мы делаем обучение сотрудников таким же живым.'}addEventListener('hashchange',()=>location.reload());
+$('#b1').onclick=()=>imya?rebenku(imya):vzroslym();
+$('#f').onsubmit=e=>{e.preventDefault();const n=chist($('#i').value);if(!n){$('#osh').textContent='Напишите имя, и он сразу начнёт.';$('#i').focus();return}$('#osh').textContent='';$('#i').blur();rebenku(n)};
+$('#es').onclick=()=>{hod++;salyut=false;$('#gr').pause();$('#nebo').classList.remove('on');kadr('tron');$('#i').value='';panel('p2');$('#i').focus()};
+$('#po').onclick=async()=>{const u=location.origin+location.pathname+(KOMP?'?k':'')+'#'+encodeURIComponent(imya),t=imya+', вам письмо от Деда Мороза. Откройте и включите звук:';
+ if(navigator.share){try{await navigator.share({text:t,url:u});return}catch(e){if(e.name==='AbortError')return}}
+ open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank','noopener')};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){$('#gr').pause();m.pause();g.pause()}else if(!$('#p1').classList.contains('on')){if(salyut)$('#gr').play().catch(()=>{});m.play().catch(()=>{});if(g.src&&!g.ended)g.play().catch(()=>{})}});
+// снег и салют
+const c=$('#c'),x=c.getContext('2d');let W,H,D;const razm=()=>{D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)};razm();addEventListener('resize',razm);
+const sp=document.createElement('canvas');sp.width=sp.height=64;{const q=sp.getContext('2d'),r=q.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff');r.addColorStop(.35,'#ffffffb0');r.addColorStop(1,'#fff0');q.fillStyle=r;q.fillRect(0,0,64,64)}
+const S=Array.from({length:110},(_,i)=>{const z=Math.random()**2;return{x:Math.random(),y:Math.random(),r:1.5+z*(i%14?6:20),v:.03+z*.09,f:Math.random()*6.3,a:i%14?.85:.3}});
+let pr=performance.now();
+// дубайский салют: горит в небе за ёлкой и героями
+const fw=$('#fw'),q=fw.getContext('2d'),vs=$('#vs');let FW=1,FH=1,A=[],R=[],vr=0,sh=0,vsp=0,vc='255,190,90',lim=3000,med=16;
+const razfw=()=>{const e=$('#sc'),k=Math.min(devicePixelRatio||1,1.25);FW=fw.width=Math.round(e.offsetWidth*k);FH=fw.height=Math.round(e.offsetHeight*k)};
+const Z=[255,196,84],PAL=[[Z,[255,255,235]],[[255,58,78],Z],[[190,96,255],[255,214,130]],[[60,235,165],[255,255,255]],[[70,170,255],[255,236,170]],[[255,120,40],Z]];
+const pyl=(x,y,a,v,o)=>{if(A.length<lim)A.push(Object.assign({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,l:1.4,g:.05,d:1.5,w:1.5,c:Z,m:0},o))};
+function vspyshka(x,y,r,c){const w=q.createRadialGradient(x,y,0,x,y,r);w.addColorStop(0,'rgba(255,255,245,.95)');w.addColorStop(.12,`rgba(${c},.55)`);w.addColorStop(1,`rgba(${c},0)`);q.globalCompositeOperation='lighter';q.globalAlpha=1;q.fillStyle=w;q.fillRect(x-r,y-r,r*2,r*2);vsp=Math.min(1,vsp+.45);vc=c.join()}
+function raskryt(x,y,tip,k){const U=FW,[c1,c2]=PAL[Math.random()*PAL.length|0];
+ const shar=(n,v,o)=>{for(let i=0;i<n;i++){const z=Math.random()*2-1,a=Math.random()*6.283,s=Math.sqrt(1-z*z);pyl(x,y,a,U*v*k*(.12+.88*s)*(.94+Math.random()*.12),o(i))}};
+ if(tip==='iva'){vspyshka(x,y,U*.42*k,Z);shar(230,.86,()=>({l:2.6+Math.random()*1.1,g:.075,d:1.75,w:1.5,c:Z,m:1}))}
+ else if(tip==='palma'){vspyshka(x,y,U*.34*k,c1);for(let i=0;i<16;i++){const a=i/16*6.283;for(let j=0;j<8;j++)pyl(x,y,a+(Math.random()-.5)*.07,U*.82*k*(.55+j*.065),{l:1.9,g:.09,d:1.5,w:2.4,c:j>5?[255,255,240]:c1})}}
+ else{vspyshka(x,y,U*.38*k,c1);shar(190,.9,()=>({l:1.7+Math.random()*.4,c:c1,w:1.7,m:Math.random()<.3?2:0}));shar(80,.46,()=>({l:1.3,c:c2,w:1.7}))}}
+const raketa=(x,y,tip,k)=>R.push({x:FW*(.5+(x-.5)*.75),y:FH*.6,tx:FW*x,ty:FH*y,t:0,l:.62,tip,k});
+function veer(s){for(let i=0;i<13;i++)setTimeout(()=>{if(!salyut)return;const u=i/12,x=FW*(.08+.84*u);for(let j=0;j<5;j++)pyl(x,FH*.585,-1.571+(s?-1:1)*(u-.5)*1.5+(Math.random()-.5)*.03,FH*(.62+j*.02),{l:1.35,g:.17,d:.95,w:2.2,c:Z,m:1});vsp=Math.min(1,vsp+.12)},(s?12-i:i)*55)}
+function plan(d){sh+=d;if((vr-=d)>0)return;const s=sh%13,T=['iva','shar','shar','palma'];
+ if(sh<.2){veer(0);raketa(.5,.2,'iva',1.25);vr=.7;return}
+ if(s>4.6){raketa(.1+Math.random()*.8,.07+Math.random()*.32,Math.random()<.55?'iva':'shar',.8+Math.random()*.4);if(Math.random()<.1)veer(Math.random()<.5);vr=.2;return}
+ if(Math.random()<.26)veer(Math.random()<.5);
+ const y=.1+Math.random()*.24,tip=T[Math.random()*4|0];if(Math.random()<.45){raketa(.22,y,tip,.85);raketa(.78,y,tip,.85)}else raketa(.18+Math.random()*.64,y,tip,.95+Math.random()*.35);vr=.3+Math.random()*.2}
+function ogon(d){if(!salyut&&!A.length&&!R.length){if(vsp){vsp=0;vs.style.opacity=0;q.clearRect(0,0,FW,FH)}return}
+ med+=(d*1000-med)*.04;if(med>42&&lim>1500)lim-=8;
+ q.globalCompositeOperation='destination-out';q.globalAlpha=1;q.fillStyle=`rgba(0,0,0,${Math.min(.5,1-Math.pow(.006,d))})`;q.fillRect(0,0,FW,FH);if(salyut)plan(d);
+ q.globalCompositeOperation='lighter';q.lineCap='round';const px=FW/420;
+ R=R.filter(r=>{r.t+=d;const u=Math.min(1,r.t/r.l),e=1-(1-u)**2,X=r.x+(r.tx-r.x)*e,Y=r.y+(r.ty-r.y)*e;q.globalAlpha=.9;q.strokeStyle='#ffe2a0';q.lineWidth=2*px;q.beginPath();q.moveTo(r.px||r.x,r.py||r.y);q.lineTo(X,Y);q.stroke();r.px=X;r.py=Y;if(u>=1){raskryt(X,Y,r.tip,r.k);return false}return true});
+ A=A.filter(p=>(p.t+=d)<p.l);for(const p of A){const u=p.t/p.l,z=1-p.d*d,x0=p.x,y0=p.y;p.vx*=z;p.vy=p.vy*z+p.g*FH*d;p.x+=p.vx*d;p.y+=p.vy*d;let al=u<.55?1:(1-u)/.45,c=p.c;if(u<.1){al=.22+u*5;if(u<.05)c=[255,250,225]}if(p.m===1&&u>.45){al*=.25+Math.random()*1.1}if(p.m===2&&u>.7){c=[255,255,255];al=Math.random()<.4?1:0}
+  q.globalAlpha=Math.min(1,al);q.strokeStyle=`rgb(${c})`;q.lineWidth=p.w*px*(1-u*.45);q.beginPath();q.moveTo(x0,y0);q.lineTo(p.x,p.y+.01);q.stroke()}
+ q.globalAlpha=1;vsp*=Math.pow(.09,d);vs.style.opacity=(vsp*.75).toFixed(3);vs.style.setProperty('--c',vc)}
+function risuy(n){const d=Math.min(.05,(n-pr)/1000);pr=n;x.clearRect(0,0,W,H);
+ ogon(d);
+ x.globalCompositeOperation='source-over';for(const s of S){s.y+=s.v*d;if(s.y>1.04){s.y=-.04;s.x=Math.random()}const X=(s.x+Math.sin(n/1600+s.f)*.018)*W;x.globalAlpha=s.a;x.drawImage(sp,X-s.r,s.y*H-s.r,s.r*2,s.r*2)}x.globalAlpha=1;requestAnimationFrame(risuy)}
+requestAnimationFrame(risuy);
+</script></body></html>
