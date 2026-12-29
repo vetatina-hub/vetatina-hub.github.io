@@ -18,7 +18,7 @@ button{font:inherit;font-weight:800;border:0;border-radius:99px;min-height:56px;
 <div class="top"><div class="w"><h1>Ваша страница</h1><p>Заполните анкету и сразу смотрите, как получится.</p></div></div>
 <main><div class="w"><div class="card"><div class="ph" id="ph" role="button" tabindex="0">Нажмите,<br>чтобы<br>примерить<br>фото</div><div><b id="pn">Имя и фамилия</b><span id="pc">Город</span><p id="ps">Пара слов о себе</p></div></div><p class="cap">Так вас увидят покупатели</p>
 <input type="file" id="file" accept="image/*" hidden>
-<div class="pr"><b>Подключение 10 000 ₸</b>Дальше 3 000 ₸ в месяц, обновление цен и скидок сюда входит.</div>
+<div class="pr"><b>Подключение 9 990 ₸</b>Дальше 2 990 ₸ в месяц, обновление цен и скидок сюда входит.</div>
 <p id="hi" hidden style="margin:16px 0 0">Мы уже вписали то, что вы нам присылали. Проверьте и дополните.</p>
 <form id="f" novalidate>
 <label>Имя и фамилия<input name="name" autocomplete="name"></label>
@@ -35,7 +35,7 @@ button{font:inherit;font-weight:800;border:0;border-radius:99px;min-height:56px;
 <label>Отзыв покупателя<small>Настоящий и с согласия человека. Укажите имя и город. Можно пропустить</small><textarea name="rev" maxlength="600"></textarea></label>
 <p id="err" role="alert"></p><button>Отправить в WhatsApp</button></form>
 <div id="done" hidden><div class="ok"><b>1. Отправьте анкету</b>Нажмите «отправить» в WhatsApp. <span id="pf">В том же чате пришлите своё фото, лучше как файл.</span></div>
-<div class="ok"><b>2. Оплатите подключение</b>10 000 ₸ через Kaspi. Сумму впишите сами.<a class="pay" href="https://pay.kaspi.kz/pay/pyquwzeb" target="_blank" rel="noopener">Оплатить в Kaspi</a><button type="button" class="alt" id="paid" style="background:#fff">Я оплатил(а)</button></div>
+<div class="ok"><b>2. Оплатите подключение</b>9 990 ₸ через Kaspi. Сумму впишите сами.<a class="pay" href="https://pay.kaspi.kz/pay/pyquwzeb" target="_blank" rel="noopener">Оплатить в Kaspi</a><button type="button" class="alt" id="paid" style="background:#fff">Я оплатил(а)</button></div>
 <p style="margin:16px 0 0">Проверим оплату, включим вашу страницу и пришлём личную ссылку.</p></div>
 <p class="n">Имя, город, фото и рассказ появятся на вашей странице. Анкета никуда не уходит, пока вы сами не отправите сообщение. Фото здесь только для примерки.</p></div></main>
 <script>
@@ -55,5 +55,5 @@ f.onsubmit=e=>{e.preventDefault();const d=v("phone").replace(/\D/g,"");
  const T=[["Имя","name"],["Город","city"],["WhatsApp","phone"],["Адрес","addr"],["Instagram","insta"],["Регистрация","reg"],["Адрес страницы","code"],["В Tupperware с","since"],["О себе","short"],["Подробнее","about"],["Любимая вещь","fav"],["Отзыв","rev"]];
  $("done").hidden=false;$("done").scrollIntoView({behavior:"smooth",block:"center"});
  open("https://wa.me/77781436982?text="+encodeURIComponent("Здравствуйте! Анкета для страницы Tupperware:\n\n"+T.filter(t=>v(t[1])).map(t=>t[0]+": "+v(t[1])).join("\n")+(P?"":"\n\nФото пришлю следующим сообщением.")),"_blank","noopener")};
-$("paid").onclick=()=>open("https://wa.me/77781436982?text="+encodeURIComponent("Здравствуйте! Подключение страницы Tupperware оплачено, 10 000 ₸. "+v("name")+". Чек пришлю следующим сообщением."),"_blank","noopener");
+$("paid").onclick=()=>open("https://wa.me/77781436982?text="+encodeURIComponent("Здравствуйте! Подключение страницы Tupperware оплачено, 9 990 ₸. "+v("name")+". Чек пришлю следующим сообщением."),"_blank","noopener");
 </script></body></html>
