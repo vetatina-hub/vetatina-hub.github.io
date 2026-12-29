@@ -331,7 +331,7 @@ const L=[
   <div class="card" style="border-color:rgba(123,92,255,.55);background:linear-gradient(135deg,rgba(123,92,255,.18),rgba(18,24,58,.62))"><b>Почему долги возвращаются, даже когда всё закрыла?</b><p class="small" style="margin:6px 0 0">Бывает: человек закрыл кредит — и через полгода новый. Значит, причина не в учёте. Она глубже — в том, на каком месте вы стоите в своей семье и роду. Это вы видели в «Своём месте».</p><p class="small" style="margin:6px 0 0">В курсе мы сначала наводим порядок. А глубину — своё место — проходим в <b>Квантовом Взлёте</b>. О нём подробно в конце курса.</p><p class="small" style="margin:8px 0 6px">Пока идёте по урокам — приходите в <b>Пространство Трансформации</b>. Там Венера проводит разборы вживую, и вы можете стать фигурой в чужом разборе и увидеть своё. Бесплатно.</p><a class="btn sm ghost w" href="${CONFIG.SPACE_TG}" target="_blank" rel="noopener" onclick="track('space_click',{from:7})">✨ Войти в Пространство (Telegram)</a></div>`},
  ok:()=>(S.texts.ins7||"").length>=20||"Напишите свои инсайты (хотя бы пару предложений)"},
 
-{n:8,t:"Состояние = деньги",law:["Ваша позиция",`<p>Есть три позиции, в которых человек может стоять по отношению к другим. Из одной деньги приходят, из двух других — утекают или не приходят вовсе.</p><p>Ваше состояние каждый день подсказывает, в какой позиции вы сейчас.</p>`],s:"Внутренний ресурс",
+{n:8,pro:1,t:"Состояние = деньги",law:["Ваша позиция",`<p>Есть три позиции, в которых человек может стоять по отношению к другим. Из одной деньги приходят, из двух других — утекают или не приходят вовсе.</p><p>Ваше состояние каждый день подсказывает, в какой позиции вы сейчас.</p>`],s:"Внутренний ресурс",
  idea:`<p>В стрессе, усталости, апатии деньги не идут или быстро уходят. В энергии и хорошем настроении появляются движение и возможности.</p><p class="quote">«Деньги подходят только к радостным людям»</p>`,
  tool(){const sug=["Потанцевать","Попрыгать","Встретиться с подругой","Музыка","Прогулка","Дыхательная практика","Уход за собой","Тёплый душ","Чай в тишине","Обнять детей","Поспать днём","Помолиться","Порядок дома","Природа","Смешное видео"];
   return `<h3>10 радостей без денег</h3><div class="chips">${sug.map(t=>`<span class="chip ${S.joy.includes(t)?"on":""}" onclick="A.tog('joy','${t}')">${t}</span>`).join("")}${S.joy.map((t,i)=>sug.includes(t)?"":`<span class="chip on" onclick="S.joy.splice(${i},1);save();rer()">${esc(t)} ✕</span>`).join("")}</div><div class="row"><input id="joyin" placeholder="Своё…"><button class="btn sm" style="flex:none" onclick="A.addTo('joy','joyin')">＋</button></div><p class="mut">${S.joy.length} из 10</p>
@@ -390,7 +390,7 @@ const L=[
  after(){holdBtn("say14",3000,()=>{S.checks.f14=1;save();burst(60,["₸","✦"]);rer()})},
  ok:()=>!S.checks.f14?"Нажмите кнопку — переключите фокус":(S.texts.f14||"").trim().length<5?"Напишите, что сделали сегодня для дохода":true},
 
-{n:15,t:"Закрываем сценарий «беру в долг»",law:["Детская позиция",`<p><b>Брать в долг — это детская позиция.</b> Деньги в долг = отсутствие управления. Когда вы берёте, вы берёте чужую энергию и создаёте обязательство.</p>`],s:"С этого момента начинается настоящая свобода",
+{n:15,pro:1,t:"Закрываем сценарий «беру в долг»",law:["Детская позиция",`<p><b>Брать в долг — это детская позиция.</b> Деньги в долг = отсутствие управления. Когда вы берёте, вы берёте чужую энергию и создаёте обязательство.</p>`],s:"С этого момента начинается настоящая свобода",
  idea:`<p><b>Больше не берём в долг</b> — ни у людей, ни кредиты, ни рассрочки. Полностью закрываем этот сценарий.</p><p>Каждый новый долг откатывает вас назад: снова напряжение, снова зависимость, снова хаос. Вы только начали выходить — не нужно возвращаться.</p>
  <div class="scale"><div style="background:rgba(255,122,138,.10);border:1px solid rgba(255,122,138,.4)"><b>Раньше</b><p class="small" style="margin:6px 0 0">«не хватает → возьму»</p></div><div style="background:rgba(95,224,168,.10);border:1px solid rgba(95,224,168,.4)"><b>Теперь</b><p class="small" style="margin:6px 0 0">«не хватает → найду способ заработать», «перераспределю», «переживу»</p></div></div>
  <p class="small">Исключение — только форс-мажор: здоровье, критическая ситуация. Но и тогда — осознанно, с планом возврата.</p>`,
@@ -432,7 +432,7 @@ const L=[
   `<div class="card"><h3>Калькулятор подарка</h3><input inputmode="numeric" placeholder="Сколько закрыла" oninput="document.getElementById('rwc').innerHTML=num(this.value)?'Подарок себе: <b>'+fmt(num(this.value)*0.05)+'</b>':''"><p id="rwc" class="center" style="margin-top:8px"></p></div><h3>Мой якорь «я закрыла — я молодец»</h3><input placeholder="Символ или ритуал" value="${esc(S.anchor)}" onchange="A.set('anchor',this.value,1)">`},
  ok:()=>S.rewards.length<10?"Нужно 10 поощрений":!S.anchor.trim()?"Придумайте свой якорь":true},
 
-{n:20,t:"50% на закрытие долгов",law:["Изобилие и нехватка",`<p>Деньги, которые отдают из страха и нехватки, закрепляют нехватку. Состояние, в котором вы отдаёте, влияет на то, как деньги к вам возвращаются.</p>`],s:"Отдаём деньги как для себя",
+{n:20,pro:1,t:"50% на закрытие долгов",law:["Изобилие и нехватка",`<p>Деньги, которые отдают из страха и нехватки, закрепляют нехватку. Состояние, в котором вы отдаёте, влияет на то, как деньги к вам возвращаются.</p>`],s:"Отдаём деньги как для себя",
  idea:`<p>Минимум 50% дохода от новых действий — сразу на долги. Не думаем, не откладываем, не тратим.</p><div class="idea">«Сначала потрачу, потом отдам» — не работает. Сначала распределение, потом всё остальное. Старые и новые деньги не смешиваем.</div>`,
  tool(){const h=S.half,to=num(h.inc)*h.pct/100,first=priority().find(d=>!d.closed);
   return `<label>Доход от новых действий</label><input inputmode="numeric" value="${num(h.inc)||""}" oninput="A.half('inc',this.value)"><label>На долги: <b id="pct" style="color:var(--gold)">${h.pct}%</b></label><input type="range" min="50" max="100" step="5" value="${h.pct}" oninput="A.half('pct',this.value)" style="padding:0">
@@ -440,6 +440,19 @@ const L=[
   <h3>Когда отдаёте — скажите себе</h3><button class="btn w hold" id="say20" ${h.said?"disabled":""}><i></i><span>${h.said?"✓ Я отдаю деньги как для себя":"Нажмите: «Я отдаю деньги как для себя»"}</span></button>`},
  after(){holdBtn("say20",2500,()=>{S.half.said=true;save();burst(50,["₸","✦"]);rer()})},
  ok:()=>!num(S.half.inc)?"Впишите доход от новых действий":!S.half.said?"Скажите фразу":true},
+
+{n:25,page:1,t:"Что держит мои деньги внутри",s:"Денежное ДНК PRO",
+ idea:`<p>Вы уже многое сделали: увидели долги, посчитали доход и расход, начали действовать. Это снаружи.</p><p>А есть то, что внутри. Рука уже тянется назвать свою цену, и вдруг становится неловко. Деньги пришли, и сразу тревожно. Это не лень и не слабость. Когда-то вы так научились.</p>`,
+ tool(){const Q=["Когда денег становится больше, мне тревожно","Мне неловко называть свою цену","Я боюсь остаться совсем без денег","Мне неудобно жить лучше, чем мои родные","Отложу, и тут же находится, на что потратить","Дома говорили: деньги достаются тяжело","Мне легче отдать, чем взять","Доход доходит до одной суммы и останавливается"],n=Q.filter((q,i)=>S.checks["p25_"+i]).length;
+  return `<h3>Отметьте, что узнали в себе</h3><p class="mut small">Это видите только вы.</p>${Q.map((q,i)=>chk("p25_"+i,q)).join("")}
+  ${n?`<div class="card glow center"><div class="mut">Вы узнали себя</div><div class="big" style="font-size:28px">${n} из ${Q.length}</div><p class="small">У каждой такой фразы есть своя история: когда она появилась и от кого пришла. С ней можно встретиться и решить по-новому.</p></div>`:""}
+  <div class="card" style="border-color:var(--gold)"><span class="tag">следующий шаг про деньги</span><h3>🧬 Денежное ДНК PRO<br>50&nbsp;000&nbsp;₸</h3>
+  <p class="small">Личный путь через 12 залов. В каждом вы встречаетесь с одной частью своей денежной истории.</p>
+  <div class="idea"><b>Спуск в глубину.</b> Слова, которыми вы живёте, страхи под ними, вина и обида, правила рода.<br><br><b>Точка разворота.</b> Комната правды и освобождение: чужое возвращаете, своё оставляете.<br><br><b>Подъём в свет.</b> Своя ценность, новые денежные решения, встреча с собой в будущем.</div>
+  <p class="small">📱 Проходите в телефоне, в своём темпе: три захода, всего около 3–4 часов.<br>💬 Вас ведёт умный помощник по моему авторскому методу: задаёт вопросы и слушает ваши ответы.<br>🌿 Потом 21 день закрепления: небольшие действия каждый день.</p>
+  <a class="btn w" href="https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent("Венера, я прохожу «Денежный Взлёт» и хочу «Денежное ДНК PRO». Мой код: "+S.code)}" target="_blank" rel="noopener" onclick="track('pro_click',{from:25})">Хочу Денежное ДНК PRO</a>
+  <p class="mut small center" style="margin:8px 0 0">Можно решить позже. Уроки курса идут дальше.</p></div>`},
+ ok:()=>true},
 
 {n:21,t:"Законы системы: как всё устроено",s:"Глубина даёт стабильность",
  idea:`<p>Всё, что вы сделали до этого, — это действия и система. Но есть ещё <b>глубина</b>, которая напрямую влияет на результат. Это законы квантового поля:</p>
@@ -486,7 +499,9 @@ const L=[
  <p>Но бывает и так: вы всё делаете правильно, а деньги снова уходят, долги возвращаются, доход упирается в один и тот же потолок. Значит, причина не в учёте. Она глубже — в том, на каком месте вы стоите в своей системе. Вы видели это в «Своём месте».</p>`,
  tool(){const wa=t=>`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(t)}`,P=kvP();
   return `<h3>Моё ежедневное действие в сторону денег</h3><input value="${esc(S.texts.daily24||"")}" placeholder="Например: каждый день 3 предложения своей услуги" oninput="S.texts.daily24=this.value;save()">
-  <h3 style="margin-top:18px">Если хотите идти глубже</h3>
+  <h3 style="margin-top:18px">Куда дальше: что вам ближе?</h3><p class="small">Если болит именно про деньги, ваш шаг «Денежное ДНК PRO». Если неспокойно сразу в нескольких местах, в семье, в отношениях, в деле, ваш шаг «Квантовый Взлёт».</p>
+   <div class="card" style="border-color:var(--gold)"><span class="tag">про деньги</span><h3>🧬 Денежное ДНК PRO<br>50&nbsp;000&nbsp;₸</h3><p class="small">12 залов вашей денежной истории: страхи, чужие слова, правила рода, новые решения. Проходите в телефоне, потом 21 день закрепления.</p><a class="btn w" href="https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent("Венера, я прохожу «Денежный Взлёт» и хочу «Денежное ДНК PRO». Мой код: "+S.code)}" target="_blank" rel="noopener" onclick="track('pro_click',{from:24})">Хочу Денежное ДНК PRO</a></div>
+   <h3 style="margin-top:18px">Про все сферы жизни</h3>
   ${kvCount()}
   <div class="card" style="border-color:var(--gold)"><span class="tag">примерить</span><h3>🌱 Старт Квантового Взлёта — 50 000 ₸</h3><p class="small">Хотите сначала посмотреть, как это работает? Старт — это первые модули курса: <b>Мир систем</b> и <b>Законы квантового поля</b>, плюс первый урок модуля «Мама» — «Принятие мамы в сердце». Вы увидите, как законы проявляются в вашей жизни. Решите продолжить — доплата ${fmt(P.dop)} (в сумме ${fmt(P.sum)}).</p>${payBox("kvs","Хочу примерить — 50 000 ₸")}<p class="small center" style="margin:10px 0 0"><a style="color:var(--gold2)" href="${wa("КВАНТ")}" target="_blank" rel="noopener">Есть вопросы? Напиши мне в WhatsApp слово КВАНТ — пришлю программу и отвечу сама.</a></p></div>
   <div class="card" style="border-color:var(--gold)"><span class="tag">весь курс сразу</span><h3>🚀 Квантовый Взлёт целиком — ${fmt(P.full)}</h3><p class="small">Все 9 модулей за 3 месяца: встать на своё место во всех сферах — в деньгах, отношениях, деле и здоровье.</p><p class="small"><b>Внутри две диагностики с Венерой:</b><br>✦ «Диагностика жизни» после 3-го модуля<br>✦ «Диагностика успеха» после 6-го модуля</p>${payBox("kv","Хочу весь курс — "+fmt(P.full))}</div>
@@ -521,7 +536,7 @@ function credCard(c){const ps=S.debts.filter(d=>d.credId==c.id),t=ps.reduce((a,d
  <div class="row"><div><label>Сумма долга</label><input id="ps_${c.id}" inputmode="numeric" placeholder="0"></div><div><label>Платёж в месяц</label><input id="pm_${c.id}" inputmode="numeric" placeholder="если есть"></div></div>
  <label>Срок (когда нужно отдать)</label><input id="pd_${c.id}" type="date">
  <button class="btn sm w" style="margin-top:10px" onclick="A.addPos('${c.id}')">＋ Добавить позицию в «${esc(c.name)}»</button></div>`}
-function law(l){if(!l.law)return"";return `<details open class="card" style="border-color:rgba(123,92,255,.55);background:linear-gradient(135deg,rgba(123,92,255,.18),rgba(18,24,58,.62))"><summary style="cursor:pointer;color:#d8d0ff;font-weight:600">🔑 Закон системы: ${l.law[0]}</summary><div style="margin-top:10px">${l.law[1]}<p class="small" style="margin:8px 0 0">Почему так происходит и как это изменить — мы глубоко проходим в Квантовом Взлёте.</p></div></details>`}
+function law(l){if(!l.law)return"";return `<details open class="card" style="border-color:rgba(123,92,255,.55);background:linear-gradient(135deg,rgba(123,92,255,.18),rgba(18,24,58,.62))"><summary style="cursor:pointer;color:#d8d0ff;font-weight:600">🔑 Закон системы: ${l.law[0]}</summary><div style="margin-top:10px">${l.law[1]}<p class="small" style="margin:8px 0 0">Почему так происходит и как это изменить — мы глубоко проходим ${l.pro?"в «Денежном ДНК PRO»":"в Квантовом Взлёте"}.</p></div></details>`}
 /* урок 13: подбор 20 идей нейросетью прямо в курсе (сервер бота /dohod/ideas, /dohod/plan) */
 const K13="dv13x";
 function dev13(){let d=localStorage.getItem("dv_dev13");if(!d){d=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem("dv_dev13",d)}return d}
@@ -646,8 +661,8 @@ let view={s:"map",n:null};
 function photo(){return `<div class="orbit"><div class="ring"><i></i></div><div class="photo"><div style="${CONFIG.PHOTO_URL?`background-image:url('${CONFIG.PHOTO_URL}')`:""}">${CONFIG.PHOTO_URL?"":"ВТ"}</div></div></div>`}
 function left(){if(S.admin)return Infinity;if(!S.startedAt)return CONFIG.ACCESS_HOURS*3600e3;return S.startedAt+CONFIG.ACCESS_HOURS*3600e3-Date.now()}
 function leftTxt(){const ms=left();if(!isFinite(ms))return"без ограничений";if(ms<=0)return"доступ закончился";const h=Math.floor(ms/3600e3),m=Math.floor(ms%3600e3/60e3),d=Math.ceil(ms/864e5);return"Доступ: осталось "+(h>=24?d+" "+pl(d,"день","дня","дней"):h+" ч "+m+" мин")}
-const real=()=>L.filter(l=>!l.soon&&!l.gift);
-const isDone=l=>l.soon||l.gift||S.done[l.n];
+const real=()=>L.filter(l=>!l.soon&&!l.gift&&!l.page);
+const isDone=l=>l.soon||l.gift||l.page||S.done[l.n];
 function unlocked(l){if(S.admin)return true;if(l.gift)return true;const i=L.indexOf(l);return L.slice(0,i).every(isDone)}
 function topbar(){return `<div class="topbar"><span>${S.admin?`👑 Режим Венеры <button class="btn sm ghost" style="padding:3px 8px;font-size:12px" onclick="adminReset()">сброс</button>`:"✦ "+esc(S.name||"")}</span><span>⏳ <span class="timer" id="tm">${leftTxt()}</span></span></div>`}
 
@@ -656,7 +671,7 @@ function renderOverview(){const A0=window.AUDIO||{},LA=window.LESSON_AUDIO||{},b
  const rows=L.map(l=>{if(l.soon)return `<div class="item"><div class="grow"><b>Урок ${l.n} — ещё не создан</b><span class="mut small">ждёт материалов Венеры</span></div><span>⬜</span></div>`;
   const need=l.ok(),txt=(l.idea||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
   const voice=LA[l.n]?"✅ озвучка":"❌ озвучки нет",med=l.med?(A0[l.n]?"✅ медитация":"❌ медитации нет"):"";
-  return `<div class="card" style="padding:12px"><div class="row"><b style="color:var(--gold2)">${l.gift?"🎁 Подарок":l.bridge?"✦ Урок-мост":"Урок "+l.n}. ${esc(l.t)}</b><button class="btn sm" style="flex:none" onclick="view={s:'lesson',n:${l.n}};window.scrollTo(0,0);render()">Открыть</button></div>
+  return `<div class="card" style="padding:12px"><div class="row"><b style="color:var(--gold2)">${l.gift?"🎁 Подарок":l.page?"✦ Страница":l.bridge?"✦ Урок-мост":"Урок "+l.n}. ${esc(l.t)}</b><button class="btn sm" style="flex:none" onclick="view={s:'lesson',n:${l.n}};window.scrollTo(0,0);render()">Открыть</button></div>
   <p class="small" style="margin:6px 0">${esc(txt.slice(0,230))}${txt.length>230?"…":""}</p>
   <p class="small mut" style="margin:4px 0">Задание ученика: ${need===true?"—":esc(need)}</p>
   <p class="small" style="margin:4px 0">${voice}${med?" · "+med:""}${l.law?" · 🔑 закон: "+esc(l.law[0]):""}</p></div>`}).join("");
@@ -683,7 +698,7 @@ function render(){const app=$("#app");
  (S.done[1]&&!S.noDebts?`<button class="btn sm ghost w" style="margin:6px 0" onclick="go(1)">＋ Вспомнила ещё долг — добавить</button>`:"")+
   (!S.giftNote?`<style>@keyframes gnp{50%{box-shadow:0 0 46px rgba(232,197,106,.65)}}@keyframes gnb{50%{transform:translateY(-8px) rotate(-6deg)}}</style><div class="card center" id="giftNote" style="border:1.5px solid var(--gold);padding:22px 16px;animation:gnp 2.6s ease-in-out infinite"><div style="font-size:64px;line-height:1;animation:gnb 2.2s ease-in-out infinite">🎁</div><h2 style="margin:12px 0 8px">У меня для вас подарок</h2><p>Я открыла для вас медитацию <b style="color:var(--gold2)">«Разговор с деньгами»</b>. Код не нужен.</p><p class="mut" style="margin:8px 0 14px">Найдите 15 минут тишины, наденьте наушники и просто слушайте мой голос. Потом напишите мне, что вы почувствовали.</p><button class="btn w" onclick="S.giftNote=1;save();go(30)">🎧 Открыть подарок</button><button class="btn sm ghost w" style="margin-top:10px" onclick="S.giftNote=1;save();render()">Послушаю позже</button></div>`:"")+
  L.filter(l=>l.gift).map(l=>`<div class="node done" onclick="go(${l.n})"><div class="planet">🎁</div><div class="t"><b>Подарок: ${esc(l.t)}</b><span>Откройте, когда будет 15 минут тишины</span></div></div><div class="trail"></div>`).join("")+
- L.filter(l=>!l.gift).map((l,i)=>{const st=l.soon?"soon":S.done[l.n]?"done":unlocked(l)?"cur":"lock";return (i?`<div class="trail"></div>`:"")+`<div class="node ${st} ${i%2?"r":""}" onclick="go(${l.n})"><div class="planet">${l.soon?"скоро":st=="lock"?"🔒":st=="done"?"✓":l.bridge?"✦":l.n}</div><div class="t"><b>${l.bridge?"✦ ":"Урок "+l.n+". "}${esc(l.soon?"Готовится":l.t)}</b><span>${esc(l.s)}</span></div></div>`}).join("")+
+ L.filter(l=>!l.gift).map((l,i)=>{const st=l.soon?"soon":S.done[l.n]?"done":unlocked(l)?"cur":"lock";return (i?`<div class="trail"></div>`:"")+`<div class="node ${st} ${i%2?"r":""}" onclick="go(${l.n})"><div class="planet">${l.soon?"скоро":st=="lock"?"🔒":st=="done"?"✓":l.bridge||l.page?"✦":l.n}</div><div class="t"><b>${l.bridge||l.page?"✦ ":"Урок "+l.n+". "}${esc(l.soon?"Готовится":l.t)}</b><span>${esc(l.s)}</span></div></div>`}).join("")+
  `</div>${real().every(l=>S.done[l.n])?`<button class="btn w" onclick="view={s:'final'};render()">✨ Мой итог</button>`:""}`;
  const cur=document.querySelector(".node.cur");if(cur&&S.giftNote&&!render._scrolled){render._scrolled=1;setTimeout(()=>cur.scrollIntoView({behavior:"smooth",block:"center"}),300)}
 }
@@ -691,13 +706,13 @@ function go(n){const l=L.find(x=>x.n==n);if(l.soon)return toast("Этот уро
 function rer(){const y=scrollY;renderLesson();window.scrollTo(0,y)}
 function renderLesson(){const l=L.find(x=>x.n==view.n),r=l.ok(),src=(window.LESSON_AUDIO||{})[l.n];
  $("#app").innerHTML=topbar()+`<button class="btn sm ghost" onclick="view={s:'map'};render()">← Карта</button>
- <div class="center" style="margin-top:10px"><span class="tag">${l.gift?"ПОДАРОК":l.bridge?"ФИНАЛ":"УРОК "+l.n}</span><h2>${l.t}</h2><p class="mut">${l.s}</p></div>
+ <div class="center" style="margin-top:10px"><span class="tag">${l.gift?"ПОДАРОК":l.bridge?"ФИНАЛ":l.page?"ДЛЯ ВАС":"УРОК "+l.n}</span><h2>${l.t}</h2><p class="mut">${l.s}</p></div>
  ${src?voiceUI(src,"Голос Венеры · урок","Нажми ▶ — можно слушать и заполнять задание"):""}
  ${S.admin?adminNav(l):""}
  <div class="card">${l.idea}${l.more||""}</div>${faq(l)}${law(l)}<div class="card glow">${l.tool()}</div>
- ${l.n>0&&!l.gift?`<div class="card" style="border-color:rgba(232,197,106,.45)"><b>✍️ Тетрадь</b><p class="small" style="margin:6px 0 8px">Запишите от руки главную мысль этого урока и своё действие. Когда пишешь рукой — мозг запоминает намного лучше.</p>${chk("nb_"+l.n,"Записала в тетрадь")}</div>`:""}
+ ${l.n>0&&!l.gift&&!l.page?`<div class="card" style="border-color:rgba(232,197,106,.45)"><b>✍️ Тетрадь</b><p class="small" style="margin:6px 0 8px">Запишите от руки главную мысль этого урока и своё действие. Когда пишешь рукой — мозг запоминает намного лучше.</p>${chk("nb_"+l.n,"Записала в тетрадь")}</div>`:""}
  ${[1,2,3,6,10,13].includes(l.n)?`<div class="card"><h3>Что было трудно в этом уроке?</h3><textarea placeholder="Честно, пару слов — Венера прочитает" oninput="S.hard[${l.n}]=this.value;save()">${esc(S.hard[l.n]||"")}</textarea></div>`:""}
- <div style="height:70px"></div><div class="fixedbot"><div><button class="btn w" onclick="finish()" ${r===true?"":"style='opacity:.6'"}>${S.done[l.n]?"✓ Урок пройден — дальше":"Урок выполнен ✓"}</button>${r!==true?`<div class="mut center small" style="margin-top:6px">${S.admin?"👑 ученику нужно: ":""}${r}</div>`:""}</div></div>`;
+ <div style="height:70px"></div><div class="fixedbot"><div><button class="btn w" onclick="finish()" ${r===true?"":"style='opacity:.6'"}>${l.page?"Дальше →":S.done[l.n]?"✓ Урок пройден — дальше":"Урок выполнен ✓"}</button>${r!==true?`<div class="mut center small" style="margin-top:6px">${S.admin?"👑 ученику нужно: ":""}${r}</div>`:""}</div></div>`;
  l.after&&l.after()}
 function again(){if(!confirm("Пройти курс заново? Ваши долги, доходы и идеи сохранятся, задания нужно будет отметить снова."))return;S.runs=(S.runs||1)+1;S.done={};S.checks={};save();track("again",{runs:S.runs});view={s:'lesson',n:0};render()}
 function adminReset(){if(confirm("Стереть все тестовые записи и выйти?")){localStorage.removeItem(KEY);location.reload()}}
