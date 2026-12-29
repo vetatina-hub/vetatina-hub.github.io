@@ -231,6 +231,7 @@ body:not(.atomy) #dayBox{display:none}
 #dayBox .se{display:block;width:100%;border:0;border-radius:16px;background:#ffc93c;color:#2b2200;min-height:58px;margin-top:16px;font:800 18px Manrope,sans-serif;cursor:pointer}
 #dayBox .se:disabled{background:#d5dfe6;color:#4c5a66;cursor:default}
 #dayBox .no{margin:12px 0 0;font-size:15px}
+#dayBox .sm{display:flex;align-items:center;gap:12px;background:#fff;color:#12324a;border-radius:16px;padding:12px 14px;margin-bottom:12px}#dayBox .sm i{font-style:normal;font-size:32px;line-height:1}#dayBox .sm b{display:block;font-size:19px;line-height:1.2}#dayBox .sm span{display:block;font-size:15px;margin-top:3px}
 body.atomy .save.ok{animation:saveOut .3s 2s forwards}@keyframes saveOut{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){#dayBox *{animation:none!important;transition:none!important}}
 </style>
@@ -246,6 +247,10 @@ const KEY='at_day_'+((new URLSearchParams(location.search).get('p')||'').toLower
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const ru=d=>d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
 const IDEAS=['Написать новым людям','Позвонить клиенту','Рассказать о товаре','Выложить пост или сторис','Помочь человеку зарегистрироваться','Встретиться в офисе'];
+/* 29.12: семинары команды Юлии (пн, вт, чт в 20:00). Дни присылает бот в поле sem, дело ставится само шестым */
+let SEM=[];const SM='Посещение семинара в 20:00',DN=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'],semOn=d=>SEM.includes(d.getDay())&&!(d.getMonth()===11&&d.getDate()===31);
+function semRow(){if(!SEM.length)return '';const d=new Date();if(semOn(d))return `<div class="sm"><i>🎓</i><div><b>Сегодня семинар в 20:00</b><span>Уже стоит в вашем плане</span></div></div>`;for(let k=1;k<9;k++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+k);if(semOn(x))return `<div class="sm"><i>🎓</i><div><b>Семинар: ${DN[x.getDay()]}, ${ru(x)}, 20:00</b><span>В этот день он сам появится в плане</span></div></div>`}return ''}
+window.daySem=a=>{SEM=Array.isArray(a)?a:[];if(SEM.length)draw()};
 let A={},day,evening=new Date().getHours()>=18;
 try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{for(const k of Object.keys(A).sort().slice(0,-14))delete A[k];try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
@@ -255,13 +260,13 @@ function ring(){const L=list(),n=L.filter(([,i])=>cur().s[i]===1).length;$('dayR
 function send(t){const u='https://wa.me/?text='+encodeURIComponent(t);if(!window.open(u,'_blank'))location.href=u}
 function planText(){return 'План на '+ru(new Date())+'\n'+list().map(([t],k)=>(k+1)+'. '+t).join('\n')}
 function repText(){const c=cur(),L=list();return 'Отчёт за '+ru(new Date())+'\n'+L.map(([t,i])=>(c.s[i]===1?'✅ ':'⏳ ')+t+(c.s[i]===2&&c.w[i].trim()?'\n   Помешало: '+c.w[i].trim():'')).join('\n')+'\nСделано '+L.filter(([,i])=>c.s[i]===1).length+' из '+L.length+(c.z.trim()?'\n'+c.z.trim():'')}
-function left(){const k=Object.keys(A).filter(x=>x<day).sort().pop();return k?A[k].t.filter((t,i)=>t.trim()&&A[k].s[i]!==1&&!cur().t.includes(t)):[]}
+function left(){const k=Object.keys(A).filter(x=>x<day).sort().pop();return k?A[k].t.filter((t,i)=>i<5&&t.trim()&&A[k].s[i]!==1&&!cur().t.includes(t)):[]}
 function add(t){const i=cur().t.findIndex(x=>!x.trim());if(i<0)return;cur().t[i]=t;cur().s[i]=0;cur().w[i]='';save();draw()}
 function draw(){
- day=iso(new Date());const c=cur();$('dayD').textContent=ru(new Date());$('dayM').setAttribute('aria-pressed',!evening);$('dayE').setAttribute('aria-pressed',evening);ring();const C=$('dayC');
+ day=iso(new Date());const c=cur();if(semOn(new Date())&&!c.t[5]){c.t[5]=SM;c.s[5]=0;c.w[5]='';save()}$('dayD').textContent=ru(new Date());$('dayM').setAttribute('aria-pressed',!evening);$('dayE').setAttribute('aria-pressed',evening);ring();const C=$('dayC');
  if(!evening){
-  const l=left(),full=c.t.every(x=>x.trim());
-  C.innerHTML=c.t.map((t,i)=>`<div class="ro"><i>${i+1}</i><input data-dt="${i}" maxlength="120" value="${esc(t)}" aria-label="Дело ${i+1}" placeholder="${i?'':'Что сделаю первым'}"></div>`).join('')
+  const l=left(),T5=c.t.slice(0,5),full=T5.every(x=>x.trim());
+  C.innerHTML=semRow()+T5.map((t,i)=>`<div class="ro"><i>${i+1}</i><input data-dt="${i}" maxlength="120" value="${esc(t)}" aria-label="Дело ${i+1}" placeholder="${i?'':'Что сделаю первым'}"></div>`).join('')
    +`<div class="ch">${l.map(t=>`<button type="button" data-da="${esc(t)}" ${full?'disabled':''}>Вчерашнее: ${esc(t)}</button>`).join('')}${IDEAS.filter(t=>!c.t.includes(t)).map(t=>`<button type="button" data-da="${esc(t)}" ${full?'disabled':''}>${esc(t)}</button>`).join('')}</div>
    <button type="button" class="se" id="daySend">Отправить план наставнику</button><p class="no">План сохраняется на этом телефоне сам.</p>`;
   $('daySend').disabled=!list().length;$('daySend').onclick=()=>send(planText());
@@ -602,7 +607,7 @@ $('nCopy').onclick=()=>{const b=$('nCopy'),u=D.page,done=t=>{b.textContent=t;set
 function load(d){
  D=d;MAX=d.max||MAX;document.body.className=d.co;drawNav(d);drawInv(d);
  if(window.postsLoad)postsLoad(d);
- {const t=d.tar;$('tarBox').classList.toggle('hide',!t);if(t){$('tarT').textContent=t.t;$('tarS').textContent=t.s;$('tarN').textContent=t.n}}
+ window.daySem&&daySem(d.sem);{const t=d.tar;$('tarBox').classList.toggle('hide',!t);if(t){$('tarT').textContent=t.t;$('tarS').textContent=t.s;$('tarN').textContent=t.n}}
  G=d.reg||[];drawReg();if(d.flow&&location.hash==='#regBox')setTimeout(()=>$('flowBox').scrollIntoView(),300);
  {const h=d.hits;$('hitBox').classList.toggle('hide',!h);if(h){$('h1').textContent=h.today;$('h7').textContent=h.d7;$('h30').textContent=h.d30;
   const mx=Math.max(1,...h.days.map(x=>x[1]));$('hDays').innerHTML=h.days.map(([t,n])=>`<div>${+n}<i style="height:${4+Math.round(n/mx*60)}px"></i>${esc(t)}</div>`).join('')}}
