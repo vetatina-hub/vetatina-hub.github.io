@@ -388,6 +388,8 @@ input,textarea{font-size:18px;color:#2a171e;background:#efe4d2}
 .fx .bx{background:#efe4d2;color:#2a171e;border-radius:24px;padding:24px 22px}
 .fx .bx p{font:500 var(--fs)/1.62 var(--read);margin:0}
 .fx.r3 h3{font:650 27px/1.4 var(--read);color:#fff1d8;text-align:center;margin:0 0 26px;animation:late 1s both}
+.gr{display:grid;gap:0}.gr>div{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:11px 0;border-top:1px solid rgba(109,18,48,.18);text-align:left}.gr b,.mainc .gr b{display:block;margin:0;font:700 16px/1.4 var(--read);color:#6d1230}.gr span{font:500 17px/1.45 var(--read);color:#2a171e}.mainc .gr{margin:0 0 18px}
+.ba{display:grid;grid-template-columns:62px 1fr 26px;gap:10px;align-items:center;margin:8px 0;font:600 17px/1 var(--read);color:#2a171e}.ba i{height:14px;border-radius:8px;background:#dccdb6;overflow:hidden}.ba u{display:block;height:100%;background:#8a2a3d;border-radius:8px}.ba.now u{background:#d9a441}
 /* КРУГ ИЗ ЦЕПИ */
 .fx.c1{justify-content:flex-start;min-height:100dvh}
 .fx.c1 h2{text-shadow:0 2px 18px #12070b}
@@ -449,7 +451,8 @@ const CONFIG = {
   MEDS: [             // записи Венеры 30.12; f — женщинам, m — мужчинам
     {t:"🌳 «Практика рода»", p:"Когда нужна опора. 8 минут", src:{f:"dnk/med-rod-f.mp3",m:"dnk/med-rod-m.mp3"}},
     {t:"💰 «Мои деньги и моё будущее»", p:"Вечером, когда хочешь поговорить с деньгами. 14 минут", src:{f:"dnk/med-dengi-f.mp3",m:"dnk/med-dengi-m.mp3"}},
-    {t:"✨ «Мне можно»", p:"Вечером, когда внутри снова звучит «нельзя». 10 минут", src:{f:"dnk/med-mozhno-f.mp3",m:"dnk/med-mozhno-m.mp3"}}],
+    {t:"✨ «Мне можно»", p:"Вечером, когда внутри снова звучит «нельзя». 10 минут", src:{f:"dnk/med-mozhno-f.mp3",m:"dnk/med-mozhno-m.mp3"}},
+    {t:"☀️ «Мой день»", p:"По желанию, утром. 2 минуты, чтобы просто собраться", src:"dnk/med-utro.mp3"}],
   MED_TITLE: "Мои деньги и моё будущее",
   MED_TALK: ""          // «Разговор с деньгами» для пауз между заходами (mp3); пусто — без плеера
 };
@@ -886,7 +889,7 @@ function result(tab){
   const R=S.result, P=R.portrait||{}, C=R.ceiling||{}; tab=tab||"letter"; S.tab=tab; save();
   const done=doneCount(); room(12, tab==="days"?done/21*.5:.1);
   let b="";
-  if(tab==="letter") b=`<div class="lettercard"><p class="eyebrow" style="text-align:left">Письмо от себя из будущего</p><div class="letter">${esc(R.future_letter)}</div></div>
+  if(tab==="letter") b=resCard()+`<div class="lettercard"><p class="eyebrow" style="text-align:left">Письмо от себя из будущего</p><div class="letter">${esc(R.future_letter)}</div></div>
     <div class="card"><h3>Слово от Венеры</h3><div class="letter" style="font-size:19px">${letterHtml(R.note)}</div></div>
     <button class="btn sec" id="cp1">Скопировать письмо</button>`;
   if(tab==="dna") b=`<div class="card pos"><div class="k">Твоя позиция с деньгами</div><div class="v">${esc(P.main)}</div>${P.second?`<div class="v2">и ещё: ${esc(P.second.toLowerCase())}</div>`:""}
@@ -919,7 +922,7 @@ function result(tab){
     ${(R.programs||[]).map(r=>`<div class="card"><h3>${esc(r.what)}</h3>${PR.filter(k=>r[k[0]]).map(k=>`<p style="margin:12px 0 0"><span class="small mut">${k[1]}</span><br>${esc(r[k[0]])}</p>`).join("")}</div>`).join("")}
     ${R.money?`<div class="card treasure"><h3>🔑 Денежный код</h3><p class="small mut" style="margin:0 0 10px">Почему деньги держались и не шли</p><p style="margin:0;white-space:pre-line">${esc(R.money)}</p></div>`:""}`;
   if(tab==="days"){ const td=dayToday();
-    b=laterCard()+`<div class="card"><h3>Три медитации Венеры</h3><p class="small mut" style="margin:0">Слушай в наушниках, сидя или лёжа. Не за рулём.</p>${CONFIG.MEDS.map(m=>`<div style="margin-top:14px"><b>${esc(m.t)}</b><p class="small mut" style="margin:4px 0 6px">${esc(m.p)}</p>${m.src?`<audio controls preload="none" style="width:100%" src="${esc(m.src.f?m.src[S.g==="m"?"m":"f"]:m.src)}"></audio>`:`<p class="small mut" style="margin:0">Запись скоро появится здесь.</p>`}</div>`).join("")}</div>
+    b=laterCard()+`<div class="card"><h3>Медитации Венеры</h3><p class="small mut" style="margin:0">Слушай в наушниках, сидя или лёжа. Не за рулём.</p>${CONFIG.MEDS.map(m=>`<div style="margin-top:14px"><b>${esc(m.t)}</b><p class="small mut" style="margin:4px 0 6px">${esc(m.p)}</p>${m.src?`<audio controls preload="none" style="width:100%" src="${esc(m.src.f?m.src[S.g==="m"?"m":"f"]:m.src)}"></audio>`:`<p class="small mut" style="margin:0">Запись скоро появится здесь.</p>`}</div>`).join("")}</div>
     <div class="card"><p class="small mut" style="margin:0">Пройдено ${done} из 21 · с каждым днём больше света</p><div class="glow"><i style="width:${Math.round(done/21*100)}%"></i></div>
       ${R.first?`<p style="margin:10px 0 0"><b>Первый шаг сегодня:</b> ${esc(R.first)}</p>`:""}</div>
     <div class="card">${(R.route||[]).map((d,i)=>`<div class="day ${S.days&&S.days[i+1]?"ok":""} ${i+1===td?"today":""}" data-d="${i+1}"><div class="n">${S.days&&S.days[i+1]?"✓":i+1}</div><div class="t">${i+1===td?"<b>Сегодня.</b> ":""}${esc(d)}</div></div>`).join("")}</div>`; }
@@ -1137,28 +1140,30 @@ function heartRay(after,src){
 
 /* ===== ТОЛЬКО ГЛАВНОЕ: сегодня самые сильные, остальные ждут своего дня ===== */
 const later=()=>progs().filter(x=>x.lt&&x.st==="skip"), act=()=>progs().filter(x=>!(x.lt&&x.st==="skip"));
-const MAINQ=10;
+const MAINQ=15;
 function pickMain(){ const W=waiting(), pw=x=>x.p>=0?x.p:6, top=(L,n)=>[...L].sort((a,b)=>pw(b)-pw(a)).slice(0,n), bel=W.filter(x=>x.k==="belief"), oth=W.filter(x=>x.k!=="belief"), nb=S.layer===11?MAINQ:Math.min(3,bel.length), keep=new Set([...top(oth,MAINQ-nb),...top(bel,nb)]); W.forEach(x=>{ if(!keep.has(x)){ x.st="skip"; x.lt=1; } }); S.main=1; S.pk=null; save(); }
 const KN={belief:"установки",decision:"решения из прошлого",fear:"страхи",feeling:"чувства",loyalty:"правила рода",hidden:"скрытая цена"};
 const wordN=n=>{ const a=n%10,b=n%100; return a===1&&b!==11?"программу":a>=2&&a<=4&&(b<12||b>14)?"программы":"программ"; };
 const foundBy=()=>Object.keys(KN).map(k=>[KN[k],progs().filter(x=>x.k===k).length]).filter(z=>z[1]).map(z=>z[0]+" "+z[1]).join(" · ");
-function mainCard(){ const old=$("#mainc"); if(old) old.remove(); const n=waiting().length, tot=progs().length; if(!(S.layer===9||S.layer===11)||S.main||!n||(S.layer===11&&n<=MAINQ+4)) return; const many=n>MAINQ+4, d=document.createElement("div"); d.id="mainc"; d.className="mainc";
-  d.innerHTML=him(`<b>Ты нашла</b><div style="font:800 76px/1 var(--read);color:#6d1230">${tot}</div><b>${wordN(tot)} в своём ДНК</b><p style="font-size:16px">${foundBy()}</p>`+(many?`<p>За один раз все проходить не нужно. Сегодня возьми ${MAINQ} самых сильных, каждую отдельно, и сразу получишь свой итог. Остальные сохранятся и будут открываться по три в день.</p><button class="btn" id="mn1">Начать с ${MAINQ} самых сильных</button><button class="see" id="mn2">Хочу пройти все сейчас</button>`:`<p>Каждую пройдём отдельно и спокойно, а потом соберём твой итог.</p><button class="btn" id="mn2">Начинаем</button>`)); $("#chat").appendChild(d); if($("#mn1")) $("#mn1").onclick=()=>{ pickMain(); d.remove(); progress(); skyChip(); skyGo(); }; $("#mn2").onclick=()=>{ S.main=2; save(); d.remove(); }; scrollDown(); }
+function mainCard(){ const old=$("#mainc"); if(old) old.remove(); const n=waiting().length, tot=progs().length; if(!(S.layer===9||S.layer===11)||S.main||!n||(S.layer===11&&n<=MAINQ+3)) return; const many=n>MAINQ+3, rest=n-MAINQ, dd=Math.ceil(rest/3), d=document.createElement("div"); d.id="mainc"; d.className="mainc";
+  d.innerHTML=him(`<b>Ты нашла</b><div style="font:800 76px/1 var(--read);color:#6d1230">${tot}</div><b>${wordN(tot)} в своём ДНК</b><p style="font-size:16px">${foundBy()}</p>`+(many?`<div class="gr"><div><b>Сегодня</b><span>${MAINQ} самых сильных, каждая отдельно, и сразу твой итог</span></div><div><b>С завтра</b><span>по три в день, ${dd} ${dayW(dd)}</span></div><div><b>${dateR(dd)}</b><span>все ${tot} пройдены</span></div></div><button class="btn" id="mn1">Начать с ${MAINQ} самых сильных</button><button class="btn sec" id="mn2" style="margin-top:12px;color:#6d1230;border-color:#6d1230">Пройти полностью: ${n}</button><p style="font-size:16px;margin:10px 0 0;text-align:center">Выбирай, как тебе удобнее. Всё сохраняется.</p>`:`<p>Каждую пройдём отдельно и спокойно, а потом соберём твой итог.</p><button class="btn" id="mn2">Начинаем</button>`)); $("#chat").appendChild(d); if($("#mn1")) $("#mn1").onclick=()=>{ pickMain(); d.remove(); progress(); skyChip(); skyGo(); }; $("#mn2").onclick=()=>{ S.main=2; save(); d.remove(); }; scrollDown(); }
 const today3=()=>{ const d=new Date().toDateString(); return Math.max(0,3-(S.ld&&S.ld.d===d?S.ld.n:0)); };
-function laterCard(){ const L=later(); if(!progs().length) return ""; const tot=progs().length, dn=outs().length, k=Math.min(today3(),L.length);
-  return `<div class="card"><h3>${him("Ты нашла")} ${tot} ${wordN(tot)}</h3><div class="glow"><i style="width:${Math.round(dn/tot*100)}%"></i></div><p style="margin:10px 0">Проработано ${dn}${L.length?`, ждут ${L.length}`:""}.</p>${!L.length?"":k?`<p>Каждая пройдёт отдельно, по три в день. Это несколько минут.</p><button class="btn" id="ltr">Открыть на сегодня: ${k}</button>`:`<p>На сегодня достаточно, пусть всё уляжется. Следующие откроются завтра.</p>`}</div>`; }
+const dateR=i=>{ const d=new Date(); d.setDate(d.getDate()+i); return d.toLocaleDateString("ru-RU",{day:"numeric",month:"long"}); }, dayW=n=>{ const a=n%10,b=n%100; return a===1&&b!==11?"день":a>=2&&a<=4&&(b<12||b>14)?"дня":"дней"; };
+const plan=()=>{ const pw=x=>x.p>=0?x.p:6, s=(a,b)=>pw(b)-pw(a), L=later(), o=[], skip=today3()?0:1; let q=today3()||3; [L.filter(x=>x.k!=="belief").sort(s),L.filter(x=>x.k==="belief").sort(s)].forEach(z=>{ let i=0; while(i<z.length){ o.push(z.slice(i,i+q)); i+=q; q=3; } }); return o.map((items,i)=>({d:i+skip,items})); };
+function resCard(){ const D=outs().filter(x=>x.a>=0), W=D.filter(x=>x.p>0); if(!D.length) return ""; const av=(z,k)=>Math.round(z.reduce((s,x)=>s+x[k],0)/z.length), b=W.length?av(W,"p"):0, a=W.length?av(W,"a"):0; return `<div class="card"><h3>Твой результат</h3><p style="margin:0 0 10px">${him("Ты нашла")} ${progs().length} ${wordN(progs().length)}. Проработано ${outs().length}.</p>${W.length&&b>a?`<div class="ba"><span>Было</span><i><u style="width:${b*10}%"></u></i><b>${b}</b></div><div class="ba now"><span>Стало</span><i><u style="width:${Math.max(3,a*10)}%"></u></i><b>${a}</b></div><p class="small mut" style="margin:8px 0 0">Средняя сила программ от 0 до 10, по твоим же числам</p>`:""}</div>`; }
+function laterCard(){ const L=later(); if(!progs().length) return ""; const tot=progs().length, dn=outs().length, k=Math.min(today3(),L.length), G=plan(), last=G.length?G[G.length-1].d:0;
+  return `<div class="card"><h3>${him("Ты нашла")} ${tot} ${wordN(tot)}</h3><div class="glow"><i style="width:${Math.round(dn/tot*100)}%"></i></div><p style="margin:10px 0">Проработано ${dn}${L.length?`, ждут ${L.length}`:""}.</p>${!L.length?"":k?`<button class="btn" id="ltr">Открыть на сегодня: ${G[0].items.length}</button>`:`<p>На сегодня три пройдены, пусть всё уляжется.</p><button class="btn sec" id="ltr">Хочу ещё три сегодня</button>`}${L.length?`<h3 style="margin-top:22px">Твой график</h3><p class="small mut" style="margin:0 0 6px">По три в день, последняя ${dateR(last)}. Если хочешь, можешь пройти быстрее.</p><div class="gr">${G.map(g=>`<div><b>${g.d===0?"Сегодня":g.d===1?"Завтра":dateR(g.d)}</b><span>${g.items.map(x=>esc(x.t)).join("<br>")}</span></div>`).join("")}</div>`:""}</div>`; }
 async function laterGo(){ // практики готовятся порцией до 10 один раз и остаются в телефоне: повтор ничего не стоит
-  if(busy) return; const pw=x=>x.p>=0?x.p:6, num=x=>S.found.indexOf(x)+1, L=later().sort((a,b)=>pw(b)-pw(a)), q=today3(); if(!L.length||!q) return; S.lib=S.lib||{};
-  const bel=L[0].k==="belief", pool=L.filter(x=>(x.k==="belief")===bel), want=Math.min(q,pool.length), ready=()=>pool.filter(x=>S.lib[num(x)]);
-  if(ready().length<want){ const G=pool.filter(x=>!S.lib[num(x)]).slice(0,10); G.forEach(x=>{ x.st="open"; delete x.lt; }); const found=JSON.parse(JSON.stringify(cardF())); G.forEach(x=>{ x.st="skip"; x.lt=1; });
+  if(busy) return; const G0=plan(); if(!G0.length) return; const num=x=>S.found.indexOf(x)+1, T0=G0[0].items, bel=T0[0].k==="belief"; S.lib=S.lib||{};
+  if(T0.some(x=>!S.lib[num(x)])){ const G=G0.flatMap(g=>g.items).filter(x=>(x.k==="belief")===bel&&!S.lib[num(x)]).slice(0,10); G.forEach(x=>{ x.st="open"; delete x.lt; }); const found=JSON.parse(JSON.stringify(cardF())); G.forEach(x=>{ x.st="skip"; x.lt=1; });
     busy=true; const o=document.createElement("div"); o.className="cl"; o.innerHTML=`<div class="cw"><div class="loader"><i></i><i></i><i></i></div><p>Готовлю практики.<br>Каждой программе свои слова.</p></div>`; document.body.appendChild(o);
     const r=await api("/dnk/pack",{code:S.code,dev:dev(),mode:"pro",name:S.name||"",g:S.g||"",msgs:apiMsgs(),found,checked:S.checked||[],layer:bel?11:9,lt:S.lt||0},150000); busy=false; o.remove();
-    if(r.ok) (r.items||[]).forEach(z=>{ S.lib[z.n]=z; }); save(); if(!ready().length){ alert(r.ok?"Не получилось подготовить, нажми ещё раз.":why(r.reason)); return; } }
-  const T=ready().slice(0,want); T.forEach(x=>{ x.st="open"; delete x.lt; }); S.back=S.layer; S.layer=bel?11:9; S.pk={items:T.map(x=>S.lib[num(x)]),i:0,l:S.layer,sum:0}; save(); clouds(); }
+    if(r.ok) (r.items||[]).forEach(z=>{ S.lib[z.n]=z; }); save(); if(!T0.some(x=>S.lib[num(x)])){ alert(r.ok?"Не получилось подготовить, нажми ещё раз.":why(r.reason)); return; } }
+  const T=T0.filter(x=>S.lib[num(x)]); T.forEach(x=>{ x.st="open"; delete x.lt; }); S.back=S.layer; S.layer=bel?11:9; S.pk={items:T.map(x=>S.lib[num(x)]),i:0,l:S.layer,sum:0}; save(); clouds(); }
 
 /* ===== ОБЛАЧКА: лёгкий путь. Каждая программа отдельно, коротко, пальцем ===== */
 const skyLeft=()=>waiting().filter(x=>S.layer===11?x.k==="belief":x.k!=="belief").length;
-function skyChip(){ const c=$(".chips"); if(!c) return; let b=$("#sky"); const n=(S.layer===9||S.layer===11)?skyLeft():0; if(n<1){ if(b) b.remove(); mainCard(); return; } if(!b){ b=document.createElement("button"); b.id="sky"; b.className="chip gold"; b.onclick=skyGo; c.prepend(b); } b.textContent="Дальше по одной · "+n; mainCard(); }
+function skyChip(){ const c=$(".chips"); if(!c) return; let b=$("#sky"); const n=(S.layer===9||S.layer===11)?skyLeft():0; if(n<1){ if(b) b.remove(); mainCard(); return; } if(!b){ b=document.createElement("button"); b.id="sky"; b.className="chip gold"; b.onclick=skyGo; c.prepend(b); } b.textContent="Дальше по одной · "+n; let m=$("#sky15"); if(S.main===2&&waiting().length>MAINQ+3){ if(!m){ m=document.createElement("button"); m.id="sky15"; m.className="chip"; m.textContent="Только "+MAINQ+" главных"; m.onclick=()=>{ pickMain(); m.remove(); progress(); skyChip(); skyGo(); }; b.after(m); } } else if(m) m.remove(); mainCard(); }
 async function skyGo(){
   if(busy) return; micKill(); if(S.pk&&S.pk.items&&S.pk.i<S.pk.items.length&&S.pk.l===S.layer) return clouds();
   busy=true; const o=document.createElement("div"); o.className="cl"; o.innerHTML=`<div class="cw"><div class="loader"><i></i><i></i><i></i></div><p>Готовлю для тебя лёгкий путь.<br>Каждой программе свои слова.</p></div>`; document.body.appendChild(o);
@@ -1286,7 +1291,7 @@ async function showAll(){
     add("1 Сколько нашла",()=>{ S.found=open(); S.layer=9; S.main=0; S.msgs=[{r:"a",t:"Мы прошли все залы, где жило прошлое. Посмотри, сколько ты увидела."}]; chat(); document.querySelector(".dock").style.display="none"; document.querySelector(".top").style.top="52px"; const b=$("#mn1")||$("#mn2"); if(b) b.onclick=()=>go(1); });
     add("2 Программа вышла",()=>{ S.found=open().map((x,i)=>i<5&&isP(x)?Object.assign(x,{st:"done",a:1}):x); const f=S.found.filter(isP).find(x=>x.st==="done"); victory([Object.assign({},f,{p:8,a:1})]).then(()=>go(2)); });
     add("3 Род",()=>rod(()=>go(3))); add("4 Финал и письмо",()=>{ S.found=k; result("letter"); reveal(); });
-    add("5 21 день",()=>{ let n=0; S.found=open().map(x=>isP(x)?Object.assign(x,n++<10?{st:"done",a:1}:{st:"skip",lt:1}):x); S.layer=12; S.ld=null; S.lib={}; result("days"); }); return go(0); } first.click();
+    add("5 21 день",()=>{ let n=0; S.found=open().map(x=>isP(x)?Object.assign(x,n++<15?{st:"done",a:1}:{st:"skip",lt:1}):x); S.layer=12; S.ld=null; S.lib={}; result("days"); }); return go(0); } first.click();
 }
 if(LOCAL&&QS.get("show")==="1"){ start=()=>{ musicInit(); const m=$("#mus"); m.style.top="auto"; m.style.bottom="16px"; m.style.zIndex=56; showAll(); }; }
 start();
