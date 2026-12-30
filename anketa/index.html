@@ -251,7 +251,10 @@ $('photo').addEventListener('change',e=>{
 /* 30.12 (Венера): номер +998 — цена в сумах, вместо Kaspi кнопка «Написать Венере» */
 const SUM={4990:'130 000 сум',9990:'260 000 сум'},KAS=$('kaspi').getAttribute('href');
 const payUz=()=>{const d=v('phone').replace(/\D/g,'');return co==='atomy'&&(/^(00)?998/.test(d))};
-function uzPay(n,body){const u=payUz(),k=$('kaspi');k.textContent=u?'Написать Венере, как оплатить':'Оплатить в Kaspi';k.classList.toggle('kaspi',!u);k.style.cssText=u?'background:#25d366;color:#06351a':'';
+/* 30.12 (Венера): номер США +1 — 9 990 ₸ и дальше 9 990 ₸ в месяц */
+const payUs=()=>co==='atomy'&&/^(00)?1\d{10}$/.test(v('phone').replace(/\D/g,''));
+function uzPay(n,body){if(payUs()){$('price').textContent='9 990 ₸';$('priceh').innerHTML='<b>Каталог Atomy USA на английском, первый месяц уже входит.</b><br>Со второго месяца 9 990 ₸ в месяц.<br><br>Если за вас уже оплатили, платить не нужно: анкета у нас, эту страницу можно закрыть.';$('kaspi').href=KAS;return}
+ const u=payUz(),k=$('kaspi');k.textContent=u?'Написать Венере, как оплатить':'Оплатить в Kaspi';k.classList.toggle('kaspi',!u);k.style.cssText=u?'background:#25d366;color:#06351a':'';
  if(!u){k.href=KAS;return}
  $('price').textContent=SUM[n]||SUM[9990];
  $('priceh').innerHTML=CO.atomy.priceh.replace('2 990 ₸','78 000 сум').replace('4 990 ₸','130 000 сум')+'<br><br>Нажмите кнопку ниже: Венера напишет, как оплатить из Узбекистана.';
@@ -310,7 +313,7 @@ $('f').addEventListener('submit',e=>{
   if(!d.ok){const why={code_taken:'Этот адрес уже занят, выберите другой',code_bad:'Адрес страницы: только латинские буквы и цифры',fields:'Проверьте имя, e-mail и тексты о себе',phone:'Проверьте номер WhatsApp: напишите его с кодом страны, например +7 701 123 45 67 или +1 212 555 12 34',photo:'Добавьте фото',photo_big:'Фото слишком большое, выберите другое',often:'Слишком много попыток, попробуйте через час'};throw new Error(why[d.reason]||'')}
   if(d.tg){$('tglink').href=d.tg;$('tgbox').classList.remove('hide')}
   drop();$('notsent').classList.add('hide');$('regnote').classList.toggle('hide',!badReg);sent=body.code;$('price').textContent=CO[co].price;$('priceh').innerHTML=CO[co].priceh;uzPay(9990,body);$('trialbox').classList.add('hide');
-  fetch(API+'/ap/price?co='+co+'&sp='+encodeURIComponent(body.sp||'')).then(r=>r.json()).then(x=>{if(!x||sent!==body.code)return;$('trialbox').classList.toggle('hide',x.trial!==true);/* 28.12: пробу показываем, только когда бот её разрешил; команде Юлии нет */if(!x.team)return;
+  fetch(API+'/ap/price?co='+co+'&sp='+encodeURIComponent(body.sp||'')).then(r=>r.json()).then(x=>{if(!x||sent!==body.code)return;$('trialbox').classList.toggle('hide',x.trial!==true||payUs());/* 28.12: пробу показываем, только когда бот её разрешил; команде Юлии нет */if(!x.team)return;
    const fm=n=>Number(n).toLocaleString('ru-RU')+' ₸';$('price').textContent=fm(x.price);
    $('priceh').innerHTML=CO[co].priceh;uzPay(x.price,body)}).catch(()=>{});
   $('f').classList.add('hide');$('pay').classList.remove('hide');$('s1').className='st ok';$('s2').className='st on';scrollTo({top:0,behavior:'smooth'});

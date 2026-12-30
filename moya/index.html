@@ -164,14 +164,14 @@ function steps(){const L=[],t=iso();let n=0;
  for(let d=P.back;d<=t;d=add(d,7),n++)L.push({k:d,n,l:add(d,7)>t?'Эта неделя':'С '+ru(d)});
  return L.slice(-3)}
 /* nx: с P.nxd на этом номере стоит новый материал (28.12: вместо повторов одной и той же фотографии) */
-const chain=k=>P.items.map((x,i)=>({...(x.nx&&k>=P.nxd?x.nx:x),no:i+1})).filter(x=>(!x.nf||k>=P.nxd)&&(!x.kz||!(D.uz||D.ru)));
-const items=s=>{const A=chain(s.k),B=Math.floor(A.length/5),b=(((D.pn|0)+s.n+((D.uz||D.ru)&&P.nxd&&s.k>=P.nxd?3:0))%B)*5;return A.slice(b,b+5).map(x=>({...x,t:txt(x),f:x.i+(x.k==='Ролик'?'.mp4':'.jpg'),i:x.i+'.jpg'}))};
+const chain=k=>P.items.map((x,i)=>({...(x.nx&&k>=P.nxd?x.nx:x),no:i+1})).filter(x=>(!x.nf||k>=P.nxd)&&(!x.kz||!(D.uz||D.ru||D.us)));
+const items=s=>{const A=chain(s.k),B=Math.floor(A.length/5),b=(((D.pn|0)+s.n+((D.uz||D.ru||D.us)&&P.nxd&&s.k>=P.nxd?3:0))%B)*5;return A.slice(b,b+5).map(x=>({...x,t:txt(x),f:x.i+(x.k==='Ролик'?'.mp4':'.jpg'),i:x.i+'.jpg'}))};
 function save(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
 function draw(){
  const L=steps();$('postBox').classList.remove('hide');$('poH').classList.toggle('hide',!L.length);
  if(!L.length){$('poS').textContent='Новые посты и ролики придут сюда '+ru(P.back)+'.';$('poD').innerHTML=$('poR').innerHTML=$('poN').textContent='';return}
  cur=cur&&L.find(x=>x.k===cur.k)||L[L.length-1];const I=items(cur);
- $('poS').innerHTML='Всё уже готово. Листайте и нажимайте <b>«Выложить»</b>.<br>Ваши номера: <b>'+(D.uz||D.ru?I.map(x=>x.no).join(', '):I[0].no+'–'+I[4].no)+'</b>. У каждого партнёра своя очередь.';
+ $('poS').innerHTML='Всё уже готово. Листайте и нажимайте <b>«Выложить»</b>.<br>Ваши номера: <b>'+(D.uz||D.ru||D.us?I.map(x=>x.no).join(', '):I[0].no+'–'+I[4].no)+'</b>. У каждого партнёра своя очередь.';
  $('poD').innerHTML=L.length>1?L.slice().reverse().map(x=>`<button type="button" data-pd="${x.k}" aria-pressed="${x===cur}">${x.l}</button>`).join(''):'';
  $('poR').innerHTML=I.map((x,i)=>`<div class="pc" style="animation-delay:${Math.min(i,4)*90}ms"><div class="md"><img src="${Q+x.i}" alt="" ${i>2?'loading="lazy"':''}><span>№ ${x.no} · ${esc(x.k)}</span>${/mp4$/.test(x.f)?`<button type="button" data-pv="${esc(x.f)}" aria-label="Смотреть ролик">▶</button>`:''}</div><p class="tx">${esc(x.t||'Для сторис и статуса WhatsApp. Текст не нужен.')}</p><button type="button" class="go" data-pg="${i}">📤 Выложить</button><div class="sm">${x.t?`<button type="button" data-pt="${i}">Скопировать текст</button>`:''}<a href="${Q+x.f}" download="atomy-${x.no}.${x.f.split('.')[1]}">Скачать</a></div></div>`).join('');
  $('poR').scrollLeft=0;
