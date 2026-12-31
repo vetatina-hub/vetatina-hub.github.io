@@ -44,6 +44,7 @@ button:focus-visible,.kn:focus-visible,input:focus-visible{outline:3px solid #ff
 .vt{background:#ffffff24;color:#fff;margin-top:10px;font-size:17px;padding:15px;box-shadow:none}
 label{display:block;font-size:19px;font-weight:600;margin-bottom:12px;text-shadow:0 1px 8px #1d030b}
 input{width:100%;border:0;border-radius:16px;padding:15px 18px;margin-bottom:10px;font:400 34px 'Marck Script',cursive;text-align:center;color:#8a1022;background:#fff6dd}
+#ot{font:500 18px 'Golos Text',sans-serif;padding:14px 18px}#f.par label{font-size:22px}#f:not(.par) .par1{display:none}#my.par{font-size:21px;color:#fff1c4;text-shadow:0 1px 8px #1d030b}
 #osh{min-height:22px;margin:0 0 8px;font-size:15px;color:#ffe39a}
 #nebo{position:fixed;left:0;right:0;top:calc(4% + env(safe-area-inset-top));text-align:center;padding:0 16px;opacity:0;transform:scale(.8);transition:1s;pointer-events:none}
 #nebo.on{opacity:1;transform:none}
@@ -65,7 +66,7 @@ input{width:100%;border:0;border-radius:16px;padding:15px 18px;margin-bottom:10p
 <canvas id="c"></canvas><div id="ten"></div>
 <div id="nebo"><b class="zol"></b><span class="zol">С Новым 2027 годом!</span></div>
 <section class="p on" id="p1"><h1 id="z1">С наступающим<br>Новым годом!</h1><p id="t1">Дед Мороз приготовил для вас несколько тёплых слов. Включите звук.</p><button id="b1">Послушать Деда Мороза</button></section>
-<section class="p" id="p2"><form id="f"><label for="i">Кого поздравить по имени?</label><input id="i" maxlength="16" autocomplete="off" autocapitalize="words" placeholder="Имя"><p id="osh" role="alert"></p><button>Дедушка, поздравь!</button></form></section>
+<section class="p" id="p2"><form id="f"><label for="i">Кого поздравить по имени?</label><input id="i" maxlength="16" autocomplete="off" autocapitalize="words" placeholder="Имя"><input class="par1" id="ot" maxlength="40" autocomplete="off" placeholder="От кого, ваше имя" aria-label="От кого поздравление"><p id="osh" role="alert"></p><button id="ok">Дедушка, поздравь!</button><button class="vt par1" id="sl" type="button">Сначала послушать</button></form></section>
 <section class="p" id="p3"><button id="po">Переслать это поздравление</button><a class="kn vz" id="posl" href="../poslanie.html" target="_blank" rel="noopener">А это послание для вас</a><button class="vt" id="es">Поздравить ещё кого-то</button><div id="my">Что вам выпало? <a href="https://ig.me/m/venera.tatina" target="_blank" rel="noopener">Напишите мне</a>, я прочитаю сама.<br>С добром, Венера Татина</div></section>
 <audio id="g" preload="auto"></audio><audio id="gr" src="golos/grom.mp3" loop preload="auto"></audio><audio id="m" src="muzyka.mp3" loop preload="none"></audio>
 <script>
@@ -91,18 +92,24 @@ async function rebenku(n){const h=++hod,gr=$('#gr');imya=n;gr.muted=true;gr.play
  rot(true);await skazhi(fail(n));if(h!==hod)return;
  const b=$('#imya b');b.textContent=n+'!';b.style.display='inline-block';kaz(b,n);podognat(b,()=>$('#imya').clientWidth*.98);kadr('sv');zh.pause();$('#imya').classList.add('on');if(VD){await skazhi('golos/sneg1.mp3');if(h!==hod)return;await skazhi('golos/svitok2.mp3')}else await skazhi('golos/svitok.mp3');if(h!==hod)return;await zhdi(500);
  $('#imya').classList.remove('on');kadr('pl');const nb=$('#nebo b');nb.textContent=n;kaz(nb,n);podognat(nb,()=>innerWidth-32);razfw();sh=0;vr=0;salyut=true;gr.currentTime=0;gr.muted=false;gr.play().catch(()=>{});await zhdi(600);$('#nebo').classList.add('on');await skazhi('golos/salyut.mp3');if(h!==hod)return;if(VD){await skazhi('golos/sneg2.mp3');if(h!==hod)return}panel('p3')}
-const izh=()=>{try{return chist(decodeURIComponent(location.hash.slice(1)))}catch{return''}};
+const izh=()=>{try{return chist(decodeURIComponent(location.hash.slice(1)).split('/')[0])}catch{return''}};
 // письма компаниям: ссылка #dlya=Компания, при пересылке остаётся ?k
 let KOMP=/[?&]k\b/.test(location.search);
-function vhod(){hod++;g.pause();let h='';try{h=decodeURIComponent(location.hash)}catch{}if(h.startsWith('#dlya=')){const k=h.slice(6).replace(/[<>]/g,'').slice(0,40);if(k)$('#t1').textContent=k+', Дед Мороз приготовил для вас несколько тёплых слов. Включите звук.';imya='';KOMP=true;return}
+// открытка от партнёра: #Имя/Кто поздравляет, а #/Кто поздравляет сразу открывает ввод имени. Без ссылок на Венеру и её курсы
+let PAR=false,ot='';const podpis=s=>s.replace(/[^\p{L}\s.-]/gu,'').replace(/\s+/g,' ').trim().slice(0,40);
+function vhod(){hod++;g.pause();let h='';try{h=decodeURIComponent(location.hash)}catch{}
+ if(h.includes('/')){PAR=true;const k=h.indexOf('/');ot=podpis(h.slice(k+1));$('#f').classList.add('par');$('#ok').textContent='Отправить поздравление';$('#posl').remove();$('#es').textContent='Поздравить своих близких';$('#my').classList.add('par');$('#my').textContent=ot?'Вас поздравляет '+ot:'';
+  const n=chist(h.slice(1,k));if(!n){$('#ot').value=ot;panel('p2');return}history.replaceState(null,'','#'+encodeURIComponent(n)+'/'+encodeURIComponent(ot))}
+ if(h.startsWith('#dlya=')){const k=h.slice(6).replace(/[<>]/g,'').slice(0,40);if(k)$('#t1').textContent=k+', Дед Мороз приготовил для вас несколько тёплых слов. Включите звук.';imya='';KOMP=true;return}
  imya=izh();if(imya){const z=$('#z1');z.textContent=imya+'!';kaz(z,imya);z.style.fontSize=Math.min(84,innerWidth*1.55/(imya.length+1))+'px';$('#t1').textContent='Дед Мороз прислал тебе письмо. Включи звук и открывай.';$('#b1').textContent='Открыть письмо'}}
 vhod();if(KOMP){$('#posl').remove();$('#my').innerHTML='С добром, ИП Татина, проект <a href="../tochka/">«Точка в точку»</a>. Мы делаем обучение сотрудников таким же живым.'}addEventListener('hashchange',()=>location.reload());
 $('#b1').onclick=()=>imya?rebenku(imya):vzroslym();
-$('#f').onsubmit=e=>{e.preventDefault();const n=chist($('#i').value);if(!n){$('#osh').textContent='Напишите имя, и он сразу начнёт.';$('#i').focus();return}$('#osh').textContent='';$('#i').blur();rebenku(n)};
-$('#es').onclick=()=>{hod++;salyut=false;$('#gr').pause();$('#nebo').classList.remove('on');kadr('tron');$('#i').value='';panel('p2');$('#i').focus()};
-$('#po').onclick=async()=>{const u=location.origin+location.pathname+(KOMP?'?k':'')+'#'+encodeURIComponent(imya),t=imya+', вам письмо от Деда Мороза. Откройте и включите звук:';
- if(navigator.share){try{await navigator.share({text:t,url:u});return}catch(e){if(e.name==='AbortError')return}}
- open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank','noopener')};
+$('#f').onsubmit=e=>{e.preventDefault();const n=chist($('#i').value);if(!n){$('#osh').textContent='Напишите имя, и он сразу начнёт.';$('#i').focus();return}$('#osh').textContent='';if(PAR){ot=podpis($('#ot').value);imya=n;otprav().then(r=>{if(r!==false){$('#i').value='';$('#i').placeholder='Кого ещё поздравим?'}});return}$('#i').blur();rebenku(n)};
+$('#sl').onclick=()=>{const n=chist($('#i').value);if(!n){$('#osh').textContent='Напишите имя, и он сразу начнёт.';$('#i').focus();return}$('#osh').textContent='';ot=podpis($('#ot').value);$('#my').textContent=ot?'Вас поздравляет '+ot:'';$('#i').blur();rebenku(n)};
+$('#es').onclick=()=>{hod++;salyut=false;$('#gr').pause();$('#nebo').classList.remove('on');kadr('tron');$('#i').value='';if(PAR&&!$('#ot').value&&!location.hash.startsWith('#/'))$('#my').textContent='';panel('p2');$('#i').focus()};
+const otprav=async()=>{const u=location.origin+location.pathname+(KOMP?'?k':'')+'#'+encodeURIComponent(imya)+(PAR?'/'+encodeURIComponent(ot):''),t=imya+', вам письмо от Деда Мороза. Откройте и включите звук:';
+ if(navigator.share){try{await navigator.share({text:t,url:u});return}catch(e){if(e.name==='AbortError')return false}}
+ open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank','noopener')};$('#po').onclick=otprav;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){$('#gr').pause();m.pause();g.pause()}else if(!$('#p1').classList.contains('on')){if(salyut)$('#gr').play().catch(()=>{});m.play().catch(()=>{});if(g.src&&!g.ended)g.play().catch(()=>{})}});
 // снег и салют
 const c=$('#c'),x=c.getContext('2d');let W,H,D;const razm=()=>{D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)};razm();addEventListener('resize',razm);
