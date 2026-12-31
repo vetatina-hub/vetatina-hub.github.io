@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>One instruction, one live lesson. Point to Point</title>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600;700&family=Cairo:wght@600;900&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{--a:#ff3b1d;--t:#fff;--ink:#121316;--d:"Dela Gothic One","Golos Text",sans-serif;--f:"Golos Text","Cairo","Baloo 2",Segoe UI,sans-serif}
+*{box-sizing:border-box;margin:0;min-width:0}html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:var(--a);color:var(--t);font:500 17px/1.4 var(--f)}button{font:inherit;cursor:pointer}
+#bg,#word,#st{position:fixed;inset:0}#bg i{position:absolute;inset:0;clip-path:circle(0 at 50% 58%);transition:clip-path .85s cubic-bezier(.6,0,.2,1)}#bg i.on{clip-path:circle(125vmax at 50% 58%)}
+#word{pointer-events:none;overflow:hidden}.w{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;font:400 100px/1.25 var(--d);transform:translateY(calc(-50% + 90px)) rotate(4deg);opacity:0;transition:transform .7s cubic-bezier(.2,.9,.2,1),opacity .3s}
+.w.ar{font-family:Cairo,sans-serif;font-weight:900}.w.hi{font-family:"Baloo 2",sans-serif;font-weight:800}.w.on{transform:translateY(-50%);opacity:1}.w.off{transform:translateY(calc(-50% - 90px)) rotate(-4deg);opacity:0;transition-duration:.35s}
+#st{cursor:grab;touch-action:none}#st canvas{display:block;width:100%;height:100%}
+header{position:fixed;inset:0 0 auto;padding:18px clamp(16px,3vw,44px);display:flex;align-items:center;gap:18px;pointer-events:none}header>*{pointer-events:auto}header b{font:400 20px/1 var(--d);margin-right:auto}
+header a,header button{font:600 15px/1 var(--f);border-radius:99px;padding:14px 18px;border:0;background:#fff;color:var(--ink);text-decoration:none}header button{background:none;color:inherit;text-decoration:underline;text-underline-offset:5px}
+#txt{position:fixed;left:clamp(16px,3vw,44px);bottom:96px;width:min(26em,31vw);pointer-events:none}#txt>*{animation:u .6s .3s both cubic-bezier(.2,.9,.2,1)}@keyframes u{from{opacity:0;transform:translateY(24px)}}
+h1,h2{font:600 clamp(25px,2.2vw,34px)/1.12 var(--f);letter-spacing:-.025em;text-wrap:balance}#txt p{margin-top:10px;text-wrap:pretty}#txt small{display:block;margin-top:14px;font-size:14px}
+.go{pointer-events:auto;display:inline-block;margin-top:18px;background:var(--ink);color:#fff;font:600 18px/1 var(--f);padding:20px 26px;border:0;border-radius:99px;text-decoration:none}
+#les{position:fixed;right:clamp(16px,3vw,44px);bottom:96px;width:min(400px,32vw);background:#fff;color:var(--ink);border-radius:30px;padding:20px;box-shadow:0 30px 70px rgba(0,0,0,.25)}
+#les[hidden]{display:none}#lang{display:flex;flex-wrap:wrap;gap:6px}#lang button{flex:1 1 auto;border:0;border-radius:12px;background:#eceef4;color:var(--ink);font-weight:600;font-size:15px;line-height:1.2;padding:11px 9px}#lang [aria-pressed=true]{background:var(--ink);color:#fff}
+#q{margin-top:14px}#q .s{font-weight:600;font-size:19px;line-height:1.32}#q .k{color:#4b5164;font-size:15px;margin:10px 0 8px}
+#q .o{display:block;width:100%;text-align:start;border:2px solid #dfe2ec;background:#fff;color:var(--ink);border-radius:15px;padding:12px 14px;margin-top:8px;font-weight:600;font-size:16px;line-height:1.3}#q .o:hover{border-color:var(--ink)}
+#q .r{border-radius:18px;padding:16px;margin-top:14px;background:#ffe3dc;color:#7c1e0b;font-weight:600;font-size:17px}#q .r b{display:block;font-size:15px;margin-bottom:4px}#q .r.ok{background:#d6f7de;color:#0c4f22}
+#q .n{width:100%;border:0;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:17px;padding:15px;margin-top:12px}#q .d{margin-top:10px;font-size:13px;color:#6b4a00;background:#fff3c9;border-radius:9px;padding:6px 10px;direction:ltr;text-align:left}
+nav{position:fixed;inset:auto 0 0;padding:0 clamp(16px,3vw,44px) 22px;display:flex;gap:8px}nav button{flex:1;border:0;border-radius:14px;background:rgba(255,255,255,.92);color:var(--ink);font-weight:600;font-size:16px;line-height:1;padding:17px 8px}nav [aria-current]{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+@media(max-width:860px){header{padding:10px 14px;gap:8px}header b{font-size:15px}header a{padding:12px 14px}header button{font-size:14px;padding:12px 4px}
+ #txt{left:14px;right:14px;width:auto;bottom:calc(var(--n,70px) + var(--l,0px) + 12px)}h1,h2{font-size:23px}#txt p{font-size:16px;margin-top:6px}#txt .go{display:block;width:100%;text-align:center;margin-top:12px;padding:17px}.les #txt{display:none}#txt small{font-size:12.5px;margin-top:9px}
+ #les{left:10px;right:10px;width:auto;bottom:var(--n,70px);border-radius:24px;padding:12px;box-shadow:none}#lang{gap:4px}#lang button{font-size:13.5px;padding:10px 5px}#q{margin-top:10px}#q .s{font-size:16.5px}#q .k{font-size:14px;margin:6px 0 2px}#q .o{font-size:15px;padding:10px 12px;margin-top:6px}#q .r{padding:12px;margin-top:10px;font-size:16px}#q .d{font-size:12px;margin-top:7px;padding:4px 8px}
+ nav{padding:8px 10px calc(10px + env(safe-area-inset-bottom));gap:5px}nav button{flex:1 1 auto;font-size:13px;padding:13px 5px;border-radius:11px}}
+header>*{white-space:nowrap}@media(max-width:370px){header{gap:7px}header b{font-size:13.5px}header button{font-size:12.5px}header a{font-size:14px;padding:11px 12px}}
+@media(min-width:861px) and (max-height:740px){#les{bottom:84px;padding:15px}#txt{bottom:84px}#q .s{font-size:17px}#q .o{padding:9px 12px;font-size:15px;margin-top:6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:861px){.les #txt{width:min(23em,27vw)}}</style></head>
+<body><div id="bg" aria-hidden="true"></div><div id="word" aria-hidden="true"></div><div id="st" aria-hidden="true"></div>
+<header><b>Point to Point</b><button id="snd" aria-pressed="false">Sound off</button><a href="https://wa.me/77781436982">WhatsApp</a></header>
+<div id="txt"><h1>Your team speaks five languages. Your instructions speak one.</h1><p>Send one instruction. In two days it comes back as a live phone lesson in English or Russian. The first one is free.</p></div>
+<section id="les" aria-label="Sample lesson"><div id="lang" role="group" aria-label="Lesson language"></div><div id="q" aria-live="polite"></div></section>
+<nav aria-label="Situations"></nav>
+<script type="module" src="dubai.js"></script></body></html>

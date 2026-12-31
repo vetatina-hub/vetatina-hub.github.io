@@ -1,1 +1,1 @@
-{"name":"Пост за минуту","short_name":"Пост","start_url":"./","display":"standalone","background_color":"#ffd60a","theme_color":"#ffd60a","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
+{"name":"Пост за минуту","short_name":"Пост","start_url":"./","display":"standalone","background_color":"#f6eee0","theme_color":"#f6eee0","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}

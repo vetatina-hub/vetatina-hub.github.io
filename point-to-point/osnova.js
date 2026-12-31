@@ -1,0 +1,22 @@
+// собрано из trener.js: те же предметы, без экрана тренажёра
+import * as T from 'three';
+import{RoundedBoxGeometry}from'three/addons/geometries/RoundedBoxGeometry.js';
+import{RoomEnvironment}from'three/addons/environments/RoomEnvironment.js';
+import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';
+import{MeshoptDecoder}from'three/addons/libs/meshopt_decoder.module.js';
+export{T,RoundedBoxGeometry};
+export const F='"Golos Text",Arial',calm=matchMedia('(prefers-reduced-motion:reduce)').matches,view=()=>{},spin=()=>{},tell=()=>{},shot=()=>{};
+export const cv=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
+export const mat=(color,roughness=.4,metalness=0,o={})=>new T.MeshPhysicalMaterial({color,roughness,metalness,...o});
+export const mesh=(g,m,x=0,y=0,z=0)=>{const q=new T.Mesh(g,m);q.position.set(x,y,z);q.castShadow=q.receiveShadow=true;return q};
+export const box=(w,h,d,m,x,y,z,r=.03)=>mesh(new RoundedBoxGeometry(w,h,d,5,Math.min(r,w/2.01,h/2.01,d/2.01)),m,x,y,z);
+export const cyl=(a,b,h,m,x,y,z,n=48)=>mesh(new T.CylinderGeometry(a,b,h,n),m,x,y,z);
+export const lathe=(p,m,x,y,z)=>(m.side=T.DoubleSide)&&mesh(new T.LatheGeometry(p.map(q=>new T.Vector2(...q)),96),m,x,y,z);
+export const plane=(w,h,map,x,y,z,o={})=>{const q=mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map,roughness:.6,color:'#e4e4e4',...o}),x,y,z);q.castShadow=false;return q};
+export const paper=(w,h,title,rows,o={})=>{const g=new T.Group,W=Math.max(620,Math.round(335*w)),H=Math.round(1000*h/w);g.add(box(w,h,.03,mat('#f6f4ee',.8),0,0,0,.012));g.add(plane(w*.99,h*.99,cv(W,H,c=>{c.fillStyle=o.bg||'#fbfaf5';c.fillRect(0,0,W,H);c.fillStyle='#17201d';c.font='700 54px '+F;c.fillText(title,56,100);c.font='500 28px '+F;c.fillStyle='#5b6762';c.fillText('учебный образец',56,146);const s=(H-190)/rows.length;rows.forEach(([a,b],i)=>{const y=190+s*i;c.strokeStyle='#d8dcd6';c.lineWidth=2;c.beginPath();c.moveTo(56,y);c.lineTo(W-56,y);c.stroke();c.fillStyle='#34403b';c.font='500 36px '+F;c.fillText(a,56,y+s/2+12);c.fillStyle='#17201d';c.font='700 44px '+F;c.textAlign='right';c.fillText(b,W-56,y+s/2+15);c.textAlign='left'})}),0,0,.018));return g};
+const map={},man=new T.LoadingManager;man.setURLModifier(x=>map[x]||x);
+const GL=new GLTFLoader(man).setMeshoptDecoder(MeshoptDecoder),memo={};
+export const load=async(url,size,axis)=>{memo[url]??=(async()=>{const n=url.match(/polyhaven.*gltf\/1k\/(\w+)\//);if(n){const f=(await(await fetch('https://api.polyhaven.com/files/'+n[1])).json()).gltf['1k'].gltf,b=f.url.replace(/[^/]+$/,'');for(const k in f.include)map[b+k]=f.include[k].url;url=f.url}return GL.loadAsync(url)})();const g=(await memo[url]).scene.clone(true),b=new T.Box3().setFromObject(g),v=b.getSize(new T.Vector3),c=b.getCenter(new T.Vector3),k=size/(axis?v[axis]:Math.max(v.x,v.y,v.z)),o=new T.Group;g.position.sub(c).multiplyScalar(k);g.scale.multiplyScalar(k);g.traverse(n=>{if(n.isMesh){n.castShadow=n.receiveShadow=true;n.material=n.material.clone();if(n.material.transmission){n.material.transmission=0;n.material.transparent=true;n.material.opacity=.35}}});o.add(g);return o};
+const tws=new Set;export const tw=(d,f,ease=k=>1-Math.pow(1-k,3))=>new Promise(r=>{if(calm){f(1);return r()}tws.add({t:0,d,f,ease,r})});
+export const bounce=k=>{const n=7.5625,d=2.75;if(k<1/d)return n*k*k;if(k<2/d)return n*(k-=1.5/d)*k+.75;if(k<2.5/d)return n*(k-=2.25/d)*k+.9375;return n*(k-=2.625/d)*k+.984375};
+export const tick=d=>{for(const q of tws){q.t=Math.min(1,q.t+d/q.d);q.f(q.ease(q.t));if(q.t===1){tws.delete(q);q.r()}}};
