@@ -239,6 +239,22 @@ body{background:#1d0009;transition:background-color 2.5s}
 .prac .btn{margin:6px 0 0}
 .nums{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
 .nums button{border:1px solid rgba(240,207,140,.7);border-radius:14px;height:48px;background:rgba(255,246,226,.08);color:#ffe9bd;font:600 23px "Cormorant Garamond",serif;cursor:pointer}
+.cl.palm{background:#0a0003;overflow:hidden}.palm .ph{position:absolute;left:50%;top:0;height:100%;aspect-ratio:941/1672;margin-left:calc(var(--k,100vh)*-.28140);background:center/100% 100%;will-change:transform;transform-origin:50% 62%}.palm .ph.a{opacity:0}@media(min-width:560px){.palm .ph{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}}.palm .ph.l{clip-path:inset(0 50% 0 0)}.palm .ph.r{clip-path:inset(0 0 0 50%)}.palm>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.palm .pw{position:absolute;transform:translate(-50%,0);width:42vw;max-width:260px;text-align:center;font:700 23px/1.25 var(--read);color:#fff1d8;text-shadow:0 2px 16px #12070b}.palm .pt2{position:absolute;left:22px;right:22px;bottom:128px;text-align:center;font:600 21px/1.45 var(--read);color:#f3e6d0;opacity:0;transition:opacity .4s}.palm .pt2.on{opacity:1}.palm>.btn{position:absolute;left:22px;right:22px;bottom:max(30px,env(safe-area-inset-bottom));width:auto;max-width:520px;margin:0 auto}
+.med{position:fixed;inset:0;z-index:70;background:#12070b;color:#fff1d8;overflow:auto;display:flex;animation:rodin 1.4s}.med .ml,.med .mg1,.med>canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.med .ml i{position:absolute;inset:0;transform-origin:50% 0;background:center 30%/cover no-repeat;opacity:0;transition:opacity 4s ease;animation:kb 46s ease-in-out infinite alternate}.med .ml i.on{opacity:1}.med .ml i.dim{opacity:.25}@keyframes kb{from{transform:none}to{transform:scale(1.13) translate(-1.2%,0)}}
+.med .mg1{background:linear-gradient(180deg,rgba(18,7,11,.12) 0,rgba(18,7,11,.05) 30%,rgba(18,7,11,.78) 48%,rgba(18,7,11,.93) 70%,#12070b);transition:background 2s,opacity 3s}.med.deep2 .mg1{background:rgba(18,7,11,.8)}.med.quiet .mg1{opacity:.28}.med.dawn .ml{filter:brightness(1.22) saturate(1.08);transition:filter 4s}
+.med .mi2{position:relative;margin:auto auto 0;width:min(90vw,560px);padding:42vh 0 max(26px,env(safe-area-inset-bottom));text-align:center;transition:opacity .9s}.med .mi2.t0,.med .mi2.t2{margin:auto;padding:24px 0}
+.med h2{font:700 32px/1.2 var(--read);color:#ffe2a8;margin:0 0 14px;text-shadow:0 2px 22px #12070b,0 0 6px #12070b;transition:opacity .45s}.med .mk{font:600 16px var(--read);color:#f3d9a6;margin:0 0 10px;text-shadow:0 1px 12px #12070b}.med .mt{font:550 20px/1.5 var(--read);margin:0 0 14px;text-shadow:0 1px 14px #12070b}.med .mt.sm{font-size:17px;color:#ecd9bd}
+.med .btn{margin:12px 0 0}.med .btn.sec{background:rgba(30,12,18,.55);color:#fff1d8;border:1px solid rgba(240,207,140,.5)}.med .see{display:block;margin:16px auto 0;border:0;background:none;color:#f0d5a4;font:500 17px var(--read);text-decoration:underline;cursor:pointer}
+.med>canvas{mix-blend-mode:screen}.med .mbr{width:min(52vw,240px);height:min(52vw,240px);margin:0 auto 34px;border-radius:50%;background:radial-gradient(circle,#fff6dc 0,rgba(255,214,140,.85) 18%,rgba(226,140,80,.35) 45%,transparent 70%);transform:scale(.6);transition:transform 3.7s ease-in-out}.med .mbr.in{transform:scale(1.28)}
+.med .mbar{height:5px;border-radius:3px;background:rgba(255,240,215,.22);margin:16px 0 12px;overflow:hidden}.med .mbar i{display:block;height:100%;width:0;background:#f0bd62}.med .mpl{transition:opacity 1.6s}.med.quiet .mpl{opacity:0}
+.med .mtwo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.med .mtwo button{height:46vh;max-height:420px;border:1px solid rgba(240,207,140,.6);border-radius:22px;background:center/cover;color:#fff;font:700 19px var(--read);display:flex;align-items:flex-end;justify-content:center;padding:0;overflow:hidden;cursor:pointer}.med .mtwo span{display:block;width:100%;padding:34px 6px 16px;background:linear-gradient(transparent,rgba(18,7,11,.9))}
+@media(prefers-reduced-motion:reduce){.med .ml i{animation:none}}
+.fx.c1 .cnum{font:800 84px/1 var(--read);color:#f0cf8c;text-shadow:0 2px 26px #12070b}.fx.c1 .csub{font:600 20px/1.45 var(--read);color:#fff1d8;margin:8px 0 0;text-shadow:0 2px 18px #12070b}
+.inft{margin:0 0 18px;text-align:left}.inft .ih,.inft .ir{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;padding:12px 0;border-top:1px solid rgba(109,18,48,.18)}
+.inft .ih{border:0;padding:0 0 6px}.inft .ih b{margin:0;font:700 16px var(--read)}.inft .is,.inft summary{font:700 16px var(--read);color:#7a4a22;padding:8px 0}.inft summary{cursor:pointer;border-top:1px solid rgba(109,18,48,.18);padding:14px 0}
+.inft strong{display:block;font:650 17px/1.4 var(--read);color:#2a171e;overflow-wrap:anywhere}.inft .ir>div:last-child{font:500 17px/1.5 var(--read);color:#2a171e}
+.nums.two{grid-template-columns:1fr 1fr}.nums.two button{font:650 18px var(--read);height:58px}
 .nums button:active{background:#ecc67d;color:#3a0414}
 .prac.done .nums,.prac.done .btn{display:none}
 /* ПОБЕДА */
@@ -250,7 +266,7 @@ body{background:#1d0009;transition:background-color 2.5s}
 .win.free .wc{transform:translate(-50%,-50%) scale(.08) rotate(14deg);opacity:0;filter:blur(6px) brightness(3)}
 .wt{position:absolute;left:24px;right:24px;bottom:max(34px,env(safe-area-inset-bottom));text-align:center;opacity:0;transform:translateY(24px);transition:all .8s}
 .win.say .wt{opacity:1;transform:none}.wt h2{font-size:56px;line-height:1;margin:0 0 6px;background:linear-gradient(180deg,#fff6da,#ecc67d 50%,#b9822f 75%,#ffe9b8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.wt p{font:500 21px "Cormorant Garamond",serif;color:#f6dfb4;margin:0 0 14px;text-shadow:0 2px 12px #000}.wt .btn{max-width:420px;margin:0 auto}
+.wt::before{content:"";position:absolute;inset:-90px -24px -60px;z-index:-1;background:linear-gradient(180deg,rgba(22,7,12,0),rgba(22,7,12,.94) 34%,#16070c)}.wt p{font:700 20px var(--read);color:#fbeed2;margin:0 0 14px}.wt .btn{max-width:420px;margin:0 auto}
 
 .screen>p{line-height:1.5}.screen>.center{position:relative}
 .screen>h1+.sub+.rule+p{background:rgba(29,0,9,.55);border-radius:18px;padding:12px 14px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}/* screen>p.lead */
@@ -507,7 +523,7 @@ function sparks(k){ const p=$("#sparks"); p.innerHTML=""; for(let i=0;i<k;i++){ 
   e.style.left=Math.random()*100+"%"; e.style.animationDuration=(12+Math.random()*14)+"s"; e.style.animationDelay=(-Math.random()*20)+"s"; e.style.setProperty("--dx",(Math.random()*80-40)+"px"); p.appendChild(e);} }
 function veil(l, up){
   const v=$("#veil"), z=L[l];
-  v.innerHTML=`<div class="k">${up?"Поднимаемся":"Спускаемся"} · слой ${l} из 12</div><div class="h">${esc(z.h)}</div><div class="n">${esc(z.n)}</div>`;
+  v.innerHTML=`<div class="k">${up?"Поднимаемся":"Спускаемся"} · слой ${l} из 12</div><div class="h">${esc(z.h)}</div><div class="n">${esc(z.n)}</div>${!up&&progs().length?`<div class="n" style="margin-top:22px;font-size:20px">Уже вытащили: ${progs().length}</div>`:""}`;
   v.classList.add("on"); setTimeout(()=>v.classList.remove("on"),1900);
 }
 
@@ -572,7 +588,7 @@ async function mock(path, b){   // только на localhost с ?mock=1 — п
 }
 
 // слова страницы для мужчин; ответы человека и тексты из разговора не трогаем
-const HIM=[["Ты нашла","Ты нашёл"],["Вспомнила ещё","Вспомнил ещё"],["ты тогда приняла","ты тогда принял"],["где ты проходила","где ты проходил"],["Ты прошла весь спуск","Ты прошёл весь спуск"],["Ты отпустила то","Ты отпустил то"],["ты успела рассказать","ты успел рассказать"],["Ты это сделала","Ты это сделал"],["Ты дошла до самой глубины и вернулась","Ты дошёл до самой глубины и вернулся"],["Вот что ты прошла","Вот что ты прошёл"],["которые ты увидела","которые ты увидел"]];
+const HIM=[["Ты нашла","Ты нашёл"],["Готова","Готов"],["Ты вытащила","Ты вытащил"],["Ты прошла","Ты прошёл"],["Вспомнила ещё","Вспомнил ещё"],["ты тогда приняла","ты тогда принял"],["где ты проходила","где ты проходил"],["Ты прошла весь спуск","Ты прошёл весь спуск"],["Ты отпустила то","Ты отпустил то"],["ты успела рассказать","ты успел рассказать"],["Ты это сделала","Ты это сделал"],["Ты дошла до самой глубины и вернулась","Ты дошёл до самой глубины и вернулся"],["Вот что ты прошла","Вот что ты прошёл"],["которые ты увидела","которые ты увидел"]];
 const him=s=>S.g==="m"?HIM.reduce((a,[f,m])=>a.split(f).join(m),s):s;
 function show(html){ html=him(html); $("#app").innerHTML='<div class="screen">'+html+'</div>'; window.scrollTo(0,0); }
 
@@ -630,18 +646,18 @@ function intro(){
   room(1);
   show(`<p class="eyebrow">Перед началом</p><h2 class="center">${S.name?esc(S.name)+", к":"К"}ак мы пойдём</h2><div class="rule">✦</div>
   <div class="card parts">
-    <div class="pt"><div class="pn">I</div><div><b>Спуск в глубину</b><span class="mut small">7 залов: твоя денежная реальность, слова, история, страхи, чувства, род, скрытая цена перемен. 1–1,5 часа.</span></div></div>
-    <div class="pt"><div class="pn">II</div><div><b>Точка разворота</b><span class="mut small">Комната правды — вся картина целиком. Освобождение: каждую находку прорабатываем до нового решения и нового действия. 1–1,5 часа.</span></div></div>
-    <div class="pt"><div class="pn">III</div><div><b>Подъём в свет</b><span class="mut small">Твоя ценность, новые решения, встреча с собой в будущем, договор. 40–60 минут.</span></div></div>
+    <div class="pt"><div class="pn">I</div><div><b>Спуск в глубину</b><span class="mut small">Встреча 1, около часа. Только ищем: деньги, слова, история, страхи, чувства, род, скрытая цена. В конце увидишь полный список: сколько программ, как они влияли и сколько времени нужно дальше.</span></div></div>
+    <div class="pt"><div class="pn">II</div><div><b>Точка разворота</b><span class="mut small">Встреча 2, час, максимум полтора. Пять самых сильных программ, каждая отдельно и до конца.</span></div></div>
+    <div class="pt"><div class="pn">III</div><div><b>Подъём в свет</b><span class="mut small">Встреча 3, час, максимум полтора. Ещё пять сильных, твоя ценность, встреча с собой в будущем, договор и твой итог.</span></div></div>
   </div>
   <div class="card small">
-    <p>⏸ Между заходами пауза: можно вернуться в другой день по той же ссылке на этом телефоне. Всё сохранится.</p>
+    <p>⏸ Встречи лучше проходить в разные дни, но если есть силы, можно сразу продолжить: выбираешь ты. Возвращайся по той же ссылке на этом телефоне, всё сохранится. Маленькие программы пройдёшь потом, по три в день.</p>
     <p>🎤 Отвечать можно голосом: кнопка 🎤 рядом с полем ответа.</p>
     <p>🪞 Всё, что найдётся по пути, собирается в твоём зеркале — кнопка вверху.</p>
     <p style="margin:0">🔒 Тебе не нужно проходить через силу: «Пропустить», «Личное» и «Вернуться в свет» всегда рядом.</p>
   </div>
   <button class="btn" id="st">Войти в Зеркальный зал</button>`);
-  $("#st").onclick=()=>{ Object.assign(S,{started:true,msgs:[],layer:1,found:[],checked:[],pause:false,done:false}); save(); veil(1,false); chat(true); };
+  $("#st").onclick=()=>{ Object.assign(S,{started:true,msgs:[],layer:1,found:[],checked:[],pause:false,done:false,meet:1,mq:MEET,act:0,last:0,cur:0,main:0,mapx:0,pairs:0,seen1:0,seen2:0,circle:null,heard:{},rodoff:0,dengioff:0}); save(); veil(1,false); chat(true); };
 }
 
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -720,30 +736,31 @@ function scrollDown(){ setTimeout(()=>window.scrollTo({top:document.body.scrollH
 function progress(){
   const l=S.layer||1, z=L[l];
   document.querySelectorAll("#segs i").forEach((e,i)=>{ e.style.background=i+1<l?L[i+1].c:(i+1===l?"linear-gradient(90deg,"+z.c+",#e3cf9f)":""); e.style.opacity=i+1<=l?1:""; });
-  $("#qn").textContent="Слой "+l+" из 12 · "+PARTN[PART(l)];
-  $("#stn").textContent=S.done?"Договор сказан — можно собирать твоё ДНК":z.h+" · "+z.n;
+  $("#qn").textContent="Встреча "+meet()+" · "+l+" из 12";
+  const dn=MEET-(S.mq==null?MEET:S.mq), tq=Math.min(MEET,dn+waiting().filter(x=>x.k!=="belief").length); $("#stn").textContent=S.done?"Договор сказан — можно собирать твоё ДНК":l===9&&tq>0?"Сегодня: "+Math.min(tq,dn+1)+"-я программа из "+tq:z.h+" · "+z.n;
   const all=progs(), w=waiting().length; $("#fc").textContent=all.length?outs().length+" из "+act().length:(S.found||[]).length;
-  $("#fin").textContent=S.done?"✦ Собрать моё ДНК — пора":"✦ Собрать моё ДНК";
+  $("#fin").textContent=S.done?"✦ Собрать моё ДНК — пора":"✦ Собрать моё ДНК"; if(l>=12){ const c=$(".chips"); if(c&&c.firstElementChild!==$("#fin")){ c.prepend($("#fin")); c.scrollLeft=0; } }
 }
 
 let busy=false;
 function send(t){
   t=(t||"").trim(); if(!t||busy) return; micKill();
   if(S.pause){ S.pause=false; const pc=$("#pcard"); if(pc) pc.remove(); }
-  S.msgs=S.msgs||[]; S.msgs.push({r:"u",t}); S.lt=(S.lt||0)+1; S.draft=""; S.paused=(t==="Пауза"); save();
+  S.msgs=S.msgs||[]; S.msgs.push({r:"u",t}); S.lt=(S.lt||0)+1; const nw=Date.now(); S.act=(S.act||0)+Math.min(nw-(S.last||nw),240000); S.last=nw; S.draft=""; S.paused=(t==="Пауза"); save();
   $("#tx").value=""; $("#tx").style.height="";
   bubble("u",t); ask();
 }
+const MEET=5, meet=()=>S.meet||((S.layer||1)>=10?3:(S.layer||1)>=8?2:1);   // за встречу прорабатываем до 5 сильных программ
 const PROG=["belief","decision","fear","feeling","loyalty","hidden"];   // программы: каждую доводим до конца
-const cardF=()=>(S.found||[]).map(x=>({k:x.k,t:x.t,p:x.p==null?-1:x.p,a:x.a==null?-1:x.a,st:x.st||"open",tr:x.tr||0}));
+const cardF=()=>(S.found||[]).map(x=>({k:x.k,t:x.t,p:x.p==null?-1:x.p,a:x.a==null?-1:x.a,st:x.st||"open",tr:x.tr||0,w:x.w||0,lt:x.lt||0,inf:x.inf?1:0}));
 const progs=()=>(S.found||[]).filter(x=>PROG.includes(x.k));
 const waiting=()=>progs().filter(x=>(x.st||"open")==="open");
-function applyUpd(u){ (u||[]).forEach(x=>{ const f=(S.found||[])[x.n-1]; if(!f) return; if(x.p>=0) f.p=x.p; if(x.a>=0) f.a=x.a; if(x.tr) f.tr=1; f.st=x.st; }); }
+function applyUpd(u){ (u||[]).forEach(x=>{ const f=(S.found||[])[x.n-1]; if(!f) return; if(x.p>=0) f.p=x.p; if(x.a>=0) f.a=x.a; if(x.tr) f.tr=1; if(x.lt) f.lt=1; f.st=x.st; }); }
 function apiMsgs(){ return (S.msgs||[]).filter(m=>m.r!=="x").map(m=>({r:m.r,t:m.t})); }
 async function ask(){
   busy=true; $("#sd").disabled=true;
   const ty=document.createElement("div"); ty.className="msg a typing"; ty.innerHTML="<i></i><i></i><i></i>"; $("#chat").appendChild(ty); scrollDown();
-  const r=await api("/dnk/say",{code:S.code,dev:dev(),mode:"pro",name:S.name||"",g:S.g||"",msgs:apiMsgs(),found:cardF(),checked:S.checked||[],layer:S.layer||1,lt:S.lt||0},90000);
+  const r=await api("/dnk/say",{code:S.code,dev:dev(),mode:"pro",name:S.name||"",g:S.g||"",msgs:apiMsgs(),found:cardF(),checked:S.checked||[],layer:S.layer||1,lt:S.lt||0,meet:meet(),mq:S.mq==null?MEET:S.mq,cur:S.cur||0,mins:Math.round((S.act||0)/60000)},90000);
   ty.remove(); busy=false; $("#sd").disabled=false;
   if(!r.ok){
     if(["bad","blocked","devices"].includes(r.reason)){ S.ok=false; save(); }
@@ -756,25 +773,38 @@ async function ask(){
     const up=l>=9||l<was, t=(up?"↑ ":"↓ ")+"Слой "+l+" · "+L[l].h;
     S.msgs.push({r:"x",t}); bubble("sys",t); S.layer=l; S.lt=0; room(l); veil(l,up);
   }
-  const wasDone=new Set((S.found||[]).map((x,i)=>x.st==="done"?i:-1)); applyUpd(r.upd); const won=(S.found||[]).filter((x,i)=>x.st==="done"&&!wasDone.has(i)&&PROG.includes(x.k));
-  const f=(r.found||[]).filter(x=>x&&x.t&&!(S.found||[]).some(y=>y.t===x.t)).map(x=>({k:x.k,t:x.t,l}));
+  const wasDone=new Set((S.found||[]).map((x,i)=>x.st==="done"?i:-1)); applyUpd(r.upd); S.cur=r.cur||0; if(was===9) S.mq=(S.mq==null?MEET:S.mq)-(r.upd||[]).filter(x=>x.st==="done"||(x.st==="skip"&&x.lt)).length; const won=(S.found||[]).filter((x,i)=>x.st==="done"&&!wasDone.has(i)&&PROG.includes(x.k));
+  const f=(r.found||[]).filter(x=>x&&x.t&&!(S.found||[]).some(y=>y.t===x.t)).map(x=>S.main===1&&was>=8&&PROG.includes(x.k)?{k:x.k,t:x.t,w:x.w,l,st:"skip",lt:1}:{k:x.k,t:x.t,w:x.w,l});
   S.found=(S.found||[]).concat(f); S.checked=[...new Set((S.checked||[]).concat(r.checked||[]))];
   S.msgs.push({r:"a",t:r.text,f}); S.done=!!r.done; S.pause=!!r.pause&&!r.done; save();
   if(won.length){ save(); progress(); await victory(won); }
+  if(rodNow()){ await new Promise(k=>medScene("rod",ok=>{ if(!ok) S.rodoff=1; save(); k(); })); }
   if(isPrac(r.text)) practice(r.text,true); else bubble("a",r.text); if(f.length) foundRow(f,true); progress(); if(rodNear(r.text)) rodCard(); if(!isPrac(r.text)&&isRay(r.text)) heartRay(null,r.text); focusLast(); skyChip();
   if(S.pause) pauseCard();
   if(S.paused) bubble("sys","Всё сохранено на этом телефоне. Можно закрыть страницу и вернуться по той же ссылке.");
 }
-function pauseCard(){
-  const p=PART(S.layer||1), d=document.createElement("div"); d.className="card pcard"; d.id="pcard";
-  const next=p===1?"Точка разворота: Комната правды и освобождение":"Подъём в свет: твоя ценность, новые решения и будущее";
-  d.innerHTML=him(`<p class="eyebrow">Заход ${p===1?"I":"II"} пройден</p><h3 class="center" style="margin-top:4px">${p===1?"Ты прошла весь спуск":"Ты отпустила то, что было не твоим"}</h3>${p===2&&outs().length?`<p class="center serif" style="font-size:24px;color:var(--gold3)">Уже ${outs().length} ${wordP(outs().length)}. Поздравляю тебя!</p>`:""}
-   <p class="small">Сделай паузу: подыши, выпей воды${CONFIG.MED_TALK?", послушай медитацию «Разговор с деньгами»":""}. Можно продолжить сейчас или в другой день — всё сохранено.</p>
-   ${CONFIG.MED_TALK?`<audio controls preload="none" src="${esc(CONFIG.MED_TALK)}"></audio>`:""}
-   <p class="small mut">Дальше: ${next}.</p>
-   <button class="btn" id="pgo">Продолжить путь</button>`);
-  $("#chat").appendChild(d); $("#pgo").onclick=()=>send("Продолжаю"); scrollDown();
-}
+const hrs=n=>n<=2?"около часа":"час, максимум полтора";
+function pauseCard(){ const old=$("#pcard"); if(old) old.remove(); const m1=$("#mainc"); if(m1) m1.remove();
+  const p=meet(), d=document.createElement("div"); d.className="mainc"; d.id="pcard"; const tot=progs().length;
+  const big=n=>`<div style="font:800 76px/1 var(--read);color:#6d1230">${n}</div>`, rest=`<button class="btn sec" id="prest" style="margin-top:12px;color:#6d1230;border-color:#6d1230">Вернусь в другой день</button>`;
+  if(p===1){ if(progs().some(x=>!x.inf)&&!S.mapx) return mapGo(); if(!S.seen1){ S.seen1=1; save(); return circleShow(1,pauseCard); } const G=split15(tot), late=tot-G.n, T=top15(), main=new Set([...T.oth,...T.bel]), srt=[...progs()].sort((a,b)=>heavy(b)-heavy(a)), A1=srt.filter(x=>main.has(x)), A2=srt.filter(x=>!main.has(x));
+    d.innerHTML=him(`<b>Ты сегодня молодец${S.name?", "+esc(S.name):""}</b><p style="margin:0">Мы вытащили</p>${big(tot)}<b>${wordN(tot)} из твоего денежного ДНК</b><p style="font-size:16px">${foundBy()}</p>${(z=>z?`<p style="font-size:16px;margin-top:0">Из них соединились в сознании: ${z}. Их разъединяем ладошками.</p>`:"")(progs().filter(x=>/соединил|склеил|прилеп|слип/i.test(x.t)).length)}<div class="inft"><div class="ih"><b>Программа</b><b>Как влияла</b></div>${late>0?`<div class="is">Самые сильные · ${A1.length}</div>`:""}${A1.map(infRow).join("")}${late>0?`<details><summary>Остальные · ${A2.length}</summary>${A2.map(infRow).join("")}</details>`:""}</div>
+     <div class="gr"><div><b>Встреча 2</b><span>${G.a} ${G.a===1?"самая сильная":"самых сильных"}, глубоко и до конца. ${cap(hrs(G.a))}</span></div><div><b>Встреча 3</b><span>${G.b?"ещё "+G.b+" и ":""}встреча с собой в будущем, твой итог. ${cap(hrs(G.b))}</span></div>${late>0?`<div><b>Потом</b><span>${late} маленьких, по три в день, до ${dateR(Math.ceil(late/3)+1)}</span></div>`:""}</div>
+     <p><b>Это всё, больше искать не будем.</b> Дальше только отпускаем, шаг за шагом, и ты всегда видишь, сколько осталось.</p><p>Есть силы, продолжай прямо сейчас. Хочется отдохнуть, вернись в другой день: всё сохранено.</p><button class="btn" id="mn1">Готова продолжить путь</button>${rest}${late>0?`<button class="see" id="mn2">Хочу пройти все ${tot} на встречах, без графика</button>`:""}`);
+  } else { if(S.seen2!==p){ S.seen2=p; save(); return circleShow(2,pauseCard); } const g=(S.found||[]).filter(x=>x.st==="done"&&PROG.includes(x.k)).length, w=waiting().filter(x=>x.k!=="belief").length, b=waiting().length;
+    d.innerHTML=him(`<b>Встреча ${p} пройдена</b><p style="margin:0">Уже отпущено</p>${big(g)}<b>${wordP(g).replace(/ .*/,"")} из ${act().length} сильных</b>
+     <div class="gr"><div><b>Встреча ${p+1}</b><span>${S.main===2&&w>MEET?"следующие "+MEET+" программ. Час, максимум полтора":(b?"ещё "+b+" "+wordN(b).replace("программу","программа")+", ":"")+"встреча с собой в будущем, договор и твой итог. "+cap(hrs(b))}</span></div></div>
+     <p>Выбираешь ты: дать себе время, чтобы всё улеглось, или продолжить путь прямо сейчас.</p>${medBtn("mozhno","Перед отдыхом: «Мне можно», 10 минут")}<button class="btn" id="mn1">Готова продолжить путь</button>${rest}`); }
+  $("#chat").appendChild(d); medBind(d); const go=full=>{ if(p===1){ if(full){ S.main=2; } else pickMain(); } S.meet=p+1; S.mq=MEET; S.act=0; S.last=0; S.cur=0; S.pause=false; save(); d.remove(); progress(); send(him("Готова к встрече "+(p+1))); };
+  $("#mn1").onclick=()=>go(false); if($("#mn2")) $("#mn2").onclick=()=>go(true);
+  $("#prest").onclick=()=>{ $("#prest").disabled=true; bubble("sys","Всё сохранено на этом телефоне. Открой ту же ссылку, когда будет время, и продолжим отсюда."); }; scrollDown(); }
+const cap=t=>t[0].toUpperCase()+t.slice(1);
+const infRow=x=>`<div class="ir"><div><strong>${esc(cap(x.t))}</strong></div><div>${esc(x.inf||"Увидим вместе на следующей встрече.")}</div></div>`;
+async function mapGo(){ // влияние каждой программы собирается один раз и остаётся в телефоне
+  if(busy) return; busy=true; const o=document.createElement("div"); o.className="cl"; o.innerHTML=`<div class="cw"><div class="loader"><i></i><i></i><i></i></div><p>Собираю всё, что мы вытащили.<br>Смотрю, как каждая программа влияла на твою жизнь.</p></div>`; document.body.appendChild(o);
+  let err=""; for(let q=0;q<4&&progs().some(x=>!x.inf);q++){ const r=await api("/dnk/map",{code:S.code,dev:dev(),name:S.name||"",g:S.g||"",msgs:apiMsgs(),found:cardF(),layer:S.layer||7,pairs:S.pairs||0},170000); if(!r.ok){ err=r.reason; break; } if((r.circle||[]).length>2&&!S.circle) S.circle=r.circle; (r.pairs||[]).forEach(z=>{ if(!S.found.some(y=>y.t===z.t)) S.found.push({k:"hidden",t:z.t,w:z.w,l:7,inf:z.inf}); }); S.pairs=1; if(!(r.items||[]).length) break; r.items.forEach(z=>{ const f=S.found[z.n-1]; if(f){ f.inf=z.inf; } }); save(); }
+  busy=false; o.remove(); if(err&&!progs().some(x=>x.inf)){ const b=bubble("sys",why(err)+" "), g=document.createElement("button"); g.className="chip"; g.textContent="↻ Показать мои программы"; g.onclick=()=>{ b.remove(); pauseCard(); }; b.appendChild(g); return; }
+  S.mapx=1; save(); progress(); pauseCard(); }
 
 function silhouette(cls){ return `<svg class="${cls||"sil"}" viewBox="0 0 120 200" aria-hidden="true"><defs><linearGradient id="sg${cls||""}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6dc"/><stop offset="1" stop-color="#d8b46c"/></linearGradient></defs><circle cx="60" cy="38" r="22" fill="url(#sg${cls||""})"/><path d="M60 66c-30 0-46 18-48 48l-4 86h104l-4-86c-2-30-18-48-48-48z" fill="url(#sg${cls||""})"/></svg>`; }
 function mirror(){
@@ -782,7 +812,7 @@ function mirror(){
   const near=F.slice(-10), groups=Object.keys(K).map(k=>[k,F.filter(x=>x.k===k)]).filter(g=>g[1].length);
   o.innerHTML=`<div class="mpanel"><button class="mclose" aria-label="Закрыть">✕</button><p class="eyebrow">Моя ДНК</p>
    <div class="mstage"><canvas id="hx"></canvas></div><div hidden>${near.map((x,i)=>{ const a=(i/Math.max(1,near.length))*Math.PI*2-Math.PI/2; return `<span class="mw" style="--fc:${K[x.k][1]};left:${50+Math.cos(a)*38}%;top:${48+Math.sin(a)*40}%">${esc(x.t)}</span>`; }).join("")}</div>
-   ${progs().length?`<p class="center small mut">✓ проработано ${progs().length-waiting().length} · ◦ ещё ждут ${waiting().length}</p>`:""}${F.length?groups.map(([k,a])=>`<div class="mg"><b style="color:${K[k][1]}">${esc(K[k][0])} · ${a.length}</b><div>${a.map(x=>`<span class="mi">${PROG.includes(k)?(x.st==="done"?"✓ ":x.st==="skip"?"– ":"◦ "):""}${esc(x.t)}${x.a>=0&&x.p>=0?" "+x.p+" → "+x.a:""}</span>`).join("")}</div></div>`).join(""):`<p class="center mut">Здесь будет собираться всё, что найдётся по пути: слова, решения, страхи, чувства, род — и твоя сила.</p>`}
+   ${progs().length?`<p class="center small mut">✓ проработано ${progs().length-waiting().length} · ◦ ещё ждут ${waiting().length}</p>`:""}${F.length?groups.map(([k,a])=>`<div class="mg"><b style="color:${K[k][1]}">${esc(K[k][0])} · ${a.length}</b><div>${a.map(x=>`<span class="mi">${PROG.includes(k)?(x.st==="done"?"✓ ":x.st==="skip"?"– ":"◦ "):""}${esc(x.t)}${x.a>=0&&x.p>=0?" "+x.p+" → "+x.a:""}${x.inf?`<br><small style="opacity:.8">${esc(x.inf)}</small>`:""}</span>`).join("")}</div></div>`).join(""):`<p class="center mut">Здесь будет собираться всё, что найдётся по пути: слова, решения, страхи, чувства, род — и твоя сила.</p>`}
   </div>`;
   document.body.appendChild(o); helix($("#hx"),Math.max(progs().length,1),outs().length); o.onclick=e=>{ if(e.target===o||e.target.classList.contains("mclose")) o.remove(); };
 }
@@ -827,7 +857,7 @@ function praise(){
   $("#pr").onclick=()=>{ S.praised=true; save(); reveal(); };
 }
 
-function envelope(){
+function envelope(){ if(!(S.heard||{}).dengi&&!S.dengioff){ room(12); show(""); return medScene("dengi",ok=>{ if(!ok) S.dengioff=1; save(); envelope(); }); }
   room(12);
   show(`<p class="eyebrow">Открытое пространство</p><h2 class="center">${S.name?esc(S.name)+", т":"Т"}ебе письмо</h2><div class="rule">✦</div>
   <div class="env" id="env"><div class="back"></div><div class="paper">Письмо от себя из будущего</div><div class="front"></div><div class="flap"></div><div class="seal">✦</div></div>
@@ -925,12 +955,13 @@ function result(tab){
   if(tab==="concl") b=`<h2 style="margin-top:6px">Расшифровка твоего ДНК</h2><p class="center mut small" style="margin-top:0">Что в тебе жило, зачем оно пришло, как влияло и что ушло</p>
     ${(R.programs||[]).map(r=>`<div class="card"><h3>${esc(r.what)}</h3>${PR.filter(k=>r[k[0]]).map(k=>`<p style="margin:12px 0 0"><span class="small mut">${k[1]}</span><br>${esc(r[k[0]])}</p>`).join("")}</div>`).join("")}
     ${R.money?`<div class="card treasure"><h3>🔑 Денежный код</h3><p class="small mut" style="margin:0 0 10px">Почему деньги держались и не шли</p><p style="margin:0;white-space:pre-line">${esc(R.money)}</p></div>`:""}`;
+  if(tab==="med") b=`<h2 style="margin-top:6px">Твои медитации</h2><p class="center mut small" style="margin-top:0">Они завершают то, что мы сделали на встречах</p>${[["dengi","Каждый вечер первую неделю"],["mozhno","Когда внутри снова звучит «нельзя»"],["rod","Когда нужна опора"],["utro","Утром, по желанию"]].map(([k,w])=>{ const m=CONFIG.MEDS[MEDK[k]]; return `<div class="card"><h3>${esc(m.t)}</h3><p style="margin:0 0 12px">${w}. ${(m.p.match(/\d+ минут[ыа]?/)||[""])[0]}</p><button class="btn" data-med="${k}">Слушать</button></div>`; }).join("")}`;
   if(tab==="days"){ const td=dayToday();
-    b=laterCard()+`<div class="card"><h3>Медитации Венеры</h3><p class="small mut" style="margin:0">Слушай в наушниках, сидя или лёжа. Не за рулём.</p>${CONFIG.MEDS.map(m=>`<div style="margin-top:14px"><b>${esc(m.t)}</b><p class="small mut" style="margin:4px 0 6px">${esc(m.p)}</p>${m.src?`<audio controls preload="none" style="width:100%" src="${esc(m.src.f?m.src[S.g==="m"?"m":"f"]:m.src)}"></audio>`:`<p class="small mut" style="margin:0">Запись скоро появится здесь.</p>`}</div>`).join("")}</div>
+    b=laterCard()+`<button class="btn" data-go="med" style="margin:0 0 16px">🎧 Медитации</button>
     <div class="card"><p class="small mut" style="margin:0">Пройдено ${done} из 21 · с каждым днём больше света</p><div class="glow"><i style="width:${Math.round(done/21*100)}%"></i></div>
       ${R.first?`<p style="margin:10px 0 0"><b>Первый шаг сегодня:</b> ${esc(R.first)}</p>`:""}</div>
     <div class="card">${(R.route||[]).map((d,i)=>`<div class="day ${S.days&&S.days[i+1]?"ok":""} ${i+1===td?"today":""}" data-d="${i+1}"><div class="n">${S.days&&S.days[i+1]?"✓":i+1}</div><div class="t">${i+1===td?"<b>Сегодня.</b> ":""}${esc(d)}</div></div>`).join("")}</div>`; }
-  const T=[["letter","💌 Письмо"],["dna","🧬 ДНК"],["hist","🌳 История"],["scen","🪞 Сценарии"],["work","🔄 Отработки"],["new","🔓 Решения"],["res","💎 Ресурсы"],["deal","📜 Договор"],...((R.programs||[]).length||R.money?[["concl","🔑 Расшифровка"]]:[]),["days","🚀 21 день"]];
+  const T=[["med","🎧 Медитации"],["letter","💌 Письмо"],["dna","🧬 ДНК"],["hist","🌳 История"],["scen","🪞 Сценарии"],["work","🔄 Отработки"],["new","🔓 Решения"],["res","💎 Ресурсы"],["deal","📜 Договор"],...((R.programs||[]).length||R.money?[["concl","🔑 Расшифровка"]]:[]),["days","🚀 21 день"]];
   show(`<p class="eyebrow">Денежное ДНК PRO${S.name?" · "+esc(S.name):""}</p>
   <h1 style="font-size:34px">Моя новая денежная история</h1>
   <div class="tabs">${T.map(t=>`<button class="tab ${tab===t[0]?"on":""}" data-t="${t[0]}">${t[1]}</button>`).join("")}</div>
@@ -939,6 +970,7 @@ function result(tab){
   const on=document.querySelector(".tab.on"); if(on) on.scrollIntoView({inline:"center",block:"nearest"});
   window.scrollTo(0,0);
   document.querySelectorAll("[data-t]").forEach(x=>x.onclick=()=>result(x.dataset.t));
+  medBind($("#app")); document.querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>result(x.dataset.go));
   if($("#cp1")) $("#cp1").onclick=e=>copy(R.future_letter,e.target);
   if($("#cp3")) $("#cp3").onclick=e=>copy(R.contract,e.target);
   document.querySelectorAll("[data-d]").forEach(el=>el.onclick=()=>{ S.days=S.days||{}; const d=el.dataset.d; S.days[d]=!S.days[d]; save(); result("days"); });
@@ -954,17 +986,39 @@ function sky(l){ let k=document.querySelector(".sky"); if(!k){ k=document.create
   b.className="on"; if(a) a.className=""; }
 
 /* ===== ПРОРАБОТКА: читаем по частям, число в конце ===== */
-const isPrac=t=>/сколько теперь от 0 до 10/i.test(t||"");
+const isPrac=t=>/(сколько теперь от 0 до 10|(отпустило|стало легче) или ещё держит)/i.test(t||"");
+const two=t=>`<div class="nums two"><button data-n="${/стало легче или/i.test(t||"")?"Стало легче":"Отпустило"}">${/стало легче или/i.test(t||"")?"Стало легче":"Отпустило"}</button><button data-n="Ещё держит">Ещё держит</button></div>`;
 function practice(text,fresh){
-  const P=gram(text).replace(/([.!?»:]) +(?=(?:А теперь |Теперь |И )?(?:[Пп]осмотри|[Пп]очувствуй|[Вв]озьми|[Ии]з моего сердца|Сколько теперь|[Сс]кажи вслух|[Чч]итай вслух|[Зз]акрой глаза|[Пп]ротяни))/g,"$1\n").split(/\n+/).map(x=>x.trim()).filter(Boolean).reduce((a,x)=>{ if(a.length&&/:$/.test(a[a.length-1])) a[a.length-1]+=" "+x; else a.push(x); return a; },[]).flatMap(p=>chunk([p])), d=document.createElement("div"), all=progs(), left=waiting().length, low=text.toLowerCase(), hit=all.filter(x=>low.includes(x.t.toLowerCase())).sort((a,b)=>b.t.length-a.t.length)[0], f0=(P[0]||"").split(/[.!?:]/)[0].replace(/[«»]/g,"").trim(), PN=hit?hit.t:f0.length>3&&f0.length<80?f0:"", PH=PN?`<div class="pnm">${esc(PN)}</div>`:""; d.className="prac";
+  const P=gram(text).replace(/([.!?»:]) +(?=(?:А теперь |Теперь |И )?(?:[Пп]осмотри|[Пп]очувствуй|[Вв]озьми|[Ии]з моего сердца|Что сейчас: |[Сс]кажи вслух|[Чч]итай вслух|[Зз]акрой глаза|[Пп]ротяни))/g,"$1\n").split(/\n+/).map(x=>x.trim()).filter(Boolean).reduce((a,x)=>{ if(a.length&&/:$/.test(a[a.length-1])) a[a.length-1]+=" "+x; else a.push(x); return a; },[]).flatMap(p=>chunk([p])), d=document.createElement("div"), all=progs(), left=waiting().length, low=text.toLowerCase(), hit=all.filter(x=>low.includes(x.t.toLowerCase())).sort((a,b)=>b.t.length-a.t.length)[0], f0=(P[0]||"").split(/[.!?:]/)[0].replace(/[«»]/g,"").trim(), PN=hit?hit.t:f0.length>3&&f0.length<80?f0:"", PH=PN?`<div class="pnm">${esc(PN)}</div>`:""; d.className="prac";
   if(P.length<3||!fresh){ d.classList.toggle("done",!fresh); d.innerHTML=`<div class="k">Проработка</div>${PH}`+P.map(x=>`<p style="animation:none">${esc(x)}</p>`).join("")+nums(); bind(); $("#chat").appendChild(d); return d; }
   d.innerHTML=`<div class="k">Проработка${all.length?" · осталось "+left+" из "+all.length:""}</div>${PH}<div class="stp">${P.map(()=>"<i></i>").join("")}</div><div class="pp"></div><button class="btn"></button>`; $("#chat").appendChild(d);
-  const pp=d.querySelector(".pp"), bt=d.querySelector(".btn"); let i=0;
-  const step=()=>{ d.querySelectorAll(".stp i").forEach((z,k)=>z.classList.toggle("on",k<=i)); [...pp.children].forEach(x=>x.classList.add("old")); const e=document.createElement("p"); e.textContent=P[i++]; pp.appendChild(e); if(i>=P.length){ bt.remove(); d.insertAdjacentHTML("beforeend",nums()+`<button class="see">Показать весь текст</button>`); d.querySelector(".see").onclick=z=>{ d.classList.add("all"); z.target.remove(); }; bind(); } else bt.textContent=him(/[«"]|моя|мой|я тебя|скажи|читай/i.test(P[i-1])?"Сказала, дальше":"Дальше"); if(isRay(P[i-1])&&i<P.length) bt.textContent="Вернуть домой"; setTimeout(()=>e.scrollIntoView({behavior:"smooth",block:"center"}),60); };
-  bt.onclick=()=>{ if(isRay(P[i-1])&&!d.dataset.ray){ d.dataset.ray=1; return heartRay(step,text,PN); } bell(PENTA[Math.min(9,i+2)],0,.03); step(); }; step(); return d;
-  function nums(){ return `<div class="nums">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-n="${n}">${n}</button>`).join("")}</div>`; }
+  const pp=d.querySelector(".pp"), bt=d.querySelector(".btn"), palm=palmOf(text); let i=0;
+  const step=()=>{ d.querySelectorAll(".stp i").forEach((z,k)=>z.classList.toggle("on",k<=i)); [...pp.children].forEach(x=>x.classList.add("old")); const e=document.createElement("p"); e.textContent=P[i++]; pp.appendChild(e); if(i>=P.length){ bt.remove(); d.insertAdjacentHTML("beforeend",nums()+`<button class="see">Показать весь текст</button>`); d.querySelector(".see").onclick=z=>{ d.classList.add("all"); z.target.remove(); }; bind(); } else bt.textContent=him(/[«"]|моя|мой|я тебя|скажи|читай/i.test(P[i-1])?"Сказала, дальше":"Дальше"); if(isRay(P[i-1])&&i<P.length) bt.textContent="Вернуть домой"; if(palm&&!d.dataset.palm&&/Правая (ладонь|рука)/i.test(pp.textContent)&&i<P.length) bt.textContent="Сложить ладони"; setTimeout(()=>e.scrollIntoView({behavior:"smooth",block:"center"}),60); };
+  bt.onclick=()=>{ if(palm&&!d.dataset.palm&&/Правая (ладонь|рука)/i.test(pp.textContent)){ d.dataset.palm=1; return palmScene(palm,step); } if(isRay(P[i-1])&&!d.dataset.ray){ d.dataset.ray=1; return heartRay(step,text,PN); } bell(PENTA[Math.min(9,i+2)],0,.03); step(); }; step(); return d;
+  function nums(){ return two(text); }
   function bind(){ d.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{ if(busy) return; d.classList.add("done"); send(b.dataset.n); }); }
 }
+
+/* ===== ЛАДОШКИ: две вещи соединились в одно, человек разводит их пальцами ===== */
+const palmOf=t=>{ const m=String(t||"").match(/Левая (?:ладонь|рука)\s*[:—–-]\s*([^.\n]{2,40})\.\s*Правая (?:ладонь|рука)\s*[:—–-]\s*([^.\n]{2,40})\./i); return m?[m[1].trim(),m[2].trim()]:null; };
+function palmScene(pair,after){
+  const o=document.createElement("div"); o.className="cl palm"; o.innerHTML=`<div class="ph l"></div><div class="ph r"></div><div class="ph a"></div><canvas></canvas><div class="pw l">${esc(cap(pair[0]))}</div><div class="pw r">${esc(cap(pair[1]))}</div><div class="pt2"></div><button class="btn"></button>`; document.body.appendChild(o); ac();
+  const cv=o.querySelector("canvas"), x=cv.getContext("2d"), D=Math.min(1.6,devicePixelRatio||1), wl=o.querySelector(".pw.l"), wr=o.querySelector(".pw.r"), hl=o.querySelector(".ph.l"), hr=o.querySelector(".ph.r"), ha=o.querySelector(".ph.a"), tx=o.querySelector(".pt2"), bt=o.querySelector(".btn"); let W,H,live=true,u=0,go=0,st=0,x0=null,t0=performance.now(); const gg=S.g==="m"?"m":"f"; hl.style.backgroundImage=hr.style.backgroundImage=`url(dnk/ladoni-${gg}1.webp)`; ha.style.backgroundImage=`url(dnk/ladoni-${gg}2.webp)`;
+  const fit=()=>{ W=cv.clientWidth; H=cv.clientHeight; cv.width=W*D; cv.height=H*D; o.style.setProperty("--k",H+"px"); }; fit(); addEventListener("resize",fit);
+  const g=(px,py,r,c,a)=>{ const q=x.createRadialGradient(px,py,0,px,py,r); q.addColorStop(0,c); q.addColorStop(1,"transparent"); x.globalAlpha=a; x.fillStyle=q; x.fillRect(px-r,py-r,r*2,r*2); };
+  function frame(now){ if(!live) return; const t=(now-t0)/1000; if(go) u=Math.min(1,u+.012*Math.min(8,(now-(o._l||now))/16.7)); o._l=now; if(u>=1&&st===1) apart(); x.setTransform(D,0,0,D,0,0); x.globalCompositeOperation="source-over"; x.globalAlpha=1; x.clearRect(0,0,W,H); x.globalCompositeOperation="lighter";
+    const e=u*u*(3-2*u), dx=W*(.07+.19*e), y=H*.4, r=Math.min(W*.3,150), b=1+.04*Math.sin(t*1.7), sh=st===1&&!go?Math.sin(t*9)*1.6*(1-u):0;
+    const ds=H*.5628*.2*e, z=Math.max(0,Math.min(1,(e-.72)/.28)); hl.style.transform=`translateX(${-ds+sh}px)`; hr.style.transform=`translateX(${ds-sh}px)`; ha.style.opacity=z; hl.style.opacity=hr.style.opacity=1-z*z;
+    g(W/2-ds-W*.1,y,r*b,"rgba(236,176,86,1)",.1+.2*e); g(W/2+ds+W*.1,y,r*b,"rgba(206,72,112,1)",.1+.2*e);
+    // нити между ладонями: тянутся, тают и рвутся
+    if(u<1&&st>0) for(let i=0;i<9;i++){ const yy=y+(i-4)*H*.032; x.globalAlpha=Math.max(0,1-e*1.1); x.lineWidth=2.2; x.strokeStyle=i%2?"#ffd58c":"#f08aa4"; x.shadowColor="#ffb870"; x.shadowBlur=8; x.beginPath(); x.moveTo(W/2-ds,yy); x.quadraticCurveTo(W/2,yy+Math.sin(t*2+i)*14*(1-e)+10*e,W/2+ds,yy+Math.cos(i)*8); x.stroke(); x.shadowBlur=0; }
+    const lx=Math.max(dx,Math.min(W*.24,150)); wl.style.left=(W/2-lx)+"px"; wr.style.left=(W/2+lx)+"px"; wl.style.top=wr.style.top=H*.63+"px"; wl.style.opacity=wr.style.opacity=.55+.45*e; x.globalAlpha=1; requestAnimationFrame(frame); }
+  requestAnimationFrame(frame);
+  const say=(a,b)=>{ tx.classList.remove("on"); setTimeout(()=>{ tx.textContent=a; tx.classList.add("on"); bt.textContent=b; },260); };
+  function apart(){ st=2; go=0; u=1; bell(PENTA[3],0,.05); bell(PENTA[6],.25,.045); if(navigator.vibrate) try{ navigator.vibrate([40,60,40]); }catch(e){} say("Теперь это две разные вещи. Каждая сама по себе.","Дальше"); }
+  bt.onclick=()=>{ if(st===0){ st=1; say("Скажи спасибо этой связке. И медленно разведи свои руки. На экране проведи пальцем в сторону.","Развожу руки"); } else if(st===1) go=1; else { live=false; removeEventListener("resize",fit); o.style.transition="opacity .5s"; o.style.opacity=0; setTimeout(()=>{ o.remove(); if(after) after(); },500); } };
+  o.addEventListener("pointerdown",e=>{ if(st===1&&!e.target.closest("button")) x0=e.clientX; }); o.addEventListener("pointermove",e=>{ if(x0===null||st!==1) return; u=Math.max(u,Math.min(1,Math.abs(e.clientX-x0)/(W*.42))); }); o.addEventListener("pointerup",()=>x0=null);
+  say("Сложи ладони вместе. Две разные вещи соединились внутри в одно.","Сложила".replace("Сложила",S.g==="m"?"Сложил":"Сложила")); o._t={st:()=>({st,u})}; return o; }
 
 /* ===== ГРОМКОСТЬ: ♫ переключает тише → средне → громче → без музыки ===== */
 const LV=[.22,.5,.95], LN=["тише","средне","громче"]; M.lv=+(localStorage.getItem("dnk_lv")||1);
@@ -1144,17 +1198,19 @@ function heartRay(after,src,nm0){
 
 /* ===== ТОЛЬКО ГЛАВНОЕ: сегодня самые сильные, остальные ждут своего дня ===== */
 const later=()=>progs().filter(x=>x.lt&&x.st==="skip"), act=()=>progs().filter(x=>!(x.lt&&x.st==="skip"));
-const MAINQ=15;
-function pickMain(){ const W=waiting(), pw=x=>x.p>=0?x.p:6, top=(L,n)=>[...L].sort((a,b)=>pw(b)-pw(a)).slice(0,n), bel=W.filter(x=>x.k==="belief"), oth=W.filter(x=>x.k!=="belief"), nb=S.layer===11?MAINQ:Math.min(3,bel.length), keep=new Set([...top(oth,MAINQ-nb),...top(bel,nb)]); W.forEach(x=>{ if(!keep.has(x)){ x.st="skip"; x.lt=1; } }); S.main=1; S.pk=null; save(); }
+const MAINQ=10;
+const heavy=x=>x.w||(x.p>0?x.p:5);
+function top15(){ const W=waiting(), top=(L,n)=>[...L].sort((a,b)=>heavy(b)-heavy(a)).slice(0,Math.max(0,n)), bel=W.filter(x=>x.k==="belief"), oth=W.filter(x=>x.k!=="belief"); if(W.length<=MAINQ) return {oth,bel}; const nb=S.layer===11?MAINQ:Math.max(Math.min(3,bel.length),MAINQ-oth.length); return {oth:top(oth,MAINQ-nb),bel:top(bel,nb)}; }
+function split15(){ const T=top15(), n=T.oth.length+T.bel.length, a=Math.min(MEET,T.oth.length); return {n,a,b:n-a}; }
+function pickMain(){ const T=top15(), keep=new Set([...T.oth,...T.bel]); waiting().forEach(x=>{ if(!keep.has(x)){ x.st="skip"; x.lt=1; } }); S.main=1; S.pk=null; save(); }
 const KN={belief:"установки",decision:"решения из прошлого",fear:"страхи",feeling:"чувства",loyalty:"правила рода",hidden:"скрытая цена"};
 const wordN=n=>{ const a=n%10,b=n%100; return a===1&&b!==11?"программу":a>=2&&a<=4&&(b<12||b>14)?"программы":"программ"; };
 const foundBy=()=>Object.keys(KN).map(k=>[KN[k],progs().filter(x=>x.k===k).length]).filter(z=>z[1]).map(z=>z[0]+" "+z[1]).join(" · ");
-function mainCard(){ const old=$("#mainc"); if(old) old.remove(); const n=waiting().length, tot=progs().length; if(!(S.layer===9||S.layer===11)||S.main||!n||(S.layer===11&&n<=MAINQ+3)) return; const many=n>MAINQ+3, rest=n-MAINQ, dd=Math.ceil(rest/3), d=document.createElement("div"); d.id="mainc"; d.className="mainc";
-  d.innerHTML=him(`<b>Ты нашла</b><div style="font:800 76px/1 var(--read);color:#6d1230">${tot}</div><b>${wordN(tot)} в своём ДНК</b><p style="font-size:16px">${foundBy()}</p>`+(many?`<div class="gr"><div><b>Сегодня</b><span>${MAINQ} самых сильных, каждая отдельно, и сразу твой итог</span></div><div><b>С завтра</b><span>по три в день, ${dd} ${dayW(dd)}</span></div><div><b>${dateR(dd)}</b><span>все ${tot} пройдены</span></div></div><button class="btn" id="mn1">Начать с ${MAINQ} самых сильных</button><button class="btn sec" id="mn2" style="margin-top:12px;color:#6d1230;border-color:#6d1230">Пройти полностью: ${n}</button><p style="font-size:16px;margin:10px 0 0;text-align:center">Выбирай, как тебе удобнее. Всё сохраняется.</p>`:`<p>Каждую пройдём отдельно и спокойно, а потом соберём твой итог.</p><button class="btn" id="mn2">Начинаем</button>`)); $("#chat").appendChild(d); if($("#mn1")) $("#mn1").onclick=()=>{ pickMain(); d.remove(); progress(); skyChip(); skyGo(); }; $("#mn2").onclick=()=>{ S.main=2; save(); d.remove(); }; scrollDown(); }
+function mainCard(){ if((S.layer===8||S.layer===9)&&!S.main&&!S.pause&&meet()===2&&waiting().length>MAINQ){ pickMain(); progress(); } }   // прохождения, начатые до трёх встреч
 const today3=()=>{ const d=new Date().toDateString(); return Math.max(0,3-(S.ld&&S.ld.d===d?S.ld.n:0)); };
 const dateR=i=>{ const d=new Date(); d.setDate(d.getDate()+i); return d.toLocaleDateString("ru-RU",{day:"numeric",month:"long"}); }, dayW=n=>{ const a=n%10,b=n%100; return a===1&&b!==11?"день":a>=2&&a<=4&&(b<12||b>14)?"дня":"дней"; };
-const plan=()=>{ const pw=x=>x.p>=0?x.p:6, s=(a,b)=>pw(b)-pw(a), L=later(), o=[], skip=today3()?0:1; let q=today3()||3; [L.filter(x=>x.k!=="belief").sort(s),L.filter(x=>x.k==="belief").sort(s)].forEach(z=>{ let i=0; while(i<z.length){ o.push(z.slice(i,i+q)); i+=q; q=3; } }); return o.map((items,i)=>({d:i+skip,items})); };
-function resCard(){ const D=outs().filter(x=>x.a>=0), W=D.filter(x=>x.p>0); if(!D.length) return ""; const av=(z,k)=>Math.round(z.reduce((s,x)=>s+x[k],0)/z.length), b=W.length?av(W,"p"):0, a=W.length?av(W,"a"):0; return `<div class="card"><h3>Твой результат</h3><p style="margin:0 0 10px">${him("Ты нашла")} ${progs().length} ${wordN(progs().length)}. Проработано ${outs().length}.</p>${W.length&&b>a?`<div class="ba"><span>Было</span><i><u style="width:${b*10}%"></u></i><b>${b}</b></div><div class="ba now"><span>Стало</span><i><u style="width:${Math.max(3,a*10)}%"></u></i><b>${a}</b></div><p class="small mut" style="margin:8px 0 0">Средняя сила программ от 0 до 10, по твоим же числам</p>`:""}</div>`; }
+const plan=()=>{ const s=(a,b)=>heavy(b)-heavy(a), L=later(), o=[], skip=today3()?0:1; let q=today3()||3; [L.filter(x=>x.k!=="belief").sort(s),L.filter(x=>x.k==="belief").sort(s)].forEach(z=>{ let i=0; while(i<z.length){ o.push(z.slice(i,i+q)); i+=q; q=3; } }); return o.map((items,i)=>({d:i+skip,items})); };
+function resCard(){ const n=outs().length; return n?`<div class="card"><h3>Твой результат</h3><p style="margin:0">${him("Ты нашла")} ${progs().length} ${wordN(progs().length)}. Отпущено ${n}${later().length?", остальные идут по твоему графику, по три в день":""}.</p></div>`:""; }
 function laterCard(){ const L=later(); if(!progs().length) return ""; const tot=progs().length, dn=outs().length, k=Math.min(today3(),L.length), G=plan(), last=G.length?G[G.length-1].d:0;
   return `<div class="card"><h3>${him("Ты нашла")} ${tot} ${wordN(tot)}</h3><div class="glow"><i style="width:${Math.round(dn/tot*100)}%"></i></div><p style="margin:10px 0">Проработано ${dn}${L.length?`, ждут ${L.length}`:""}.</p>${!L.length?"":k?`<button class="btn" id="ltr">Открыть на сегодня: ${G[0].items.length}</button>`:`<p>На сегодня три пройдены, пусть всё уляжется.</p><button class="btn sec" id="ltr">Хочу ещё три сегодня</button>`}${L.length?`<h3 style="margin-top:22px">Твой график</h3><p class="small mut" style="margin:0 0 6px">По три в день, последняя ${dateR(last)}. Если хочешь, можешь пройти быстрее.</p><div class="gr">${G.map(g=>`<div><b>${g.d===0?"Сегодня":g.d===1?"Завтра":dateR(g.d)}</b><span>${g.items.map(x=>esc(x.t)).join("<br>")}</span></div>`).join("")}</div>`:""}</div>`; }
 async function laterGo(){ // практики готовятся порцией до 10 один раз и остаются в телефоне: повтор ничего не стоит
@@ -1167,7 +1223,7 @@ async function laterGo(){ // практики готовятся порцией 
 
 /* ===== ОБЛАЧКА: лёгкий путь. Каждая программа отдельно, коротко, пальцем ===== */
 const skyLeft=()=>waiting().filter(x=>S.layer===11?x.k==="belief":x.k!=="belief").length;
-function skyChip(){ const c=$(".chips"); if(!c) return; let b=$("#sky"); const n=(S.layer===9||S.layer===11)?skyLeft():0; if(n<1){ if(b) b.remove(); mainCard(); return; } if(!b){ b=document.createElement("button"); b.id="sky"; b.className="chip gold"; b.onclick=skyGo; c.prepend(b); } b.textContent="Дальше по одной · "+n; let m=$("#sky15"); if(S.main===2&&waiting().length>MAINQ+3){ if(!m){ m=document.createElement("button"); m.id="sky15"; m.className="chip"; m.textContent="Только "+MAINQ+" главных"; m.onclick=()=>{ pickMain(); m.remove(); progress(); skyChip(); skyGo(); }; b.after(m); } } else if(m) m.remove(); mainCard(); }
+function skyChip(){ const b=$("#sky"); if(b) b.remove(); mainCard(); }   // сильные программы идут в разговоре, глубоко; короткие практики только в графике
 async function skyGo(){
   if(busy) return; micKill(); if(S.pk&&S.pk.items&&S.pk.i<S.pk.items.length&&S.pk.l===S.layer) return clouds();
   busy=true; const o=document.createElement("div"); o.className="cl"; o.innerHTML=`<div class="cw"><div class="loader"><i></i><i></i><i></i></div><p>Готовлю для тебя лёгкий путь.<br>Каждой программе свои слова.</p></div>`; document.body.appendChild(o);
@@ -1196,7 +1252,7 @@ function clouds(){ if(!HRT.src) HRT.src="dnk/serdce-zoloto.webp";
   requestAnimationFrame(frame);
   const cardR=()=>{ it=S.pk.items[S.pk.i]; nmE.classList.remove("on"); nmE.innerHTML=`<small>${esc((K[((S.found||[])[it.n-1]||{}).k]||["Программа"])[0])}</small>${esc(it.title)}`; st="read"; u=0; wh.textContent=""; wh.classList.remove("on"); cp.textContent=`Программа ${S.pk.i+1} из ${S.pk.items.length}`; const ch=it.mode==="child";
     cc.className="cc"; cc.innerHTML=`<div class="ct">${esc(it.title)}</div><p>${esc(it.say)}</p><button class="btn">${him(ch?"Сказала ей":"Сказала")}</button>`; void cc.offsetWidth; cc.classList.add("on"); cc.querySelector(".btn").onclick=toCloud; };
-  function toCloud(){ if(it.mode==="child"){ cc.classList.remove("on"); heartLoad(S.g==="m"?"m":"f"); return heartRay(()=>{ if(live) finishOne(); },"маленький "+it.say,it.title); } st="give"; nmE.classList.add("on"); cc.classList.remove("on"); wh.innerHTML=it.mode==="give"?esc(it.who):""; wh.classList.add("on"); 
+  function toCloud(){ const pr=it.mode==="palm"&&palmOf(it.say); if(pr){ cc.classList.remove("on"); return palmScene(pr,()=>{ if(live) finishOne(); }); } if(it.mode==="child"){ cc.classList.remove("on"); heartLoad(S.g==="m"?"m":"f"); return heartRay(()=>{ if(live) finishOne(); },"маленький "+it.say,it.title); } st="give"; nmE.classList.add("on"); cc.classList.remove("on"); wh.innerHTML=it.mode==="give"?esc(it.who):""; wh.classList.add("on"); 
     setTimeout(()=>{ cc.className="cc low"; cc.innerHTML=it.mode==="child"?`<p>${S.g==="m"?"Он идёт":"Она идёт"} домой, в твоё сердце. Проведи пальцем вверх.</p><button class="btn sec">Помочь вернуться</button>`:(it.mode==="give"?`<p>Мысленно вложи всё это в красивое облачко, и давай передадим его дальше, тому, кому оно принадлежит. Проведи пальцем вверх.</p><button class="btn sec">Передать</button>`:`<p>Забери эту силу себе${it.gift?": <b>"+esc(it.gift)+"</b>":""}. Проведи пальцем вверх, пусть она войдёт в твоё сердце.</p><button class="btn sec">Принять силу</button>`); void cc.offsetWidth; cc.classList.add("on"); cc.querySelector(".btn").onclick=()=>{ if(st==="give") fly(); }; },380); }
   function fly(){ st="fly"; cc.classList.remove("on"); }
   const leaves=()=>it.mode==="release"&&["feeling","fear","hidden"].includes(((S.found||[])[it.n-1]||{}).k);
@@ -1205,8 +1261,8 @@ function clouds(){ if(!HRT.src) HRT.src="dnk/serdce-zoloto.webp";
     b.onclick=()=>{ if(st!=="back") return; st="close"; b.style.visibility="hidden"; p.textContent="Поле закрыто. Перед тобой чисто и спокойно."; bell(293.66,0,.04); bell(440,.3,.035); setTimeout(()=>{ cc.classList.remove("on"); setTimeout(finishOne,420); },2300); }; }
   function land(){ if(leaves()) return field(); finishOne(); }
   function finishOne(){ st="done"; nmE.classList.remove("on"); bell(PENTA[(S.pk.i*2)%8],0,.045); bell(PENTA[(S.pk.i*2+2)%8+1],.22,.04); if(navigator.vibrate) try{ navigator.vibrate(35); }catch(e){}
-    cc.className="cc"; cc.innerHTML=`${it.bless?`<p class="bl">${it.mode==="give"?"«"+esc(it.bless.replace(/[«»]/g,""))+"»":esc(it.bless)}</p>`:""}${it.gift?`<div class="gf">С тобой остаётся: <b>${esc(it.gift)}</b></div>`:""}<div class="cq"><b class="cqn">${esc(it.title)}</b>Сколько осталось от 0 до 10?</div><div class="nums">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-n="${n}">${n}</button>`).join("")}</div>`; void cc.offsetWidth; cc.classList.add("on"); cc.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>mark(+b.dataset.n)); }
-  function mark(v){ const f=(S.found||[])[it.n-1]; if(f){ f.a=v; if(v<5||f.tr) f.st="done"; else f.tr=1; if(f.st==="done") S.pk.sum++; } S.msgs=S.msgs||[]; S.msgs.push({r:"a",t:`${it.title}. ${it.say} ${it.mode==="give"?it.who+": ":""}${it.bless} С тобой остаётся: ${it.gift}.`},{r:"u",t:"Сила теперь "+v}); S.pk.i++; if(S.result){ const d=new Date().toDateString(); S.ld={d,n:(S.ld&&S.ld.d===d?S.ld.n:0)+1}; } save(); progress(); cc.classList.remove("on"); wh.classList.remove("on"); setTimeout(()=>S.pk.i<S.pk.items.length?cardR():end(),420); }
+    cc.className="cc"; cc.innerHTML=`${it.bless?`<p class="bl">${it.mode==="give"?"«"+esc(it.bless.replace(/[«»]/g,""))+"»":esc(it.bless)}</p>`:""}${it.gift?`<div class="gf">С тобой остаётся: <b>${esc(it.gift)}</b></div>`:""}<div class="cq"><b class="cqn">${esc(it.title)}</b>Что сейчас?</div>${two(["keep","child","palm"].includes(it.mode)?"стало легче или":"")}`; void cc.offsetWidth; cc.classList.add("on"); cc.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>mark(b.dataset.n)); }
+  function mark(v){ const f=(S.found||[])[it.n-1]; if(f){ if(v!=="Ещё держит"){ f.st="done"; S.pk.sum++; } else { f.tr=1; if(S.lib) delete S.lib[it.n]; } } S.msgs=S.msgs||[]; S.msgs.push({r:"a",t:`${it.title}. ${it.say} ${it.mode==="give"?it.who+": ":""}${it.bless} С тобой остаётся: ${it.gift}.`},{r:"u",t:v}); S.pk.i++; if(S.result){ const d=new Date().toDateString(); S.ld={d,n:(S.ld&&S.ld.d===d?S.ld.n:0)+1}; } save(); progress(); cc.classList.remove("on"); wh.classList.remove("on"); setTimeout(()=>S.pk.i<S.pk.items.length?cardR():end(),420); }
   function end(){ const n=S.pk.sum, all=outs().length, tot=act().length, left=S.result?0:skyLeft(); st="read"; it=null; const big=[...S.pk.items]; S.pk=null; save(); cp.textContent=""; nmE.classList.remove("on"); wh.classList.remove("on"); cc.className="cc end"; cc.innerHTML=`<canvas class="hx"></canvas><h2>${n?n+" "+wordP(n):"Ты "+him("отпустила")+" часть груза"}</h2><p>Твоя ДНК светится: ${all} из ${tot}</p>${left?`<button class="btn" id="cm">Следующие · осталось ${left}</button><button class="btn sec" id="cr">Отдохнуть, продолжу позже</button>`:`<button class="btn" id="cn">Идём дальше</button>`}`; void cc.offsetWidth; cc.classList.add("on"); const stop=helix(cc.querySelector(".hx"),tot,all,{flash:.8}); chord(all,true);
     const bye=f=>{ stop(); close(); if(f) f(); }; if(left){ $("#cm").onclick=()=>bye(skyGo); $("#cr").onclick=()=>bye(); } else $("#cn").onclick=()=>bye(()=>{ if(!S.result) send("Лёгкий путь пройден, идём дальше"); }); }
   function close(){ live=false; removeEventListener("resize",fit); o.style.transition="opacity .5s"; o.style.opacity=0; setTimeout(()=>o.remove(),500); if(S.result){ if(S.back){ S.layer=S.back; delete S.back; } waiting().forEach(x=>{ x.st="skip"; x.lt=1; }); save(); result("days"); } else chat(); }
@@ -1248,7 +1304,7 @@ function chainScene(box,he){
     const cz=7.2, wide=Math.min(W,H*.62), fx=wide/W*cz/2.12, fy=fx*W/H, oy=.24+Math.sin(t*.6)*.004, sx=(Math.random()-.5)*shake, sy=(Math.random()-.5)*shake;
     const tilt=rx(.42), list=L.map(l=>{ const bas=mul(rz(l.tz+Math.sin(t*.35+l.R*4)*.03),mul(tilt,ry(-(l.a+spin*l.dir)))); const R=l.R*(1-.05*tight+.01*Math.sin(t*1.1)); let p=ap(bas,[R,0,0]); p[1]+=l.y; let m=mul(bas,mul(ry(Math.PI/2),rx((l.i%2?1:-1)*.785+.12*Math.sin(l.s)))); if(l.v){ l.v[1]-=2.6*dt; for(let k=0;k<3;k++) l.x[k]+=l.v[k]*dt; l.r+=dt; p=[l.p0[0]+l.x[0],l.p0[1]+l.x[1],l.p0[2]+l.x[2]]; m=mul(rx(l.w[0]*l.r),mul(ry(l.w[1]*l.r),mul(rz(l.w[2]*l.r),l.m0))); } l.p=p; l.m=m; return l; });
     const draw=f=>{ g.useProgram(A); g.enable(g.DEPTH_TEST); g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA); g.bindBuffer(g.ARRAY_BUFFER,vb); g.enableVertexAttribArray(0); g.enableVertexAttribArray(1); const ap_=g.getAttribLocation(A,"p"), an=g.getAttribLocation(A,"n"); g.enableVertexAttribArray(ap_); g.enableVertexAttribArray(an); g.vertexAttribPointer(ap_,3,g.FLOAT,false,24,0); g.vertexAttribPointer(an,3,g.FLOAT,false,24,12); g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,ib); g.uniform4f(ua.cam,fx,fy,cz,0); g.uniform2f(ua.off,sx,oy+sy); g.uniform1f(ua.cz,cz); g.uniform1f(ua.warm,warm);
-      list.forEach(l=>{ if((l.p[2]>0)!==f||l.p[1]<-7||l.p[2]>6.3) return; const lit=l.i/l.n<part?1:0; l.heat+=((state?hot:lit*.36*(.75+.25*Math.sin(t*2+l.i)))-l.heat)*(state?.16:.06); g.uniformMatrix3fv(ua.M,false,l.m); g.uniform3fv(ua.T,l.p); g.uniform1f(ua.heat,state===2?Math.max(0,1-l.r*.7):l.heat); g.uniform1f(ua.seed,l.s); g.uniform1f(ua.fade,l.v?Math.max(0,1-Math.max(0,l.r-1.3)*1.2):Math.min(1,t*.8)); g.drawElements(g.TRIANGLES,ix.length,g.UNSIGNED_SHORT,0); }); };
+      list.forEach(l=>{ if((l.p[2]>0)!==f||l.p[1]<-7||l.p[2]>6.3) return; const lit=l.i/l.n<part?1:0; l.heat+=((state?hot:lit*.36*(.75+.25*Math.sin(t*2+l.i)))-l.heat)*(state?.16:.06); g.uniformMatrix3fv(ua.M,false,l.m); g.uniform3fv(ua.T,l.p); g.uniform1f(ua.heat,state===2||l.v?Math.max(0,1-l.r*.7):l.heat); g.uniform1f(ua.seed,l.s); g.uniform1f(ua.fade,l.v?Math.max(0,1-Math.max(0,l.r-1.3)*1.2):Math.min(1,t*.8)); g.drawElements(g.TRIANGLES,ix.length,g.UNSIGNED_SHORT,0); }); };
     draw(false);
     if(ready){ g.useProgram(B); g.disable(g.DEPTH_TEST); g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA); g.bindBuffer(g.ARRAY_BUFFER,qb); const a=g.getAttribLocation(B,"p"); g.enableVertexAttribArray(a); g.vertexAttribPointer(a,2,g.FLOAT,false,0,0); const w=wide/W*.82, h=w*W/H*1.777/.80; g.uniform4f(ub.q,sx*.4,oy+h*.17,w,h); g.uniform1f(ub.x0,he?.70:.70); g.uniform1f(ub.a,fig*fade*(state===2?1:.86)); g.uniform1f(ub.pl,glow+.05*Math.sin(t*1.6)); g.drawArrays(g.TRIANGLE_STRIP,0,4); }
     g.clear(g.DEPTH_BUFFER_BIT); draw(true);
@@ -1257,12 +1313,67 @@ function chainScene(box,he){
   const sp1=(l,k)=>{ const z=7.2-l.p[2], a=Math.random()*6.28, s=(.2+Math.random())*k; return {x:l.p[0]*c._f/z,y:l.p[1]*c._y/z+c._o,vx:Math.cos(a)*s,vy:Math.sin(a)*s*.8+.12*k,z:5+Math.random()*13,l:1,d:.55+Math.random()*.9}; };
   function boom(){ state=2; shake=.05; L.forEach(l=>{ const d=Math.hypot(l.p[0],l.p[2])||1, k=2.4+Math.random()*2.6; l.p0=l.p.slice(); l.m0=l.m.slice(); l.v=[l.p[0]/d*k,.8+Math.random()*2.6,l.p[2]/d*k*.9]; l.w=l.w.map(x=>x*3.2); for(let i=0;i<5;i++) sparks.push(sp1(l,1.15)); }); if(done) done(); }
   let done=null; requestAnimationFrame(frame);
-  return {part:v=>{ part=v; }, tight:v=>{ tight=v; }, brk:f=>{ if(state) return; done=f; state=1; tb0=performance.now(); part=1; }, dim:v=>{ c.style.transition="opacity 1.4s"; c.style.opacity=v; }, stop:()=>{ live=false; const e=g.getExtension("WEBGL_lose_context"); if(e) e.loseContext(); }, st:()=>({state,links:L.length,ready,hot})};
+  return {part:v=>{ part=v; }, drop:v=>{ L.filter(l=>l.i/l.n<v).sort((a,b)=>a.i-b.i).forEach((l,k)=>setTimeout(()=>{ if(!live||l.v||!l.p) return; const d=Math.hypot(l.p[0],l.p[2])||1, q=1.1+Math.random()*1.1; l.heat=1; l.p0=l.p.slice(); l.m0=l.m.slice(); l.v=[l.p[0]/d*q,.9+Math.random()*1.3,l.p[2]/d*q*.8]; for(let i=0;i<5;i++) sparks.push(sp1(l,.9)); if(k%4===0) bell(PENTA[(k/4|0)%8],0,.03); },k*70)); }, tight:v=>{ tight=v; }, brk:f=>{ if(state) return; done=f; state=1; tb0=performance.now(); part=1; }, dim:v=>{ c.style.transition="opacity 1.4s"; c.style.opacity=v; }, stop:()=>{ live=false; const e=g.getExtension("WEBGL_lose_context"); if(e) e.loseContext(); }, st:()=>({state,links:L.length,ready,hot})};
 }
+
+/* ===== МЕДИТАЦИЯ В ПУТИ: предупредить, дать надеть наушники, «Старт», и сразу голос Венеры ===== */
+const MEDK={rod:0,dengi:1,mozhno:2,utro:3}, MEDTX={rod:["Твой род ждёт тебя","За твоей спиной папа и мама, за ними бабушки и дедушки, и весь твой великий род. Сейчас ты их почувствуешь."],dengi:["Встреча с собой через год","Ты увидишь свой дом, своё утро и себя. А когда вернёшься, откроется твоё письмо."],mozhno:["Мне можно","То, что тебе когда-то запретили, сейчас станет легче. Просто слушай."],utro:["Мой день","Две тихие минуты, чтобы собраться."]};
+// картины по ходу записи: доля записи, картина. Новые картины Венеры добавлять сюда
+const SILA={m:"dnk/sila-m.webp",f:"dnk/sila-f.webp"}, OBL={kz:"dnk/oblachko.webp",sl:"dnk/oblachko-sl.webp"}, YA={kz:{f:"dnk/ya-f.webp",m:"dnk/ya-m.webp"},sl:{f:"dnk/ya-f-sl.webp",m:"dnk/ya-m-sl.webp"}}, yaImg=()=>{ const g=S.g==="m"?"m":"f"; return (YA[S.rod||"kz"]||YA.kz)[g]||YA.kz[g]; }, MP=(L,a)=>a.map(([s,p])=>[s/L,p]).filter((v,i,q)=>!i||q[i-1][1]!==v[1]);
+const MEDV={
+  // род: «перед тобой папа и мама» → «папа кладёт руку на плечо» → «представь свою счастливую жизнь»
+  rod:()=>{ const R=RODIMG[S.rod||"kz"], F=SILA[S.g==="m"?"m":"f"]||R; return MP(502.2,[[0,R],[224,F],[409,"dnk/mozhno.webp"]]); },
+  // деньги: папа и мама за плечами → дом → «открой дверь» → честный взгляд → «прошёл год» → «оглянись назад» → «я молодец»
+  dengi:()=>{ const m=S.g==="m", K="dnk/komnata.webp", V="dnk/dengi-vhod.webp", U="dnk/utro-dom.webp", F=SILA[m?"m":"f"]||RODIMG[S.rod||"kz"];
+    return m?MP(804.1,[[0,K],[47,F],[80,K],[268,V],[388,ROAD],[492,U],[556,ROAD],[685,yaImg()]]):MP(880.6,[[0,K],[47,F],[73,K],[266,V],[384,ROAD],[515,U],[606,ROAD],[758,yaImg()]]); },
+  // можно: «сколько раз звучало нельзя» → «кто стоит перед тобой» → облачко → «стало просторно» → «мне можно» → «весь твой род за тобой» → «вот она, твоя жизнь»
+  mozhno:()=>{ const m=S.g==="m", D="dnk/mozhno.webp", H=m?"dnk/serdce-m4.webp":"dnk/serdce-f3.webp", R=RODIMG[S.rod||"kz"], F=SILA[m?"m":"f"]||R, O=OBL[S.rod||"kz"]||OBL.kz;
+    return m?MP(600.1,[[0,D],[50,H],[94,R],[198,O],[244,ROAD],[318,D],[426,F],[463,yaImg()]]):MP(589,[[0,D],[50,H],[93,R],[180,O],[230,ROAD],[307,D],[422,F],[458,yaImg()]]); },
+  utro:()=>[[0,"dnk/utro-dom.webp"]]};
+function medScene(key,after,skip){
+  const m=CONFIG.MEDS[MEDK[key]], src=m.src.f?m.src[S.g==="m"?"m":"f"]:m.src, name=m.t.replace(/^[^«]+/,""), min=(m.p.match(/(\d+) минут/)||[])[1]||"", he=S.g==="m", o=document.createElement("div"); o.className="med";
+  o.innerHTML=`<div class="ml"><i></i><i></i></div><div class="mg1"></div><canvas></canvas><div class="mi2"></div>`; document.body.appendChild(o); micKill();
+  const B=o.querySelector(".mi2"), I=[...o.querySelectorAll(".ml i")], cv=o.querySelector("canvas"), x=cv.getContext("2d"); let V=MEDV[key](), now_=-1, top=0, live=true, over=false, qt=0, lum=1, wake=null;
+  const pic=n=>{ if(n===now_||!V[n]) return; now_=n; const im=new Image(); im.onload=()=>{ if(!live||now_!==n) return; top=1-top; I[top].style.backgroundImage=`url(${V[n][1]})`; I[top].style.animation="none"; void I[top].offsetWidth; I[top].style.animation=""; I[top].classList.add("on"); I[1-top].classList.remove("on"); }; im.src=V[n][1]; };
+  const au=new Audio(src); au.preload="auto"; const was=M.a&&M.on&&!M.a.paused, fmt=v=>Math.floor(v/60)+":"+String(Math.floor(v%60)).padStart(2,"0");
+  // золотая пыль
+  let W,H; const Dp=Math.min(1.5,devicePixelRatio||1), fit=()=>{ W=cv.clientWidth; H=cv.clientHeight; cv.width=W*Dp; cv.height=H*Dp; }; fit(); addEventListener("resize",fit); const Q=[...Array(46)].map(()=>({x:Math.random(),y:Math.random(),z:.4+Math.random(),s:Math.random()*6.28}));
+  (function fr(t){ if(!live) return; x.setTransform(Dp,0,0,Dp,0,0); x.clearRect(0,0,W,H); x.globalCompositeOperation="lighter"; Q.forEach(p=>{ p.y-=.00022*p.z*lum; p.x+=Math.sin(t/3000+p.s)*.00012; if(p.y<-.02){ p.y=1.02; p.x=Math.random(); } const r=(3+6*p.z)*lum, a=(.22+.3*Math.sin(t/1300+p.s)**2)*p.z, g=x.createRadialGradient(p.x*W,p.y*H,0,p.x*W,p.y*H,r); g.addColorStop(0,"rgba(255,240,205,1)"); g.addColorStop(1,"rgba(255,214,140,0)"); x.globalAlpha=Math.min(.8,a); x.fillStyle=g; x.fillRect(p.x*W-r,p.y*H-r,r*2,r*2); }); requestAnimationFrame(fr); })(performance.now());
+  const bye=ok=>{ if(over) return; over=true; au.pause(); if(wake) wake.release().catch(()=>{}); S.heard=S.heard||{}; if(ok) S.heard[key]=1; save(); if(was) M.a.play().catch(()=>{}); o.style.transition="opacity 1.1s"; o.style.opacity=0; setTimeout(()=>{ live=false; removeEventListener("resize",fit); o.remove(); },1100); if(after) after(ok); };
+  const put=(cls,html)=>{ B.className="mi2"; B.style.opacity=0; setTimeout(()=>{ B.className="mi2 "+cls; B.innerHTML=html; void B.offsetWidth; B.style.opacity=1; o.scrollTop=0; const e=B.querySelector("#mx"); if(e) e.onclick=()=>bye(false); },B.innerHTML?500:0); };
+  const when=(id,f)=>{ const iv=setInterval(()=>{ const e=B.querySelector(id); if(e){ clearInterval(iv); e.onclick=f; } if(!live) clearInterval(iv); },50); };
+  function title(){ pic(0); [...new Set(V.map(v=>v[1]))].forEach((p,i)=>setTimeout(()=>{ if(live) new Image().src=p; },1200+i*500)); put("t1",`<p class="mk">Сейчас будет медитация${min?" · "+min+" минут":""}</p><h2>${esc(MEDTX[key][0])}</h2><p class="mt">${esc(MEDTX[key][1])}</p><p class="mt sm">Подготовь наушники. Сядь или ляг удобно, чтобы тебя никто не отвлекал. Не за рулём.</p><button class="btn big" id="ms">Старт</button><button class="see" id="mx">${skip||"Послушаю позже"}</button>`); when("#ms",breath); }
+  function choose2(){ I[0].style.backgroundImage=`url(${RODIMG.kz})`; I[0].classList.add("on","dim"); put("t0",`<h2>Какая картина тебе ближе?</h2><div class="mtwo"><button data-r="kz" style="background-image:url(${RODIMG.kz})"><span>Степь и горы</span></button><button data-r="sl" style="background-image:url(${RODIMG.sl})"><span>Река и поля</span></button></div>`); const iv=setInterval(()=>{ const b=B.querySelectorAll("[data-r]"); if(!b.length) return; clearInterval(iv); b.forEach(z=>z.onclick=()=>{ S.rod=z.dataset.r; save(); V=MEDV[key](); I[0].classList.remove("dim"); title(); }); },50); }
+  function breath(){ if(M.a) M.a.pause(); ac(); au.play().then(()=>{ if(!o.dataset.go){ au.pause(); au.currentTime=0; } }).catch(()=>{}); try{ if(navigator.wakeLock) navigator.wakeLock.request("screen").then(w=>{ wake=w; }).catch(()=>{}); }catch(e){}
+    o.classList.add("deep2"); put("t2",`<div class="mbr"></div><h2 id="mw">Закрой глаза</h2>`); bell(PENTA[0]/2,.4,.05);
+    const w=t=>{ const e=B.querySelector("#mw"); if(!e) return; e.style.opacity=0; setTimeout(()=>{ e.textContent=t; e.style.opacity=1; },450); }; setTimeout(()=>{ w("Вдох"); const b=B.querySelector(".mbr"); if(b) b.classList.add("in"); },2600); setTimeout(()=>{ w("Выдох"); const b=B.querySelector(".mbr"); if(b) b.classList.remove("in"); },6400); setTimeout(()=>{ if(live&&!over) play(); },10400); }
+  function play(){ o.dataset.go=1; o.classList.remove("deep2"); put("t3",`<div class="mpl"><p class="mk">${esc(name)}</p><div class="mbar"><i></i></div><p class="mt sm" id="mtm">Включаю…</p><button class="btn sec" id="mp">Пауза</button><button class="see" id="mx2">Закончить раньше</button></div>`);
+    const lab=t=>{ const e=B.querySelector("#mtm"); if(e) e.textContent=t; }, pt=t=>{ const e=B.querySelector("#mp"); if(e) e.textContent=t; }, pl=()=>au.play().then(()=>pt("Пауза")).catch(()=>{ lab("Запись не включилась. Проверь интернет и нажми «Продолжить»."); pt("Продолжить"); show_(); });
+    const show_=()=>{ o.classList.remove("quiet"); clearTimeout(qt); if(!au.paused||au.currentTime<.1) qt=setTimeout(()=>{ if(!au.paused) o.classList.add("quiet"); },6000); }; o.addEventListener("pointerdown",show_); setTimeout(()=>{ pl(); show_(); },700);
+    when("#mp",()=>{ if(au.paused) pl(); else { au.pause(); pt("Продолжить"); clearTimeout(qt); } }); when("#mx2",()=>bye(true));
+    au.ontimeupdate=()=>{ if(!au.duration||au.ended) return; const k=au.currentTime/au.duration, b=B.querySelector(".mbar i"); if(b) b.style.width=k*100+"%"; lab("Осталось "+fmt(au.duration-au.currentTime)); let n=0; V.forEach((v,i)=>{ if(k>=v[0]) n=i; }); pic(n); };
+    au.onended=()=>{ clearTimeout(qt); o.removeEventListener("pointerdown",show_); o.classList.remove("quiet"); o.classList.add("dawn"); lum=2.1; chord(2,true); put("t4",`<h2>${he?"Ты вернулся":"Ты вернулась"}</h2><p class="mt">Почувствуй ладони, стопы, своё дыхание. Не спеши.</p><button class="btn big" id="me">${key==="dengi"&&!S.opened?"Открыть моё письмо":"Идём дальше"}</button>`); when("#me",()=>bye(true)); }; }
+  key==="rod"&&!S.rod?choose2():title(); o._t={au,play,st:()=>({now_,cls:o.className,b:B.className})}; return o; }
+const rodNow=()=>S.layer===9&&!(S.heard||{}).rod&&!S.rodoff&&S.cur&&((S.found||[])[S.cur-1]||{}).k==="loyalty";   // дошли до первой родовой программы
+const medBtn=(key,txt)=>`<button class="btn sec" data-med="${key}" style="margin:0 0 12px;color:#6d1230;border-color:#6d1230">🎧 ${txt}</button>`;
+const medBind=root=>root.querySelectorAll("[data-med]").forEach(b=>b.onclick=()=>medScene(b.dataset.med,()=>{},"Закрыть"));
+
+/* ===== КРУГ НА ВСТРЕЧАХ: на первой человек его видит, на второй цепь уже трескается, рвём в финале ===== */
+function circleShow(kind,after){
+  const he=S.g==="m", sc=(S.circle||[]).slice(0,6), tot=progs().length, dn=outs().length, ac_=act().length, o=document.createElement("div"); if(kind===1&&sc.length<3) return after();
+  o.className="fin"; o.innerHTML=`<canvas></canvas><div class="fx c1"></div>`; document.body.appendChild(o); ac(); const fx=o.querySelector(".fx"), cv=o.querySelector("canvas"); cv.style.background="#12070b"; let ch=null; try{ ch=chainScene(o,he); }catch(e){ console.error(e); }
+  if(!ch){ o.remove(); return after(); }
+  const end=()=>{ o.style.transition="opacity .7s"; o.style.opacity=0; after(); setTimeout(()=>{ ch.stop(); o.remove(); },700); };
+  const num=(n,a,b,btn)=>{ fx.innerHTML=`<h2>${a}</h2><div class="cb"><div class="cnum">0</div><p class="csub">${b}</p><button class="btn" id="ck">${btn}</button></div>`; void fx.offsetWidth; fx.classList.add("on"); let i=0; const e=fx.querySelector(".cnum"), st=Math.max(1,Math.ceil(n/40)), iv=setInterval(()=>{ i=Math.min(n,i+st); e.textContent=i; if(i>=n||!e.isConnected) clearInterval(iv); },45); fx.querySelector("#ck").onclick=end; };
+  if(kind===2){ setTimeout(()=>{ ch.drop(Math.min(1,dn/Math.max(1,ac_))); chord(2,true); },1300); num(dn,"Твой круг уже разрывается",`из ${ac_} сильных звеньев больше не держат`,"Дальше"); return o; }
+  let i=-1; fx.innerHTML=`<h2>${he?"Столько лет ты жил":"Столько лет ты жила"} по этому кругу</h2><div class="cb"><div class="ckt"></div><div class="cd">${sc.map(()=>"<u></u>").join("")}</div><button class="btn" id="ck">Дальше</button></div>`; void fx.offsetWidth; fx.classList.add("on");
+  const step=()=>{ const e=fx.querySelector(".ckt"), b=fx.querySelector("#ck"); if(!e) return; i++; if(i<sc.length){ e.innerHTML=`<i>${esc(sc[i])}</i>`; ch.part((i+1)/sc.length); ch.tight((i+1)/sc.length); bell(PENTA[Math.max(0,4-i)]/2,0,.045); [...fx.querySelectorAll(".cd u")].forEach((u,k)=>u.classList.toggle("on",k<=i)); return; }
+    if(i===sc.length){ e.innerHTML="<i>…и снова по кругу</i>"; b.textContent="Из чего он сделан?"; return; } ch.part(0); chord(1,true); num(tot,"Вот сколько звеньев его держит",wordN(tot).replace("программу","программа")+`. Сегодня ты ${he?"увидел":"увидела"} их все. На следующих встречах мы этот круг разорвём.`,"Увидеть каждую"); };
+  fx.querySelector("#ck").onclick=step; setTimeout(()=>{ if(i<0) step(); },900); o._t=()=>ch.st(); return o; }
 
 /* ===== ФИНАЛ: круг, в котором жил человек → разорвать → что держало деньги → кто я теперь → письмо ===== */
 function reveal(){
-  const R=S.result||{}, sc=(R.scenario||[]).slice(0,6), mo=String(R.money||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).flatMap(p=>chunk([p])), nw=(R.revised||[]).map(x=>x.new).filter(Boolean).slice(0,3), he=S.g==="m";
+  const R=S.result||{}, sc=((S.circle||[]).length>2?S.circle:R.scenario||[]).slice(0,6), mo=String(R.money||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).flatMap(p=>chunk([p])), nw=(R.revised||[]).map(x=>x.new).filter(Boolean).slice(0,3), he=S.g==="m";
   if(sc.length<3||!mo.length){ S.revealed=true; save(); return envelope(); }
   const o=document.createElement("div"); o.className="fin"; o.innerHTML=`<canvas></canvas><div class="fx"></div>`; document.body.appendChild(o); ac(); const cv=o.querySelector("canvas"), x=cv.getContext("2d"), D=Math.min(1.6,devicePixelRatio||1), fx=o.querySelector(".fx");
   let W,H,live=true,brk=0,dawn=0,t0=performance.now(),P=[]; const fit=()=>{ W=cv.clientWidth; H=cv.clientHeight; cv.width=W*D; cv.height=H*D; }; fit(); addEventListener("resize",fit); const RR=()=>Math.min(W*.31,H*.25,210), CY=()=>H*.44; let ring=false;
