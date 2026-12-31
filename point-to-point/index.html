@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
 <title>One instruction, one live lesson. Point to Point</title>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600;700&family=Cairo:wght@600;900&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
 :root{--a:#ff3b1d;--t:#fff;--ink:#121316;--d:"Dela Gothic One","Golos Text",sans-serif;--f:"Golos Text","Cairo","Baloo 2",Segoe UI,sans-serif}
@@ -31,10 +31,11 @@ nav{position:fixed;inset:auto 0 0;padding:0 clamp(16px,3vw,44px) 22px;display:fl
 header>*{white-space:nowrap}@media(max-width:370px){header{gap:7px}header b{font-size:13.5px}header button{font-size:12.5px}header a{font-size:14px;padding:11px 12px}}
 @media(min-width:861px) and (max-height:740px){#les{bottom:84px;padding:15px}#txt{bottom:84px}#q .s{font-size:17px}#q .o{padding:9px 12px;font-size:15px;margin-top:6px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(min-width:861px){.les #txt{width:min(23em,27vw)}}</style></head>
+@media(min-width:861px){.les #txt{width:min(23em,27vw)}}
+#q:empty{margin:0!important}</style></head>
 <body><div id="bg" aria-hidden="true"></div><div id="word" aria-hidden="true"></div><div id="st" aria-hidden="true"></div>
 <header><b>Point to Point</b><button id="snd" aria-pressed="false">Sound off</button><a href="https://wa.me/77781436982">WhatsApp</a></header>
-<div id="txt"><h1>Your team speaks five languages. Your instructions speak one.</h1><p>Send one instruction. In two days it comes back as a live phone lesson in English or Russian. The first one is free.</p></div>
+<div id="txt"><h1>Your team speaks many languages. Your instructions speak one.</h1><p>Send one instruction. In two days it comes back as a live phone lesson in English or Russian. The first one is free.</p></div>
 <section id="les" aria-label="Sample lesson"><div id="lang" role="group" aria-label="Lesson language"></div><div id="q" aria-live="polite"></div></section>
 <nav aria-label="Situations"></nav>
 <script type="module" src="dubai.js"></script></body></html>

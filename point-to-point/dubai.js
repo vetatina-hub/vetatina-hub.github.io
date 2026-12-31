@@ -1,6 +1,6 @@
 import{T,cv,mat,mesh,box,cyl,lathe,plane,tw,tick,bounce,calm}from'./osnova.js';
 import{RoomEnvironment}from'three/addons/environments/RoomEnvironment.js';
-import{LANG,UI,UROK,NADO_PROVERIT}from'./slova.js';
+import{LANG,UI,UROK}from'./slova.js';
 const $=s=>document.querySelector(s),wait=ms=>new Promise(r=>setTimeout(r,ms)),phone=()=>innerWidth<861;
 const FN={ar:'Cairo',hi:'"Baloo 2"'},fnt=l=>(FN[l]||'"Golos Text"')+',Arial';
 const wrapT=(c,t,x,y,w,lh)=>{let s='';for(const q of t.split(' ')){if(c.measureText(s+' '+q).width>w&&s){c.fillText(s,x,y);y+=lh;s=q}else s=s?s+' '+q:q}c.fillText(s,x,y);return y+lh};
@@ -39,7 +39,7 @@ function fly(o){const m=mat('#fff',.55,0,{side:T.DoubleSide}),m2=mat('#dfe5ff',.
 // ---------- экраны ----------
 const WA='https://wa.me/77781436982?text='+encodeURIComponent('Hello! We would like to send one staff instruction.');
 const M=[
- {nav:'Start',a:'#ff3b1d',t:'#fff',c:'#ffe14a',mk:hero,h:'Your team speaks five languages. Your instructions speak one.',p:'Send one instruction. In two days it comes back as a live phone lesson in English or Russian. The first one is free.',b:'Try a lesson',s:'Other languages: we name the date once a native speaker has checked them.',rot:[.06,-.34],g:-1.62,z:.86,mh:2.96,mw:2.2},
+ {nav:'Start',a:'#ff3b1d',t:'#fff',c:'#ffe14a',mk:hero,h:'Your team speaks many languages. Your instructions speak one.',p:'Send one instruction. In two days it comes back as a live phone lesson in English or Russian. The first one is free.',b:'Try a lesson',s:'Other languages: we name the date once a native speaker has checked them.',rot:[.06,-.34],g:-1.62,z:.86,mh:2.96,mw:2.2},
  {nav:'Restaurant',u:'restaurant',a:'#ffb300',t:'#121316',c:'#fff',mk:cake,h:'A guest asks about nuts. The new waiter guesses.',p:'Better to be wrong here than at the table. Choose an answer in the lesson.',rot:[.34,-.25],g:-.96,z:.78,mh:2.5,mw:3.7,dy:.12},
  {nav:'Salon',u:'salon',a:'#ff2f86',t:'#fff',c:'#ffe3f0',mk:dye,h:'One question before the procedure.',p:'The new specialist learns when to stop, before the first client sits down.',rot:[.3,-.2],g:-.94,z:.86,mh:2.5,mw:3.4},
  {nav:'Hotel',u:'hotel',a:'#0a5cff',t:'#fff',c:'#ffe14a',mk:bell,h:'A tired guest, and the room is not ready.',p:'The first sentence decides the review. Staff try it on the phone, in their own language.',rot:[.2,-.22],g:-1.0,z:.84,mh:2.9,mw:3.4},
@@ -58,7 +58,7 @@ function word(now){document.querySelectorAll('.w').forEach(e=>{if(now)return e.r
 function fit(){const D=document.documentElement.style;D.setProperty('--n',$('nav').offsetHeight+'px');D.setProperty('--l',$('#les').offsetHeight+'px');const m=M[n],A=phone(),W=innerWidth,H=innerHeight,l0=$('#les').getBoundingClientRect(),ls=l0.height?l0:{left:W*.95,top:H-$('nav').offsetHeight},tx=$('#txt').getBoundingClientRect();const U=4.014/H;if(A){const w=[...document.querySelectorAll('.w')].at(-1),a=w?parseFloat(w.style.top)+parseFloat(w.style.fontSize)*.3:120,b=(tx.height?Math.min(tx.top,ls.top):ls.top)-4;const s=Math.max(.1,Math.min((b-a)*U*.98/m.mh,W*U*.86/m.mw));zone=[0,(H/2-(a+b)/2)*U,s]}else{const a=tx.right,b=ls.left,s=Math.min((b-a+W*.09)*U/m.mw,m.z);zone=[((a+b)/2-W/2)*U,-.1+(m.dy||0),s]}}
 function lesson(){const m=M[n],u=UI[L],q=$('#q');document.body.classList.toggle('les',!!m.u);$('#les').hidden=!!m.w;q.lang=L;q.dir=L==='ar'?'rtl':'ltr';q.innerHTML='';const add=(t,c,x)=>{const e=document.createElement(t);e.className=c;if(x!==undefined)e.textContent=x;q.append(e);return e};
  if(m.u){const x=UROK[m.u],y=x[L];add('p','s',y.s);if(picked===null){add('p','k',u.q);y.a.forEach((a,k)=>add('button','o',a).onclick=()=>answer(k))}else{const ok=picked===x.good,r=add('div','r'+(ok?' ok':''));const b=document.createElement('b');b.textContent=ok?u.ok:u.no;r.append(b,y.r[picked]);add('button','n',ok?u.next:u.again).onclick=()=>{if(ok)go(n+1);else{picked=null;cur?.userData.pre?.();lesson();q.querySelector('.o')?.focus({preventScroll:true})}}}}
- if(NADO_PROVERIT[L])add('p','d','Draft translation: a native speaker must check it before clients see it.');requestAnimationFrame(fit)}
+ requestAnimationFrame(fit)}
 async function answer(k){picked=k;const m=M[n],ok=k===UROK[m.u].good,o=cur,id=run;snd(ok?'ok':'no');lesson();$('#q .n')?.focus({preventScroll:true});if(!o||id!==run)return;o.userData.pre?.();if(ok){o.userData.good?.();const a=ry;tw(1.1,t=>ry=a+t*6.283)}else await o.userData.bad?.()}
 function setLang(l,user){L=l;if(user)auto=false;document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));M[0].o?.userData.lang(l);if(n>=0){if(!M[n].w)word();lesson()}}
 $('#lang').innerHTML=LANG.map(([k,t])=>`<button data-l="${k}" lang="${k}" aria-pressed="${k==='en'}">${t}</button>`).join('');$('#lang').onclick=e=>{const b=e.target.closest('button');if(b){snd('wh');setLang(b.dataset.l,true)}};
@@ -74,4 +74,4 @@ if(R){const ck=new T.Clock;R.setAnimationLoop(()=>{const d=Math.min(ck.getDelta(
 let wh=0;addEventListener('wheel',e=>{const t=performance.now();if(t-wh<900||Math.abs(e.deltaY)<12)return;wh=t;go(n+(e.deltaY>0?1:-1))},{passive:true});
 const size=()=>{if(R){R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}if(n>=0){word(1);fit()}};addEventListener('resize',size);
 window.__t={go:k=>{lock=0;go(k)},setLang,answer};
-Promise.all(['100px "Dela Gothic One"','600 40px "Golos Text"'].map(f=>document.fonts.load(f,'HelloПривет')).concat(document.fonts.load('900 100px Cairo','مرحبا'),document.fonts.load('800 100px "Baloo 2"','नमस्ते'),document.fonts.load('600 40px Cairo','مرحبا'),document.fonts.load('600 40px "Baloo 2"','नमस्ते'))).finally(()=>{size();go(0)});
+Promise.all(['100px "Dela Gothic One"','600 40px "Golos Text"'].map(f=>document.fonts.load(f,'HelloПривет'))).finally(()=>{size();go(0)});
