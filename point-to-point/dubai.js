@@ -1,6 +1,6 @@
 import{T,cv,mat,mesh,box,cyl,lathe,plane,tw,tick,bounce,calm}from'./osnova.js';
 import{RoomEnvironment}from'three/addons/environments/RoomEnvironment.js';
-import{LANG,UI,UROK}from'./slova.js';
+import{LANG,UI,UROK}from'./slova.js?v=5';
 const $=s=>document.querySelector(s),wait=ms=>new Promise(r=>setTimeout(r,ms)),phone=()=>innerWidth<861;
 const FN={ar:'Cairo',hi:'"Baloo 2"'},fnt=l=>(FN[l]||'"Golos Text"')+',Arial';
 const wrapT=(c,t,x,y,w,lh)=>{let s='';for(const q of t.split(' ')){if(c.measureText(s+' '+q).width>w&&s){c.fillText(s,x,y);y+=lh;s=q}else s=s?s+' '+q:q}c.fillText(s,x,y);return y+lh};
