@@ -48,6 +48,7 @@ h1,h2,h3,p{margin:0}h2,h3{font-family:var(--big);font-weight:800;line-height:1.0
 .dots .on i::after{width:100%;transition:width 4.6s linear}
 @media(min-width:820px){.sl img{width:62%;height:100%;bottom:0;-webkit-mask:linear-gradient(90deg,#0000,#000 38%);mask:linear-gradient(90deg,#0000,#000 38%)}
 .word{text-align:left;left:var(--pad);font-size:min(var(--wd,21vw),46svh)}.lead{bottom:44px}}
+.bar .r b{white-space:nowrap}.tr{display:flex;gap:8px;flex:none}.tools .lang{box-shadow:inset 0 0 0 2px var(--ink);background:#fff}
 /* guide */
 .guide{display:grid;gap:26px;padding:64px var(--pad);max-width:1240px;margin:auto;align-items:center}
 .guide .ph{width:min(100%,420px);aspect-ratio:1;border-radius:36px;object-fit:cover;background:var(--soft)}
@@ -132,7 +133,7 @@ dialog[open]{animation:up .35s cubic-bezier(.2,.9,.3,1)}@keyframes up{from{trans
 <body>
 <header class="hero" id="hero">
  <div id="slides" aria-hidden="true"></div>
- <div class="top"><b id="brand">Pilihan dari Korea</b><a href="#list" id="topc">Lihat produk</a></div>
+ <div class="top"><b id="brand">Pilihan dari Korea</b><span class="tr"><a class="lang" href="en.html" aria-label="English version">EN</a><a href="#list" id="topc">Lihat produk</a></span></div>
  <div class="lead"><h1>Produk favorit dari Korea untuk rumah Anda di Indonesia</h1><p>120 produk Atomy dengan harga rupiah.</p>
   <div class="row"><a class="btn" href="#list">Jelajahi produk</a><a class="btn line" id="hMsg" hidden></a></div>
   <div class="dots" id="dots"></div></div>
@@ -177,7 +178,7 @@ DT.forEach((b,i)=>b.onclick=()=>go(i));let sx=0;$('hero').addEventListener('touc
 $('hero').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)go(cur+(d<0?1:-1))},{passive:true});requestAnimationFrame(()=>requestAnimationFrame(()=>go(0)));
 /* cards */
 const card=p=>`<article class="card"><button class="im" data-o="${p.c}" aria-label="${esc(p.n)}: detail"><img src="${img(p.c)}" alt="${esc(p.n)}" width="500" height="500" loading="lazy"></button>${p.nw?'<span class="tag">Baru</span>':''}<button class="plus" data-a="${p.c}"></button><h3>${esc(p.n)}</h3>${p.so?`<div class="so">Stok habis${esc(p.so.replace('/',', '))}</div>`:''}<div class="pr">${usd(p.p)}</div></article>`;
-$('nav').innerHTML=`<button id="sb" aria-expanded="false">Cari</button>`+G.map(g=>`<a href="#g-${g.id}" data-g="${g.id}">${esc(g.n)}</a>`).join('');
+$('nav').innerHTML=`<button id="sb" aria-expanded="false">Cari</button><a class="lang" href="en.html" aria-label="English version">EN</a>`+G.map(g=>`<a href="#g-${g.id}" data-g="${g.id}">${esc(g.n)}</a>`).join('');
 $('groups').innerHTML=G.map(g=>{const a=D.filter(p=>p.g===g.id);return `<section class="grp" id="g-${g.id}"><div class="band${g.dk?' dk':''}" style="--c:${g.bg};--w:${g.w.length>6?19:g.w.length>4?24:30}vw"><img src="img/h_${g.c}.jpg" alt="" loading="lazy"><p class="gw" aria-hidden="true">${g.w}</p><h2>${esc(g.n)}</h2></div><div class="grid">${a.slice(0,SHOW).map(card).join('')}</div>${a.length>SHOW?`<button class="btn line more" data-m="${g.id}">Lihat semua ${a.length}</button>`:''}</section>`}).join('');
 $('sets').innerHTML=SETS.map((s,i)=>`<article class="set"><div class="pics n${s.c.length}">${s.c.map(c=>`<button data-o="${c}" aria-label="${esc(P[c].n)}"><img src="${img(c)}" alt="${esc(P[c].n)}" loading="lazy" width="500" height="500"></button>`).join('')}</div><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><button class="btn" data-s="${i}">Tambah semua, ${usd(s.c.reduce((t,c)=>t+P[c].p,0))}</button></article>`).join('');
 function tot(){let n=0,s=0;for(const k in L){n+=L[k];s+=L[k]*P[k].p}return{n,s:Math.round(s*100)/100}}
@@ -221,6 +222,7 @@ PID=(new URLSearchParams(location.search).get('p')||(PRE?PRE.code:'')).toLowerCa
 if(PRE&&PID===PRE.code)partner(PRE);
 else if(/^[a-z0-9_-]{1,40}$/.test(PID))fetch(API+'/ap/p/'+PID).then(r=>r.ok?r.json():null).then(m=>{if(!m||!m.ok)return;partner(m);
  try{const k='atid_hit_'+PID,v=new Date().toDateString();if(localStorage.getItem(k)!==v)fetch(API+'/ap/hit',{method:'POST',keepalive:true,body:JSON.stringify({code:PID})}).then(r=>{if(r.ok)localStorage.setItem(k,v)}).catch(()=>{})}catch(e){}}).catch(()=>{});
+document.querySelectorAll('.lang').forEach(a=>a.href=a.getAttribute('href')+location.search);
 </script>
 </body>
 </html>
