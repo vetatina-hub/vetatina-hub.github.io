@@ -381,6 +381,7 @@ draw();
  <p class="hint" style="margin:0">Клиенты увидят их на вашей странице и смогут нажать «Иду». Например: Суббота 21.12, 11:00 — мастер-класс по уходу за лицом, ТЦ «…»</p>
  <div id="evs"></div>
  <div class="add"><input id="eNew" maxlength="200" placeholder="День, время — что за встреча, где"><button id="eAdd" type="button">➕</button></div>
+ <p class="hint" id="eMsg" role="status" style="font-size:15px;font-weight:700;margin:8px 0 0">Встречи сохраняются сами: впишите и нажмите ➕</p>
 </section>
 <p class="msg" id="msg"></p>
 </div>
@@ -398,7 +399,8 @@ let D=null, MAX={vid:5,ach:12,ev:8}, dirty=false;
 const S={vid:[],ach:[],ev:[]};
 function ytId(u){const m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/))([\w-]{11})/);return m?m[1]:''}
 function host(u){try{const h=new URL(u).hostname.replace(/^www\./,'');return h.includes('instagram')?'Instagram':h.includes('tiktok')?'TikTok':h.includes('youtu')?'YouTube':h}catch(e){return ''}}
-function mark(){dirty=true;$('save').textContent='Сохранить';$('save').className='save'}
+let evT=false;
+function mark(){evT=false;dirty=true;$('save').textContent='Сохранить';$('save').className='save'}
 function draw(){
  $('vcnt').textContent=`${S.vid.length} из ${MAX.vid}`;
  $('vids').innerHTML=S.vid.map((u,i)=>`<div class="item"><div class="t">${esc(host(u))}<small>${esc(u)}</small>${ytId(u)?`<iframe class="vd" src="https://www.youtube-nocookie.com/embed/${ytId(u)}" loading="lazy" title="Видео" allowfullscreen></iframe>`:''}</div><button data-del="vid" data-i="${i}" aria-label="Удалить">✕</button></div>`).join('');
@@ -408,7 +410,7 @@ function draw(){
  $('evs').innerHTML=S.ev.map((t,i)=>`<div class="item"><div class="t">📅 ${esc(t)}</div><button data-del="ev" data-i="${i}" aria-label="Удалить">✕</button></div>`).join('');
  $('aAdd').disabled=$('aNew').disabled=S.ach.length>=MAX.ach;$('eAdd').disabled=$('eNew').disabled=S.ev.length>=MAX.ev;
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;S[b.dataset.del].splice(+b.dataset.i,1);mark();draw()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;S[b.dataset.del].splice(+b.dataset.i,1);if(b.dataset.del==='ev'){draw();evSave()}else{mark();draw()}});
 function addVid(){
  let u=$('vNew').value.trim();$('vErr').textContent='';if(!u)return;
  const m=u.match(/https?:\/\/\S+/);u=m?m[0]:(/^[\w.-]+\.[a-z]{2,}\//i.test(u)?'https://'+u:'');
@@ -417,7 +419,19 @@ function addVid(){
  if(S.vid.length>=MAX.vid)return;
  S.vid.push(u);$('vNew').value='';mark();draw();
 }
-function addTo(k,id){const t=$(id).value.replace(/\s+/g,' ').trim();if(!t||S[k].length>=MAX[k])return;S[k].push(t);$(id).value='';mark();draw()}
+function addTo(k,id){const t=$(id).value.replace(/\s+/g,' ').trim();if(!t||S[k].length>=MAX[k])return;S[k].push(t);$(id).value='';if(k==='ev'){draw();evSave()}else{mark();draw()}}
+/* 02.01 (Венера): встречи сохраняются сами после ➕ и ✕. Остальные поля берём свежими с сервера, незаконченные правки на экране не трогаем */
+let evQ=Promise.resolve();
+const evSay=(t,bad)=>{$('eMsg').textContent=t;$('eMsg').style.color=bad?'var(--bad)':'var(--ok)'};
+function evSave(){
+ const ev=S.ev.slice();evSay('Сохраняю…');
+ evQ=evQ.then(()=>fetch(API+'/ap/me?p='+encodeURIComponent(P)+'&k='+encodeURIComponent(K),{cache:'no-store'})).then(r=>r.json()).then(f=>{if(!f.ok)throw 0;
+  return fetch(API+'/ap/me',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p:P,k:K,about:f.about,bio:f.bio,vid:f.vid,ach:f.ach,ev})})}).then(r=>r.json()).then(d=>{if(!d.ok)throw 0;
+  evSay('✅ Сохранено, клиенты уже видят');
+  if(evT&&!$('eNew').value.trim()){evT=dirty=false;$('save').textContent='Сохранено ✓';$('save').className='save ok'}
+ }).catch(()=>{mark();evSay('Не сохранилось. Проверьте интернет и нажмите «Сохранить» внизу',1)});
+}
+$('eNew').addEventListener('input',()=>{const v=$('eNew').value.trim();if(v&&!dirty){mark();evT=true}else if(!v&&evT){evT=dirty=false;$('save').textContent='Сохранено ✓';$('save').className='save ok'}if(v)evSay('Нажмите ➕, и встреча сохранится')});
 $('vAdd').onclick=addVid;$('vNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addVid()}});
 $('aAdd').onclick=()=>addTo('ach','aNew');$('aNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTo('ach','aNew')}});
 $('eAdd').onclick=()=>addTo('ev','eNew');$('eNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTo('ev','eNew')}});
@@ -623,6 +637,7 @@ function load(d){
 }
 $('save').onclick=()=>{
  if(!dirty)return;
+ {const v=$('eNew').value.replace(/\s+/g,' ').trim();if(v&&S.ev.length<MAX.ev){S.ev.push(v);$('eNew').value='';mark();draw()}}
  const of=$('office').value.trim();
  if(of&&/https?:\/\//i.test(of)&&!/https?:\/\/([a-z0-9-]+\.)*2gis\.[a-z]{2,4}\//i.test(of)){$('msg').className='msg err';$('msg').textContent='Офис на карте: вставьте ссылку именно из 2ГИС или просто напишите адрес.';$('office').focus();return}
  const tu=$('tgu').value.trim();if(tu&&!/^\s*(?:(?:https?:\/\/)?(?:www\.)?(?:t\.me|telegram\.me)\/|@)?([a-z]\w{3,31})\/?\s*$/i.test(tu)){$('msg').className='msg err';$('msg').textContent='Telegram: впишите имя латиницей, например @vashe_imya, или оставьте пустым.';$('tgu').focus();return}
